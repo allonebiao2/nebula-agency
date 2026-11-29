@@ -1,6 +1,18 @@
 {
  "file": [
   {
+   "client": "CarEasy 229 (Kanel)",
+   "travail": "Vitrine 3D au défilement, location de voitures : chargement « le contact », garage, devis en direct, réservation WhatsApp",
+   "besoin": "ses photos, sa flotte, ses prix",
+   "echeance": ""
+  },
+  {
+   "client": "Dany Code (Dylan)",
+   "travail": "Vitrine 3D au défilement, vague 2 après CarEasy",
+   "besoin": "ses assets et son activité",
+   "echeance": ""
+  },
+  {
    "client": "Luxury Skin Clinic (Mme Sabrina, Luxury Club 229)",
    "travail": "Refonte de sa vitrine ENTIÈREMENT en 3D au défilement : un salon de beauté beau et lumineux, tout son contenu intégré à l'intérieur (soins, tarifs, rendez-vous)",
    "besoin": "TOUT est dans clients/04-luxury-skin-clinic/REFONTE-26-11.md (ses 3 flyers d'harmonisation faciale avec tarifs, Cozy fusionné dans INA, l'espace Cozy devient la rubrique Harmonisation faciale, ses vocaux transcrits, le plan A1 → C). ⏳ À venir d'elle : les suppressions dans INA et les nouveaux soins visage. ⏳ Mongazi : le prix du paiement Mobile Money.",
