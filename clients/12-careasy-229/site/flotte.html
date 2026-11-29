@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="assets/js/vendor/three.module.min.js">
-<link rel="stylesheet" href="assets/css/careasy.css?v=20261129b">
+<link rel="stylesheet" href="assets/css/careasy.css?v=20261129e">
 <style>
   .plaque { min-height: 100svh; padding: 0; display: block; }
   .plaque .colle { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--barre) + 14px) 20px 26px; pointer-events: none; }
@@ -29,6 +29,10 @@
   .carte .vitrine img { width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 14px 10px rgba(8,18,32,.25)); }
   .carte h3 { margin: 0; font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1; }
   .vide { padding: 30px; text-align: center; color: var(--acier); }
+  .autres { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .autres > li { background: #fff; border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .autres h3 { margin: 0; font-family: var(--display); font-stretch: 120%; font-weight: 800; text-transform: uppercase; font-size: 20px; line-height: 1.05; }
+  .autres .ligne { display: flex; gap: 8px; flex-wrap: wrap; }
   /* au téléphone, la carte se fait petite pour laisser voir la voiture : flèches à côté du compteur, puces serrées */
   @media (max-width: 760px) {
     .plaque .colle { padding-left: 14px; padding-right: 14px; }
@@ -70,9 +74,14 @@
     <div class="contenu">
       <h2 class="titre">Toute la flotte, d'un coup d'œil</h2>
       <div class="grille" id="grille"></div>
+      <div id="autres" hidden>
+        <h2 class="titre" style="margin-top:56px">Aussi disponibles</h2>
+        <p class="chapo">Leurs photos arrivent bientôt. Prix par jour, à Cotonou et Abomey-Calavi.</p>
+        <ul class="autres" id="autres-liste"></ul>
+      </div>
     </div>
   </section>
 </main>
-<script type="module" src="assets/js/flotte.js?v=20261129b"></script>
+<script type="module" src="assets/js/flotte.js?v=20261129e"></script>
 </body>
 </html>

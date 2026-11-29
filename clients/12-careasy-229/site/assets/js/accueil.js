@@ -2,10 +2,10 @@
 // Le contact (chargement) -> la porte se lève sur trois voitures -> l'une tourne sous le doigt -> Confort, Sécurité,
 // Liberté dans le grand hall -> les services en chapitres -> on longe toute la flotte -> les bornes de la réservation ->
 // les voyants au vert -> la nuit tombe, les phares s'allument, on réserve.
-import { creerMonde } from "./monde.js?v=20261129b";
-import { contact, suivre } from "./contact.js?v=20261129b";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129b";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, ICONES } from "./commun.js?v=20261129b";
+import { creerMonde } from "./monde.js?v=20261129e";
+import { contact, suivre } from "./contact.js?v=20261129e";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261129e";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, tarif, chauffeurSeul, pucePrix, ICONES } from "./commun.js?v=20261129e";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,7 +48,7 @@ function puces(v) {
   if (v.places) l.push(`<li><b>${v.places}</b> places</li>`);
   if (v.boite) l.push(`<li>Boîte ${esc(v.boite)}</li>`);
   if (v.couleur) l.push(`<li>${esc(v.couleur)}</li>`);
-  l.push(`<li>${v.prix_jour ? `<b>${prix(v.prix_jour)}</b> / jour` : "Prix sur demande"}</li>`);
+  l.push(pucePrix(v));
   return `<ul class="puces">${l.join("")}</ul>`;
 }
 const vc = centre.v;
@@ -152,7 +152,11 @@ const POSES = {
   tour: (p) => { monde.tourner(centre, p * (centre.vues.length - 1)); if (p > .02 && p < .9) indice("tourner", { titre: "Faites tourner la voiture", detail: mobile ? "Glissez sur elle, de gauche à droite" : "Cliquez sur elle et glissez", geste: "cote" });
     return { pos: [Math.sin(p * Math.PI) * 1.4, mobile ? 2.6 : 1.5, mobile ? 11 : 8.8], regard: [0, mobile ? -.9 : 1.15, 0], nuit: soir }; },
   manifeste: (p) => {
-    document.querySelectorAll(".manifeste .mot").forEach((m, i) => { const q = clamp((p - .3) / .2 - i); m.style.fontStretch = `${60 + lisse(q) * 50}%`; m.style.opacity = String(.18 + q * .82); });
+    document.querySelectorAll(".manifeste .mot").forEach((m, i) => {   // même règle : n'écrire que ce qui change
+      const q = clamp((p - .3) / .2 - i), fs = `${Math.round(60 + lisse(q) * 50)}%`, op = (.18 + q * .82).toFixed(2);
+      if (m.style.fontStretch !== fs) m.style.fontStretch = fs;
+      if (m.style.opacity !== op) m.style.opacity = op;
+    });
     flottantes.forEach((f, k) => (f.material.opacity = clamp(p * 6 - k * .25) * (1 - clamp((p - .22) * 7)) * .95));
     return { pos: [0, 3 + p * 1.8, -4 - p * 34], regard: [0, 2.6, -70], nuit: soir };
   },
@@ -175,13 +179,24 @@ const POSES = {
 };
 let dernierY = scrollY, vitesse = 0;
 const badge = document.querySelector(".badge-entree");
-function surDefilement() {
-  const mid = innerHeight * .5;
+// La géométrie des sections est mesurée une fois, puis tenue à jour par un observateur (tailles, polices, images) :
+// la relire à chaque cran de défilement forçait la mise en page juste après nos propres écritures (mesuré le 29/11 :
+// 1,6 s d'images longues sur un défilement de 14 s). Et un seul calcul par image, même si le défilement en envoie plus.
+let geo = [];
+function mesurer() { const y = scrollY; geo = plans.map((el) => { const r = el.getBoundingClientRect(); return { haut: r.top + y, h: r.height }; }); }
+mesurer();
+new ResizeObserver(() => { yCache = scrollY; hCache = innerHeight; mesurer(); calculer(); }).observe(document.body);
+// scrollY et innerHeight sont lus UNE fois, dans l'événement (la page y est stable) : les relire dans les boucles
+// d'image, après nos écritures, forçait encore une mise en page par image (etirer : 411 ms mesurés)
+let demande = false, yCache = scrollY, hCache = innerHeight;
+function surDefilement() { yCache = scrollY; if (!demande) { demande = true; requestAnimationFrame(() => { demande = false; calculer(); }); } }
+function calculer() {
+  const mid = hCache * .5, y = yCache;
   let actif = 0;
-  plans.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) actif = i; });
-  const el = plans[actif], r = el.getBoundingClientRect();
-  const total = Math.max(1, r.height - innerHeight);
-  const p = r.height > innerHeight * 1.05 ? clamp(-r.top / total) : clamp((mid - r.top) / r.height);
+  geo.forEach((g, i) => { const haut = g.haut - y; if (haut <= mid && haut + g.h > mid) actif = i; });
+  const el = plans[actif], r = { top: geo[actif].haut - y, height: geo[actif].h };
+  const total = Math.max(1, r.height - hCache);
+  const p = r.height > hCache * 1.05 ? clamp(-r.top / total) : clamp((mid - r.top) / r.height);
   const pose = POSES[el.dataset.pose] && POSES[el.dataset.pose](p);
   if (pose) monde.pose(pose);
   marquer(actif);
@@ -189,14 +204,20 @@ function surDefilement() {
   if (nomPlan !== "tour") cacher("tourner");
   if (nomPlan !== "rail") cacher("rail");
   if (nomPlan !== "manifeste") flottantes.forEach((f) => (f.material.opacity = 0));
-  if (scrollY > 60) compris("defiler");
+  if (y > 60) compris("defiler");
 }
 addEventListener("scroll", surDefilement, { passive: true });
-addEventListener("resize", surDefilement);
+addEventListener("resize", () => { yCache = scrollY; hCache = innerHeight; mesurer(); calculer(); });
 // la vitesse étire les lettres du nom, comme un badge de calandre qui prend de l'élan
+// Changer la largeur d'une police oblige le navigateur à refaire la mise en page du titre : on n'écrit que si la valeur
+// bouge vraiment (au demi-pour-cent) et seulement quand le titre est à l'écran (mesuré : 8 i/s sur une petite carte).
+let etireEcrit = -1;
 (function etirer() {
-  vitesse += (Math.abs(scrollY - dernierY) - vitesse) * .12; dernierY = scrollY;
-  if (badge && !calme) badge.style.setProperty("--etire", `${Math.min(150, 112 + vitesse * 1.6)}%`);
+  vitesse += (Math.abs(yCache - dernierY) - vitesse) * .12; dernierY = yCache;
+  if (badge && !calme && yCache < hCache * 1.2) {
+    const e = Math.round(Math.min(150, 112 + vitesse * 1.6) * 2) / 2;
+    if (e !== etireEcrit) { badge.style.setProperty("--etire", `${e}%`); etireEcrit = e; }
+  }
   requestAnimationFrame(etirer);
 })();
 

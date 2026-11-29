@@ -1,0 +1,51 @@
+{
+ "_note": "Cadres corrigés À LA MAIN après lecture des planches (29/11). Ils remplacent ceux de Gemini. [ymin, xmin, ymax, xmax] sur 1000.",
+ "bus-45-places/avant-34-porte": [
+  [
+   765,
+   810,
+   825,
+   965
+  ]
+ ],
+ "changan-x5-plus/face": [
+  [
+   688,
+   165,
+   742,
+   470
+  ]
+ ],
+ "gmc-yukon-xl/arriere-34": [
+  [
+   560,
+   100,
+   645,
+   200
+  ]
+ ],
+ "mercedes-classe-v/avant-34": [
+  [
+   550,
+   495,
+   620,
+   670
+  ]
+ ],
+ "toyota-rav4/arriere-34": [
+  [
+   430,
+   760,
+   520,
+   890
+  ]
+ ],
+ "toyota-rav4/face": [
+  [
+   645,
+   355,
+   735,
+   630
+  ]
+ ]
+}

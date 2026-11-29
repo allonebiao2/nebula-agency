@@ -4,6 +4,10 @@ import { tic, basculer, estCoupe } from "./son.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export const prix = (n) => n == null ? null : new Intl.NumberFormat("fr-FR").format(n).replace(/ | /g, " ") + " F";
+// le prix de Kanel, par jour, valable à Cotonou et Abomey-Calavi ; certains véhicules ne se louent qu'avec chauffeur
+export const tarif = (v) => v.prix_jour || v.prix_jour_chauffeur || null;
+export const chauffeurSeul = (v) => v.chauffeur === "obligatoire";
+export const pucePrix = (v) => `<li>${tarif(v) ? `<b>${prix(tarif(v))}</b> / jour` : "Prix sur demande"}</li>${chauffeurSeul(v) ? "<li>Avec chauffeur</li>" : ""}`;
 
 let D = null;
 export async function donnees() {

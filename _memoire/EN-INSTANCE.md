@@ -9,11 +9,13 @@
 >
 > 🙋 attend une réponse ou un geste de Mongazi · 🤖 Claude peut le faire · 🕰️ plus tard, exprès
 >
-> Dernière mise à jour : **2026-11-22**.
+> Dernière mise à jour : **2026-11-30**.
 
 ---
 
 ## 1. À reprendre bientôt
+- 🤖 **CarEasy 229 (Kanel), passe du 29/11 pas publiée** : 7 vues à détourer (une par appel, au premier plan, Chrome fermé), planche à regarder, `construire.py`, `distribuer.py`, contrôles, mesure, publication. ⚠️ En ligne, plaques encore lisibles. Pas à pas : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».
+- 🙋 **CarEasy 229** : message à Kanel parti ? (8 prix, caution, 24 h, photos) · réécrire ou non l'historique git public (photos de la vague A aux plaques lisibles, commit `15431b5`) · Hugging Face PRO (9 $/mois) pour le vrai 2x.
 - ❓ **À trancher par Mongazi (25/11)** :
   - ✅ tranché le 25/11 : le domaine de Max (OVRSZ) est à **20 000 F** (exception pour un ami) ;
   - ✅ tranché le 25/11 : **pas** de formule à 80 000 F proposée à celui qui recule, et on n'annonce pas toutes les options d'un coup ;

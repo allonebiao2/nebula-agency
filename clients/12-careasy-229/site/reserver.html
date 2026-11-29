@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="assets/js/vendor/three.module.min.js">
-<link rel="stylesheet" href="assets/css/careasy.css?v=20261129b">
+<link rel="stylesheet" href="assets/css/careasy.css?v=20261129e">
 <style>
   .resa { padding: calc(var(--barre) + 34svh) 16px 40px; }
   .resa .contenu { width: min(1120px, 100%); margin: 0 auto; display: grid; gap: 18px; align-items: start; }
@@ -31,6 +31,7 @@
   .erreur { color: #b3261e; font-weight: 600; font-size: 14px; }
   .recap { display: grid; gap: 12px; }
   .recap img { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: linear-gradient(#eef5fa,#dde9f2); border-radius: 16px; }
+  .recap img[hidden] { display: none; }
   .recap dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; }
   .recap dt { color: var(--acier); } .recap dd { margin: 0; font-weight: 700; text-align: right; }
   .recap .total { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 32px; }
@@ -66,12 +67,13 @@
           <label id="champ-adresse" hidden>Adresse ou hôtel<input type="text" id="adresse" name="adresse" autocomplete="street-address" placeholder="Quartier, rue, repère"></label>
           <label id="champ-vol" hidden>Numéro de vol <span class="aide-champ">(si vous l'avez)</span><input type="text" id="vol" name="vol" placeholder="AF 0538"></label>
           <label class="choix" style="display:block"><span style="display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;background:#fff;border:1px solid rgba(12,30,51,.22);border-radius:14px;padding:12px 14px">
-            <input type="checkbox" id="horsville" name="horsville"> Je sors de Cotonou (Ouidah, Grand-Popo, Porto-Novo, le nord…)</span></label>
+            <input type="checkbox" id="horsville" name="horsville"> Je sors de Cotonou et Calavi (Ouidah, Grand-Popo, Porto-Novo, le nord…)</span></label>
+          <p class="aide-champ" style="margin:-6px 0 0">Nos prix valent pour Cotonou et Abomey-Calavi. Pour une autre région, CarEasy vous fait le tarif du trajet.</p>
         </fieldset>
         <fieldset><legend>Vous</legend>
           <div class="deux"><label>Prénom<input type="text" id="prenom" name="prenom" autocomplete="given-name" required></label><label>Nom<input type="text" id="nomf" name="nom" autocomplete="family-name" required></label></div>
           <label>Téléphone WhatsApp<input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="01 .. .. .. .." required></label>
-          <p class="aide-champ" id="aide-pieces">Sans chauffeur : votre permis de conduire et votre pièce d'identité vous seront demandés en photo sur WhatsApp, avant le départ.</p>
+          <p class="aide-champ" id="aide-pieces">Sans chauffeur : une caution, votre permis de conduire et votre pièce d'identité vous seront demandés avant le départ (les deux pièces en photo sur WhatsApp). Avec chauffeur, pas de caution.</p>
           <p class="erreur" id="err-vous" hidden></p>
         </fieldset>
         <button class="btn btn-plein" type="submit" style="width:100%;min-height:58px;font-size:17px">Envoyer ma demande sur WhatsApp</button>
@@ -87,6 +89,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="assets/js/reserver.js?v=20261129b"></script>
+<script type="module" src="assets/js/reserver.js?v=20261129e"></script>
 </body>
 </html>

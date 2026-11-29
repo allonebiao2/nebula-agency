@@ -19,7 +19,10 @@ from PIL import Image, ImageOps                         # noqa: E402
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ICI, "site")
-SRC = os.path.join(ICI, "_sources", "flotte")
+# les photos aux plaques floutées (plaques.py, 29/11) : jamais les originaux sur le site
+SRC = os.path.join(ICI, "_sources", "flotte-floutee")
+if not os.path.isdir(SRC):
+    sys.exit("lancer d'abord _outils/plaques.py : le site ne publie que des plaques floutées")
 DET = os.path.join(ICI, "assets", "images", "flotte")
 
 # photos entières qu'on ne montre PAS (personne reconnaissable, reflet du photographe, tapis papier, jambe)
@@ -66,6 +69,15 @@ def logo():
     return out.size
 
 
+def tarif(v):
+    """Le prix de Kanel. « avec ou sans chauffeur » : le même prix pour les deux formules. « avec chauffeur » : la
+    location sans chauffeur n'existe pas pour ce véhicule. Aucun prix n'est jamais inventé : sans prix, null."""
+    p, c = v.get("prix_jour"), v.get("chauffeur")
+    if c == "avec":
+        return {"prix_jour": None, "prix_jour_chauffeur": p, "chauffeur": "obligatoire"}
+    return {"prix_jour": p, "prix_jour_chauffeur": p if c == "au-choix" else None, "chauffeur": c}
+
+
 def main():
     S = json.load(open(os.path.join(ICI, "_donnees", "flotte-source.json"), encoding="utf-8"))
     sortie = {"maison": S["maison"], "categories": S["categories"], "vehicules": []}
@@ -81,7 +93,8 @@ def main():
                 continue
             im = Image.open(f)
             w, h = webp(im, os.path.join(SITE, "assets", "images", "flotte", slug, nom + ".webp"), None, 90)
-            webp(im, os.path.join(SITE, "assets", "images", "flotte", slug, nom + "-m.webp"), 720, 86)
+            webp(im, os.path.join(SITE, "assets", "images", "flotte", slug, nom + "-t.webp"), 1200, 88)   # téléphone, 3D
+            webp(im, os.path.join(SITE, "assets", "images", "flotte", slug, nom + "-m.webp"), 720, 86)    # vignettes
             vues.append({"nom": nom, "w": w, "h": h})
         photos = []
         dossier = os.path.join(SRC, slug)
@@ -100,10 +113,11 @@ def main():
         hero = v["hero"] if any(x["nom"] == v["hero"] for x in vues) else vues[0]["nom"]
         d = {k: v.get(k) for k in ("slug", "nom", "finition", "cat", "prestige", "places", "boite", "couleur",
                                    "equipements", "description")}
-        d.update({"hero": hero, "vues": vues, "photos": photos, "disponible": True,
-                  "prix_jour": None, "prix_jour_chauffeur": None, "chauffeur": None})
+        d.update({"hero": hero, "vues": vues, "photos": photos, "disponible": True, **tarif(v)})
         sortie["vehicules"].append(d)
         print(f"{slug} : {len(vues)} vues, {len(photos)} photos")
+    # les véhicules cités par Kanel sans photo d'extérieur : une ligne avec leur prix, jamais de 3D ni d'image inventée
+    sortie["autres"] = [{**{k: a.get(k) for k in ("slug", "nom", "places", "boite")}, **tarif(a)} for a in S.get("autres", [])]
     os.makedirs(os.path.join(SITE, "data"), exist_ok=True)
     json.dump(sortie, open(os.path.join(SITE, "data", "flotte.json"), "w", encoding="utf-8"), ensure_ascii=False,
               separators=(",", ":"))

@@ -47,9 +47,13 @@ function textureLueur() {
 export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture = null } = {}) {
   const mobile = matchMedia("(max-width: 760px)").matches || matchMedia("(pointer: coarse)").matches;
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
   const dpr = window.devicePixelRatio || 1;
-  const plafond = Math.min(3, Math.max(2, dpr)), plancher = 2;    // netteté native, jamais sous 2x (supersampling)
+  // 4K là où la carte graphique la tient (2x à 3x), mais la fluidité d'abord : sur une petite carte (Intel HD 5500 du PC
+  // de Mongazi : 8 i/s en 2x le 29/11), on descend jusqu'à la définition de l'écran, voire 1x sur un téléphone
+  const plafond = Math.min(3, Math.max(2, dpr)), plancher = Math.max(1, Math.min(dpr, 1.5));
+  // MSAA seulement là où l'image est dessinée à la définition de l'écran sur PC : quand on dessine plus fin que l'écran
+  // (PC en 1x rendu en 2x) ou sur un téléphone en 3x, l'anti-crénelage est déjà là, le MSAA doublerait le travail
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile && plafond <= dpr, alpha: false, powerPreference: "high-performance" });
   let ratio = plafond;
   renderer.setPixelRatio(ratio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -108,6 +112,8 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
   // ---------- l'architecture : lames de verre de chaque côté, LED au plafond ----------
   const archi = new THREE.Group(); scene.add(archi);
   const matLame = new THREE.MeshBasicMaterial({ color: "#c7d8e6" });
+  const LAME_JOUR = new THREE.Color("#c7d8e6"), LAME_NUIT = new THREE.Color("#0d1b2d");
+  let nuitPeinte = -1;
   const matLed = new THREE.MeshBasicMaterial({ color: "#bfeaff" });
   const geoLame = new THREE.BoxGeometry(0.22, 10, 0.7);
   const nLames = mobile ? 34 : 56;
@@ -144,16 +150,30 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
 
   // ---------- les voitures ----------
   const chargeur = new THREE.TextureLoader();
+  // les images des voitures sont décodées HORS du fil principal (ImageBitmap) puis envoyées à la carte graphique dès
+  // leur arrivée (initTexture) : rien ne se décode ni ne se téléverse pendant qu'on fait défiler. Safari avant 17 et
+  // Firefox avant 98 ignorent l'orientation demandée : ils gardent le chargeur classique (même règle que GLTFLoader).
+  const ua = navigator.userAgent, safari = /^((?!chrome|android).)*safari/i.test(ua), vS = ua.match(/Version\/(\d+)/);
+  const ff = ua.match(/Firefox\/(\d+)/);
+  const bitmaps = typeof createImageBitmap !== "undefined" && !(safari && (!vS || +vS[1] < 17)) && !(ff && +ff[1] < 98);
+  const chargeurB = bitmaps ? new THREE.ImageBitmapLoader().setOptions({ imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" }) : null;
+  // le téléphone et la tablette reçoivent la voiture en 1 200 px (nette en 3x), le PC en pleine définition (2x)
+  const petit = Math.min(screen.width, screen.height) < 980 && innerWidth < 980;
   const ombreTex = textureOmbre();
   const voitures = [];
   const cache = new Map();
   function texture(slug, vue) {
-    const url = `${base}${slug}/${vue}${mobile && ratio < 2.5 ? "" : ""}.webp`;
+    const url = `${base}${slug}/${vue}${petit ? "-t" : ""}.webp`;
     if (cache.has(url)) return cache.get(url);
-    const p = new Promise((ok, ko) => chargeur.load(url, (t) => {
+    const regler = (t) => {
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.generateMipmaps = true;
-      t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; ok(t);
-    }, undefined, ko));
+      t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
+      t.needsUpdate = true; renderer.initTexture(t); return t;
+    };
+    const p = new Promise((ok, ko) => {
+      if (chargeurB) chargeurB.load(url, (bmp) => { const t = new THREE.Texture(bmp); t.flipY = false; ok(regler(t)); }, undefined, ko);
+      else chargeur.load(url, (t) => ok(regler(t)), undefined, ko);
+    });
     cache.set(url, p); return p;
   }
 
@@ -210,7 +230,7 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
   }
 
   function opacite(objet, o) {
-    objet.visible = o;
+    objet.visible = o; objet.g.visible = o > .003;                   // une voiture éteinte n'est plus dessinée du tout
     const [A, B] = objet.couches, f = objet.position != null ? lisse(objet.position % 1) : 0;
     A.m.material.uniforms.opacite.value = (1 - f) * o; A.r.material.uniforms.opacite.value = (1 - f) * o;
     B.m.material.uniforms.opacite.value = f * o; B.r.material.uniforms.opacite.value = f * o;
@@ -253,9 +273,13 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
   canvas.style.touchAction = "pan-y";
 
   // ---------- la boucle : sans plafond, à la fréquence de l'écran ----------
-  let largeur = 0, hauteur = 0, actif = true, dernier = performance.now(), cumul = 0, images = 0;
+  let largeur = 0, hauteur = 0, actif = true, dernier = performance.now(), cumul = 0, images = 0, bonnes = 0, baisse = -1e9, fixe = false;
+  // la taille de la toile vient d'un observateur : la lire à chaque image (clientWidth) forçait le navigateur à refaire
+  // toute la mise en page de la page dans la boucle de rendu (mesuré le 29/11 : la moitié des images longues)
+  let vw = canvas.clientWidth, vh = canvas.clientHeight;
+  new ResizeObserver((e) => { const r = e[0].contentRect; vw = Math.round(r.width); vh = Math.round(r.height); }).observe(canvas);
   function redim() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const w = vw, h = vh;
     if (w === largeur && h === hauteur) return;
     largeur = w; hauteur = h; renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = cible.fov = (w < h ? 50 : 38); camera.updateProjectionMatrix();
@@ -279,7 +303,7 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
     scene.background.copy(COUL_JOUR).lerp(COUL_NUIT, nuit); scene.fog.color.copy(scene.background);
     ciel.material.uniforms.nuit.value = nuit; ciel.material.uniforms.temps.value = temps.t;
     sol.material.uniforms.nuit.value = nuit;
-    matLame.color.setStyle("#c7d8e6").lerp(new THREE.Color("#0d1b2d"), nuit);
+    if (nuit !== nuitPeinte) { matLame.color.copy(LAME_JOUR).lerp(LAME_NUIT, nuit); nuitPeinte = nuit; }   // ni texte relu ni couleur créée à chaque image
     lueurs.children.forEach((s) => (s.material.opacity = .35 + nuit * .55));
     if (nP) {
       const a = geoP.attributes.position.array;
@@ -289,10 +313,14 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
     renderer.render(scene, camera);
     // qualité adaptative : on mesure, et on ne descend JAMAIS sous 2x
     cumul += dt; images++;
-    if (cumul > 1.5) {
+    if (cumul > 1.5 && !fixe) {
       const ips = images / cumul; cumul = 0; images = 0;
-      if (ips < 48 && ratio > plancher) { ratio = Math.max(plancher, ratio - .25); renderer.setPixelRatio(ratio); largeur = 0; }
-      else if (ips > 58 && ratio < plafond) { ratio = Math.min(plafond, ratio + .25); renderer.setPixelRatio(ratio); largeur = 0; }
+      // hystérésis : chaque changement réalloue l'image entière (un à-coup). On descend vite si ça rame, on ne remonte
+      // qu'après trois mesures fluides d'affilée et jamais moins de 10 s après une baisse : plus de va-et-vient.
+      const t = performance.now();
+      bonnes = ips > 57 ? bonnes + 1 : 0;
+      if (ips < 48 && ratio > plancher) { ratio = Math.max(plancher, ratio - (ips < 30 ? .5 : .25)); renderer.setPixelRatio(ratio); largeur = 0; baisse = t; bonnes = 0; }
+      else if (bonnes >= 3 && t - baisse > 10000 && ratio < plafond) { ratio = Math.min(plafond, ratio + .25); renderer.setPixelRatio(ratio); largeur = 0; bonnes = 0; }
       monde.ips = Math.round(ips);
     }
   }
@@ -336,5 +364,8 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
 
   const monde = { scene, camera, renderer, poser, tourner, opacite, pose, sauter, demarrer, pause, voitures, texture, photo, borne, phares, teinte,
     set tournante(o) { tournante = o; }, get tournante() { return tournante; }, ips: 0, get ratio() { return ratio; } };
+  // poignée de diagnostic (console) : __monde.ips, __monde.ratio, __monde.forcer(1) fixe la définition, __monde.pause(true)
+  monde.forcer = (r) => { ratio = r ?? plafond; fixe = r != null; renderer.setPixelRatio(ratio); largeur = 0; };
+  window.__monde = monde;
   return monde;
 }

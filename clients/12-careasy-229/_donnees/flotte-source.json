@@ -224,7 +224,10 @@
     "avant-34",
     "face",
     "arriere"
-   ]
+   ],
+   "prix_jour": 80000,
+   "chauffeur": "avec",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
   },
   {
    "slug": "changan-x5-plus",
@@ -248,7 +251,10 @@
     "avant-34-gauche",
     "arriere-34-gauche",
     "arriere-34-droit"
-   ]
+   ],
+   "prix_jour": 85000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
   },
   {
    "slug": "bestune-t90",
@@ -269,7 +275,10 @@
    "ordre_vues": [
     "avant-34-b",
     "arriere-34"
-   ]
+   ],
+   "prix_jour": 90000,
+   "chauffeur": "avec",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
   },
   {
    "slug": "toyota-rav4",
@@ -312,7 +321,10 @@
    "ordre_vues": [
     "face",
     "arriere-34"
-   ]
+   ],
+   "prix_jour": 35000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
   },
   {
    "slug": "toyota-yaris",
@@ -351,6 +363,74 @@
    "description": "",
    "ordre_vues": [],
    "_note": "caché : seule photo reçue = un intérieur avec une personne dehors ; attend des extérieurs"
+  }
+ ],
+ "autres": [
+  {
+   "slug": "lexus-350",
+   "nom": "Lexus 350",
+   "prix_jour": 45000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "bus-15-places",
+   "nom": "Bus 15 places",
+   "places": 15,
+   "prix_jour": 55000,
+   "chauffeur": "avec",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "kaiyi-x3-pro",
+   "nom": "Kaiyi X3 Pro",
+   "prix_jour": 50000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "toyota-prado-txl",
+   "nom": "Toyota Prado TXL 2023",
+   "prix_jour": 65000,
+   "chauffeur": "avec",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "mercedes-glc",
+   "nom": "Mercedes GLC",
+   "prix_jour": 90000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "toyota-corolla-cross",
+   "nom": "Toyota Corolla Cross",
+   "places": 5,
+   "boite": "automatique",
+   "prix_jour": 50000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "lexus-rx330",
+   "nom": "Lexus RX330",
+   "prix_jour": 35000,
+   "chauffeur": "avec",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "peugeot-3008",
+   "nom": "Peugeot 3008",
+   "prix_jour": 50000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
+  },
+  {
+   "slug": "changan-cs-i5",
+   "nom": "Changan CS i5",
+   "prix_jour": 50000,
+   "chauffeur": "au-choix",
+   "prix_source": "Kanel, WhatsApp, 29/11 (prix pour Cotonou et Abomey-Calavi)"
   }
  ]
 }

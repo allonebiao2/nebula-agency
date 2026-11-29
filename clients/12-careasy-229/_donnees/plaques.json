@@ -1,0 +1,374 @@
+{
+ "bestune-t90/arriere-34": [
+  [
+   591,
+   911,
+   650,
+   999
+  ]
+ ],
+ "bestune-t90/avant-34-a": [
+  [
+   591,
+   88,
+   654,
+   182
+  ]
+ ],
+ "bestune-t90/avant-34-b": [
+  [
+   592,
+   89,
+   661,
+   181
+  ]
+ ],
+ "bestune-t90/interieur": [],
+ "bus-45-places/allee-arriere": [],
+ "bus-45-places/allee-avant": [],
+ "bus-45-places/allee-complete": [],
+ "bus-45-places/arriere": [
+  [
+   752,
+   670,
+   806,
+   829
+  ]
+ ],
+ "bus-45-places/avant-34-porte": [
+  [
+   521,
+   562,
+   586,
+   618
+  ]
+ ],
+ "bus-45-places/face": [
+  [
+   829,
+   432,
+   862,
+   603
+  ]
+ ],
+ "bus-45-places/toilettes": [],
+ "changan-uni-z-max/arriere": [
+  [
+   400,
+   436,
+   455,
+   575
+  ]
+ ],
+ "changan-uni-z-max/arriere-34": [
+  [
+   609,
+   165,
+   649,
+   242
+  ]
+ ],
+ "changan-uni-z-max/avant-34": [
+  [
+   587,
+   248,
+   646,
+   365
+  ]
+ ],
+ "changan-uni-z-max/ecran": [],
+ "changan-uni-z-max/face": [
+  [
+   622,
+   444,
+   690,
+   614
+  ]
+ ],
+ "changan-uni-z-max/interieur": [],
+ "changan-uni-z-max/toit-panoramique": [],
+ "changan-x5-plus/arriere-34-droit": [
+  [
+   592,
+   155,
+   630,
+   348
+  ]
+ ],
+ "changan-x5-plus/arriere-34-gauche": [
+  [
+   549,
+   560,
+   593,
+   802
+  ]
+ ],
+ "changan-x5-plus/avant-34-droit": [
+  [
+   654,
+   877,
+   694,
+   964
+  ]
+ ],
+ "changan-x5-plus/avant-34-gauche": [
+  [
+   699,
+   599,
+   754,
+   880
+  ]
+ ],
+ "changan-x5-plus/face": [
+  [
+   692,
+   172,
+   736,
+   267
+  ]
+ ],
+ "changan-x5-plus/interieur": [],
+ "gmc-yukon-xl/arriere-34": [
+  [
+   118,
+   580,
+   200,
+   610
+  ]
+ ],
+ "gmc-yukon-xl/avant-34": [
+  [
+   686,
+   130,
+   746,
+   205
+  ]
+ ],
+ "gmc-yukon-xl/banquette": [],
+ "gmc-yukon-xl/face": [
+  [
+   747,
+   424,
+   802,
+   573
+  ]
+ ],
+ "gmc-yukon-xl/interieur-cote": [],
+ "gmc-yukon-xl/tableau-de-bord": [],
+ "mercedes-classe-c/avant-34-bas": [
+  [
+   528,
+   131,
+   614,
+   219
+  ]
+ ],
+ "mercedes-classe-c/avant-34-droit": [
+  [
+   538,
+   853,
+   625,
+   902
+  ]
+ ],
+ "mercedes-classe-c/face": [
+  [
+   557,
+   412,
+   628,
+   571
+  ]
+ ],
+ "mercedes-classe-c/interieur-cote": [],
+ "mercedes-classe-c/porte-ouverte": [],
+ "mercedes-classe-c/profil": [],
+ "mercedes-classe-c/tableau-de-bord": [],
+ "mercedes-classe-v/avant-34": [
+  [
+   509,
+   270,
+   700,
+   678
+  ]
+ ],
+ "mercedes-classe-v/poste-conduite": [],
+ "mercedes-classe-v/profil-porte-ouverte": [],
+ "mercedes-classe-v/profil-porte-ouverte-2": [],
+ "mercedes-classe-v/tableau-de-bord": [],
+ "range-rover-velar/arriere": [
+  [
+   598,
+   404,
+   692,
+   619
+  ]
+ ],
+ "range-rover-velar/arriere-34": [
+  [
+   536,
+   18,
+   627,
+   155
+  ]
+ ],
+ "range-rover-velar/avant-34-coupe": [
+  [
+   647,
+   0,
+   725,
+   11
+  ]
+ ],
+ "range-rover-velar/avant-34-coupe-2": [],
+ "range-rover-velar/banquette": [],
+ "range-rover-velar/face": [
+  [
+   620,
+   458,
+   703,
+   648
+  ]
+ ],
+ "range-rover-velar/face-2": [
+  [
+   766,
+   428,
+   848,
+   616
+  ],
+  [
+   473,
+   115,
+   478,
+   132
+  ],
+  [
+   478,
+   795,
+   483,
+   811
+  ]
+ ],
+ "range-rover-velar/poste-conduite": [],
+ "range-rover-velar/sieges-avant": [],
+ "range-rover-velar/tableau-de-bord": [],
+ "range-rover-velar/volant": [],
+ "toyota-camry/arriere": [
+  [
+   574,
+   424,
+   648,
+   582
+  ]
+ ],
+ "toyota-camry/arriere-34": [
+  [
+   553,
+   934,
+   612,
+   988
+  ]
+ ],
+ "toyota-camry/avant-34": [
+  [
+   651,
+   10,
+   734,
+   174
+  ]
+ ],
+ "toyota-camry/face": [
+  [
+   661,
+   404,
+   723,
+   696
+  ]
+ ],
+ "toyota-camry/siege": [],
+ "toyota-camry/tableau-de-bord": [],
+ "toyota-camry/volant": [],
+ "toyota-corolla-cross/interieur": [],
+ "toyota-highlander-7-places/avant-34": [
+  [
+   622,
+   59,
+   672,
+   139
+  ]
+ ],
+ "toyota-highlander-7-places/avant-porte-ouverte": [
+  [
+   759,
+   203,
+   826,
+   451
+  ]
+ ],
+ "toyota-highlander-7-places/plafond-toit-ouvrant": [],
+ "toyota-highlander-7-places/profil": [],
+ "toyota-rav4/arriere": [
+  [
+   448,
+   413,
+   529,
+   635
+  ]
+ ],
+ "toyota-rav4/arriere-34": [],
+ "toyota-rav4/avant-34": [
+  [
+   647,
+   81,
+   750,
+   240
+  ],
+  [
+   214,
+   975,
+   230,
+   999
+  ]
+ ],
+ "toyota-rav4/face": [],
+ "toyota-rav4/profil": [],
+ "toyota-yaris/arriere": [
+  [
+   604,
+   395,
+   690,
+   597
+  ]
+ ],
+ "toyota-yaris/arriere-34": [
+  [
+   524,
+   83,
+   573,
+   145
+  ]
+ ],
+ "toyota-yaris/avant-34": [
+  [
+   555,
+   91,
+   602,
+   233
+  ],
+  [
+   480,
+   966,
+   497,
+   1000
+  ]
+ ],
+ "toyota-yaris/interieur": [],
+ "toyota-yaris/profil": [
+  [
+   516,
+   966,
+   520,
+   977
+  ]
+ ]
+}

@@ -1,10 +1,10 @@
 // RÉSERVER : un formulaire court, un récapitulatif qui se calcule en direct, et la voiture choisie qui s'allume sur sa
 // plaque derrière. Le message part sur WhatsApp, entièrement rédigé. Le prix ne vient jamais du navigateur : si Kanel
 // n'a pas encore posé de tarif, la page dit « prix envoyé sur WhatsApp ».
-import { creerMonde } from "./monde.js?v=20261129b";
-import { contact } from "./contact.js?v=20261129b";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129b";
-import { donnees, cadre, pied, wa, esc, prix } from "./commun.js?v=20261129b";
+import { creerMonde } from "./monde.js?v=20261129e";
+import { contact } from "./contact.js?v=20261129e";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261129e";
+import { donnees, cadre, pied, wa, esc, prix, tarif, chauffeurSeul } from "./commun.js?v=20261129e";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });
@@ -18,8 +18,9 @@ const sel = $("vehicule");
 sel.innerHTML = D.categories.map((c) => {
   const vs = D.vehicules.filter((v) => v.cat === c.id); if (!vs.length) return "";
   return `<optgroup label="${esc(c.nom)}">${vs.map((v) => `<option value="${v.slug}">${esc(v.nom)}${v.places ? `, ${v.places} places` : ""}</option>`).join("")}</optgroup>`;
-}).join("");
-if (q.get("v") && D.vehicules.some((v) => v.slug === q.get("v"))) sel.value = q.get("v");
+}).join("") + ((D.autres || []).length ? `<optgroup label="Aussi disponibles (photo à venir)">${D.autres.map((v) => `<option value="${v.slug}">${esc(v.nom)}${v.places ? `, ${v.places} places` : ""}</option>`).join("")}</optgroup>` : "");
+const TOUS = [...D.vehicules, ...(D.autres || [])];
+if (q.get("v") && TOUS.some((v) => v.slug === q.get("v"))) sel.value = q.get("v");
 const opt = q.get("option");
 if (opt === "chauffeur" || opt === "mariage" || opt === "entreprise") document.querySelector('input[name=formule][value=avec]').checked = true;
 if (opt === "livraison") document.querySelector('input[name=lieu][value=livraison]').checked = true;
@@ -30,7 +31,7 @@ const iso = (d) => d.toISOString().slice(0, 10);
 const demain = new Date(Date.now() + 864e5), apres = new Date(Date.now() + 4 * 864e5);
 $("debut").value = iso(demain); $("fin").value = iso(apres); $("debut").min = iso(new Date());
 
-const V = () => D.vehicules.find((v) => v.slug === sel.value);
+const V = () => TOUS.find((v) => v.slug === sel.value);
 const val = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).value;
 function jours() {
   const a = new Date(`${$("debut").value}T${$("hdebut").value || "09:00"}`), b = new Date(`${$("fin").value}T${$("hfin").value || "09:00"}`);
@@ -40,10 +41,17 @@ const LIEUX = { agence: "À l'agence (Bidossèsi)", livraison: "Livrée à domic
 const dateFr = (s) => s ? new Date(s + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" }) : "";
 
 function recap() {
-  const v = V(), j = jours(), avec = val("formule") === "avec", lieu = val("lieu");
+  const v = V();
+  // un véhicule qui ne se loue qu'avec chauffeur : la formule s'impose
+  const sans = document.querySelector('input[name=formule][value=sans]');
+  sans.disabled = chauffeurSeul(v);
+  if (chauffeurSeul(v)) document.querySelector('input[name=formule][value=avec]').checked = true;
+  const j = jours(), avec = val("formule") === "avec", lieu = val("lieu");
   $("champ-adresse").hidden = lieu !== "livraison"; $("champ-vol").hidden = lieu !== "aeroport";
+  // la caution et les pièces ne concernent que la location sans chauffeur (Kanel, 29/11)
   $("aide-pieces").hidden = avec;
-  $("recap-img").src = `assets/images/flotte/${v.slug}/${v.hero}-m.webp`; $("recap-img").alt = v.nom;
+  $("recap-img").hidden = !v.hero;
+  if (v.hero) { $("recap-img").src = `assets/images/flotte/${v.slug}/${v.hero}-m.webp`; $("recap-img").alt = v.nom; }
   $("recap-nom").textContent = v.nom;
   const lignes = [["Formule", avec ? "Avec chauffeur" : "Sans chauffeur"], ["Départ", `${dateFr($("debut").value)}, ${$("hdebut").value}`],
     ["Retour", `${dateFr($("fin").value)}, ${$("hfin").value}`], ["Durée", j > 0 ? `${j} jour${j > 1 ? "s" : ""}` : "à corriger"], ["Remise", LIEUX[lieu]]];
@@ -89,11 +97,12 @@ let actuelle = null;
 async function scene(v) {
   if (actuelle && actuelle.v.slug === v.slug) return;
   if (actuelle) monde.opacite(actuelle, 0);
+  if (!v.vues || !v.vues.length) { actuelle = null; return; }        // pas de photo : pas de voiture 3D inventée
   let o = poses.get(v.slug);
   if (!o) { o = await monde.poser(v, { vue: v.hero }); poses.set(v.slug, o); }
   monde.opacite(o, 1); actuelle = o; monde.tournante = o;
 }
-await scene(V());
+await scene(V());   // la plaque reste vide pour un véhicule sans photo
 recap();
 ch.progres(1);
 monde.pose({ pos: [mobile ? 0 : -3.2, 2, mobile ? 11 : 10], regard: [mobile ? 0 : -3.2, mobile ? 1 : 1.5, 0] });

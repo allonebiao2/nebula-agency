@@ -1,10 +1,10 @@
 // LA FLOTTE : une plaque tournante. Les voitures sont posées en cercle ; on fait tourner la plaque au doigt, aux
 // flèches, au clavier ou en défilant, et la voiture qui arrive devant s'allume. Les filtres (catégorie, places, boîte)
 // changent les voitures posées sur la plaque, et la grille du dessous suit.
-import { creerMonde } from "./monde.js?v=20261129b";
-import { contact } from "./contact.js?v=20261129b";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129b";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix } from "./commun.js?v=20261129b";
+import { creerMonde } from "./monde.js?v=20261129e";
+import { contact } from "./contact.js?v=20261129e";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261129e";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix, tarif, chauffeurSeul, pucePrix, wa } from "./commun.js?v=20261129e";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });
@@ -24,7 +24,7 @@ function puces(v, court = false) {
   const l = [];
   if (v.places) l.push(`<li><b>${v.places}</b> places</li>`);
   if (v.boite) l.push(`<li>${court ? esc(v.boite[0].toUpperCase() + v.boite.slice(1)) : `Boîte ${esc(v.boite)}`}</li>`);
-  l.push(`<li>${v.prix_jour ? `<b>${prix(v.prix_jour)}</b> / jour` : "Prix sur demande"}</li>`);
+  l.push(pucePrix(v));
   return `<ul class="puces">${l.join("")}</ul>`;
 }
 const garde = (v) => (f.cat === "tout" || v.cat === f.cat) && (!f.places || (v.places || 0) >= f.places) && (!f.boite || v.boite === f.boite);
@@ -82,8 +82,17 @@ addEventListener("resize", () => { courant = -1; majCarte(true); });
 function grille() {
   const g = document.getElementById("grille");
   g.innerHTML = liste.length ? liste.map((v) => `<a class="carte" href="vehicule.html?v=${v.slug}">
-    <div class="vitrine"><img src="assets/images/flotte/${v.slug}/${v.hero}-m.webp" alt="${esc(v.nom)}" loading="lazy" decoding="async"></div>
+    <div class="vitrine"><img src="assets/images/flotte/${v.slug}/${v.hero}-m.webp" srcset="assets/images/flotte/${v.slug}/${v.hero}-m.webp 720w, assets/images/flotte/${v.slug}/${v.hero}-t.webp 1200w" sizes="(max-width: 760px) 90vw, 360px" alt="${esc(v.nom)}" loading="lazy" decoding="async"></div>
     <h3>${esc(v.nom)}</h3>${puces(v)}</a>`).join("") : `<p class="vide">Aucune voiture ne correspond à ces filtres.</p>`;
+}
+
+// les véhicules cités par Kanel sans photo d'extérieur : une ligne avec leur prix, aucune image inventée
+if ((D.autres || []).length) {
+  document.getElementById("autres").hidden = false;
+  document.getElementById("autres-liste").innerHTML = D.autres.map((v) => `<li><h3>${esc(v.nom)}</h3>
+    <ul class="puces">${v.places ? `<li><b>${v.places}</b> places</li>` : ""}${pucePrix(v)}</ul>
+    <div class="ligne"><a class="btn btn-plein" href="reserver.html?v=${v.slug}">Réserver</a>
+    <a class="btn btn-wa" href="${wa(`Bonjour CarEasy 229, pouvez-vous m'envoyer des photos du ${v.nom} ?`)}" target="_blank" rel="noopener">Voir des photos</a></div></li>`).join("");
 }
 
 // les filtres
