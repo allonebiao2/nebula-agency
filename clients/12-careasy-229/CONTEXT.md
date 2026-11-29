@@ -5,9 +5,74 @@
   été réalisé jusqu'à présent », qui montre totalement ce qu'il fait et pousse l'exposition et la vente. Chargement
   adapté au métier. Vague 1 (Dany Code, de Dylan, suit en vague 2).
 - **Grille appliquée en entier** : `_memoire/procedure-vitrine/GRILLE-100-10K-100K.md`.
-- **Présence en ligne trouvée** : aucune (recherche du 29/11). Tout viendra de Kanel.
-- **Statut** : plan posé, en attente de ses assets (annoncés par Mongazi). Rien n'est bloqué : on construit avec ce
-  qu'on a, cartes « photo à venir » là où il manque.
+- **Présence en ligne** : Instagram `careasy229`, TikTok `careasy229` (« location voiture »). Rien sur Google.
+- **Statut** : commande reçue le 29/11, plan posé, assets en cours d'arrivée. Rien n'est bloqué : on construit avec
+  ce qu'on a, cartes « photo à venir » là où il manque.
+
+## La commande (formulaire nebula-agency.online, 29/11)
+
+- **Kanel KOTY** · marque Careasy229 · Calavi, agence à **Bidossèsi** · WhatsApp **+229 01 67 21 11 32**
+  (`2290167211132`) · e-mail : dans le formulaire (hors dépôt public).
+- **Offre** : Vitrine Digitale + QR Code, **150 000 F** de mise en place + **20 000 F / 6 mois**. Plusieurs pages
+  (catalogue / hub). Objectif : recevoir des demandes et des réservations. Délai : le plus vite possible.
+- **Style** : il fait confiance à NEBULA. Couleur : bleu clair, « attirante, qui respire le luxe ». Français, plus
+  une version anglaise pour les touristes. Options cochées : boutons WhatsApp, galerie, musique, avis.
+- **Pages et contenus demandés** : accueil (« Location de véhicules avec ou sans chauffeur au Bénin », bouton
+  Réserver, WhatsApp) · catalogue de toute la flotte, filtres catégorie, prix, places, boîte · fiche véhicule
+  (vraies photos, prix par jour, caractéristiques, disponibilité, avis) · services (avec ou sans chauffeur,
+  livraison à domicile, accueil à l'aéroport) · tarifs sans frais cachés, chaque option avec son prix · conditions
+  (documents, âge minimum, caution, carburant, retards) et **le contrat de location en aperçu** · à propos, FAQ ·
+  contact (Bidossèsi, Google Maps, téléphone, WhatsApp, formulaire) · pages par type de client (particuliers,
+  entreprises, séjours touristiques) · témoignages particuliers et entreprises · badges (assurance incluse,
+  paiement sécurisé, 7j/7) · WhatsApp flottant partout.
+- **Fonctions demandées** : réservation en moins de 2 minutes (identité, dates, lieu de prise en charge, pièces) ·
+  **devis instantané** avec récapitulatif par WhatsApp · **téléversement du permis et de la pièce d'identité** ·
+  **acompte par MTN MoMo et Moov Money** · confirmation automatique par e-mail et WhatsApp · avis vérifiés avec
+  photos · **un espace où il ajoute lui-même ses véhicules** (nom, description, avec ou sans chauffeur, prix).
+- **Exigences** : mobile d'abord, rapide sur réseau faible, SEO local (« location voiture Cotonou », « location
+  avec chauffeur Bénin »), fiche Google Business Profile.
+
+## La flotte (au 29/11)
+
+Photos dans `_sources/flotte/<voiture>/` (hors GitHub), arrivées par WhatsApp donc compressées à 1280 px :
+demander les **originaux envoyés en « Document »** pour la pleine définition.
+
+| Voiture | Photos | Notes |
+|---|---|---|
+| Toyota Yaris (bleue, 5 portes, automatique) | 5 | plaque lisible sur 3 photos |
+| Mercedes « C330 2026 » (blanche, face style AMG) | 7 | ⚠️ intérieur de la Classe C précédente (2015-2021) : l'année et le nom exact sont à confirmer avant affichage · tapis papier « GMC Lavage » sur 2 photos, à recadrer |
+| Changan Uni-Z Max (noir, intérieur cuir cognac, toit panoramique, grand écran) | 7 | plaques déjà floutées par Kanel |
+| Toyota Highlander Limited, 7 places (champagne, toit ouvrant, cuir) | 4 | |
+| GMC Yukon XL SLE (noir, cuir noir, 3 rangs) | 6 (12 envoyées, 6 en double) | nom lu sur les badges, Kanel a écrit « GMC » · nombre de places à confirmer |
+| Toyota RAV4 (gris, plaques floutées) | 5 | envoyé sous le nom « Toyota cross » : les 5 vues extérieures portent le badge **RAV4** |
+| Toyota Corolla Cross | 1 (intérieur) | ⚠️ seule photo : un intérieur de Corolla Cross, avec une personne dehors et les jambes du photographe : inutilisable tel quel, extérieurs à demander |
+| Toyota Hiace (minibus blanc) | 0 | 3 photos visibles sur la capture, pas encore téléchargées sur son téléphone |
+| Mercedes « Viano » (van noir, portes coulissantes, sièges capitaine) | 5 (10 envoyées) | c'est la **Classe V** actuelle (le Viano est l'ancien nom) : nom à confirmer · ⚠️ un homme assis dedans sur 3 photos : accord écrit avant de le montrer, sinon recadrer · photos devant un grand hôtel |
+| Bestune T90 (FAW, blanc, intérieur cuir bordeaux, grand écran vertical) | 4 | une personne derrière la voiture sur 1 photo (l'autre vue identique est propre) |
+| Toyota Camry LE (blanche, housses de sièges cuir) | 7 | ⚠️ deux jeunes hommes en arrière-plan sur 2 photos et un reflet sur la photo du siège : recadrer ou flouter · face, arrière, intérieurs propres |
+| Changan X5 Plus (gris anthracite, liserés rouges, cuir terracotta, 5 places) | 6 | les plus belles photos de la flotte : ciel gris uniforme, cadrage vertical propre, aucune personne |
+| Toyota Land Cruiser Prado TXL 2023 (gris) | 0 | vu sur la capture, photos pas encore reçues |
+| Bus Scania Marcopolo, 45 places (vert et blanc) | 7 | climatisé, **toilettes à bord**, écrans, rideaux, plancher bois, sièges inclinables · ⚠️ la photo des toilettes montre le reflet de la personne qui photographie : à recadrer ou écarter |
+
+Vues sur son Instagram, photos pas encore reçues : **Lexus RX330** (35 000 F/jour, SUV 5 places, automatique,
+avec ou sans chauffeur, réduction à partir de 3 jours), Lexus RX350, Toyota RAV4, Toyota Land Cruiser,
+Mercedes-Maybach GLS 600 (« livraison pour notre client VVIP »), Hyundai Tucson, Changan X5 Plus.
+Sur ses visuels : « Confort. Sécurité. Liberté. », accueil à l'aéroport 7j/7, e-mail pro `careasy229@gmail.com`,
+bio « Vente & Location de véhicules » (⚠️ il vend aussi : à confirmer si la vente entre dans le site).
+
+## Ce qui dépend d'autre chose que du code (à dire avant de promettre)
+
+- **Acompte Mobile Money** : l'argent doit arriver chez Kanel, donc il faut **son** compte marchand (FedaPay ou
+  SasPay, vérification d'identité de son côté). En attendant : paiement sur son numéro marchand MoMo/Moov avec
+  référence, confirmé par lui dans son espace.
+- **WhatsApp automatique** : envoyer un message depuis son numéro sans qu'il touche son téléphone exige l'API
+  WhatsApp Business (vérification Meta). Ce qui marche dès le premier jour : e-mail automatique au client et à
+  Kanel, récapitulatif WhatsApp prérempli en un geste, réservation visible dans son espace.
+- **Pièces d'identité** : données sensibles. Coffre privé (lecture par Kanel seul), suppression après la location,
+  mention claire au client. Loi béninoise sur les données personnelles (APDP) à respecter.
+- **Fiche Google Business Profile** et **nom de domaine** (30 000 F puis 20 000 F/an, jamais offert) : hors code.
+- ⚠️ Le périmètre demandé (espace d'administration, acompte, documents, devis) relève de l'**Outil métier** du
+  socle plus que de la Vitrine à 150 000 F. Mongazi tranche (c'est un proche).
 
 ## La phrase
 
