@@ -78,8 +78,31 @@ Hugging Face PRO (9 $ par mois, 40 min par jour) est un **achat que Mongazi déc
 est déjà en 2x.
 
 **Le message à Kanel** (réponse à « tu as pris quel véhicule ») a été donné à Mongazi le 29/11 en lien wa.me
-(`wa.me/2290167211132`) : voitures du site, « Aussi disponibles », et 3 demandes (les 8 prix, la caution et les
-24 h, les photos des autres voitures en « Document »). ⏳ Envoyé ou non : à demander à Mongazi.
+(`wa.me/2290167211132?text=…`, texte encodé par `urllib.parse.quote`). ⏳ Envoyé ou non : à demander à Mongazi.
+Texte exact :
+> Bonjour Kanel 🙂 Merci pour les prix, je les mets en ligne aujourd'hui.
+> Sur le site avec photos : Velar, Mercedes Classe C, GMC Yukon, Classe V, bus 45 places, Highlander, RAV4, Yaris,
+> Changan Uni-Z, Changan X5 Plus, Bestune T90, Camry.
+> Les autres de ta liste sont dans « Aussi disponibles », en attendant leurs photos.
+> Il me manque 3 choses :
+> 1. Les prix des 8 premiers (Velar à Yaris).
+> 2. Le montant de la caution. Et tes prix sont bien pour 24 h ?
+> 3. Des photos des autres voitures (de face, de côté, de dos), envoyées en « Document ».
+
+Restent à lui demander ensuite (pas dans ce message, pour le garder court) : le nom exact du « CS i5 », si la
+Mercedes GLC est bien une autre voiture que la Classe C des photos, les options (livraison, aéroport, hors-ville).
+
+**Détails à ne pas perdre** :
+- **Versions** : tout `site/` est en `?v=20261129e` ; en ligne c'est encore `20261129b`. Toute nouvelle modification
+  d'un JS ou du CSS = un nouveau suffixe partout (pages ET imports entre modules).
+- ⚠️ La ligne `export const prix = …` de `commun.js` contient des **espaces insécables** (`/ | /g`) : un Edit qui la
+  recopie avec des espaces ordinaires casse le formatage des prix. Ajouter du code APRÈS elle, sans la toucher.
+- Le serveur local du contrôle : `python -m http.server 8792 --directory site` ; `regarder.py` lit
+  `http://localhost:8792/<page>`.
+- `toyota-rav4/arriere.webp` est modifié dans git alors que sa vue n'a pas de contrôle : elle a été coupée en plein
+  travail, d'où `--refaire` pour elle.
+- La conversation complète du 29-30/11, pour retrouver un mot exact :
+  `~/.claude/projects/C--Users-USER-nebula-agency/669f4332-89b9-47c8-b823-3064393d8c8c.jsonl`.
 
 ## La commande (formulaire nebula-agency.online, 29/11)
 
