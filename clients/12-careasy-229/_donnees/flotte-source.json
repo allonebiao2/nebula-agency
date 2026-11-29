@@ -1,0 +1,356 @@
+{
+ "_source": "Flotte envoyée par Kanel sur WhatsApp le 29/11/2026 (via Mongazi) + son Instagram careasy229. Places et boîte : lues sur les photos ou fiche constructeur. Prix : AUCUN reçu, tous null (la page écrit « Prix sur demande »). Descriptions : rédigées d'après les photos, à valider par Kanel, modifiables dans son espace.",
+ "maison": {
+  "nom": "CarEasy 229",
+  "accroche": "Location de véhicules avec ou sans chauffeur au Bénin",
+  "devise": [
+   "Confort",
+   "Sécurité",
+   "Liberté"
+  ],
+  "whatsapp": "2290167211132",
+  "telephone_affiche": "+229 01 67 21 11 32",
+  "email": "careasy229@gmail.com",
+  "adresse": "Bidossèsi, Abomey-Calavi",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Bidoss%C3%A8si%20Abomey-Calavi",
+  "horaires": null,
+  "aeroport_7j7": true,
+  "instagram": "careasy229",
+  "tiktok": "careasy229",
+  "caution": null,
+  "acompte": null,
+  "options": [
+   {
+    "id": "chauffeur",
+    "nom": "Chauffeur",
+    "detail": "Un chauffeur de la maison conduit pour vous.",
+    "prix": null,
+    "unite": "jour"
+   },
+   {
+    "id": "livraison",
+    "nom": "Livraison à domicile",
+    "detail": "La voiture vous attend devant chez vous ou à votre hôtel.",
+    "prix": null,
+    "unite": "trajet"
+   },
+   {
+    "id": "aeroport",
+    "nom": "Accueil à l'aéroport",
+    "detail": "On vous attend à l'arrivée, 7 jours sur 7.",
+    "prix": null,
+    "unite": "trajet"
+   },
+   {
+    "id": "hors-ville",
+    "nom": "Sortie hors de Cotonou",
+    "detail": "Ouidah, Grand-Popo, Porto-Novo, le nord du pays.",
+    "prix": null,
+    "unite": "jour"
+   }
+  ]
+ },
+ "categories": [
+  {
+   "id": "citadine",
+   "nom": "Citadines"
+  },
+  {
+   "id": "berline",
+   "nom": "Berlines"
+  },
+  {
+   "id": "suv",
+   "nom": "SUV"
+  },
+  {
+   "id": "grand-suv",
+   "nom": "Grands SUV, 7 places"
+  },
+  {
+   "id": "van",
+   "nom": "Vans"
+  },
+  {
+   "id": "bus",
+   "nom": "Bus"
+  }
+ ],
+ "vehicules": [
+  {
+   "slug": "range-rover-velar",
+   "nom": "Range Rover Velar",
+   "finition": "R-Dynamic SE",
+   "cat": "suv",
+   "prestige": true,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Noir",
+   "hero": "face",
+   "equipements": [
+    "Toit panoramique en verre",
+    "Sellerie cuir noir surpiquée",
+    "Écrans tactiles"
+   ],
+   "description": "Le SUV qu'on remarque à l'arrivée. Carrosserie noire, cuir noir surpiqué, et un toit de verre qui ouvre l'habitacle sur le ciel.",
+   "ordre_vues": [
+    "face",
+    "arriere"
+   ]
+  },
+  {
+   "slug": "mercedes-classe-c",
+   "nom": "Mercedes-Benz Classe C",
+   "finition": null,
+   "cat": "berline",
+   "prestige": true,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Blanc",
+   "hero": "avant-34-droit",
+   "equipements": [
+    "Face avant style AMG",
+    "Sellerie cuir noir",
+    "Jantes multibranches"
+   ],
+   "description": "La berline des rendez-vous qui comptent. Blanche, calandre à barrettes, cuir noir à l'intérieur.",
+   "ordre_vues": [
+    "avant-34-droit",
+    "face",
+    "profil"
+   ]
+  },
+  {
+   "slug": "gmc-yukon-xl",
+   "nom": "GMC Yukon XL",
+   "finition": "SLE",
+   "cat": "grand-suv",
+   "prestige": true,
+   "places": null,
+   "boite": "automatique",
+   "couleur": "Noir",
+   "hero": "avant-34",
+   "equipements": [
+    "Trois rangées de sièges",
+    "Sellerie cuir noir",
+    "Marchepieds"
+   ],
+   "description": "Le grand SUV américain. Trois rangées de sièges en cuir, de la place pour la famille et les bagages.",
+   "ordre_vues": [
+    "avant-34",
+    "face",
+    "arriere-34"
+   ]
+  },
+  {
+   "slug": "mercedes-classe-v",
+   "nom": "Mercedes-Benz Classe V",
+   "finition": null,
+   "cat": "van",
+   "prestige": true,
+   "places": null,
+   "boite": "automatique",
+   "couleur": "Noir",
+   "hero": "avant-34",
+   "equipements": [
+    "Portes coulissantes",
+    "Sièges individuels à l'arrière",
+    "Écran central"
+   ],
+   "description": "Le van des transferts et des délégations. Portes coulissantes, sièges individuels, on monte et on descend sans se baisser.",
+   "ordre_vues": [
+    "avant-34"
+   ]
+  },
+  {
+   "slug": "bus-45-places",
+   "nom": "Bus Scania Marcopolo",
+   "finition": "45 places",
+   "cat": "bus",
+   "prestige": false,
+   "places": 45,
+   "boite": null,
+   "couleur": "Vert et blanc",
+   "hero": "face",
+   "equipements": [
+    "Toilettes à bord",
+    "Écrans",
+    "Rideaux",
+    "Sièges inclinables"
+   ],
+   "description": "Pour les mariages, les sorties d'entreprise et les voyages de groupe. Quarante-cinq places, des toilettes à bord.",
+   "ordre_vues": [
+    "face"
+   ]
+  },
+  {
+   "slug": "toyota-highlander-7-places",
+   "nom": "Toyota Highlander",
+   "finition": "7 places",
+   "cat": "grand-suv",
+   "prestige": false,
+   "places": 7,
+   "boite": "automatique",
+   "couleur": "Champagne",
+   "hero": "avant-34",
+   "equipements": [
+    "Toit ouvrant",
+    "Sellerie cuir",
+    "Trois rangées de sièges"
+   ],
+   "description": "Sept places, un toit ouvrant et du cuir. Le SUV familial qui avale les kilomètres vers le nord.",
+   "ordre_vues": [
+    "avant-34",
+    "profil"
+   ]
+  },
+  {
+   "slug": "changan-uni-z-max",
+   "nom": "Changan Uni-Z",
+   "finition": null,
+   "cat": "suv",
+   "prestige": false,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Noir",
+   "hero": "avant-34",
+   "equipements": [
+    "Toit panoramique",
+    "Sellerie cuir cognac",
+    "Grand écran central"
+   ],
+   "description": "Noir dehors, cuir cognac dedans, un grand écran au centre et le ciel au-dessus de la tête.",
+   "ordre_vues": [
+    "avant-34",
+    "face",
+    "arriere"
+   ]
+  },
+  {
+   "slug": "changan-x5-plus",
+   "nom": "Changan X5 Plus",
+   "finition": null,
+   "cat": "suv",
+   "prestige": false,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Gris anthracite",
+   "hero": "avant-34-droit",
+   "equipements": [
+    "Sellerie cuir terracotta",
+    "Double écran",
+    "Liserés rouges"
+   ],
+   "description": "Un SUV coupé gris anthracite souligné de rouge, avec un intérieur en cuir terracotta.",
+   "ordre_vues": [
+    "avant-34-droit",
+    "face",
+    "avant-34-gauche",
+    "arriere-34-gauche",
+    "arriere-34-droit"
+   ]
+  },
+  {
+   "slug": "bestune-t90",
+   "nom": "Bestune T90",
+   "finition": null,
+   "cat": "suv",
+   "prestige": false,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Blanc nacré",
+   "hero": "avant-34-b",
+   "equipements": [
+    "Sellerie cuir bordeaux",
+    "Écran vertical",
+    "Démarrage sans clé"
+   ],
+   "description": "Blanc nacré, cuir bordeaux et un grand écran vertical. Un SUV spacieux et calme.",
+   "ordre_vues": [
+    "avant-34-b",
+    "arriere-34"
+   ]
+  },
+  {
+   "slug": "toyota-rav4",
+   "nom": "Toyota RAV4",
+   "finition": null,
+   "cat": "suv",
+   "prestige": false,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Gris",
+   "hero": "avant-34",
+   "equipements": [
+    "Barres de toit",
+    "Caméra de recul"
+   ],
+   "description": "Le SUV qu'on prend sans réfléchir : fiable, confortable en ville comme sur la route.",
+   "ordre_vues": [
+    "avant-34",
+    "face",
+    "profil",
+    "arriere-34",
+    "arriere"
+   ]
+  },
+  {
+   "slug": "toyota-camry",
+   "nom": "Toyota Camry",
+   "finition": "LE",
+   "cat": "berline",
+   "prestige": false,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Blanc",
+   "hero": "face",
+   "equipements": [
+    "Grand écran multimédia",
+    "Housses de sièges en cuir"
+   ],
+   "description": "La berline confortable des journées de rendez-vous en ville.",
+   "ordre_vues": [
+    "face",
+    "arriere-34"
+   ]
+  },
+  {
+   "slug": "toyota-yaris",
+   "nom": "Toyota Yaris",
+   "finition": null,
+   "cat": "citadine",
+   "prestige": false,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": "Bleu",
+   "hero": "avant-34",
+   "equipements": [
+    "Cinq portes",
+    "Boîte automatique"
+   ],
+   "description": "Petite, économe et facile à garer. Pour circuler en ville sans y penser.",
+   "ordre_vues": [
+    "avant-34",
+    "profil",
+    "arriere-34",
+    "arriere"
+   ]
+  },
+  {
+   "slug": "toyota-corolla-cross",
+   "nom": "Toyota Corolla Cross",
+   "finition": null,
+   "cat": "suv",
+   "prestige": false,
+   "places": 5,
+   "boite": "automatique",
+   "couleur": null,
+   "hero": null,
+   "visible": false,
+   "equipements": [],
+   "description": "",
+   "ordre_vues": [],
+   "_note": "caché : seule photo reçue = un intérieur avec une personne dehors ; attend des extérieurs"
+  }
+ ]
+}

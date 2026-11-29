@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Véhicule · CarEasy 229</title>
+<meta name="description" content="Fiche du véhicule : photos réelles, équipements, prix par jour et réservation, avec ou sans chauffeur.">
+<meta name="theme-color" content="#f2f7fb">
+<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/js/vendor/three.module.min.js">
+<link rel="stylesheet" href="assets/css/careasy.css?v=20261129a">
+<style>
+  .scene-fiche { min-height: 230svh; padding: 0; display: block; }
+  .scene-fiche .colle { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--barre) + 18px) 20px 24px; pointer-events: none; }
+  .scene-fiche .colle > * { pointer-events: auto; }
+  .onglets { position: sticky; top: var(--barre); z-index: 30; display: flex; gap: 6px; padding: 10px 16px; background: rgba(242,247,251,.98); border-bottom: 1px solid var(--ligne); overflow-x: auto; }
+  .onglets a { flex: none; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; text-decoration: none; font-weight: 600; color: var(--acier); }
+  .onglets a.reserve { background: var(--bleu); color: #fff; margin-left: auto; }
+  .bloc { position: relative; z-index: 1; background: var(--brume); padding: 56px 20px; }
+  .bloc .contenu { width: min(1180px, 100%); margin: 0 auto; }
+  .photos { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+  .photos button { padding: 0; border: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4/5; background: #dfe9f1; }
+  .photos button:first-child { grid-column: span 2; aspect-ratio: 16/10; }
+  .photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .photos button:hover img { transform: scale(1.04); }
+  @media (min-width: 900px) { .photos { grid-template-columns: repeat(4, 1fr); } .photos button:first-child { grid-row: span 2; aspect-ratio: auto; } }
+  .equip { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); padding: 0; list-style: none; }
+  .equip li { background: #fff; border: 1px solid var(--ligne); border-radius: 16px; padding: 16px; font-weight: 600; }
+  .devis { display: grid; gap: 14px; max-width: 560px; }
+  .devis label { font-weight: 600; display: grid; gap: 6px; }
+  .devis input[type=number] { min-height: 50px; border-radius: 14px; border: 1px solid var(--ligne); padding: 0 14px; font: inherit; font-size: 18px; }
+  .bascule { display: flex; gap: 8px; }
+  .bascule button { flex: 1; min-height: 50px; border-radius: 14px; border: 1px solid var(--ligne); background: #fff; font-weight: 700; }
+  .bascule button[aria-pressed="true"] { background: var(--encre); color: #fff; border-color: var(--encre); }
+  .total { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 30px; }
+  dialog.visionneuse { border: 0; padding: 0; background: var(--nuit); max-width: 100vw; max-height: 100svh; width: 100vw; height: 100svh; }
+  dialog.visionneuse img { width: 100%; height: 100%; object-fit: contain; }
+  dialog.visionneuse button { position: absolute; top: 14px; right: 14px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #fff; font-size: 20px; }
+</style>
+</head>
+<body>
+<canvas id="monde" aria-hidden="true"></canvas>
+<main class="page">
+  <section class="plan scene-fiche">
+    <div class="colle">
+      <div><p class="compteur" id="cat"></p><h1 class="titre badge-voiture" id="nom" style="letter-spacing:.12em"></h1></div>
+      <div class="panneau fiche-vivante" id="resume" style="max-width:560px"></div>
+    </div>
+  </section>
+  <nav class="onglets" aria-label="Sur cette fiche"><a href="#photos">Photos</a><a href="#equipements">Équipements</a><a href="#devis">Prix</a><a class="reserve" id="lien-reserver" href="reserver.html">Réserver en 2 minutes</a></nav>
+  <section class="bloc" id="photos"><div class="contenu"><h2 class="titre">Les photos</h2><div class="photos" id="galerie"></div></div></section>
+  <section class="bloc" id="equipements"><div class="contenu"><h2 class="titre">À bord</h2><p class="chapo" id="desc"></p><ul class="equip" id="equip"></ul></div></section>
+  <section class="bloc" id="devis"><div class="contenu"><h2 class="titre">Votre devis</h2>
+    <div class="devis">
+      <label>Combien de jours ?<input type="number" id="jours" min="1" max="90" value="3" inputmode="numeric"></label>
+      <div class="bascule" role="group" aria-label="Chauffeur"><button type="button" data-ch="non" aria-pressed="true">Sans chauffeur</button><button type="button" data-ch="oui" aria-pressed="false">Avec chauffeur</button></div>
+      <div id="calcul"></div>
+      <a class="btn btn-plein" id="envoyer-devis" href="#" target="_blank" rel="noopener">Recevoir le devis sur WhatsApp</a>
+    </div></div></section>
+  <section class="bloc" id="autres"><div class="contenu"><h2 class="titre">Les autres voitures</h2><div class="grille" id="autres-grille" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))"></div></div></section>
+</main>
+<dialog class="visionneuse" id="visionneuse" aria-label="Photo agrandie"><button type="button" aria-label="Fermer">✕</button></dialog>
+<script type="module" src="assets/js/vehicule.js?v=20261129a"></script>
+</body>
+</html>

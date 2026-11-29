@@ -51,6 +51,7 @@ demander les **originaux envoyés en « Document »** pour la pleine définition
 | Bestune T90 (FAW, blanc, intérieur cuir bordeaux, grand écran vertical) | 4 | une personne derrière la voiture sur 1 photo (l'autre vue identique est propre) |
 | Toyota Camry LE (blanche, housses de sièges cuir) | 7 | ⚠️ deux jeunes hommes en arrière-plan sur 2 photos et un reflet sur la photo du siège : recadrer ou flouter · face, arrière, intérieurs propres |
 | Changan X5 Plus (gris anthracite, liserés rouges, cuir terracotta, 5 places) | 6 | les plus belles photos de la flotte : ciel gris uniforme, cadrage vertical propre, aucune personne |
+| Range Rover Velar R-Dynamic D180 SE (noir, cuir noir surpiqué, toit panoramique) | 11 | photos devant un grand hôtel en bord de mer, ciel gris · plaque lisible · un passant au loin sur 1 photo, une jambe sur 1 photo du volant |
 | Toyota Land Cruiser Prado TXL 2023 (gris) | 0 | vu sur la capture, photos pas encore reçues |
 | Bus Scania Marcopolo, 45 places (vert et blanc) | 7 | climatisé, **toilettes à bord**, écrans, rideaux, plancher bois, sièges inclinables · ⚠️ la photo des toilettes montre le reflet de la personne qui photographie : à recadrer ou écarter |
 
@@ -116,3 +117,40 @@ WhatsApp · adresse et lien Maps · vrais avis · réseaux · ce qui le distingu
 Photos de chaque voiture : 8 angles (avant 3/4, profil, arrière 3/4, tableau de bord, sièges avant, banquette,
 coffre, jante), de jour, à l'ombre, fond dégagé, téléphone à hauteur de phare. Bonus : une vidéo d'un tour lent
 autour de chaque voiture.
+
+## Vague A construite le 29/11 (local, pas encore en ligne)
+
+- **Référence** : Forge Automotive (SOTD Awwwards) + « Cybertruck au défilement », décortiquées dans
+  `nebula-apercus/_socle/references/FORGE-AUTOMOTIVE-careasy229-PROMPT.md` (vidéos et planches dans
+  `nebula-apercus/pinterest/careasy229/`, privé). Ton : silverdrive.nl.
+- **Direction** : « la porte du garage se lève sur votre route ». Chargement de nuit (compte-tours = vrai chargement,
+  bouton START qui débloque le son), puis une salle d'exposition claire au sol miroir (ses photos sont toutes de jour).
+  Anybody (largeur variable, s'étire avec la vitesse du défilement) + Figtree. Bleu CarEasy `#0569a8`, glacier
+  `#78d4ff`, nuit `#050b16`, brume `#f2f7fb`.
+- **Pages** : `index.html` (le voyage : trio, la voiture qui tourne, Confort Sécurité Liberté, 6 chapitres de
+  services, la flotte qu'on longe, les bornes, les voyants, la nuit et les phares) · `flotte.html` (plaque tournante +
+  filtres catégorie, places, boîte + grille) · `vehicule.html?v=<slug>` (la voiture seule qui tourne, photos,
+  équipements, devis, JSON-LD `Car`) · `reserver.html` (formulaire 2 min → message WhatsApp complet) ·
+  `services.html` · `contact.html`. Tout en 3D (une seule toile `monde.js`, Three.js r180 local).
+- **Fluidité** : aucune limite d'images par seconde (fréquence de l'écran), netteté native jusqu'à 3x, jamais sous 2x,
+  pause du rendu quand un chapitre opaque couvre l'écran.
+- **Outils** : `_outils/detourer.py` (isnet, un processus par photo, nettoyage des poteaux) · `detourer_tout.py` ·
+  `construire.py` (images WebP pleine définition + `-m` 720 px, `site/data/flotte.json`, logo détouré) ·
+  `regarder.py <page>` (captures 390 et 1440, débordement, erreurs). Sources dans `_sources/` (hors GitHub), sons
+  Pixabay dans `site/assets/sons/` (hors GitHub).
+- **Publier** : `python _outils/construire.py`, puis `rm -rf _dist && cp -r site _dist`, puis
+  `wrangler pages project create careasy229 --production-branch main` (une fois) et
+  `wrangler pages deploy _dist --project-name careasy229 --branch main`. ⚠️ Le déploiement est refusé à Claude par le
+  garde-fou (nouveau projet sortant) : Mongazi lance la commande. `_headers` porte `X-Robots-Tag: noindex` tant que
+  c'est l'adresse d'essai.
+
+## Vague B (à faire) : l'espace de Kanel
+Supabase (schéma `careasy`) : véhicules (ajouter, modifier, retirer, photos, prix avec et sans chauffeur,
+disponibilité), options et horaires, réservations, coffre privé des pièces (permis, identité), acompte MoMo/Moov
+(son compte marchand). Le site lit la base, `data/flotte.json` reste le secours.
+
+## À REMPLACER / À DEMANDER
+Prix de chaque voiture (avec et sans chauffeur) et des options · caution, carburant, retards, âge, documents ·
+contrat de location · adresse exacte et lien Maps · vrais avis · photos du Prado, du Hiace, extérieurs du Corolla
+Cross · originaux en « Document » · nom exact de la Mercedes (« C330 2026 ») et de la Classe V (« Viano ») · places du
+Yukon et de la Classe V · plaques : flouter toutes ou montrer · la vente de voitures entre-t-elle dans le site.

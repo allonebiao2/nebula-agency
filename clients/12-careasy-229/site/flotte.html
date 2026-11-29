@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La flotte · CarEasy 229, location de voitures au Bénin</title>
+<meta name="description" content="Toute la flotte de CarEasy 229 : citadines, berlines, SUV, grands SUV 7 places, vans et bus de 45 places, avec ou sans chauffeur, à Cotonou et Abomey-Calavi.">
+<meta name="theme-color" content="#f2f7fb">
+<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/js/vendor/three.module.min.js">
+<link rel="stylesheet" href="assets/css/careasy.css?v=20261129a">
+<style>
+  .plaque { min-height: 100svh; padding: 0; display: block; }
+  .plaque .colle { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--barre) + 14px) 20px 26px; pointer-events: none; }
+  .plaque .colle > * { pointer-events: auto; }
+  .tri { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tri select { min-height: 44px; border-radius: 999px; border: 1px solid var(--ligne); background: #fff; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 600; color: var(--encre); }
+  .fleches { display: flex; gap: 8px; }
+  .fleches button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--ligne); background: #fff; font-size: 22px; font-weight: 700; }
+  .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .carte { background: #fff; border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 16px; display: grid; gap: 10px; text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s; }
+  .carte:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(12,30,51,.5); }
+  .carte .vitrine { aspect-ratio: 16/9; display: grid; place-items: center; background: linear-gradient(#eef5fa, #dde9f2); border-radius: 14px; overflow: hidden; }
+  .carte .vitrine img { width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 14px 10px rgba(8,18,32,.25)); }
+  .carte h3 { margin: 0; font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1; }
+  .vide { padding: 30px; text-align: center; color: var(--acier); }
+</style>
+</head>
+<body>
+<canvas id="monde" aria-hidden="true"></canvas>
+<main class="page">
+  <section class="plan plaque" id="plaque">
+    <div class="colle">
+      <div>
+        <h1 class="titre">La flotte</h1>
+        <div class="tri">
+          <div class="filtres" role="group" aria-label="Catégorie" id="cats"></div>
+        </div>
+        <div class="tri" style="margin-top:6px">
+          <label class="sr" for="places">Nombre de places</label>
+          <select id="places"><option value="0">Toutes les places</option><option value="5">5 places et plus</option><option value="7">7 places et plus</option><option value="15">Groupes (15 et plus)</option></select>
+          <label class="sr" for="boite">Boîte de vitesses</label>
+          <select id="boite"><option value="">Toutes les boîtes</option><option value="automatique">Automatique</option><option value="manuelle">Manuelle</option></select>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="carte-rail panneau" id="carte-rail" aria-live="polite"></div>
+        <div class="fleches"><button type="button" id="prec" aria-label="Voiture précédente">‹</button><button type="button" id="suiv" aria-label="Voiture suivante">›</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="plan" style="min-height:auto;background:var(--brume)">
+    <div class="contenu">
+      <h2 class="titre">Toute la flotte, d'un coup d'œil</h2>
+      <div class="grille" id="grille"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="assets/js/flotte.js?v=20261129a"></script>
+</body>
+</html>

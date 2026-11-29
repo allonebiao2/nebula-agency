@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · CarEasy 229, location de voitures à Abomey-Calavi</title>
+<meta name="description" content="Écrivez à CarEasy 229 sur WhatsApp au +229 01 67 21 11 32. Agence à Bidossèsi, Abomey-Calavi. Accueil à l'aéroport 7 jours sur 7.">
+<meta name="theme-color" content="#f2f7fb">
+<link rel="icon" href="assets/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/js/vendor/three.module.min.js">
+<link rel="stylesheet" href="assets/css/careasy.css?v=20261129a">
+<style>
+  .grille-contact { display: grid; gap: 14px; }
+  @media (min-width: 980px) { .grille-contact { grid-template-columns: 1fr 1fr; max-width: 760px; } }
+  form label { display: grid; gap: 6px; font-weight: 600; }
+  form input, form textarea { min-height: 52px; border-radius: 14px; border: 1px solid rgba(12,30,51,.22); padding: 0 14px; font: inherit; font-size: 16px; width: 100%; background: #fff; }
+  form textarea { min-height: 110px; padding: 12px 14px; }
+  .carte-maps { border: 0; width: 100%; aspect-ratio: 4/3; border-radius: 16px; }
+</style>
+</head>
+<body data-voiture="toyota-highlander-7-places">
+<canvas id="monde" aria-hidden="true"></canvas>
+<main class="page">
+  <section class="plan" style="justify-content:flex-start">
+    <div class="contenu">
+      <h1 class="titre">Nous joindre</h1>
+      <p class="chapo">Le plus rapide : WhatsApp. On vous répond avec la disponibilité et le prix.</p>
+      <div class="grille-contact">
+        <div class="panneau" style="display:grid;gap:10px">
+          <a class="btn btn-plein" data-wa="Bonjour CarEasy 229, je voudrais louer une voiture." href="#" target="_blank" rel="noopener">WhatsApp +229 01 67 21 11 32</a>
+          <a class="btn btn-wa" href="tel:+2290167211132">Appeler</a>
+          <a class="btn btn-wa" href="mailto:careasy229@gmail.com">careasy229@gmail.com</a>
+        </div>
+        <div class="panneau">
+          <h2 style="margin:0 0 6px;font-size:22px">L'agence</h2>
+          <p style="margin:0 0 12px;color:var(--acier)">Bidossèsi, Abomey-Calavi. Accueil à l'aéroport 7 jours sur 7.</p>
+          <a class="btn btn-wa" href="https://www.google.com/maps/search/?api=1&query=Bidoss%C3%A8si%20Abomey-Calavi" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+        <form class="panneau" id="form-contact" novalidate style="display:grid;gap:12px">
+          <h2 style="margin:0;font-size:22px">Votre message</h2>
+          <label>Votre nom<input name="nom" autocomplete="name" required></label>
+          <label>Votre demande<textarea name="message" required placeholder="La voiture, les dates, le lieu…"></textarea></label>
+          <p class="erreur" hidden style="color:#b3261e;margin:0;font-weight:600">Écrivez votre nom et votre demande.</p>
+          <button class="btn btn-plein" type="submit">Envoyer sur WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="assets/js/page.js?v=20261129a"></script>
+</body>
+</html>
