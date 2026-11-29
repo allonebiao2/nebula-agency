@@ -78,10 +78,13 @@ export function pied() {
 // ---------- les indications : on montre le geste, une seule fois par visite ----------
 const vus = new Set(JSON.parse(sessionStorage.getItem("careasy-indices") || "[]"));
 let bulle = null, courant = null;
-export function indice(id, { titre, detail = "", geste = "haut" }) {
+// y : la hauteur de la bulle au téléphone (36 % de l'écran par défaut, sur la voiture, là où se fait le geste).
+// Mesurée page par page pour ne couvrir aucun texte ; sur PC elle reste en bas.
+export function indice(id, { titre, detail = "", geste = "haut", y = "" }) {
   if (vus.has(id) || courant === id) return;
   if (!bulle) { bulle = document.createElement("div"); bulle.className = "indice"; bulle.setAttribute("role", "status"); document.body.append(bulle); }
   bulle.innerHTML = `<span class="geste">${ICONES[geste]}</span><span><b>${esc(titre)}</b>${detail ? `<span>${esc(detail)}</span>` : ""}</span>`;
+  if (y) bulle.style.setProperty("--y", y); else bulle.style.removeProperty("--y");
   courant = id; requestAnimationFrame(() => bulle.classList.add("vu"));
 }
 export function compris(id) {

@@ -6,8 +6,8 @@
   adapté au métier. Vague 1 (Dany Code, de Dylan, suit en vague 2).
 - **Grille appliquée en entier** : `_memoire/procedure-vitrine/GRILLE-100-10K-100K.md`.
 - **Présence en ligne** : Instagram `careasy229`, TikTok `careasy229` (« location voiture »). Rien sur Google.
-- **Statut** : commande reçue le 29/11, plan posé, assets en cours d'arrivée. Rien n'est bloqué : on construit avec
-  ce qu'on a, cartes « photo à venir » là où il manque.
+- **Statut** : 🟢 **vague A EN LIGNE le 29/11 : https://careasy229.pages.dev** (Pages `careasy229`, `noindex` tant
+  que c'est l'adresse d'essai). Vague B (l'espace de Kanel) à faire. Rien n'est bloqué : on construit avec ce qu'on a.
 
 ## La commande (formulaire nebula-agency.online, 29/11)
 
@@ -118,7 +118,7 @@ Photos de chaque voiture : 8 angles (avant 3/4, profil, arrière 3/4, tableau de
 coffre, jante), de jour, à l'ombre, fond dégagé, téléphone à hauteur de phare. Bonus : une vidéo d'un tour lent
 autour de chaque voiture.
 
-## Vague A construite le 29/11 (local, pas encore en ligne)
+## Vague A construite et mise en ligne le 29/11
 
 - **Référence** : Forge Automotive (SOTD Awwwards) + « Cybertruck au défilement », décortiquées dans
   `nebula-apercus/_socle/references/FORGE-AUTOMOTIVE-careasy229-PROMPT.md` (vidéos et planches dans
@@ -138,11 +138,30 @@ autour de chaque voiture.
   `construire.py` (images WebP pleine définition + `-m` 720 px, `site/data/flotte.json`, logo détouré) ·
   `regarder.py <page>` (captures 390 et 1440, débordement, erreurs). Sources dans `_sources/` (hors GitHub), sons
   Pixabay dans `site/assets/sons/` (hors GitHub).
-- **Publier** : `python _outils/construire.py`, puis `rm -rf _dist && cp -r site _dist`, puis
-  `wrangler pages project create careasy229 --production-branch main` (une fois) et
-  `wrangler pages deploy _dist --project-name careasy229 --branch main`. ⚠️ Le déploiement est refusé à Claude par le
-  garde-fou (nouveau projet sortant) : Mongazi lance la commande. `_headers` porte `X-Robots-Tag: noindex` tant que
-  c'est l'adresse d'essai.
+- **Publier** : `python _outils/construire.py` (si la flotte a changé), puis **`python _outils/distribuer.py`** (jamais
+  `cp -r site _dist` : il réécrit les liens en adresses propres, `flotte` au lieu de `flotte.html`, sinon chaque clic
+  coûte une redirection 308 en 3G et le menu ne reconnaît pas la page), puis
+  `wrangler pages deploy _dist --project-name careasy229 --branch main --commit-dirty=true`. Le projet existe depuis
+  le 29/11. `_headers` porte `X-Robots-Tag: noindex` tant que c'est l'adresse d'essai. ⚠️ **Bumper `?v=`** (toutes
+  les pages et tous les imports) à chaque modification d'un JS ou du CSS : `/assets/*` est en cache une heure.
+- ⚠️ **Le DNS de la box ne connaît pas une adresse `pages.dev` neuve** (réponse « Non-existent domain » pendant des
+  heures) : vérifier par `curl --resolve careasy229.pages.dev:443:172.66.44.1 -A "Mozilla/5.0 …"`, et dans Playwright
+  `--host-resolver-rules=MAP careasy229.pages.dev 172.66.44.1`.
+- **Contrôles du 29/11 en ligne** : 6 pages + 404 en 200, en-têtes servis, 0 erreur et 0 débordement en 390 et 1440.
+  Corrigé au passage :
+  - les **bulles d'aide** au téléphone recouvraient le titre, les filtres ou le nom de la voiture. Elles se posent
+    désormais par mesure (`indice(..., { y })`, 36 % de l'écran par défaut, juste sous les filtres sur la flotte et
+    le rail). Vérifié en 390 × 844 **et 375 × 667**, listes déroulantes comprises (la première sonde ne les voyait
+    pas) ;
+  - la **barre « Réserver » du bas cachait** les flèches de la flotte et les boutons de la carte du rail (écrans
+    collants) : variable `--action` (71 px au téléphone, 0 sur PC) réservée en bas ;
+  - sur un **petit téléphone, la carte de la flotte cachait toute la voiture** : carte compacte (flèches à côté du
+    compteur, puces sur une ligne, nom resserré à 112 %), et la **caméra se cale par le calcul** (`cadrer()` dans
+    `flotte.js`) au milieu de l'espace libre entre filtres et carte, en reculant si la voiture est trop haute. Sur PC,
+    la voiture se centre à droite de la carte ;
+  - filtres raccourcis (« Places », « Boîte », « 7 places + ») et côte à côte au téléphone.
+- ⚠️ **Captures PC en 1440 : le navigateur de test dessine la 3D sans carte graphique en 2880 × 1800** ; une capture
+  peut dépasser 30 s (« waiting for fonts »). Ce n'est pas le site : mesurer sans capture, ou peu de positions.
 
 ## Vague B (à faire) : l'espace de Kanel
 Supabase (schéma `careasy`) : véhicules (ajouter, modifier, retirer, photos, prix avec et sans chauffeur,

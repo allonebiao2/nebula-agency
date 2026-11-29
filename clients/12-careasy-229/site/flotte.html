@@ -10,14 +10,17 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="assets/js/vendor/three.module.min.js">
-<link rel="stylesheet" href="assets/css/careasy.css?v=20261129a">
+<link rel="stylesheet" href="assets/css/careasy.css?v=20261129b">
 <style>
   .plaque { min-height: 100svh; padding: 0; display: block; }
   .plaque .colle { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--barre) + 14px) 20px 26px; pointer-events: none; }
+  .plaque .colle { padding-bottom: calc(var(--action) + 14px); }
   .plaque .colle > * { pointer-events: auto; }
   .tri { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  @media (max-width: 760px) { .tri select { flex: 1 1 0; min-width: 0; } }
   .tri select { min-height: 44px; border-radius: 999px; border: 1px solid var(--ligne); background: #fff; padding: 0 14px; font: inherit; font-size: 16px; font-weight: 600; color: var(--encre); }
   .fleches { display: flex; gap: 8px; }
+  .fleches[hidden] { display: none; }
   .fleches button { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--ligne); background: #fff; font-size: 22px; font-weight: 700; }
   .grille { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .carte { background: #fff; border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 16px; display: grid; gap: 10px; text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s; }
@@ -26,6 +29,18 @@
   .carte .vitrine img { width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 14px 10px rgba(8,18,32,.25)); }
   .carte h3 { margin: 0; font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 22px; line-height: 1; }
   .vide { padding: 30px; text-align: center; color: var(--acier); }
+  /* au téléphone, la carte se fait petite pour laisser voir la voiture : flèches à côté du compteur, puces serrées */
+  @media (max-width: 760px) {
+    .plaque .colle { padding-left: 14px; padding-right: 14px; }
+    .bloc-carte { position: relative; }
+    .bloc-carte .carte-rail { padding: 10px 16px 16px; gap: 4px; }
+    .bloc-carte .compteur { min-height: 44px; display: flex; align-items: center; }
+    .bloc-carte .fleches { position: absolute; top: 11px; right: 12px; }
+    .bloc-carte .fleches button { width: 44px; height: 44px; font-size: 20px; }
+    .bloc-carte .puces { gap: 6px; }
+    .bloc-carte .puces li { padding: 5px 9px; font-size: 13px; }
+  }
+  @media (max-width: 760px) and (max-height: 760px) { .carte-rail .finition { display: none; } .plaque .titre { font-size: 26px; margin-bottom: 8px; } .carte-rail .nom { font-size: 22px; font-stretch: 112%; } }
 </style>
 </head>
 <body>
@@ -40,12 +55,12 @@
         </div>
         <div class="tri" style="margin-top:6px">
           <label class="sr" for="places">Nombre de places</label>
-          <select id="places"><option value="0">Toutes les places</option><option value="5">5 places et plus</option><option value="7">7 places et plus</option><option value="15">Groupes (15 et plus)</option></select>
+          <select id="places"><option value="0">Places</option><option value="5">5 places +</option><option value="7">7 places +</option><option value="15">15 places +</option></select>
           <label class="sr" for="boite">Boîte de vitesses</label>
-          <select id="boite"><option value="">Toutes les boîtes</option><option value="automatique">Automatique</option><option value="manuelle">Manuelle</option></select>
+          <select id="boite"><option value="">Boîte</option><option value="automatique">Automatique</option><option value="manuelle">Manuelle</option></select>
         </div>
       </div>
-      <div style="display:grid;gap:12px">
+      <div class="bloc-carte" style="display:grid;gap:12px">
         <div class="carte-rail panneau" id="carte-rail" aria-live="polite"></div>
         <div class="fleches"><button type="button" id="prec" aria-label="Voiture précédente">‹</button><button type="button" id="suiv" aria-label="Voiture suivante">›</button></div>
       </div>
@@ -58,6 +73,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="assets/js/flotte.js?v=20261129a"></script>
+<script type="module" src="assets/js/flotte.js?v=20261129b"></script>
 </body>
 </html>

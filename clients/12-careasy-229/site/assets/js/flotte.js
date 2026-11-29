@@ -1,10 +1,10 @@
 // LA FLOTTE : une plaque tournante. Les voitures sont posées en cercle ; on fait tourner la plaque au doigt, aux
 // flèches, au clavier ou en défilant, et la voiture qui arrive devant s'allume. Les filtres (catégorie, places, boîte)
 // changent les voitures posées sur la plaque, et la grille du dessous suit.
-import { creerMonde } from "./monde.js?v=20261129a";
-import { contact } from "./contact.js?v=20261129a";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129a";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix } from "./commun.js?v=20261129a";
+import { creerMonde } from "./monde.js?v=20261129b";
+import { contact } from "./contact.js?v=20261129b";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261129b";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix } from "./commun.js?v=20261129b";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });
@@ -20,10 +20,10 @@ let liste = [], tour = 0, cibleTour = 0;
 const R = mobile ? 13 : 16;
 const f = { cat: "tout", places: 0, boite: "" };
 
-function puces(v) {
+function puces(v, court = false) {
   const l = [];
   if (v.places) l.push(`<li><b>${v.places}</b> places</li>`);
-  if (v.boite) l.push(`<li>Boîte ${esc(v.boite)}</li>`);
+  if (v.boite) l.push(`<li>${court ? esc(v.boite[0].toUpperCase() + v.boite.slice(1)) : `Boîte ${esc(v.boite)}`}</li>`);
   l.push(`<li>${v.prix_jour ? `<b>${prix(v.prix_jour)}</b> / jour` : "Prix sur demande"}</li>`);
   return `<ul class="puces">${l.join("")}</ul>`;
 }
@@ -39,15 +39,46 @@ async function poserTout() {
 let courant = -1;
 function majCarte(force) {
   const carte = document.getElementById("carte-rail");
+  document.querySelector(".fleches").hidden = !liste.length;
   if (!liste.length) { carte.innerHTML = `<p class="vide">Aucune voiture ne correspond. <button type="button" class="btn btn-wa" id="raz">Tout afficher</button></p>`;
     document.getElementById("raz").onclick = () => { f.cat = "tout"; f.places = 0; f.boite = ""; synchro(); poserTout(); }; return; }
   const i = ((Math.round(tour) % liste.length) + liste.length) % liste.length;
   if (i === courant && !force) return; courant = i;
   const v = liste[i];
   carte.innerHTML = `<span class="compteur">${String(i + 1).padStart(2, "0")} / ${String(liste.length).padStart(2, "0")}</span>
-    <p class="nom">${esc(v.nom)}</p>${v.finition ? `<p style="margin:0;color:var(--acier)">${esc(v.finition)}</p>` : ""}${puces(v)}
+    <p class="nom">${esc(v.nom)}</p>${v.finition ? `<p class="finition" style="margin:0;color:var(--acier)">${esc(v.finition)}</p>` : ""}${puces(v, mobile)}
     <div class="ligne"><a class="btn btn-plein" href="reserver.html?v=${v.slug}">Réserver</a><a class="btn btn-wa" href="vehicule.html?v=${v.slug}">Voir la fiche</a></div>`;
+  cadrer(v);
 }
+
+// La caméra. Sur PC, une pose fixe. Au téléphone, elle cadre la voiture de devant au milieu de l'espace libre entre
+// les filtres et la carte, et recule si la voiture est trop haute pour y tenir : sur un petit écran (375 × 667), la
+// pose fixe la mettait juste derrière la carte. Le champ vertical est fixe (50°), le calcul est donc exact.
+const T = Math.tan(25 * Math.PI / 180);
+let zone = null;
+function cadrer(v) {
+  if (!mobile) {
+    // grand écran : la voiture se centre dans l'espace à droite de la carte (champ vertical 38°, voiture à 10 de la caméra)
+    let x = 0;
+    if (innerWidth >= 980) {
+      const droite = document.getElementById("carte-rail").getBoundingClientRect().right;  // la carte, pas son conteneur (pleine largeur)
+      x = -((droite + innerWidth) / innerWidth - 1) * 10 * Math.tan(19 * Math.PI / 180) * innerWidth / innerHeight;
+    }
+    monde.pose({ pos: [x, 2.4, 10], regard: [x, 1.4, -2], nuit: 0 }); return;
+  }
+  const o = v && objets.get(v.slug);
+  const H = innerHeight, haut = document.getElementById("boite").getBoundingClientRect().bottom;
+  const bas = document.querySelector(".bloc-carte").getBoundingClientRect().top;
+  zone = { haut, bas };
+  const h = o ? o.couches[0].m.scale.y : 2.2, libre = Math.max(90, bas - haut - 12), voulu = (haut + bas) / 2;
+  let cz = 9.5;
+  if (h / (cz * T) * H / 2 > libre * .88) cz = Math.min(20, h * H / 2 / (libre * .88 * T));
+  const tz = -2, af = Math.atan2(.4, cz - tz);                           // la caméra regarde un peu vers le bas
+  const rel = Math.atan(-(1 - 2 * voulu / H) * T);                       // angle voulu sous l'axe de visée
+  const cy = Math.max(.7, h / 2 + cz * Math.tan(af + rel));
+  monde.pose({ pos: [0, cy, cz], regard: [0, cy - .4, tz], nuit: 0 });
+}
+addEventListener("resize", () => { courant = -1; majCarte(true); });
 function grille() {
   const g = document.getElementById("grille");
   g.innerHTML = liste.length ? liste.map((v) => `<a class="carte" href="vehicule.html?v=${v.slug}">
@@ -94,10 +125,9 @@ monde.demarrer();
   majCarte();
   requestAnimationFrame(boucle);
 })();
-monde.pose({ pos: [0, mobile ? 2.6 : 2.4, mobile ? 9.5 : 10], regard: [0, mobile ? 2.2 : 1.4, -2], nuit: 0 });
 monde.sauter();
 await ch.termine;
-indice("plaque", { titre: "Faites tourner la plaque", detail: mobile ? "Glissez de côté, ou les flèches" : "Glissez, les flèches ou le clavier", geste: "cote" });
+indice("plaque", { titre: "Faites tourner la plaque", detail: mobile ? "Glissez de côté, ou les flèches" : "Glissez, les flèches ou le clavier", geste: "cote", y: zone ? `${Math.round(zone.haut + 10)}px` : "" });  // sur la voiture, sous les filtres
 modeEmploi([["cote", "Changer de voiture", "Glissez de côté, ou les flèches ‹ ›."], ["toucher", "Ouvrir une voiture", "Touchez celle qui est devant."], ["haut", "Voir toute la flotte", "Descendez : la grille complète."]]);
 
 addEventListener("scroll", () => { if (scrollY > innerHeight * .5) cacher("plaque"); }, { passive: true });

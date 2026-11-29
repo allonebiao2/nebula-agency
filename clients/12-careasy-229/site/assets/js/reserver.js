@@ -1,10 +1,10 @@
 // RÉSERVER : un formulaire court, un récapitulatif qui se calcule en direct, et la voiture choisie qui s'allume sur sa
 // plaque derrière. Le message part sur WhatsApp, entièrement rédigé. Le prix ne vient jamais du navigateur : si Kanel
 // n'a pas encore posé de tarif, la page dit « prix envoyé sur WhatsApp ».
-import { creerMonde } from "./monde.js?v=20261129a";
-import { contact } from "./contact.js?v=20261129a";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129a";
-import { donnees, cadre, pied, wa, esc, prix } from "./commun.js?v=20261129a";
+import { creerMonde } from "./monde.js?v=20261129b";
+import { contact } from "./contact.js?v=20261129b";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261129b";
+import { donnees, cadre, pied, wa, esc, prix } from "./commun.js?v=20261129b";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });

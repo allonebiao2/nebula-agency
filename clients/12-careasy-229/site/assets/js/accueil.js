@@ -2,10 +2,10 @@
 // Le contact (chargement) -> la porte se lève sur trois voitures -> l'une tourne sous le doigt -> Confort, Sécurité,
 // Liberté dans le grand hall -> les services en chapitres -> on longe toute la flotte -> les bornes de la réservation ->
 // les voyants au vert -> la nuit tombe, les phares s'allument, on réserve.
-import { creerMonde } from "./monde.js?v=20261129a";
-import { contact, suivre } from "./contact.js?v=20261129a";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129a";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, ICONES } from "./commun.js?v=20261129a";
+import { creerMonde } from "./monde.js?v=20261129b";
+import { contact, suivre } from "./contact.js?v=20261129b";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261129b";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, ICONES } from "./commun.js?v=20261129b";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,6 +22,7 @@ cadre({ page: "index.html" });
 pied();
 document.querySelectorAll("[data-wa]").forEach((a) => (a.href = wa(a.dataset.wa)));
 
+let yRail;
 const monde = creerMonde(document.getElementById("monde"), { surVoiture: (slug) => (location.href = `vehicule.html?v=${slug}`) });
 
 // ---------- le trio de l'entrée, et la voiture qui tourne ----------
@@ -161,7 +162,9 @@ const POSES = {
     const xs = rang.map((r) => r.x), x = xs[0] + (xs[xs.length - 1] - xs[0]) * lisse(clamp((p - .04) / .92));
     let i = 0; xs.forEach((xx, k) => { if (Math.abs(xx - x) < Math.abs(xs[i] - x)) i = k; });
     majCarte(i);
-    if (p > .03) indice("rail", { titre: "Continuez : on longe toute la flotte", detail: "Touchez une voiture pour ouvrir sa fiche", geste: "toucher" });
+    // au téléphone, la bulle se pose juste sous les filtres, sur les voitures (mesuré une fois, l'écran est collant)
+    if (p > .03) indice("rail", { titre: "Continuez : on longe toute la flotte", detail: "Touchez une voiture pour ouvrir sa fiche", geste: "toucher",
+      y: (yRail ??= `${Math.round(document.querySelector(".rail .filtres").getBoundingClientRect().bottom + 10)}px`) });
     if (p > .28) compris("rail");
     const d = mobile ? 0 : -3.4;
     return { pos: [x + d, mobile ? 2.6 : 1.8, Z_RAIL + (mobile ? 12 : 12.5)], regard: [x + d, mobile ? -.8 : 1.3, Z_RAIL], nuit: soir };
@@ -205,5 +208,5 @@ modeEmploi([["haut", "Avancer", mobile ? "Glissez vers le haut, comme sur une ro
   ["haut", "Réserver à tout moment", "Le bouton bleu, toujours en bas de l'écran."]]);
 
 await ch.termine;
-setTimeout(() => indice("defiler", { titre: mobile ? "Glissez vers le haut pour avancer" : "Faites défiler pour avancer", detail: "La visite se fait en roulant.", geste: "haut" }), 1700);
+setTimeout(() => indice("defiler", { titre: mobile ? "Glissez vers le haut pour avancer" : "Faites défiler pour avancer", detail: "La visite se fait en roulant.", geste: "haut", y: "70svh" }), 1700);
 // on charge le reste de la flotte après l'entrée (le premier écran reste léger)

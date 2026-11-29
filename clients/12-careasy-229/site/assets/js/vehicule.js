@@ -1,9 +1,9 @@
 // LA FICHE D'UNE VOITURE : elle est seule sur sa plaque, au centre de la salle. On la fait tourner au doigt ou en
 // défilant (ses vraies vues, l'une après l'autre), puis ses photos, ce qu'il y a à bord, et le devis.
-import { creerMonde } from "./monde.js?v=20261129a";
-import { contact } from "./contact.js?v=20261129a";
-import { ecouterPremierGeste } from "./son.js?v=20261129a";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, wa, esc, prix } from "./commun.js?v=20261129a";
+import { creerMonde } from "./monde.js?v=20261129b";
+import { contact } from "./contact.js?v=20261129b";
+import { ecouterPremierGeste } from "./son.js?v=20261129b";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, wa, esc, prix } from "./commun.js?v=20261129b";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });
@@ -85,5 +85,5 @@ function defile() {
 }
 addEventListener("scroll", defile, { passive: true });
 await ch.termine;
-if (o.vues.length > 1) indice("tourner-fiche", { titre: "Faites-la tourner", detail: mobile ? "Glissez sur elle, ou descendez" : "Glissez sur elle, ou faites défiler", geste: "cote" });
+if (o.vues.length > 1) indice("tourner-fiche", { titre: "Faites-la tourner", detail: mobile ? "Glissez sur elle, ou descendez" : "Glissez sur elle, ou faites défiler", geste: "cote", y: "max(36svh, 254px)" });  // sous le nom, mesuré en 375×667
 modeEmploi([["cote", "Faire tourner la voiture", "Glissez sur elle de gauche à droite."], ["haut", "Voir ses photos et son prix", "Descendez : photos, équipements, devis."], ["toucher", "Réserver", "Le bouton bleu, toujours en bas."]]);
