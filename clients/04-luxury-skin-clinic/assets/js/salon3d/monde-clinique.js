@@ -375,7 +375,9 @@ export function clinique({ services, art = {}, artFamille = {}, lien, quand }) {
       cam: { p: [-1.25, 1.7, 3.7], c: [-1.25, 1.7, -5] }, camM: { p: [0, 1.6, 4.9], c: [0, -0.95, -4.6] },
       calque: `<div class="s3d-panneau">${etiq(1, "L'accueil")}<h3>Mme Sabrina vous reçoit.</h3>
         <p>Esthéticienne diplômée. Chaque soin est un protocole : un diagnostic, des gestes précis, un suivi.</p>
-        <div class="s3d-prix"><span>Horaires<b>Lundi au samedi, 10 h-17 h</b></span><span>Réservation<b>Acompte 5 100 F</b></span></div></div>`,
+        <div class="s3d-prix"><span>Horaires<b>Lundi au samedi, 10 h-17 h</b></span><span>Réservation<b>Acompte 5 100 F</b></span></div>
+        <div class="s3d-actions"><button type="button" class="s3d-btn plein" data-aller-id="rdv">Voir les créneaux</button>
+        <button type="button" class="s3d-btn" data-conseil>Demander conseil</button></div></div>`,
       points: [{ p: [0.95, 1.2, -1.75], label: "Lundi au samedi, 10 h-17 h", act: () => lien.moteur.aller(ST.rdv) },
                { p: [-1.1, 1.25, -1.8], label: "Sur rendez-vous", act: () => lien.moteur.aller(ST.rdv) }] });
     visage.forEach(({ s, i }, k) => {

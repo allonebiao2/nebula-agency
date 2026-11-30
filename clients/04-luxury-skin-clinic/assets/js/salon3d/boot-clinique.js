@@ -50,12 +50,20 @@ if (racine && C) {
   }
   const reserver = (i) => { bruit.laiton(); C.book(i); };
   const creneau = () => { bruit.page(); document.getElementById("rdv-booking")?.scrollIntoView({ behavior: "smooth" }); };
+  // (30/11, vague C) la personne du comptoir qui conseille : un message déjà écrit pour Mme Sabrina, au numéro de la maison
+  const conseil = () => {
+    bruit.laiton();
+    const msg = "Bonjour Mme Sabrina ✨\nJe visite votre clinique sur le site. J'aimerais un conseil pour choisir le soin qui convient à ma peau.";
+    const url = typeof waLink === "function" ? waLink(msg) : "https://wa.me/2290167975626?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank", "noopener");
+  };
 
   racine.addEventListener("click", (e) => {
     const t = e.target;
     const r = t.closest("[data-reserver]"); if (r) { reserver(+r.dataset.reserver); return; }
     const v = t.closest("[data-voir]"); if (v) { voir(+v.dataset.voir); return; }
     if (t.closest("[data-rdv]")) { creneau(); return; }
+    if (t.closest("[data-conseil]")) { conseil(); return; }
     const al = t.closest("[data-aller]"); if (al && lien.moteur) { bruit.laiton(); lien.moteur.aller(+al.dataset.aller); return; }
     const ai = t.closest("[data-aller-id]"); if (ai && lien.moteur && lien.ST) { bruit.laiton(); lien.moteur.aller(lien.ST[ai.dataset.allerId]); }
   });
@@ -65,7 +73,7 @@ if (racine && C) {
     const monde = clinique({
       services: C.services, art: C.art || {}, artFamille: C.artFamille || {}, lien,
       quand: {
-        voir, reserver: creneau,
+        voir, reserver: creneau, conseil,
         ina: (p) => { bruit.laiton(); location.href = "ina-luxury.html?q=" + encodeURIComponent(p.n); },
         harmonisation: () => { bruit.or(); location.href = "harmonisation-faciale.html"; },
         son: (nom) => bruit[nom] && bruit[nom](),

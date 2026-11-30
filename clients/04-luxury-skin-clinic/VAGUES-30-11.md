@@ -77,6 +77,16 @@ faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → 
 - Des personnages qui saluent, réagissent au toucher, proposent le rendez-vous. ⛔ Aucun visage GÉNÉRÉ : des
   personnages dessinés (comme l'hôtesse dessinée du site), jamais une fausse photo.
 
+- 🔁 **Essayée puis RETIRÉE le 30/11** : deux silhouettes dessinées en 3D (façon porcelaine, sans visage) qui
+  saluaient et répondaient au toucher. Mongazi : « enlève-les, je pensais qu'ils pouvaient être réalistes ». Des
+  personnes RÉALISTES voudraient des visages et des corps générés : ⛔ interdit sur ce site (aucune image générée de
+  visage ou de peau), et à côté de vrais avant / après, de fausses personnes minent la confiance. La seule voie
+  réaliste : de VRAIES photos ou une vraie vidéo de l'équipe, avec leur accord écrit.
+- ✅ Gardé de la vague : à l'accueil, « Voir les créneaux » et **« Demander conseil »** (WhatsApp pré-rempli pour Mme
+  Sabrina, `boot-clinique.js`, numéro de la maison). Le moteur accepte désormais `pM` (la place d'un point au téléphone).
+- ⚠️ Appris : `node --check` a laissé passer un VRAI saut de ligne dans une chaîne d'un module ; vérifier un module
+  comme le navigateur le lit : `new vm.SourceTextModule(src)` (`node --experimental-vm-modules`).
+
 ## Toujours en attente (d'avant)
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
   le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).

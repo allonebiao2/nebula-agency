@@ -126,7 +126,8 @@ export async function lancer({ racine, monde, surStation = null, surMouvement = 
     b.innerHTML = `<i aria-hidden="true"></i><span>${pt.label}</span>`;
     b.addEventListener("click", (e) => { e.stopPropagation(); pt.act && pt.act(); });
     couche.appendChild(b);
-    points.push({ k, el: b, v: new THREE.Vector3(...pt.p), toujours: !!pt.toujours });
+    // (30/11) un point peut avoir sa place au téléphone (`pM`) : sous le bandeau des étapes, la bulle serait cachée
+    points.push({ k, el: b, v: new THREE.Vector3(...(mobile && pt.pM ? pt.pM : pt.p)), toujours: !!pt.toujours });
   }));
 
   // ---------- la courbe de la caméra : stations + points de passage ----------
