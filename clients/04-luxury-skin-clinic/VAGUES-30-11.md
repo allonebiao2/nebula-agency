@@ -16,6 +16,20 @@ immersif, donner envie d'explorer les 3 univers. Pousse ce travail au maximum. �
 - Des réactions au toucher (le portail s'éclaire, s'ouvre, la musique et un son répondent).
 - Socle commun `assets/js/salon3d/` (three r180 local, moteur, matières), un `monde-entree.js` + `boot-entree.js`.
 - Le site normal reste dessous (lisible sans JavaScript).
+- ✅ **FAITE le 30/11** (`assets/js/salon3d/monde-entree.js` + `boot-entree.js`, posés par `_outils/_entree_poser.py
+  --version <v>` ; habillage `.s3d.ent` dans `salon3d.css`). Six étapes : le seuil, la verrière, INA, la clinique, le
+  cabinet, nos résultats. Rotonde de marbre noir veiné d'or, coupole à corniche lumineuse, verrière dont le ciel suit
+  l'heure (`PHASES` : aube 5 h 30, jour 9 h, doré 16 h 30, nuit 19 h 30, glissement sur 1 h 30), bassin et anneau de
+  laiton (le toucher montre la maison à une autre heure ; l'eau fait des ronds), trois arches profondes avec imposte,
+  enseigne gravée et une « vision » dessinée en code au fond (la galerie d'or d'INA, les lattes et le LS de la clinique,
+  le profil au fil d'or du cabinet), appliques allumées le soir, plantes. Les fiches passent en clair le matin et le
+  jour, en sombre le soir (`data-lumiere`). « Entrer » : fondu dans la couleur de l'univers. Sons : les vrais
+  enregistrements de la maison (`LCSons`), aucune synthèse. Textes des univers LUS dans les cartes `.brand` du hub.
+  QC entrée 16 + 17. Planches regardées aux 4 heures, en 1440 et en 390.
+- ⚠️ **INCIDENT 30/11** : `_dist.py` n'excluait pas `_sources/` ; l'aperçu `a35a7187` a servi les 62 photos de patientes
+  quelques minutes (production jamais touchée). Corrigé (`_sources` exclu, aperçu republié, 404 vérifié). Le
+  déploiement `a35a7187` sert encore ces photos à son adresse unique : **Mongazi a refusé que Claude le supprime** ;
+  il peut le faire lui-même (Cloudflare Pages, luxury-club-229, Deployments).
 
 ## B. VAGUE B · les témoignages : « super immersif, qu'on s'y retrouve, plus envie de faire confiance à Sabrina »
 Sa consigne à elle : « tu fais catégorie par catégorie pour les témoignages » (Cheveux · Visage · Visage/corps).

@@ -25,6 +25,7 @@ VISITES = [
     ("luxury-skin-clinic.html", "visite", [14]),
     ("ina-luxury.html", "boutique", [1, 3, 5]),
     ("harmonisation-faciale.html", "cabinet", [0, 4]),
+    ("index.html", "hall", [0, 1, 3]),          # l'entrée (30/11) : le seuil, la verrière, la clinique
 ]
 
 

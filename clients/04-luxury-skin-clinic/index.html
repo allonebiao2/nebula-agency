@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Luxury Club 229","url":"https://luxuryclub229.com/","image":"https://luxuryclub229.com/assets/images/og-luxury-club-229.jpg","description":"Clinique esthétique de luxe à Cotonou : soins visage et corps, harmonisation faciale, cosmétiques INA Luxury et hygiène intime.","telephone":"+2290167975626","priceRange":"$","address":{"@type":"PostalAddress","addressLocality":"Cotonou","addressCountry":"BJ"},"areaServed":"Cotonou, Bénin","sameAs":["https://www.instagram.com/luxuryclub229"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --noir:#0a0a0a; --noir-2:#141210; --noir-3:#211d16;
@@ -385,6 +385,7 @@ button,select,input[type=text],a[class*="-btn"],a[class*="-wa"],a[class*="chip"]
 
 
 <!--SONS--><script src="assets/js/sons.js?v=20261127b" defer></script><!--/SONS-->
+<!--HALL-CSS--><link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130c"><!--/HALL-CSS-->
 </head>
 <body>
 
@@ -402,6 +403,32 @@ button,select,input[type=text],a[class*="-btn"],a[class*="-wa"],a[class*="chip"]
 
 <!-- RIDEAU -->
 <div id="curtain"><div class="panel left"></div><div class="panel right"></div></div>
+
+<!--HALL-->
+<section class="s3d ent" id="hall" aria-label="Le hall de Luxury Club 229, en 3D" data-lumiere="sombre">
+  <div class="s3d-scene">
+    <canvas aria-hidden="true"></canvas>
+    <div class="s3d-points"></div>
+    <div class="s3d-calques"></div>
+    <nav class="s3d-pastilles" aria-label="Les étapes du hall"></nav>
+    <button class="s3d-son" type="button" hidden>Son</button>
+    <div class="s3d-jauge" aria-hidden="true"><i></i></div>
+    <div class="s3d-indice" aria-hidden="true">Faites défiler</div>
+    <div class="ent-depart" aria-hidden="true"></div>
+    <div class="s3d-porte" role="button" tabindex="0" aria-label="Entrer dans la maison">
+      <div class="battant g"><span class="poignee"></span></div>
+      <div class="battant d"><span class="poignee"></span></div>
+      <div class="enseigne">
+        <img class="ent-logo" src="assets/images/logos/logo-luxury-club-229.png" alt="" width="620" height="413">
+        <p class="ent-salut-porte">Bienvenue.</p>
+        <h2>Luxury Club 229</h2>
+        <p class="ent-sous">La clinique, la boutique INA et le cabinet d'harmonisation, à Cotonou.</p>
+        <span class="pousser">Touchez pour entrer</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!--/HALL-->
 
 <!-- HUB -->
 <main class="hub" id="hub">
@@ -2011,5 +2038,6 @@ window.LCMusique=(function(){
 .lc-eq i{height:17px;transform:scaleY(.29);}
 .lc-social a,.btn-add.wa,.cart-wa{animation-iteration-count:3;}
 </style><!--/FLUIDE-->
+<!--HALL-JS--><script type="module" src="assets/js/salon3d/boot-entree.js?v=20261130c"></script><!--/HALL-JS-->
 </body>
 </html>

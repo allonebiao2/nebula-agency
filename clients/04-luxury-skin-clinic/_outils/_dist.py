@@ -24,7 +24,9 @@ RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(RACINE, "_dist")
 
 # ce qui ne doit jamais partir en ligne
-EXCLUS_RACINE = {"_dist", "_outils", "_vues", "_maintenance", ".wrangler", ".git", ".impeccable",
+# (30/11) `_sources` : les originaux de la cliente (photos de patientes), JAMAIS en ligne. Oubli mesuré le 30/11 :
+# le livrable était passé de 228 à 296 fichiers, et l'aperçu les a servis quelques minutes.
+EXCLUS_RACINE = {"_dist", "_outils", "_vues", "_sources", "_maintenance", ".wrangler", ".git", ".impeccable",
                  ".gitignore", "CONTEXT.md",
                  # le devis « vitrine sur tablette » (2026-08-29) et son generateur
                  "_build_devis.py"}
