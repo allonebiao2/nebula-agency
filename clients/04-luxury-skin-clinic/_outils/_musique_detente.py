@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
 """_musique_detente.py · la VRAIE musique de détente des quatre niveaux (30/11).
 
-Mongazi, 30/11 : « il faut que la musique soit changée avec de la vraie musique détente ». Les ambiances du 27/11
-(ruisseau, bols, fontaine) étaient des sons, pas de la musique. Ce sont désormais quatre MORCEAUX joués par des
-instruments, un par niveau, tous de Pixabay (Pixabay Content License : usage commercial permis, sans crédit ; on ne
-redistribue jamais le fichier seul, il sert de fond au site). Tous marqués « non généré par IA » par Pixabay, choisis
-à la MESURE parmi dix candidats (percussions sous 5 % sur toute la durée, pas de pulsation de batterie, peu d'aigus) :
-  · l'ENTRÉE          « la 417 Hz du tout début » (Mongazi, 30/11) : la nappe de l'ancien cabinet (fondamentale 69,5 Hz,
-                     6e harmonique à 417 Hz), tirée de l'historique git (commit a72f21e) ; « Perfect Beauty » n'est plus jouée
-  · la clinique       « Reverie · Calm Piano Music », clavier-music (280263) piano seul, clair (la lumière)
-  · la boutique INA   « Warm Acoustic Guitar », universfield (232912)      guitare acoustique (la chaleur)
-  · le cabinet        « Myrrhina (Harp and Flute) », victoryolympiaday (258802)  harpe et flûte (la profondeur)
-Écartés à la mesure : « Relaxing Spa » (38 % de percussions), « Spa Hotel » (pulsation marquée, très compressé).
+Mongazi, 30/11 : « il faut que la musique soit changée avec de la vraie musique détente », puis à 14 h il télécharge
+lui-même QUATRE morceaux sur Pixabay : « 1 pour le menu et les trois autres pour chaque univers ». Pixabay Content
+License : usage commercial permis, sans crédit ; on ne redistribue jamais le fichier seul, il sert de fond au site.
+Répartis à la MESURE (part de batterie, brillance, tonalité, forme du morceau) :
+  · l'ENTRÉE (le menu) « Chill Music », blesksound (580596)                 groove chill, batterie marquée, mineur :
+                       le hall d'accueil, la seule pièce où l'on passe, donc la seule qui a du rythme
+  · la clinique        « Relaxing Music », monume (636445)                  nappes sans batterie (1 %), la plus apaisante :
+                       le soin, la lumière du jour
+  · la boutique INA    « Soft Chill Background Music », alex-morgan (548644) claviers chauds sur un rythme très doux,
+                       majeur et lumineux : la boutique où l'on flâne
+  · le cabinet         « Relax Music », marlowemusic (603168)               lo-fi épuré et sombre, très peu de notes :
+                       la profondeur, le calme du geste précis
+Remplacés : « la 417 Hz » (entrée), « Reverie » (clinique), « Warm Acoustic Guitar » (INA), « Myrrhina » (cabinet).
 
 Chaque morceau : silences du début et de la fin retirés ; « Perfect Beauty » (7 min 20) coupé à une fin de phrase
 entre 2 min 30 et 3 min 20 ; puis BOUCLE SANS COUTURE (les 5 dernières secondes se fondent dans les 5 premières,
@@ -19,8 +21,8 @@ fondu à puissance constante) ; -15 LUFS ; crête plafonnée à -1,5 dB ; MP3 96
 
 Les fichiers d'origine ne vont JAMAIS dans git (dépôt public) : on les télécharge du CDN de Pixabay, puis
     python _outils/_musique_detente.py <dossier des originaux>
-où le dossier contient beauty.mp3, reverie.mp3, guitare-warm.mp3, myrrhina.mp3 (à la racine ou dans des
-sous-dossiers). Puis `python _outils/_musique_poser.py` pose les pistes dans les pages.
+où le dossier contient hall-chill.mp3, monume-relaxing.mp3, alex-soft-chill.mp3, marlowe-relax.mp3 (à la racine
+ou dans des sous-dossiers ; ce sont les quatre fichiers Pixabay renommés). Puis `python _outils/_musique_poser.py` pose les pistes dans les pages.
 """
 import hashlib
 import re
@@ -34,12 +36,13 @@ ICI = Path(__file__).resolve().parent.parent
 SORTIE = ICI / "assets" / "audio"
 MORCEAUX = [
     # (fichier d'origine, sortie, coupe : None = morceau entier, sinon (début, fin) de la fenêtre où chercher la coupe)
-    # (30/11, plus tard) l'ENTRÉE reprend « la 417 Hz du tout début » (Mongazi) : `luxury-ambiance.mp3`, tirée de
-    # l'historique (`git show a72f21e:clients/04-luxury-skin-clinic/assets/audio/luxury-ambiance.mp3`). Perfect Beauty sort.
-    ("luxury-ambiance.mp3", "musique-entree.mp3", None),
-    ("reverie.mp3", "musique-clinique.mp3", None),
-    ("guitare-warm.mp3", "musique-boutique.mp3", None),
-    ("myrrhina.mp3", "musique-cabinet.mp3", None),
+    # 30/11, 14 h : les quatre morceaux choisis par Mongazi (voir l'en-tête).
+    ("hall-chill.mp3", "musique-entree.mp3", None),
+    ("monume-relaxing.mp3", "musique-clinique.mp3", None),
+    ("alex-soft-chill.mp3", "musique-boutique.mp3", None),
+    # 4e valeur facultative = durée du fondu de boucle : Marlowe a un silence entre deux notes à 5-6 s, la boucle
+    # repartait dessus (raccord -19,5 / -28,2 dB) ; à 7 s elle repart sur une note.
+    ("marlowe-relax.mp3", "musique-cabinet.mp3", None, 7.0),
 ]
 FONDU = 5.0
 CIBLE = -15.0
@@ -105,7 +108,7 @@ def main():
     src = Path(sys.argv[1])
     sr = 44100
     empreintes = set()
-    for nom, sortie, coupe in MORCEAUX:
+    for nom, sortie, coupe, *fondu in MORCEAUX:
         orig = next(iter(sorted(src.rglob(nom))), None)
         if orig is None:
             raise SystemExit(f"{nom} introuvable dans {src}")
@@ -114,7 +117,7 @@ def main():
         y = y[:, a:b]
         if coupe:
             y = y[:, : fin_de_phrase(y, sr, *coupe)]
-        y = boucle(y, sr, FONDU)
+        y = boucle(y, sr, fondu[0] if fondu else FONDU)
         tmp = SORTIE / (sortie + ".wav")
         y16 = np.clip(y.T, -1, 1)
         import wave

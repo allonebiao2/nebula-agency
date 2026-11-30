@@ -463,6 +463,23 @@ géants qui se chevauchaient, passaient par la tranche en tournant, et des blanc
   Mongazi (voir le récit du 30/11). Rien de construit.
 - ⏳ La suite de son message « Toujours dans luxury skin clinic… » est coupée sur la capture.
 
+### Vague 11 · les quatre morceaux choisis par Mongazi (30/11, 14 h : « 1 pour le menu et les trois autres pour chaque univers »)
+- Il les a téléchargés lui-même sur Pixabay. Répartis à la MESURE (part de batterie, brillance, tonalité, forme), du
+  plus vif au plus calme, parce qu'on traverse le hall et qu'on s'installe dans un univers :
+  entrée (le menu) = « Chill Music » (blesksound, 580596 : groove doux, batterie marquée, mineur) · clinique =
+  « Relaxing Music » (monume, 636445 : nappes sans batterie, la plus apaisante) · boutique INA = « Soft Chill
+  Background Music » (alex-morgan, 548644 : claviers chauds, rythme très doux, lumineux) · cabinet = « Relax Music »
+  (marlowemusic, 603168 : lo-fi épuré et sombre). Remplacent la 417 Hz, « Reverie », « Warm Acoustic Guitar » et
+  « Myrrhina ».
+- Mêmes noms de fichiers (`musique-*.mp3`), donc aucune page touchée ; fabriqués par `_outils/_musique_detente.py`
+  (originaux renommés `hall-chill`, `monume-relaxing`, `alex-soft-chill`, `marlowe-relax`, hors dépôt). Les quatre
+  à -15,5 LUFS, raccord de boucle vert. ⚠️ **Marlowe a un silence entre deux notes à 5-6 s** : la boucle repartait
+  dessus (-19,5 / -28,2 dB, refusé) ; son fondu de boucle passe à 7 s (4e valeur facultative de `MORCEAUX`).
+- ⚠️ « Chill Music » est la seule avec une vraie batterie (42 % de percussions) : c'est un choix du hall, pas une
+  musique de soin. La marque « non IA » de Pixabay n'a pas été relue pour ces quatre-là.
+- ⚠️ `/assets/*` est en cache une heure et les noms n'ont pas changé : un visiteur déjà venu peut entendre l'ancien
+  morceau pendant une heure au plus.
+
 ## 4. Les règles du site qui restent vraies (voir `CONTEXT.md`)
 Publier par `_dist` · contraste mesuré sur les pixels rendus · aucun visage ni soin inventé dans une image GÉNÉRÉE par
 nous (les flyers sont ses supports à elle : leurs visuels sont les siens, demandés par elle) · `llms.txt` à relancer après

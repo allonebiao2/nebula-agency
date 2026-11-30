@@ -5,6 +5,9 @@
   là où il y a les 3 univers ». C'est `luxury-ambiance.mp3` (commit `a72f21e`, retirée le 26/11 par `e03a276`) :
   mesurée le 30/11, fondamentale 69,5 Hz et ses harmoniques, la 6e à 417 Hz. Elle va sur l'ENTRÉE (`index.html`)
   seulement ; la clinique, INA et le cabinet gardent leur morceau de détente.
+- ⚡ **REMPLACÉE le 30/11 à 14 h** : Mongazi a téléchargé lui-même quatre morceaux Pixabay, « 1 pour le menu et les
+  trois autres pour chaque univers ». L'entrée joue désormais « Chill Music » (blesksound). Détail : `REFONTE-26-11.md`,
+  vague 11.
 
 ## A. VAGUE A · « le menu » = l'entrée (les 3 univers) ENTIÈREMENT EN 3D
 Ses mots : « que le menu soit en totalité 3D, de la profondeur au maximum, qu'on sente que le menu est dans un institut
@@ -49,6 +52,11 @@ Classement (numéros de la planche) :
 L'expérience : « ce qui me ressemble » (on choisit son souci) → ses cas, chacun avec un comparateur avant / après à
 faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → WhatsApp pré-rempli.
 ⏳ À confirmer : AYÓ est-elle sa marque ? Les visages non floutés (04, 09, 17, 23, 11) : à elle de garantir l'accord.
+
+## C. VAGUE C · « au comptoir, mets des gens qui peuvent interagir » (Mongazi, 30/11)
+- Le comptoir d'accueil en demi-lune de la visite 3D de la clinique (station « Accueil », `monde-clinique.js`).
+- Des personnages qui saluent, réagissent au toucher, proposent le rendez-vous. ⛔ Aucun visage GÉNÉRÉ : des
+  personnages dessinés (comme l'hôtesse dessinée du site), jamais une fausse photo.
 
 ## Toujours en attente (d'avant)
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par

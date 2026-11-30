@@ -5,10 +5,11 @@ Mongazi, 27/11 : « 4 sons ultra relaxants, un pour chaque niveau, qui se décle
 puis le 30/11 : « il faut que la musique soit changée avec de la vraie musique détente ». Les ambiances du 27/11
 (ruisseau, bols, fontaine) sont retirées : chaque niveau a désormais un vrai MORCEAU joué par des instruments,
 fabriqué en boucle sans couture par `_outils/_musique_detente.py` (sources, licence et mesures : voir ce fichier) :
-  · l'entrée           musique-entree.mp3      « la 417 Hz du tout début » (Mongazi, 30/11), la nappe des trois univers
-  · la clinique        musique-clinique.mp3    « Reverie », piano seul (la lumière)
-  · la boutique INA    musique-boutique.mp3    « Warm Acoustic Guitar », guitare acoustique (la chaleur)
-  · le cabinet         musique-cabinet.mp3     « Myrrhina », harpe et flûte (la profondeur)
+  (30/11, 14 h : les quatre morceaux choisis par Mongazi, « 1 pour le menu et les trois autres pour chaque univers »)
+  · l'entrée (menu)    musique-entree.mp3      « Chill Music », blesksound : groove doux, le hall d'accueil
+  · la clinique        musique-clinique.mp3    « Relaxing Music », monume : nappes sans batterie (la lumière)
+  · la boutique INA    musique-boutique.mp3    « Soft Chill Background Music », alex-morgan : claviers chauds (la chaleur)
+  · le cabinet         musique-cabinet.mp3     « Relax Music », marlowemusic : lo-fi épuré (la profondeur)
 Les noms ont changé avec la musique : `/assets/*` est mis en cache une heure, un nouveau nom s'entend tout de suite.
 Le déclenchement est celui de la vitrine NEBULA : au PREMIER GESTE, quel qu'il soit (toucher, clic, touche,
 défilement), en fondu, et on RÉESSAIE à chaque geste tant que le son ne joue pas (un iPhone refuse un premier toucher
