@@ -636,13 +636,13 @@ def controles_resultats(chemin):
     d = _json.loads(m.group(1))
     cas = d.get("cas", [])
     att(len(cas) >= 30, "%d patientes dans Nos résultats" % len(cas))
-    manque = [c["id"] + "-" + k for c in cas for k in (["avant", "apres", "mini"] + (["fiche"] if c.get("fiche") else []))
-              if not os.path.exists(os.path.join(RACINE, "assets", "images", "resultats", c["id"] + "-" + k + ".webp"))]
-    att(not manque, "chaque paire a ses images (%s)" % (", ".join(manque[:4]) or "toutes"))
+    # (30/11 au soir) ses fiches entières, une par cas, à faire défiler (vocaux de Sabrina)
+    manque = [c["id"] for c in cas if not os.path.exists(os.path.join(RACINE, "assets", "images", "resultats", c["id"] + ".webp"))]
+    att(not manque, "chaque résultat a son image (%s)" % (", ".join(manque[:4]) or "toutes"))
     att(all(c["cat"] in d["cats"] and c["souci"] in d["soucis"] for c in cas), "chaque cas a sa catégorie et son souci")
     texte = m.group(1)
     att(not re.search(r"\d[\d .]*\s*(F|Fr|FCFA)\b", texte), "aucun prix dans les résultats")
-    att(not any(c["id"] == "routine-acne" and c.get("fiche") for c in cas), "la fiche ancienne (prix imprimés) n'est jamais montrée entière")
+    att(len(d.get("cats", {})) == 4, "quatre onglets (%s)" % ", ".join(d.get("cats", {}).values()))
     att("_sources/" not in src, "la page ne pointe vers aucun original de la cliente")
 
 

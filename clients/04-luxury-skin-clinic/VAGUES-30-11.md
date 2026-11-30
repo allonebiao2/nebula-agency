@@ -132,6 +132,16 @@ faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → 
   blanches écrites en crème et en or (le style de la clinique, claire). Elles prennent l'encre et l'or du hall, à toute
   heure (`salon3d.css`, `.s3d.ent .s3d-pastilles`). Photographié de jour et de nuit.
 
+## H. Nos résultats, en simple (vocaux de Sabrina, 18 h 26 et 18 h 28)
+- « Je préfère que tu mettes juste les images, juste à défiler […] le plus minimaliste et simple possible […] la
+  connexion […] comme s'il défilait des messages. » Le comparateur est retiré : quatre onglets collés en haut, puis SES
+  fiches entières, l'une sous l'autre (`resultats.js` réécrit, ~40 lignes). La première image d'un onglet vient tout de
+  suite, les autres au fil du défilement ; 32 fiches = 2,1 Mo en tout. La fiche ancienne est coupée sous ses pastilles
+  « Avant / Après » (sans les prix).
+- ⚠️ Le nom du 4e onglet : à 16 h 56 elle s'était corrigée (« non pas harmonisation, rajeunissement ») ; à 18 h 28 elle
+  dit « harmonisation faciale ». Gardé : **Rajeunissement** (sa correction délibérée). Changer = une valeur dans `CATS`
+  (`_outils/_resultats.py`), puis le relancer.
+
 ## Toujours en attente (d'avant)
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
   le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).

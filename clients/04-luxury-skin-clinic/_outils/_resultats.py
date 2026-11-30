@@ -212,54 +212,25 @@ def recadrer(im, b, rapport):
 
 
 def main():
+    """(30/11, vocaux de Sabrina, 18 h 26 et 18 h 28) : « je préfère que tu mettes juste les images, juste à défiler […] le
+    plus minimaliste et simple possible […] comme s'il défilait des messages ». On montre donc SES fiches telles qu'elle
+    les a envoyées, une sous l'autre, onglet par onglet. Plus de comparateur ni de découpe avant / après (les cadres de
+    BOITES restent écrits, pour un usage futur). Une seule exception : la fiche ancienne (4f312f68) porte des prix
+    imprimés ; on la coupe au-dessus de la bande des prix (les pastilles « Avant / Après » restent)."""
     OUT.mkdir(parents=True, exist_ok=True)
-    planche = "--planche" in sys.argv
-    donnees, vues, ko = [], [], []
+    for vieux in OUT.glob("*.webp"):          # les paires et vignettes de l'ancienne version ne servent plus
+        vieux.unlink()
+    donnees = []
     for (fiche, slug, souci, titre, phrase, la, lp, duree, marque, montrer) in CAS:
-        im, bs = paire(fiche)
-        if len(bs) != 2:
-            ko.append(f"{fiche} {slug} : {len(bs)} zone(s)")
-            continue
-        av, ap = bs
-        ra = ((av[2] - av[0]) * im.size[0]) / ((av[3] - av[1]) * im.size[1])
-        rp = ((ap[2] - ap[0]) * im.size[0]) / ((ap[3] - ap[1]) * im.size[1])
-        rapport = max(0.62, min(1.8, (ra + rp) / 2))   # un format commun, ni trop haut ni trop large
-        ia, ip = recadrer(im, av, rapport), recadrer(im, ap, rapport)
-        L = 760
-        Hh = round(L / rapport)
-        ia, ip = ia.resize((L, Hh), Image.LANCZOS), ip.resize((L, Hh), Image.LANCZOS)
-        ia.save(OUT / f"{slug}-avant.webp", "WEBP", quality=78, method=6)
-        ip.save(OUT / f"{slug}-apres.webp", "WEBP", quality=78, method=6)
-        mini = ip.copy(); mini.thumbnail((220, 280)); mini.save(OUT / f"{slug}-mini.webp", "WEBP", quality=72, method=6)
-        if montrer:
-            fl = im.copy(); fl.thumbnail((900, 1600)); fl.save(OUT / f"{slug}-fiche.webp", "WEBP", quality=76, method=6)
-        cat = SOUCIS[souci][0]
-        donnees.append({"id": slug, "cat": cat, "souci": souci, "titre": titre, "phrase": phrase, "avant": la, "apres": lp,
-                        "duree": duree, "marque": marque, "w": L, "h": Hh, "fiche": bool(montrer)})
-        if planche:
-            vues.append((im, bs, ia, ip, slug))
-    if ko:
-        print("⚠️ SANS PAIRE :\n  " + "\n  ".join(ko))
-    print(f"{len(donnees)} paires écrites dans assets/images/resultats/")
-    if planche:
-        tw, th = 170, 300
-        cols = 4
-        rows = (len(vues) + cols - 1) // cols
-        pl = Image.new("RGB", (cols * (tw + 2 * 150 + 20), rows * (th + 24)), "white")
-        d = ImageDraw.Draw(pl)
-        for i, (im, bs, ia, ip, slug) in enumerate(vues):
-            x, y = (i % cols) * (tw + 320), (i // cols) * (th + 24)
-            t = im.copy(); t.thumbnail((tw, th)); k = t.size[0] / im.size[0]
-            pl.paste(t, (x, y + 18))
-            for j, b in enumerate(bs):
-                d.rectangle([x + b[0] * im.size[0] * k, y + 18 + b[1] * im.size[1] * k, x + b[2] * im.size[0] * k, y + 18 + b[3] * im.size[1] * k],
-                            outline=(255, 0, 180) if j == 0 else (0, 170, 255), width=2)
-            for j, p in enumerate((ia, ip)):
-                q = p.copy(); q.thumbnail((145, th - 10)); pl.paste(q, (x + tw + 6 + j * 150, y + 18))
-            d.text((x, y + 2), f"{i+1:02d} {slug}", fill=(200, 0, 0))
-        (ICI / "_vues").mkdir(exist_ok=True)
-        pl.save(ICI / "_vues" / "resultats-decoupes.jpg", quality=80)
-        print("planche : _vues/resultats-decoupes.jpg")
+        im = Image.open(next(SRC.glob(fiche + "*.jpg"))).convert("RGB")
+        if fiche == "4f312f68":
+            im = im.crop((0, 0, im.size[0], round(im.size[1] * 0.835)))
+        im.thumbnail((900, 1600), Image.LANCZOS)
+        im.save(OUT / f"{slug}.webp", "WEBP", quality=74, method=6)
+        donnees.append({"id": slug, "cat": SOUCIS[souci][0], "souci": souci, "titre": titre, "avant": la, "apres": lp,
+                        "w": im.size[0], "h": im.size[1]})
+    poids = sum(f.stat().st_size for f in OUT.glob("*.webp")) / 1e6
+    print(f"{len(donnees)} fiches écrites dans assets/images/resultats/ ({poids:.1f} Mo en tout, chargées à la demande)")
     # le bloc de données, dans la page (seule source de l'expérience)
     p = ICI / "index.html"
     s = p.read_text(encoding="utf-8")

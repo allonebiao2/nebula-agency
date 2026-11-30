@@ -17,41 +17,12 @@ MORCEAU = """<!--RES-->
     <header class="res-tete">
       <h2 class="res-titre">Avant de promettre, on vous montre.</h2>
       <p class="res-intro">Des patientes de Mme Sabrina, photographiées avant et après leurs soins, partagées avec leur accord.
-        Choisissez ce qui vous ressemble, puis faites glisser le fil d'or.</p>
+        Choisissez un onglet, puis faites défiler.</p>
     </header>
     <div class="res" id="resultats" data-pret="0">
-      <div class="res-cats" role="tablist" aria-label="Catégorie de soin"></div>
-      <div class="res-soucis" role="group" aria-label="Ce qui vous gêne"></div>
-      <div class="res-scene">
-        <figure class="res-comp">
-          <img class="res-apres" src="assets/images/resultats/peau-plus-saine-apres.webp" alt="Un programme pour une peau plus saine : après 5 mois" decoding="async">
-          <div class="res-avant-calque"><img class="res-avant" src="assets/images/resultats/peau-plus-saine-avant.webp" alt="Un programme pour une peau plus saine : avant" decoding="async"></div>
-          <div class="res-poignee" role="slider" tabindex="0" aria-label="Comparer l'avant et l'après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
-          <span class="res-lab res-lab-av"></span><span class="res-lab res-lab-ap"></span>
-          <span class="res-sceau" hidden></span>
-        </figure>
-        <div class="res-fiche" aria-live="polite">
-          <p class="res-compte"></p>
-          <h3 class="res-nom"></h3>
-          <p class="res-phrase"></p>
-          <p class="res-marque" hidden></p>
-          <div class="res-actions">
-            <a class="res-wa" href="https://wa.me/2290167975626" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.5 23.5l1.6-6A11.4 11.4 0 1 1 12 23.4a11.3 11.3 0 0 1-5.5-1.4l-6 1.5z" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linejoin="round"/></svg>
-              J'ai le même souci</a>
-            <button type="button" class="res-voir">Voir sa fiche complète</button>
-          </div>
-          <div class="res-nav">
-            <button type="button" class="res-prec" aria-label="Patiente précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="res-suiv" aria-label="Patiente suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
-          <p class="res-garantie">Chaque peau répond à son rythme : ces photos ne sont pas une promesse, elles montrent le travail de Mme Sabrina,
-            patiente après patiente. Le soin qui vous convient se décide ensemble, en consultation.</p>
-        </div>
-      </div>
-      <div class="res-bande" role="list" aria-label="Les autres patientes"></div>
+      <div class="res-cats" role="tablist" aria-label="Catégorie de résultats"></div>
+      <div class="res-fil" id="resFil" role="tabpanel" aria-live="polite"></div>
       <noscript><p class="res-noscript">Nos avant / après sont aussi sur notre Instagram : <a href="https://www.instagram.com/luxuryclub229/">@luxuryclub229</a>.</p></noscript>
-      <dialog class="res-dlg" aria-label="La fiche complète"><button type="button" class="res-dlg-fermer" aria-label="Fermer">×</button><img alt=""></dialog>
       <script id="resultats-donnees" type="application/json">{}</script>
     </div>
 <!--/RES-->
