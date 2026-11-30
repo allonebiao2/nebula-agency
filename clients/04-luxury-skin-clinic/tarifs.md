@@ -51,6 +51,11 @@ Mme Sabrina, esthéticienne diplômée, sur rendez-vous.
 - Prix : 45 000 FCFA
 - Description : Gommage corps (rituel de régénération cutanée) — Exfoliation avancée • Éclat du corps • Peau ultra douce.
 
+### Vitaminothérapie
+- Prix : selon le niveau, de 70 000 à 120 000 FCFA
+- Niveaux : Niveau 1 : 70 000 FCFA · Niveau 2 : 90 000 FCFA · Niveau 3 : 120 000 FCFA
+- Description : Cocktails de vitamines et d'antioxydants pour la beauté de la peau, en perfusion.
+
 ## Soins capillaires
 
 ### Consultation Capillaire Premium
@@ -106,5 +111,5 @@ Une technique qui élimine de façon saine les excès de gras au niveau des joue
 
 ---
 
-Dernière mise à jour : 2026-11-26.
+Dernière mise à jour : 2026-11-30.
 Source : https://luxuryclub229.com/luxury-skin-clinic et https://luxuryclub229.com/harmonisation-faciale

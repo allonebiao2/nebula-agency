@@ -432,6 +432,37 @@ géants qui se chevauchaient, passaient par la tranche en tournant, et des blanc
   QC vert : accueil 14, clinique 90, INA 18, cabinet 18. Aperçu `97be1428` vérifié par le corps.
 - ⚠️ La production a été REFUSÉE à Claude par le garde-fou : commande donnée à Mongazi.
 
+### Vague 10 · ses messages transmis le 30/11 (captures WhatsApp de Mongazi : « intègre tout, sans erreur, aux endroits où il faut »)
+- **La liste INA « À RETIRER »** (22 produits : 14 visage, 2 corps, 4 capillaires, 1 enfant, 1 lèvres) : c'est celle du
+  26/11, DÉJÀ appliquée. Revérifiée nom par nom contre `PRODUCTS` : aucun ne reste. Cinq homonymes partiels ne sont PAS
+  ses produits (Rose Hydra Serum ≠ Rose purifiant sérum, Rose Hydra Crème ≠ RETI rose crème, Gel Lavant Skin ≠ Glass skin
+  gel / Gel lavant aloe, Crème Mains Luxury Skin ≠ Glass skin crème, Milk / Baby Beauty Bar ≠ Busserole beauty bar).
+  Le Lip Kit nomme toujours le Lactic Lip Scrub : c'est le contenu du coffret (décidé le 26/11).
+- **La Mésothérapie amincissante** (« j'ai oublié ceci pour la grille ») : déjà au cabinet depuis le 26/11, revérifiée au
+  franc près contre son flyer (séance 160 000 / 160 000 / 300 000 F ; forfait 4 séances 544 000 / 544 000 / 1 020 000 F,
+  anciens prix barrés 640 000 / 640 000 / 1 200 000 F).
+- **LA VITAMINOTHÉRAPIE, ajoutée** (`_outils/_soins_3011.py`, idempotent) : « cocktails de vitamines et d'antioxydants
+  pour la beauté de la peau (perfusion) », Niveau 1 70 000 · Niveau 2 90 000 · Niveau 3 120 000 F, « toujours dans
+  luxury skin clinic ». Rangée dans les **Soins du corps** (le couloir 3D du visage porte un caisson par soin : un 9e le
+  casserait). ⛔ **Trois prix pour un soin = une CASE NEUVE `niveaux`** ; `p` garde le plus bas pour les vieux lecteurs,
+  et chaque lecteur l'a apprise : fiche (« Dès 70 000 FCFA » + les trois cases), message WhatsApp (« selon le niveau, de
+  70 000 à 120 000 FCFA » + le détail), récapitulatif, recherche (clinique ET INA : « dès »), menu, station 3D du corps
+  (« Exfolier, nourrir, sublimer. »), JSON-LD (une offre par niveau, 15 offres), `llms.txt` et `tarifs.md` (13 soins).
+  Un croquis au trait (poche de perfusion). ⛔ **Sa photo (une patiente sous perfusion) n'est PAS intégrée** : origine
+  inconnue et un visage, même règle que `consultation-peau.jpg`.
+- Le QC de la clinique gagne 7 contrôles (les niveaux, chaque lecteur, `tarifs.md`) ; l'ancien « les onze soins ont
+  leur croquis » (qui sautait `melan2` et cassait à chaque ajout) vérifie désormais que CHAQUE soin a son croquis.
+  QC vert : clinique 97 + 97, INA 18, accueil 14, cabinet 18. Aperçu `d357a19e`. `menu.js` en `?v=20261130b`.
+- ⏳ **L'AFRO HEAD SPA** (« Luxury Skin Clinic · L'art du soin capillaire ») : les captures ne montrent que le haut de
+  ses trois flyers (« inspiré des techniques du Japon, de la Corée et des États-Unis, adapté aux cheveux texturés »,
+  « recommandé 2 fois par mois », et une seule formule lisible : « Le multivitaminé · 15 000 fr »). **Rien n'est
+  intégré** tant que les flyers complets ne sont pas là. Probablement le Hair Spa actuel (15 000 F, « 1 fois / mois ») :
+  à confirmer, ne pas deviner.
+- ⏳ **Ses vocaux** (0:32 et 0:17, samedi) : non entendus.
+- ⏳ **« Envoyer des notifications aux clientes chaque 30 jours pour leur soin, automatiser »** : question à trancher par
+  Mongazi (voir le récit du 30/11). Rien de construit.
+- ⏳ La suite de son message « Toujours dans luxury skin clinic… » est coupée sur la capture.
+
 ## 4. Les règles du site qui restent vraies (voir `CONTEXT.md`)
 Publier par `_dist` · contraste mesuré sur les pixels rendus · aucun visage ni soin inventé dans une image GÉNÉRÉE par
 nous (les flyers sont ses supports à elle : leurs visuels sont les siens, demandés par elle) · `llms.txt` à relancer après

@@ -92,6 +92,19 @@ def controles_fichier(chemin):
     att("{value:'09:00'" not in src and "{value:'10:00'" in src,
         "le premier creneau est a 10h, pas avant l'ouverture")
 
+    # 1 bis. (30/11) la Vitaminotherapie : TROIS prix pour un soin, une case `niveaux`, jamais un prix aplati.
+    #        Chaque lecteur de SERVICES doit connaitre `niveaux`, sinon il afficherait « 70 000 » tout court.
+    att("n:'Vitaminothérapie'" in src and "niveaux:[['Niveau 1',70000],['Niveau 2',90000],['Niveau 3',120000]]" in src,
+        "la Vitaminotherapie porte ses trois niveaux (70 000, 90 000, 120 000 F)")
+    att(src.count("s.niveaux") >= 4 and "item.raw.niveaux" in src,
+        "la fiche, la reservation et la recherche lisent les niveaux")
+    for rel in ("assets/js/menu.js", "assets/js/salon3d/monde-clinique.js", "_outils/_jsonld.py", "_outils/_llms.py"):
+        f = os.path.join(RACINE, rel)
+        att(os.path.exists(f) and "niveaux" in io.open(f, encoding="utf-8").read(), "%s lit les niveaux" % rel)
+    tm = os.path.join(RACINE, "tarifs.md")
+    att(os.path.exists(tm) and "Niveau 3 : 120 000 FCFA" in io.open(tm, encoding="utf-8").read(),
+        "tarifs.md porte les trois niveaux de la Vitaminotherapie")
+
     # 2. ce qui ne doit jamais bouger
     att(src.count("2290167975626") >= 1, "le numero WhatsApp de Gloria est intact")
     att("sk_live_" not in src, "aucune cle secrete dans la page")
@@ -114,7 +127,13 @@ def controles_fichier(chemin):
 
     # 5. un croquis par soin
     att(src.count("const ART={") == 1, "la table des croquis existe")
-    att(len(re.findall(r"a:'[a-z]+'", src)) == 11, "les onze soins ont leur croquis")
+    # (30/11) l'ancien contrôle comptait `a:'[a-z]+'` == 11 : il sautait « melan2 » (le chiffre) et cassait à
+    # chaque soin ajouté. On vérifie maintenant ce qu'il voulait dire : CHAQUE soin de SERVICES a son croquis.
+    _sv = src[src.find("const SERVICES=["):src.find("\n];", src.find("const SERVICES=["))]
+    _ancres = re.findall(r"\{g:'[a-z]+',n:'[^']+',a:'([a-z0-9]+)'", _sv)
+    _sans = [x for x in _ancres if (x + ":'<svg") not in src]
+    att(len(_ancres) >= 13 and not _sans,
+        "les %d soins ont leur croquis%s" % (len(_ancres), (" (manque : " + ", ".join(_sans) + ")") if _sans else ""))
 
     # 6. les regles de la maison
     att("@media(prefers-reduced-motion:reduce)" in src, "le mouvement reduit est respecte")

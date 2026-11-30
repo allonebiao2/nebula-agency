@@ -64,8 +64,13 @@ def lire_soins(src):
     bloc = src[i:j]
     soins = []
     for m in re.finditer(r"\{g:'([^']+)',n:'([^']+)'.*?p:(\d+),", bloc):
+        # (30/11) un soin à NIVEAUX (la Vitaminothérapie) : ses niveaux, lus dans sa fiche, jamais un prix aplati
+        fin = bloc.find("\n  {g:", m.end())
+        objet = bloc[m.start():fin if fin > 0 else len(bloc)]
+        niv = re.search(r"niveaux:\[(.*?\])\]", objet)
         soins.append({"famille": m.group(1), "nom": m.group(2).replace("\\'", "'"),
-                      "prix": int(m.group(3))})
+                      "prix": int(m.group(3)),
+                      "niveaux": [(x, int(y)) for x, y in re.findall(r"\['([^']+)',(\d+)\]", niv.group(1))] if niv else []})
     return soins
 
 
@@ -75,7 +80,14 @@ def main():
     if len(soins) < 5:
         sys.exit("seulement %d soins relevés : le format a bougé" % len(soins))
 
-    prix = sorted(s["prix"] for s in soins if s["prix"] > 0)
+    prix = sorted([s["prix"] for s in soins if s["prix"] > 0] + [y for s in soins for _, y in s["niveaux"]])
+    # une offre par soin, ou une par NIVEAU pour un soin à niveaux (« Vitaminothérapie · Niveau 2 », 90 000)
+    offres = []
+    for s in soins:
+        if s["niveaux"]:
+            offres += [dict(s, nom_offre="%s · %s" % (s["nom"], x), prix=y) for x, y in s["niveaux"]]
+        else:
+            offres.append(dict(s, nom_offre=s["nom"]))
     fiche = {
         "@context": "https://schema.org",
         "@type": "HealthAndBeautyBusiness",
@@ -104,7 +116,7 @@ def main():
             "name": "Soins Luxury Skin Clinic",
             "itemListElement": [{
                 "@type": "Offer",
-                "itemOffered": {"@type": "Service", "name": s["nom"],
+                "itemOffered": {"@type": "Service", "name": s["nom_offre"],
                                 "serviceType": {"visage": "Soin du visage", "corps": "Soin du corps",
                                                 "capillaires": "Soin capillaire",
                                                 "complet": "Soin complet"}.get(s["famille"], "Soin"),
@@ -112,7 +124,7 @@ def main():
                                              "name": "Luxury Skin Clinic"}},
                 "price": s["prix"], "priceCurrency": "XOF",
                 "availability": "https://schema.org/InStock",
-            } for s in soins],
+            } for s in offres],
         },
     }
 

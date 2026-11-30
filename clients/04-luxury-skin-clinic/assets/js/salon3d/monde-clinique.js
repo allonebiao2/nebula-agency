@@ -8,6 +8,8 @@ import { terrazzo, marbre, chene, platre, plaque, caisson, degrade, feuille, pou
 
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fcfa = (n) => (n || 0).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ") + " F";
+// (30/11) un soin à NIVEAUX (la Vitaminothérapie) n'a pas UN prix : « dès » le plus bas, lu dans s.niveaux
+const tarif = (s) => (s.niveaux ? "dès " + fcfa(Math.min(...s.niveaux.map((n) => n[1]))) : fcfa(s.p));
 // les portes des soins du visage, des DEUX côtés du couloir en alternance (8 soins depuis le 26/11) :
 // k pair au mur du fond (z < 0), k impair au mur d'en face (z > 0), une porte tous les 1,8 m
 const XV = (k) => 9 + k * 1.8;
@@ -356,7 +358,7 @@ export function clinique({ services, art = {}, artFamille = {}, lien, quand }) {
 
     // ---------- les stations ----------
     const g = (k) => services.map((s, i) => ({ s, i })).filter((x) => x.s.g === k);
-    const ligneSoin = ({ s, i }) => `<li><span><b>${esc(s.n)}</b><small>${esc(duree(s))}</small></span><em>${fcfa(s.p)}</em>
+    const ligneSoin = ({ s, i }) => `<li><span><b>${esc(s.n)}</b><small>${esc(duree(s))}</small></span><em>${tarif(s)}</em>
       <button type="button" class="s3d-btn plein" data-reserver="${i}">Réserver</button></li>`;
     const etiq = (n, t) => `<div class="s3d-etiq"><b>${String(n).padStart(2, "0")}</b> ${t}</div>`;
     const ST = {};
@@ -386,7 +388,7 @@ export function clinique({ services, art = {}, artFamille = {}, lien, quand }) {
         // (27/11) un peu plus loin et visé plus haut : le caisson descend sous le bandeau des étapes
         camM: { p: [x + m * 1.2, 1.5, m * 0.3], c: [x + m * 1.2, 0.72, -m * 2.4], via: k === 0 ? [{ p: [3.4, 1.6, 2.2], c: [9, 1.5, -0.6] }] : [] },
         calque: `<div class="s3d-panneau">${etiq(stations.length, "Soins du visage")}<h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>
-          <div class="s3d-prix"><span>Tarif<b>${fcfa(s.p)}</b></span>${duree(s) ? `<span>Durée<b>${esc(duree(s))}</b></span>` : ""}</div>
+          <div class="s3d-prix"><span>Tarif<b>${tarif(s)}</b></span>${duree(s) ? `<span>Durée<b>${esc(duree(s))}</b></span>` : ""}</div>
           <div class="s3d-actions"><button type="button" class="s3d-btn plein" data-reserver="${i}">Réserver ce soin</button>
           <button type="button" class="s3d-btn" data-voir="${i}">Le protocole</button></div></div>`,
         // le point, sous le caisson : à côté de la porte il tombait derrière la fiche
@@ -402,7 +404,7 @@ export function clinique({ services, art = {}, artFamille = {}, lien, quand }) {
         ${classic >= 0 ? `<div class="s3d-actions"><button type="button" class="s3d-btn plein" data-reserver="${classic}">Réserver le ${esc(services[classic].n)}</button></div>` : ""}</div>` });
     st({ id: "corps", nom: "Soins du corps", cote: "a-gauche",
       cam: { p: [36.4, 1.95, 2.2], c: [35.4, 0.8, -1.2] }, camM: { p: [35.8, 2.3, 2.4], c: [35.6, -0.8, -1.2] },
-      calque: `<div class="s3d-panneau">${etiq(stations.length, "Soins du corps")}<h3>Exfolier, modeler, apaiser.</h3><ul class="s3d-soins">${g("corps").map(ligneSoin).join("")}</ul></div>` });
+      calque: `<div class="s3d-panneau">${etiq(stations.length, "Soins du corps")}<h3>Exfolier, nourrir, sublimer.</h3><ul class="s3d-soins">${g("corps").map(ligneSoin).join("")}</ul></div>` });
     st({ id: "cheveux", nom: "Soins capillaires", cote: "a-droite",
       cam: { p: [39.2, 1.95, 2.2], c: [39.9, 0.85, -1.2] }, camM: { p: [39.8, 2.3, 2.4], c: [39.8, -0.8, -1.2] },
       calque: `<div class="s3d-panneau">${etiq(stations.length, "Soins capillaires")}<h3>Un cheveu fort commence au cuir chevelu.</h3><ul class="s3d-soins">${g("capillaires").map(ligneSoin).join("")}</ul></div>` });

@@ -238,7 +238,8 @@
           var d = duree(x.s);
           return '<button type="button" class="lm-soin" data-lm-soin="' + x.i + '"><span class="lm-croq" aria-hidden="true">' + (art[x.s.a] || artF[x.s.g] || '') + '</span>' +
             '<span class="lm-sn">' + esc(x.s.n) + (d ? '<small>' + esc(d) + '</small>' : '') + '</span><span class="lm-filet" aria-hidden="true"></span>' +
-            '<span class="lm-px">' + (x.s.p ? fcfa(x.s.p) : 'Sur devis') + '</span></button>';
+            '<span class="lm-px">' + (x.s.niveaux ? 'dès ' + fcfa(Math.min.apply(null, x.s.niveaux.map(function (n) { return n[1]; })))
+              : x.s.p ? fcfa(x.s.p) : 'Sur devis') + '</span></button>';
         }).join('') + '</section>';
     });
     return h + '</div>';

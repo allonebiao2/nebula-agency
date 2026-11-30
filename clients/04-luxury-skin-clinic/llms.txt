@@ -12,13 +12,13 @@ réservations passent par WhatsApp (+229 01 67 97 56 26).
 
 ## Les trois univers
 
-- [Luxury Skin Clinic](https://luxuryclub229.com/luxury-skin-clinic) : 12 soins en institut, de 15 000 à 999 000 FCFA — visage, corps, capillaires et une expérience complète.
+- [Luxury Skin Clinic](https://luxuryclub229.com/luxury-skin-clinic) : 13 soins en institut, de 15 000 à 999 000 FCFA — visage, corps et capillaires.
 - [INA Luxury](https://luxuryclub229.com/ina-luxury) : cosmétiques et soins capillaires, par famille (visage, corps, capillaires, enfant, lèvres, intime et bien-être) et par routine.
 - [Harmonisation faciale](https://luxuryclub229.com/harmonisation-faciale) : Facial Balancing, Genesis Hollywood, Genesis Soft, Mésothérapie amincissante, 15 zones du visage et leurs tarifs.
 
 ## Fichiers utiles
 
-- [Tarifs des soins](https://luxuryclub229.com/tarifs.md) : les 12 soins et leurs prix, en markdown.
+- [Tarifs des soins](https://luxuryclub229.com/tarifs.md) : les 13 soins et leurs prix, en markdown.
 - [Plan du site](https://luxuryclub229.com/sitemap.xml)
 
 ## Questions fréquentes
@@ -61,4 +61,4 @@ L'adresse exacte de l'institut n'est pas publiée : la clinique se situe
 à Cotonou, et le rendez-vous se confirme par WhatsApp. Le site ne
 publie aucun avis client ni aucune note.
 
-Dernière mise à jour : 2026-11-26.
+Dernière mise à jour : 2026-11-30.

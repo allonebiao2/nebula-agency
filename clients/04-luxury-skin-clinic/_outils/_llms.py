@@ -48,8 +48,11 @@ def soins():
     #    fichier — or c'est la description qui rend une ligne citable.
     for m in re.finditer(r"\{g:'([^']+)',n:'([^']+)'.*?p:(\d+),.*?\n\s*d:\"([^\"]*)\"",
                          src[i:j], re.S):
+        # (30/11) un soin à NIVEAUX (la Vitaminothérapie) : ses niveaux et leurs prix, jamais un prix aplati
+        niv = re.search(r"niveaux:\[(.*?\])\]", m.group(0))
         out.append({"g": m.group(1), "n": m.group(2).replace("\\'", "'"),
                     "p": int(m.group(3)),
+                    "niv": [(x, int(y)) for x, y in re.findall(r"\['([^']+)',(\d+)\]", niv.group(1))] if niv else [],
                     "d": m.group(4).replace("\\'", "'")})
     return out
 
@@ -75,7 +78,7 @@ def main():
     if len(s) < 5:
         sys.exit("seulement %d soins relevés : le format a bougé" % len(s))
     jour = datetime.date.today().isoformat()
-    prix = sorted(x["p"] for x in s if x["p"] > 0)
+    prix = sorted([x["p"] for x in s if x["p"] > 0] + [y for x in s for _, y in x["niv"]])
 
     # ------------------------------------------------------------ tarifs.md
     t = ["# Tarifs — Luxury Skin Clinic (Luxury Club 229)", "",
@@ -95,7 +98,12 @@ def main():
         t += ["## " + lab, ""]
         for x in liste:
             t.append("### %s" % x["n"])
-            t.append("- Prix : %s FCFA" % fmt(x["p"]))
+            if x["niv"]:
+                t.append("- Prix : selon le niveau, de %s à %s FCFA" % (fmt(min(y for _, y in x["niv"])),
+                                                                        fmt(max(y for _, y in x["niv"]))))
+                t.append("- Niveaux : %s" % " · ".join("%s : %s FCFA" % (n, fmt(y)) for n, y in x["niv"]))
+            else:
+                t.append("- Prix : %s FCFA" % fmt(x["p"]))
             if x["d"]:
                 t.append("- Description : %s" % x["d"])
             t.append("")
@@ -134,7 +142,7 @@ def main():
          "et spécialiste en cosmétologie avancée. Les commandes et les",
          "réservations passent par WhatsApp (+229 01 67 97 56 26).", "",
          "## Les trois univers", "",
-         "- [Luxury Skin Clinic](%s/luxury-skin-clinic) : %d soins en institut, de %s à %s FCFA — visage, corps, capillaires et une expérience complète." % (DOMAINE, len(s), fmt(prix[0]), fmt(prix[-1])),
+         "- [Luxury Skin Clinic](%s/luxury-skin-clinic) : %d soins en institut, de %s à %s FCFA — visage, corps et capillaires." % (DOMAINE, len(s), fmt(prix[0]), fmt(prix[-1])),
          "- [INA Luxury](%s/ina-luxury) : cosmétiques et soins capillaires, par famille (visage, corps, capillaires, enfant, lèvres, intime et bien-être) et par routine." % DOMAINE,
          "- [Harmonisation faciale](%s/harmonisation-faciale) : %s, %d zones du visage et leurs tarifs." % (DOMAINE, ", ".join(x["nom"] for x in harmo), sum(len(x["zones"]) for x in harmo)), "",
          "## Fichiers utiles", "",
