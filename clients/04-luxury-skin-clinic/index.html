@@ -388,7 +388,7 @@ button,select,input[type=text],a[class*="-btn"],a[class*="-wa"],a[class*="chip"]
 
 
 <!--SONS--><script src="assets/js/sons.js?v=20261127b" defer></script><!--/SONS-->
-<!--HALL-CSS--><link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130g"><!--/HALL-CSS-->
+<!--HALL-CSS--><link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130j"><!--/HALL-CSS-->
 <!--RES-CSS--><link rel="stylesheet" href="assets/js/resultats.css?v=20261130i"><!--/RES-CSS-->
 </head>
 <body>
@@ -1360,7 +1360,11 @@ function mLoop(){
 function musicStart(){
   ensure();resume();
   if(musicOn)return;musicOn=true;
-  if(window.LCMusique){window.LCMusique.jouer();return;}   /* la piste de spa (26/11) */
+  /* (30/11, Mongazi : « deux musiques qui se chevauchent ») JAMAIS la mélodie de synthèse : si la vraie piste n'est pas
+     encore prête (un défilement pendant le chargement déclenchait ce démarrage), on l'attend. */
+  if(window.LCMusique){window.LCMusique.jouer();}
+  else{musicOn=false;setTimeout(function(){if(window.LCMusique&&!musicOn)musicStart();},300);}
+  return;
   musicGain.gain.cancelScheduledValues(ctx.currentTime);
   musicGain.gain.setValueAtTime(Math.max(musicGain.gain.value,.0001),ctx.currentTime);
   musicGain.gain.linearRampToValueAtTime(IS_MOBILE?.38:.12,ctx.currentTime+1.0);
@@ -2084,7 +2088,7 @@ window.LCMusique=(function(){
 .lc-eq i{height:17px;transform:scaleY(.29);}
 .lc-social a,.btn-add.wa,.cart-wa{animation-iteration-count:3;}
 </style><!--/FLUIDE-->
-<!--HALL-JS--><script type="module" src="assets/js/salon3d/boot-entree.js?v=20261130g"></script><!--/HALL-JS-->
+<!--HALL-JS--><script type="module" src="assets/js/salon3d/boot-entree.js?v=20261130j"></script><!--/HALL-JS-->
 <!--RES-JS--><script src="assets/js/resultats.js?v=20261130i" defer></script><!--/RES-JS-->
 </body>
 </html>

@@ -114,6 +114,16 @@ faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → 
   hall n'a plus que deux appliques qui éclairent (11 lumières → 7).
 - **`?mesure` dans l'adresse** affiche la définition rendue et les images par seconde RÉELLES (à lire sur l'iPhone).
 
+## F. « Dans INA, deux musiques qui se chevauchent » (Mongazi, 30/11)
+- Mesuré dans le navigateur en espionnant chaque son : en plus de la guitare, l'ANCIENNE MÉLODIE DE SYNTHÈSE (mLoop :
+  une note toutes les 2 à 4 s et une basse) tournait par moments. Cause : `_kick` écoute aussi `scroll` ; un défilement
+  pendant le chargement appelait `musicStart()` AVANT que `LCMusique` (posé en fin de page) existe, et le code retombait
+  sur la synthèse, qui continuait ensuite sous la vraie piste. Intermittent, d'où deux mesures différentes.
+- Corrigé sur l'entrée, la clinique et INA (et dans `_musique_poser.py`) : jamais de synthèse, on attend la vraie piste.
+- Et le bol tibétain (4,5 s) qui sonnait à CHAQUE étape des visites 3D, dans une autre tonalité que la musique : retiré
+  des quatre visites (le hall avait une note) ; les bruitages au toucher restent.
+- Vérifié : une seule piste par page (INA, clinique, entrée). QC vert. Aperçu `7c0c8922`.
+
 ## Toujours en attente (d'avant)
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
   le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).

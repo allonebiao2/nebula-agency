@@ -928,7 +928,7 @@ html body .lc-mute{-webkit-backdrop-filter:none;backdrop-filter:none;
 }
 </style>
 <!--S3D-CSS-->
-<link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130g">
+<link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130j">
 <!--/S3D-CSS-->
 
 
@@ -2365,7 +2365,11 @@ function mLoop(){
 function musicStart(){
   ensure();resume();
   if(musicOn)return;musicOn=true;
-  if(window.LCMusique){window.LCMusique.jouer();return;}   /* la piste de spa (26/11) */
+  /* (30/11, Mongazi : « deux musiques qui se chevauchent ») JAMAIS la mélodie de synthèse : si la vraie piste n'est pas
+     encore prête (un défilement pendant le chargement déclenchait ce démarrage), on l'attend. */
+  if(window.LCMusique){window.LCMusique.jouer();}
+  else{musicOn=false;setTimeout(function(){if(window.LCMusique&&!musicOn)musicStart();},300);}
+  return;
   musicGain.gain.cancelScheduledValues(ctx.currentTime);
   musicGain.gain.setValueAtTime(Math.max(musicGain.gain.value,.0001),ctx.currentTime);
   musicGain.gain.linearRampToValueAtTime(IS_MOBILE?.38:.12,ctx.currentTime+1.0);
@@ -2949,7 +2953,7 @@ addEventListener('load', mesureBarre);
 /* LA PASSERELLE de la visite 3D : la scène appelle les moteurs de cette page, elle ne les refait pas. */
 window.LC_CLINIC={services:SERVICES,art:ART,artFamille:SVC_ART,book:function(i){startBooking(SERVICES[i]);}};
 </script>
-<script type="module" src="assets/js/salon3d/boot-clinique.js?v=20261130g"></script>
+<script type="module" src="assets/js/salon3d/boot-clinique.js?v=20261130j"></script>
 <!--/S3D-FIN-->
 <!--LM-->
 <script>window.LC_MENU={"soins": true, "raccourcis": [{"t": "Tous les soins et leurs tarifs", "h": "#soins"}, {"t": "Réserver un rendez-vous", "h": "#rdv-booking"}, {"t": "Questions fréquentes", "h": "#questions"}]};</script>

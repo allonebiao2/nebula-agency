@@ -61,7 +61,13 @@ def main():
         p = ICI / nom
         s = p.read_text(encoding="utf-8")
         a = "  if(musicOn)return;musicOn=true;\n"
-        b = a + "  if(window.LCMusique){window.LCMusique.jouer();return;}   /* la piste de spa (26/11) */\n"
+        # (30/11, « deux musiques qui se chevauchent ») JAMAIS la mélodie de synthèse : si la vraie piste n'est pas encore
+        # prête (un défilement pendant le chargement déclenchait ce démarrage), on l'attend
+        b = a + ("  /* (30/11, Mongazi : « deux musiques qui se chevauchent ») JAMAIS la mélodie de synthèse : si la vraie piste n'est pas\n"
+                 "     encore prête (un défilement pendant le chargement déclenchait ce démarrage), on l'attend. */\n"
+                 "  if(window.LCMusique){window.LCMusique.jouer();}\n"
+                 "  else{musicOn=false;setTimeout(function(){if(window.LCMusique&&!musicOn)musicStart();},300);}\n"
+                 "  return;\n")
         if b not in s:
             if a not in s:
                 raise SystemExit(nom + " : musicStart introuvable")

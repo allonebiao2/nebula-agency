@@ -79,7 +79,9 @@ if (racine && C) {
         son: (nom) => bruit[nom] && bruit[nom](),
       },
     });
-    const m = await lancer({ racine, monde, surStation: (k) => { if (k > 0) bruit.bol(); }, surMouvement: mouvement, surSurvol: () => bruit.tinte() });
+    // (30/11, Mongazi : « deux musiques qui se chevauchent ») aucun son à l'arrivée sur une étape : le bol tibétain
+    // résonnait 4,5 s à chaque étape et chantait par-dessus la musique. Les bruitages restent sur les TOUCHERS.
+    const m = await lancer({ racine, monde, surStation: null, surMouvement: mouvement, surSurvol: () => bruit.tinte() });
     if (!m) return;
     lien.moteur = m;
     racine.s3d = lien;
