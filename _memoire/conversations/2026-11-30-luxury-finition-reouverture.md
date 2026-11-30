@@ -29,3 +29,19 @@ Demande de Mongazi : « finissons le travail de sabrina luxury ».
 - ⏳ **Production refusée à Claude par le garde-fou** : Mongazi lance la commande avec `!`, puis vérifier.
 - Appris : la page de recherche de Pixabay porte un JSON par morceau avec `isAiGenerated` ; ses premiers résultats sont
   tenus par deux producteurs de masse (leberch, atlasaudio), les vrais musiciens sont plus loin.
+
+## Puis : ses messages WhatsApp (captures de Mongazi : « intègre tout, sans erreur, aux endroits où il faut »)
+- Liste INA « À RETIRER » (22) : déjà appliquée le 26/11, revérifiée nom par nom, rien ne reste.
+- Mésothérapie amincissante : déjà au cabinet, revérifiée au franc près.
+- **Vitaminothérapie ajoutée** (Soins du corps, Niveau 1/2/3 = 70 000 / 90 000 / 120 000 F) avec une **case neuve
+  `niveaux`** lue par la fiche, la réservation, la recherche, le menu, la 3D, le JSON-LD, llms.txt et tarifs.md. Sa photo
+  (patiente sous perfusion, origine inconnue) n'est pas intégrée. QC renforcé. Aperçu `d357a19e`.
+- ⏳ L'Afro Head Spa : flyers tronqués sur les captures, rien intégré. ⏳ Ses vocaux. ⏳ La suite de « Toujours dans
+  luxury skin clinic ».
+- **Sa question des rappels tous les 30 jours** : deux voies. (1) Semi-automatique, faisable seul : une page privée où
+  elle note chaque soin (cliente, numéro, date) et qui lui présente chaque matin les clientes à relancer, message déjà
+  écrit, un toucher pour l'envoyer depuis SON WhatsApp. (2) Entièrement automatique : il faut l'API WhatsApp officielle
+  (vérification Meta, modèles de message approuvés, coût par message), donc LE STANDARD, pas prêt. Mongazi tranche (et
+  si c'est vendu).
+- Appris : un contrôle qui COMPTE (« les onze soins ») casse à chaque ajout et peut mentir (il sautait `melan2`) ;
+  vérifier la propriété voulue (chaque soin a son croquis).
