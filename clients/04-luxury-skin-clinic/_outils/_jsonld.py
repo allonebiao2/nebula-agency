@@ -70,7 +70,7 @@ def lire_soins(src):
         niv = re.search(r"niveaux:\[(.*?\])\]", objet)
         soins.append({"famille": m.group(1), "nom": m.group(2).replace("\\'", "'"),
                       "prix": int(m.group(3)),
-                      "niveaux": [(x, int(y)) for x, y in re.findall(r"\['([^']+)',(\d+)\]", niv.group(1))] if niv else []})
+                      "niveaux": [(x, int(y)) for x, y in re.findall(r"\['([^']+)',(\d+)(?:,'[^']*')?\]", niv.group(1))] if niv else []})
     return soins
 
 

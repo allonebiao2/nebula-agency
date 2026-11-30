@@ -268,6 +268,21 @@ export async function lancer({ racine, monde, surStation = null, surMouvement = 
   // ce que le moteur rend vraiment, lisible dans la console (et par le QC) : window.S3D
   const S3D = window.S3D = { dpr, plafond, rendu: [canvas.width, canvas.height], ips: null, finesse: window.S3D_FINESSE, gpu, faible,
     temps: { monde_ms: tempsMonde } };
+  // (30/11, Mongazi : « assure-toi de la 4K et de +60 images par seconde ») : avec `?mesure` dans l'adresse, la
+  // définition rendue et les images par seconde RÉELLES s'affichent en haut de la scène, pour vérifier sur le vrai
+  // téléphone. Invisible sinon.
+  if (/[?&]mesure\b/.test(location.search)) {
+    const m = document.createElement("div");
+    m.style.cssText = "position:absolute;left:8px;top:8px;z-index:9;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.72);" +
+      "color:#e9f7d0;font:600 12px/1.4 ui-monospace,Menlo,monospace;pointer-events:none;white-space:pre";
+    racine.querySelector(".s3d-scene").appendChild(m);
+    setInterval(() => {
+      // un téléphone n'a pas 3840 × 2160 pixels (un iPhone : 1170 × 2532) : sa « 4K », c'est sa pleine définition
+      const [w, h] = S3D.rendu, natif = window.devicePixelRatio || 1;
+      const k = w * h >= 3840 * 2160 * 0.98 ? "4K" : S3D.dpr >= natif - 0.01 ? "pleine définition de l'écran" : "allégé pour rester fluide";
+      m.textContent = `${w} × ${h} (${k}) · dpr ${S3D.dpr}\n${S3D.ips ? S3D.ips + " images/s" : "mesure en cours…"} · ${S3D.qualite || "pleine"}${S3D.faible ? " · GPU faible" : ""}`;
+    }, 1000);
+  }
   const lent = { n: 0, s: 0, palier: 0, chauffe: 45, baisse: 0, debut: 0 };
   function ajuster(dt, maintenant) {
     // les premières secondes montent les textures et les photos : elles ne disent rien de l'appareil

@@ -101,6 +101,9 @@ def controles_fichier(chemin):
     for rel in ("assets/js/menu.js", "assets/js/salon3d/monde-clinique.js", "_outils/_jsonld.py", "_outils/_llms.py"):
         f = os.path.join(RACINE, rel)
         att(os.path.exists(f) and "niveaux" in io.open(f, encoding="utf-8").read(), "%s lit les niveaux" % rel)
+    # (30/11) l'Afro Head Spa remplace le Hair Spa : cinq formules, la Psoriasis solution à 20 000 F
+    att("n:'L’Afro Head Spa'" in src and "n:'Le Hair Spa'" not in src and src.count("['Psoriasis solution',20000,") == 1,
+        "l'Afro Head Spa porte ses cinq formules (le Hair Spa n'existe plus)")
     tm = os.path.join(RACINE, "tarifs.md")
     att(os.path.exists(tm) and "Niveau 3 : 120 000 FCFA" in io.open(tm, encoding="utf-8").read(),
         "tarifs.md porte les trois niveaux de la Vitaminotherapie")

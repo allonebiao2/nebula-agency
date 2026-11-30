@@ -52,7 +52,8 @@ def soins():
         niv = re.search(r"niveaux:\[(.*?\])\]", m.group(0))
         out.append({"g": m.group(1), "n": m.group(2).replace("\\'", "'"),
                     "p": int(m.group(3)),
-                    "niv": [(x, int(y)) for x, y in re.findall(r"\['([^']+)',(\d+)\]", niv.group(1))] if niv else [],
+                    "niv": [(x, int(y)) for x, y in re.findall(r"\['([^']+)',(\d+)(?:,'[^']*')?\]", niv.group(1))] if niv else [],
+                    "formules": bool(niv and re.search(r"\['[^']+',\d+,'", niv.group(1))),
                     "d": m.group(4).replace("\\'", "'")})
     return out
 
@@ -99,9 +100,10 @@ def main():
         for x in liste:
             t.append("### %s" % x["n"])
             if x["niv"]:
-                t.append("- Prix : selon le niveau, de %s à %s FCFA" % (fmt(min(y for _, y in x["niv"])),
-                                                                        fmt(max(y for _, y in x["niv"]))))
-                t.append("- Niveaux : %s" % " · ".join("%s : %s FCFA" % (n, fmt(y)) for n, y in x["niv"]))
+                quoi = ("la formule", "Formules") if x.get("formules") else ("le niveau", "Niveaux")
+                t.append("- Prix : selon %s, de %s à %s FCFA" % (quoi[0], fmt(min(y for _, y in x["niv"])),
+                                                                fmt(max(y for _, y in x["niv"]))))
+                t.append("- %s : %s" % (quoi[1], " · ".join("%s : %s FCFA" % (n, fmt(y)) for n, y in x["niv"])))
             else:
                 t.append("- Prix : %s FCFA" % fmt(x["p"]))
             if x["d"]:

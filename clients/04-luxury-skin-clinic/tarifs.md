@@ -62,9 +62,10 @@ Mme Sabrina, esthéticienne diplômée, sur rendez-vous.
 - Prix : 30 000 FCFA
 - Description : Analyse & accompagnement personnalisé sur 3 mois — Comprendre vos cheveux et votre cuir chevelu, puis construire la routine qui leur convient.
 
-### Le Hair Spa
-- Prix : 15 000 FCFA
-- Description : Rituel capillaire & détente profonde — Soin du cuir chevelu • Relaxation intense • Expertise capillaire.
+### L’Afro Head Spa
+- Prix : selon la formule, de 15 000 à 20 000 FCFA
+- Formules : Le multivitaminé : 15 000 FCFA · L’anti-casse : 15 000 FCFA · L’antipelliculaire : 15 000 FCFA · Psoriasis solution : 20 000 FCFA · Le détox : 15 000 FCFA
+- Description : L’art du soin capillaire : une approche moderne et complète de l’entretien capillaire, adaptée aux besoins des cheveux texturés.
 
 ### Mésothérapie ANAGEN
 - Prix : 25 000 FCFA

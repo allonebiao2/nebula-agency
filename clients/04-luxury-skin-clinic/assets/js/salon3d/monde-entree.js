@@ -305,7 +305,8 @@ export function entree({ univers, lien, quand }) {
       const dos = new THREE.Mesh(boiteArrondie(0.22, 0.5, 0.05, 0.05), orMat); dos.position.set(p.x, 2.7, p.z); dos.lookAt(0, 2.7, 0); scene.add(dos);
       const globe = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.4, 24), verreLampe);
       const pg = dir(a).multiplyScalar(R - 0.22); globe.position.set(pg.x, 2.7, pg.z); scene.add(globe);
-      if (!mobile || i < 2) { const l = new THREE.PointLight(0xffc27a, 0, 6.5, 1.8); l.position.copy(globe.position); scene.add(l); lampes.push(l); }
+      // (30/11, 4K et 60 i/s) seules les deux appliques du fond éclairent vraiment : chaque lumière se paie à chaque pixel
+      if (i < 2) { const l = new THREE.PointLight(0xffc27a, 0, 6.5, 1.8); l.position.copy(globe.position); scene.add(l); lampes.push(l); }
     });
 
     // ---------- les plantes, au pied des murs ----------
@@ -343,7 +344,7 @@ export function entree({ univers, lien, quand }) {
     const appliquer = (e) => {
       soleil.color.copy(e.soleil); soleil.intensity = e.iSol;
       hemi.color.copy(e.hemiH); hemi.groundColor.copy(e.hemiS); hemi.intensity = e.iHemi;
-      for (const l of lampes) l.intensity = e.lampes * 6.5;
+      for (const l of lampes) l.intensity = e.lampes * 8;
       verreLampe.emissiveIntensity = 0.15 + e.lampes * 2.2;
       rais.material.opacity = e.rais; rais.material.color.copy(e.soleil);
       flaque.material.opacity = 0.18 + e.rais * 0.5; flaque.material.color.copy(e.soleil);

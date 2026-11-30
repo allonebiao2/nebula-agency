@@ -87,6 +87,24 @@ faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → 
 - ⚠️ Appris : `node --check` a laissé passer un VRAI saut de ligne dans une chaîne d'un module ; vérifier un module
   comme le navigateur le lit : `new vm.SourceTextModule(src)` (`node --experimental-vm-modules`).
 
+## D. L’Afro Head Spa (flyers complets, 30/11 au soir)
+- « Le Hair Spa » DEVIENT « L’Afro Head Spa » (`_outils/_afro_3011.py`) : même place (soins capillaires, « c'est dans la
+  catégorie soin capillaire »), son texte détaillé gardé, fréquence 2 fois par mois (nouveau flyer), cinq formules dans
+  `niveaux` avec un 3e élément (la description) : multivitaminé, anti-casse, antipelliculaire, détox à 15 000 F,
+  Psoriasis solution à 20 000 F. La fiche les affiche en lignes, la réservation dit « selon la formule », Google a une
+  offre par formule, `tarifs.md` dit « Formules ». Ses deux flyers sans visage dans le détail (`assets/images/soins/`).
+  Orthographe des flyers corrigée sur le site (psoriasis, des cheveux, détoxifier).
+- ⚠️ Nom avec apostrophe TYPOGRAPHIQUE (’) : une droite casserait `n:'…'` et les lecteurs Python.
+
+## E. 4K et 60 images/s (Mongazi : « assure-toi de la 4K et de +60 images par seconde »)
+- Le moteur vise la 4K (plancher 2x, budget 3840 × 2160) et 60 i/s, et allège sous 55 i/s (effets, puis définition,
+  jamais sous la netteté native). Sur un téléphone, « la 4K » = la pleine définition de l'écran (un iPhone n'a pas
+  3840 × 2160 pixels).
+- Mesuré sur le PC de Cotonou (Intel HD 5500, classée faible) : hall et clinique à 40 i/s en 1080p ; téléphone simulé :
+  60 i/s à 1,75x. Corrigé : les particules de l'entrée tournaient SOUS le hall (pause tant qu'il est à l'écran), et le
+  hall n'a plus que deux appliques qui éclairent (11 lumières → 7).
+- **`?mesure` dans l'adresse** affiche la définition rendue et les images par seconde RÉELLES (à lire sur l'iPhone).
+
 ## Toujours en attente (d'avant)
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
   le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).
