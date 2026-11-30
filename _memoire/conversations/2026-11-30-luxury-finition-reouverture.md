@@ -45,3 +45,18 @@ Demande de Mongazi : « finissons le travail de sabrina luxury ».
   si c'est vendu).
 - Appris : un contrôle qui COMPTE (« les onze soins ») casse à chaque ajout et peut mentir (il sautait `melan2`) ;
   vérifier la propriété voulue (chaque soin a son croquis).
+
+## Puis : trois vagues (Mongazi : « considère ça comme une vague, puis enchaîne »)
+- **0 · La 417 Hz du tout début** (`luxury-ambiance.mp3`, tirée de l'historique, commit a72f21e) remise sur l'ENTRÉE seule.
+- **A · Le hall 3D de l'entrée** (`monde-entree.js`, `boot-entree.js`) : rotonde de marbre, verrière dont le ciel suit
+  l'heure (aube, jour, doré, nuit), bassin et anneau (le toucher change l'heure), trois arches vers les univers.
+- **B · Nos résultats** : 62 images reçues = 32 fiches ; découpes relevées À LA MAIN sur des planches quadrillées (le
+  repérage automatique prenait les titres pour des photos) ; comparateur au fil d'or, Visage / Corps / Cheveux puis le
+  souci, « J'ai le même souci » vers WhatsApp. ⛔ Les photos des patientes restent HORS du dépôt public.
+- **C · Des gens au comptoir** : silhouettes dessinées essayées, **retirées** (Mongazi voulait du réaliste, donc des
+  visages générés : interdit). Gardé : « Demander conseil » à l'accueil.
+- ⚠️ Incident : `_dist.py` n'excluait pas `_sources/` → l'aperçu `a35a7187` a servi les photos de patientes ; corrigé ;
+  Mongazi a refusé que Claude supprime ce déploiement.
+- ⏳ La production n'est pas publiée (déploiement refusé à Claude ; la commande `!` de Mongazi n'a pas tourné).
+- Appris : un `\b` ou un `\n` écrits à travers un heredoc deviennent de vrais caractères ; `node --check` ne les voit pas
+  dans un module, `vm.SourceTextModule` oui. Le bouton « Nos résultats » ne se masquait jamais (animation `both`).
