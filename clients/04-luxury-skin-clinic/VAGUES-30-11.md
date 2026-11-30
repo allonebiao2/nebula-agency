@@ -142,6 +142,12 @@ faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → 
   dit « harmonisation faciale ». Gardé : **Rajeunissement** (sa correction délibérée). Changer = une valeur dans `CATS`
   (`_outils/_resultats.py`), puis le relancer.
 
+## ✅ EN PRODUCTION le 30/11 au soir (`4f03f4f7`, « publie pour Sabrina »)
+Vérifié par le corps : les 4 pages en 200, Nos résultats en fil simple à 4 onglets (Rajeunissement), plus de
+comparateur, une seule musique (synthèse coupée sur l'entrée, la clinique et INA, première ambiance neutralisée, plus
+de bol à chaque étape), étapes du hall lisibles au téléphone, Afro Head Spa, numéro de la maison intact, `_sources` en
+404, cache sain.
+
 ## Toujours en attente (d'avant)
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
   le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).
