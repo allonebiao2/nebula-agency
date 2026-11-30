@@ -20,3 +20,12 @@ Demande de Mongazi : « finissons le travail de sabrina luxury ».
 ## Ce qui attend encore (pas bloquant pour le site)
 - D'elle : photos avant / après (« Nos résultats »), nouveaux soins visage, routines INA (Éclat, Boosters, Acné).
 - De Mongazi : le prix du paiement Mobile Money ; fiche Google et adresse.
+
+## Puis : la vraie musique de détente (Mongazi : « il faut que la musique soit changée avec de la vraie musique détente »)
+- Les ambiances (ruisseau, bols, fontaine) sont remplacées par quatre MORCEAUX Pixabay « non IA » : Perfect Beauty
+  (accueil), Reverie au piano (clinique), Warm Acoustic Guitar (INA), Myrrhina harpe et flûte (cabinet).
+  `_outils/_musique_detente.py` puis `_musique_poser.py`. Détail : `REFONTE-26-11.md` vague 9.
+- QC vert sur les 4 pages, lecture vérifiée dans Chromium, aperçu `97be1428` publié.
+- ⏳ **Production refusée à Claude par le garde-fou** : Mongazi lance la commande avec `!`, puis vérifier.
+- Appris : la page de recherche de Pixabay porte un JSON par morceau avec `isAiGenerated` ; ses premiers résultats sont
+  tenus par deux producteurs de masse (leberch, atlasaudio), les vrais musiciens sont plus loin.
