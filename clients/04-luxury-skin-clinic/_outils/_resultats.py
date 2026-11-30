@@ -34,9 +34,12 @@ try:
 except Exception:
     pass
 
-CATS = {"visage": "Visage", "corps": "Corps", "cheveux": "Cheveux"}
+# (30/11, vocal de Sabrina) quatre catégories : « visage, corps, cheveux, rajeunissement. […] Dans rajeunissement, c'est le
+# truc où il y a les seringues, c'est tout un autre protocole, donc c'est pas dans visage. Visage c'est les produits
+# cosmétiques. »
+CATS = {"visage": "Visage", "corps": "Corps", "cheveux": "Cheveux", "rajeunissement": "Rajeunissement"}
 SOUCIS = {  # ce qui gêne, dit simplement (on choisit ce qui nous ressemble)
-    "acne": ("visage", "Acné, boutons"), "taches": ("visage", "Taches, mélasma"), "cernes": ("visage", "Cernes"),
+    "acne": ("visage", "Acné, boutons"), "taches": ("visage", "Taches, mélasma"), "cernes": ("rajeunissement", "Cernes, zone infraorbitaire"),
     "barriere": ("visage", "Peau fragilisée"), "corps": ("corps", "Taches sur le corps"), "enfants": ("corps", "Peau des enfants"),
     "chute": ("cheveux", "Chute, zones clairsemées"), "edges": ("cheveux", "Edges, baby hair"),
 }

@@ -87,6 +87,15 @@ faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → 
 - ⚠️ Appris : `node --check` a laissé passer un VRAI saut de ligne dans une chaîne d'un module ; vérifier un module
   comme le navigateur le lit : `new vm.SourceTextModule(src)` (`node --experimental-vm-modules`).
 
+## B bis. Son vocal (16 h 56) : « visage, corps, cheveux, RAJEUNISSEMENT »
+- « Faut mettre visage, corps, cheveux et harmonisation faciale. Non pas harmonisation, rajeunissement. […] Dans
+  rajeunissement, c'est le truc où il y a les seringues, c'est tout un autre protocole. Donc c'est pas dans visage.
+  Visage c'est les produits cosmétiques. »
+- Nos résultats : 4e catégorie **Rajeunissement** ; la « Zone infraorbitaire » (cernes, 1 seule séance, au format sombre
+  et or du cabinet, comme ses flyers d'injections) y passe. Visage 18 · Corps 5 · Cheveux 8 · Rajeunissement 1.
+  ⏳ À confirmer par elle : c'est bien le seul cas « seringues » parmi ses 32 fiches.
+- Au téléphone, les quatre catégories en deux colonnes de deux.
+
 ## D. L’Afro Head Spa (flyers complets, 30/11 au soir)
 - « Le Hair Spa » DEVIENT « L’Afro Head Spa » (`_outils/_afro_3011.py`) : même place (soins capillaires, « c'est dans la
   catégorie soin capillaire »), son texte détaillé gardé, fréquence 2 fois par mois (nouveau flyer), cinq formules dans
