@@ -28,15 +28,15 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 |---|---|---|---|---|
 | 1 | Vitrine 3D au défilement, location de voitures : chargement « le contact », garage, devis en direct, réservation WhatsApp | CarEasy 229 (Kanel) | ses photos, sa flotte, ses prix |  |
 | 2 | Vitrine 3D au défilement, vague 2 après CarEasy | Dany Code (Dylan) | ses assets et son activité |  |
-| 3 | Aperçu 3D, meubles en « prix sur demande » | Nouva Meubles | 5 meubles pris sur ses pages (ou 5 captures de son catalogue WhatsApp par Mongazi) | ⚠️ en retard (promis « sous 24 h » le 24/11) |
+| 3 | Aperçu 3D, meubles en « prix sur demande » | Nouva Meubles | 5 meubles pris sur ses pages (ou 5 captures de son catalogue WhatsApp par Mongazi) · musique : `nouva-soft-chill.mp3` (déjà dans `_sons/pixabay/`) | ⚠️ en retard (promis « sous 24 h » le 24/11) |
 
 ## 🔜 Vague 2
 
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
-| 4 | Aperçu 3D, prêt-à-porter, baskets, montres | ABD SHOP CHIC | 5 modèles pris sur sa page Facebook | ven. 27/11 après-midi |
-| 5 | Aperçu 3D, PC | Yaz computer | 5 PC pris sur sa page Facebook | ven. 27/11 fin de journée |
-| 6 | Aperçu 3D, ensembles montre | BIMF Store | ses photos si elles arrivent ; sinon ensembles d'EXEMPLE marqués comme tels, remplacés ensuite | sous 48 h après son oui |
+| 4 | Aperçu 3D, prêt-à-porter, baskets, montres | ABD SHOP CHIC | 5 modèles pris sur sa page Facebook · musique : `abd-chill-groove.mp3` (déjà dans `_sons/pixabay/`) | ven. 27/11 après-midi |
+| 5 | Aperçu 3D, PC | Yaz computer | 5 PC pris sur sa page Facebook · musique : `yaz-night-lofi.mp3` (déjà dans `_sons/pixabay/`) | ven. 27/11 fin de journée |
+| 6 | Aperçu 3D, ensembles montre | BIMF Store | ses photos si elles arrivent ; sinon ensembles d'EXEMPLE marqués comme tels, remplacés ensuite · musique : `bimf-relaxing-pads.mp3` (déjà dans `_sons/pixabay/`) | sous 48 h après son oui |
 
 ## 🔜 Vague 3
 
