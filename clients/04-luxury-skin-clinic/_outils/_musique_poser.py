@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
-"""_musique_poser.py · l'ambiance sonore des quatre pages : UNE par niveau (27/11).
+"""_musique_poser.py · la musique des quatre pages : UN MORCEAU par niveau (27/11, musique de détente le 30/11).
 
-Mongazi, 27/11 : « enlève cette musique générique IA pour un son relaxant, le son artificiel basique est toujours
-présent », puis « 4 sons ultra relaxants, un pour chaque niveau, qui se déclenchent comme sur la vitrine de NEBULA ».
-La piste « Spa » du 26/11 (une nappe de synthèse) est retirée. Chaque niveau a désormais son ENREGISTREMENT réel
-(Pixabay, licence Pixabay Content License), mis en boucle sans couture (la fin se fond dans le début) et à -15 LUFS :
-  · l'accueil          ambiance-accueil.mp3    un ruisseau de forêt et ses oiseaux (la bienvenue)
-  · la clinique        ambiance-clinique.mp3   des bols de cristal, une fontaine zen en dessous (la lumière)
-  · la boutique INA    ambiance-boutique.mp3   une fontaine en bois, des bols himalayens (la chaleur)
-  · le cabinet         ambiance-cabinet.mp3    des bols de méditation frappés (la profondeur)
+Mongazi, 27/11 : « 4 sons ultra relaxants, un pour chaque niveau, qui se déclenchent comme sur la vitrine de NEBULA »,
+puis le 30/11 : « il faut que la musique soit changée avec de la vraie musique détente ». Les ambiances du 27/11
+(ruisseau, bols, fontaine) sont retirées : chaque niveau a désormais un vrai MORCEAU joué par des instruments,
+fabriqué en boucle sans couture par `_outils/_musique_detente.py` (sources, licence et mesures : voir ce fichier) :
+  · l'accueil          musique-accueil.mp3     « Perfect Beauty », piano et cordes (la bienvenue)
+  · la clinique        musique-clinique.mp3    « Reverie », piano seul (la lumière)
+  · la boutique INA    musique-boutique.mp3    « Warm Acoustic Guitar », guitare acoustique (la chaleur)
+  · le cabinet         musique-cabinet.mp3     « Myrrhina », harpe et flûte (la profondeur)
+Les noms ont changé avec la musique : `/assets/*` est mis en cache une heure, un nouveau nom s'entend tout de suite.
 Le déclenchement est celui de la vitrine NEBULA : au PREMIER GESTE, quel qu'il soit (toucher, clic, touche,
 défilement), en fondu, et on RÉESSAIE à chaque geste tant que le son ne joue pas (un iPhone refuse un premier toucher
 ou un défilement : l'ancien code abandonnait après cet essai raté, et la musique ne venait jamais). Jamais si le
@@ -22,16 +23,16 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
 PISTES = {
-    "index.html": "assets/audio/ambiance-accueil.mp3",
-    "luxury-skin-clinic.html": "assets/audio/ambiance-clinique.mp3",
-    "ina-luxury.html": "assets/audio/ambiance-boutique.mp3",
-    "harmonisation-faciale.html": "assets/audio/ambiance-cabinet.mp3",
+    "index.html": "assets/audio/musique-accueil.mp3",
+    "luxury-skin-clinic.html": "assets/audio/musique-clinique.mp3",
+    "ina-luxury.html": "assets/audio/musique-boutique.mp3",
+    "harmonisation-faciale.html": "assets/audio/musique-cabinet.mp3",
 }
 
 LECTEUR = """<!--MUS-->
 <audio id="lcMusiqueFichier" src="%s" preload="none" loop></audio>
 <script>
-/* L'AMBIANCE DE CE NIVEAU (27/11) : un vrai enregistrement, en boucle ; musicStart / musicStop de la maison l'appellent.
+/* LA MUSIQUE DE CE NIVEAU (30/11) : un vrai morceau de détente, en boucle ; musicStart / musicStop de la maison l'appellent.
    Elle part au premier geste comme sur la vitrine NEBULA, et on réessaie à chaque geste tant qu'elle ne joue pas. */
 window.LCMusique=(function(){
   var a=document.getElementById('lcMusiqueFichier');if(!a)return null;
@@ -85,7 +86,8 @@ def main():
         raise SystemExit("harmonisation : lecteur introuvable")
     p.write_text(s2, encoding="utf-8")
     print(f"{p.name} : {PISTES[p.name]}")
-    for vieux in ("luxury-spa.mp3", "luxury-ambiance.mp3"):
+    for vieux in ("luxury-spa.mp3", "luxury-ambiance.mp3", "ambiance-accueil.mp3", "ambiance-clinique.mp3",
+                  "ambiance-boutique.mp3", "ambiance-cabinet.mp3"):
         f = ICI / "assets" / "audio" / vieux
         if f.exists():
             f.unlink()

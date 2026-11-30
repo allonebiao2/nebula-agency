@@ -416,6 +416,22 @@ géants qui se chevauchaient, passaient par la tranche en tournant, et des blanc
 - Version `20261130a` (les trois pages). QC vert : harmonisation 18 + 18, INA 18, clinique 90. Aperçu `6aef118c`,
   vérifié en lisant le corps servi. La production reste en maintenance (503).
 
+### Vague 9 · de la VRAIE musique de détente (30/11, Mongazi : « il faut que la musique soit changée avec de la vraie musique détente »)
+- Les ambiances du 27/11 (ruisseau, bols, fontaine) étaient des sons, pas de la musique : retirées. Chaque niveau a un
+  MORCEAU joué par des instruments, Pixabay (licence Pixabay, usage commercial permis), tous marqués « non IA » :
+  accueil = « Perfect Beauty » (good_b_music, piano et cordes) · clinique = « Reverie » (clavier-music, piano) ·
+  boutique INA = « Warm Acoustic Guitar » (universfield) · cabinet = « Myrrhina » (victoryolympiaday, harpe et flûte).
+- Choisis À LA MESURE parmi dix candidats (percussions par tranches de 30 s, pulsation, compression, aigus).
+  ⚠️ **Les premiers résultats de Pixabay sont tenus par deux producteurs de masse** (leberch, l'auteur de la nappe
+  rejetée le 26/11, et atlasaudio) : chercher plus loin, vers des morceaux plus anciens et de vrais musiciens. La
+  recherche renvoie un JSON avec `isAiGenerated` : on ne garde que `false`.
+- `_outils/_musique_detente.py <dossier des originaux>` (originaux hors dépôt) : silences retirés, « Perfect Beauty »
+  coupé à une respiration vers 2 min 54, boucle sans couture (5 s à puissance constante), -15 LUFS, MP3 96 kb/s.
+  Puis `_musique_poser.py`. **Nouveaux noms** (`musique-*.mp3`) : `/assets/*` est en cache une heure.
+- Testé dans Chromium au téléphone : muette avant un geste, le bon morceau après un toucher, sur les quatre pages.
+  QC vert : accueil 14, clinique 90, INA 18, cabinet 18. Aperçu `97be1428` vérifié par le corps.
+- ⚠️ La production a été REFUSÉE à Claude par le garde-fou : commande donnée à Mongazi.
+
 ## 4. Les règles du site qui restent vraies (voir `CONTEXT.md`)
 Publier par `_dist` · contraste mesuré sur les pixels rendus · aucun visage ni soin inventé dans une image GÉNÉRÉE par
 nous (les flyers sont ses supports à elle : leurs visuels sont les siens, demandés par elle) · `llms.txt` à relancer après
