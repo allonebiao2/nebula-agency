@@ -5,7 +5,7 @@ Mongazi, 27/11 : « 4 sons ultra relaxants, un pour chaque niveau, qui se décle
 puis le 30/11 : « il faut que la musique soit changée avec de la vraie musique détente ». Les ambiances du 27/11
 (ruisseau, bols, fontaine) sont retirées : chaque niveau a désormais un vrai MORCEAU joué par des instruments,
 fabriqué en boucle sans couture par `_outils/_musique_detente.py` (sources, licence et mesures : voir ce fichier) :
-  · l'accueil          musique-accueil.mp3     « Perfect Beauty », piano et cordes (la bienvenue)
+  · l'entrée           musique-entree.mp3      « la 417 Hz du tout début » (Mongazi, 30/11), la nappe des trois univers
   · la clinique        musique-clinique.mp3    « Reverie », piano seul (la lumière)
   · la boutique INA    musique-boutique.mp3    « Warm Acoustic Guitar », guitare acoustique (la chaleur)
   · le cabinet         musique-cabinet.mp3     « Myrrhina », harpe et flûte (la profondeur)
@@ -23,7 +23,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
 PISTES = {
-    "index.html": "assets/audio/musique-accueil.mp3",
+    "index.html": "assets/audio/musique-entree.mp3",
     "luxury-skin-clinic.html": "assets/audio/musique-clinique.mp3",
     "ina-luxury.html": "assets/audio/musique-boutique.mp3",
     "harmonisation-faciale.html": "assets/audio/musique-cabinet.mp3",
@@ -87,7 +87,7 @@ def main():
     p.write_text(s2, encoding="utf-8")
     print(f"{p.name} : {PISTES[p.name]}")
     for vieux in ("luxury-spa.mp3", "luxury-ambiance.mp3", "ambiance-accueil.mp3", "ambiance-clinique.mp3",
-                  "ambiance-boutique.mp3", "ambiance-cabinet.mp3"):
+                  "ambiance-boutique.mp3", "ambiance-cabinet.mp3", "musique-accueil.mp3"):
         f = ICI / "assets" / "audio" / vieux
         if f.exists():
             f.unlink()

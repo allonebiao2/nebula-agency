@@ -1,0 +1,42 @@
+# LUXURY CLUB 229 · les vagues du 30/11 (Mongazi, dans cet ordre)
+
+## 0. La musique de l'entrée : « la 417 Hz du tout début »
+- Mongazi : « la 417HZ Frequency, la musique que tu avais mise au tout départ, mets-la juste dans le menu, à l'entrée,
+  là où il y a les 3 univers ». C'est `luxury-ambiance.mp3` (commit `a72f21e`, retirée le 26/11 par `e03a276`) :
+  mesurée le 30/11, fondamentale 69,5 Hz et ses harmoniques, la 6e à 417 Hz. Elle va sur l'ENTRÉE (`index.html`)
+  seulement ; la clinique, INA et le cabinet gardent leur morceau de détente.
+
+## A. VAGUE A · « le menu » = l'entrée (les 3 univers) ENTIÈREMENT EN 3D
+Ses mots : « que le menu soit en totalité 3D, de la profondeur au maximum, qu'on sente que le menu est dans un institut
+de beauté, des réactions et de l'envergure, qui varie en fonction de l'heure, les couleurs vont changer, adaptatif,
+immersif, donner envie d'explorer les 3 univers. Pousse ce travail au maximum. »
+- Le hall d'un institut (une rotonde haute), trois portails vers la clinique, la boutique INA et le cabinet
+  d'harmonisation ; le défilement mène de la porte au choix d'un univers.
+- La lumière suit l'heure du visiteur : aube, jour, heure dorée, nuit (couleurs, ciel de la verrière, lampes).
+- Des réactions au toucher (le portail s'éclaire, s'ouvre, la musique et un son répondent).
+- Socle commun `assets/js/salon3d/` (three r180 local, moteur, matières), un `monde-entree.js` + `boot-entree.js`.
+- Le site normal reste dessous (lisible sans JavaScript).
+
+## B. VAGUE B · les témoignages : « super immersif, qu'on s'y retrouve, plus envie de faire confiance à Sabrina »
+Sa consigne à elle : « tu fais catégorie par catégorie pour les témoignages » (Cheveux · Visage · Visage/corps).
+Les 62 images reçues (4 lots) sont dans `_sources/temoignages-3011/` (HORS git, ce sont des patientes) : **32 flyers
+différents**, planche `_planche.jpg`, doublons `_doublons.json`, `_inventaire.py` refait les deux.
+Classement (numéros de la planche) :
+- **Visage · acné** : 02, 06, 07, 12, 17 (Acné Programme), 18 (ancien, porte des PRIX 36 000 / 33 500 : ne montrer
+  que les photos, jamais la bande des prix), 21 (jour 1 / 22 jours), 25.
+- **Visage · taches, mélasma** : 03 et 13 (Pigment Protocol), 08 (Duo hyperpigmentation, jour 0 / semaine 6),
+  09 (Pigment Contrôle), 23 (Pigment Control, jour 30), 27 (Pigment Control, jours 0 / 30 / 60), 30 (lèvres),
+  32 (mélasma).
+- **Visage · cernes** : 04 (zone infraorbitaire, 1 seule séance).
+- **Visage · texture et barrière** : 11 (Peau plus saine, 5 mois), 15 (Réparation de la barrière cutanée).
+- **Corps** : 31 (Pityriasis versicolor, jour 0 / jour 100) ; **enfants (gamme AYÓ)** : 05, 16, 24, 26.
+- **Cheveux** : 01, 10, 19, 28 (Sérum ANAGEN), 14 et 20 (AYÓ Edge Drop, 1 mois / 2 mois et demi), 22 et 29
+  (alopécie de traction, Sérum ANAGEN complex peptide).
+L'expérience : « ce qui me ressemble » (on choisit son souci) → ses cas, chacun avec un comparateur avant / après à
+faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → WhatsApp pré-rempli.
+⏳ À confirmer : AYÓ est-elle sa marque ? Les visages non floutés (04, 09, 17, 23, 11) : à elle de garantir l'accord.
+
+## Toujours en attente (d'avant)
+- La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
+  le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).
+- L'Afro Head Spa (flyers complets), ses vocaux, les rappels tous les 30 jours (à trancher).

@@ -6,7 +6,8 @@ Mongazi, 30/11 : « il faut que la musique soit changée avec de la vraie musiqu
 instruments, un par niveau, tous de Pixabay (Pixabay Content License : usage commercial permis, sans crédit ; on ne
 redistribue jamais le fichier seul, il sert de fond au site). Tous marqués « non généré par IA » par Pixabay, choisis
 à la MESURE parmi dix candidats (percussions sous 5 % sur toute la durée, pas de pulsation de batterie, peu d'aigus) :
-  · l'accueil         « Perfect Beauty », good_b_music (191271)            piano et cordes, la musique des instituts
+  · l'ENTRÉE          « la 417 Hz du tout début » (Mongazi, 30/11) : la nappe de l'ancien cabinet (fondamentale 69,5 Hz,
+                     6e harmonique à 417 Hz), tirée de l'historique git (commit a72f21e) ; « Perfect Beauty » n'est plus jouée
   · la clinique       « Reverie · Calm Piano Music », clavier-music (280263) piano seul, clair (la lumière)
   · la boutique INA   « Warm Acoustic Guitar », universfield (232912)      guitare acoustique (la chaleur)
   · le cabinet        « Myrrhina (Harp and Flute) », victoryolympiaday (258802)  harpe et flûte (la profondeur)
@@ -33,7 +34,9 @@ ICI = Path(__file__).resolve().parent.parent
 SORTIE = ICI / "assets" / "audio"
 MORCEAUX = [
     # (fichier d'origine, sortie, coupe : None = morceau entier, sinon (début, fin) de la fenêtre où chercher la coupe)
-    ("beauty.mp3", "musique-accueil.mp3", (150, 200)),
+    # (30/11, plus tard) l'ENTRÉE reprend « la 417 Hz du tout début » (Mongazi) : `luxury-ambiance.mp3`, tirée de
+    # l'historique (`git show a72f21e:clients/04-luxury-skin-clinic/assets/audio/luxury-ambiance.mp3`). Perfect Beauty sort.
+    ("luxury-ambiance.mp3", "musique-entree.mp3", None),
     ("reverie.mp3", "musique-clinique.mp3", None),
     ("guitare-warm.mp3", "musique-boutique.mp3", None),
     ("myrrhina.mp3", "musique-cabinet.mp3", None),
