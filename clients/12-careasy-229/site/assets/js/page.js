@@ -1,9 +1,9 @@
 // Les pages de contenu (services, contact) : la salle d'exposition reste en fond, une voiture de la flotte sur sa
 // plaque (data-voiture sur <body>), et la caméra tourne doucement autour d'elle quand on descend.
-import { creerMonde } from "./monde.js?v=20261129e";
-import { contact } from "./contact.js?v=20261129e";
-import { ecouterPremierGeste } from "./son.js?v=20261129e";
-import { donnees, cadre, pied, wa, esc } from "./commun.js?v=20261129e";
+import { creerMonde } from "./monde.js?v=20261130a";
+import { contact } from "./contact.js?v=20261130a";
+import { ecouterPremierGeste } from "./son.js?v=20261130a";
+import { donnees, cadre, pied, wa, esc } from "./commun.js?v=20261130a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });

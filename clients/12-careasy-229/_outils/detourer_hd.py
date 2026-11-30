@@ -40,6 +40,8 @@ TUILE, BORD = 128, 12
 # --sans-agrandir : détourage net à la définition d'origine (BiRefNet sur processeur), quand la carte graphique
 # gratuite de Hugging Face est épuisée. Les fichiers de travail portent « -1x » pour ne jamais se mélanger aux 2x.
 SANS_AGRANDIR = "--sans-agrandir" in sys.argv
+# vues où BiRefNet garde du décor que l'ancien masque isnet avait bien laissé (planche du 30/11) : voir l'étape 4 bis
+GARDE_ISNET = {"mercedes-classe-c/profil", "changan-x5-plus/avant-34-droit"}
 
 
 def x4(rgb):
@@ -136,6 +138,17 @@ def une(cle, refaire=False):
             sys.exit(f"{cle} : BiRefNet a échoué\n{r.stdout[-400:]}{r.stderr[-400:]}")
     a = np.asarray(Image.open(f_mq).convert("L").resize(hd.size, Image.LANCZOS)).astype(np.float32) / 255
     W, H = hd.size
+
+    # 4 bis. garde-fou isnet (30/11), vue par vue, après lecture de la planche : sur ces vues, BiRefNet « general »
+    # prend le décor COLLÉ à la voiture (palmier, mur, arbuste sur le toit) pour la voiture, alors que l'ancien masque
+    # isnet l'avait laissé ET contenait toute la voiture. BiRefNet est alors borné au masque isnet élargi de ~2 px : les
+    # bords fins restent les siens, le décor éloigné disparaît. ⚠️ Seulement si isnet a la voiture ENTIÈRE (le vérifier).
+    if cle in GARDE_ISNET:
+        g = Image.fromarray(ancien).crop((x0, y0, x1, y1)).resize((W, H), Image.LANCZOS)
+        g = (np.asarray(g) > 128).astype(np.uint8)
+        r = max(2, W // 300)        # 1 % laissait une frange de feuilles sur le capot : ~2 px suffisent (30/11)
+        g = cv2.dilate(g, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1)))
+        a = a * np.clip(cv2.GaussianBlur(g.astype(np.float32), (0, 0), 1), 0, 1)
 
     # 5. le masque nettoyé
     dur = (a > .5).astype(np.uint8)

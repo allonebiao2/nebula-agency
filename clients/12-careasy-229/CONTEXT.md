@@ -6,71 +6,56 @@
   adapté au métier. Vague 1 (Dany Code, de Dylan, suit en vague 2).
 - **Grille appliquée en entier** : `_memoire/procedure-vitrine/GRILLE-100-10K-100K.md`.
 - **Présence en ligne** : Instagram `careasy229`, TikTok `careasy229` (« location voiture »). Rien sur Google.
-- **Statut** : 🟢 **vague A EN LIGNE le 29/11 : https://careasy229.pages.dev** (Pages `careasy229`, `noindex` tant
-  que c'est l'adresse d'essai). 🟡 **La passe « net, 4K, plaques floutées, prix, fluidité » est faite en local et
-  ENREGISTRÉE dans git, mais PAS publiée** : 26 vues détourées sur 33, voir « REPRENDRE ICI » juste dessous.
-  Vague B (l'espace de Kanel) à faire. Rien n'est bloqué : on construit avec ce qu'on a.
+- **Statut** : 🟢 **EN LIGNE : https://careasy229.pages.dev** (Pages `careasy229`, `noindex` tant que c'est l'adresse
+  d'essai). **Passe « net, plaques floutées, prix, fluidité » PUBLIÉE le 30/11** (déploiement `49e66e72`, version
+  `?v=20261130a`) : 33 vues détourées par BiRefNet, plaques floutées partout (vues, galerie, image de partage), prix
+  et règles de Kanel. Vague B (l'espace de Kanel) à faire. Rien n'est bloqué : on construit avec ce qu'on a.
 
-## 🔴 REPRENDRE ICI (sauvegarde du 29-30/11, Mongazi : « mets tout en mémoire… je reprends à la lettre près »)
+## 🔴 REPRENDRE ICI (état du 30/11, après publication)
 
-**Où on s'est arrêté.** Le lot de détourage `detourer_hd.py --tout --sans-agrandir` a été **tué deux fois par Claude
-Code** (« system running low on memory ») pendant que la session attendait : ce n'est pas le script, c'est la
-mémoire du PC (8 Go) quand la tâche tourne en fond et que la session est inactive. **26 vues sur 33 sont faites**
-(contrôle présent dans `_sources/_travail/controle-hd/`). **Il reste 7 vues** :
-`toyota-rav4/arriere` · `toyota-camry/face` · `toyota-camry/arriere-34` · `toyota-yaris/avant-34` ·
-`toyota-yaris/profil` · `toyota-yaris/arriere-34` · `toyota-yaris/arriere`.
+**Fait le 30/11** (Mongazi : « on reprend où nous en étions ») : les 7 dernières vues détourées **une par appel, au
+premier plan** (aucune coupure), planche REGARDÉE, deux vues refaites avec le **garde-fou isnet** (Classe C profil :
+palmier et mur ; X5 avant droit : arbuste sur le toit), `construire.py` (12 véhicules, 9 « autres », `-t` et `-m`
+partout, ~12 min), **image de partage refaite** (l'ancienne montrait la plaque « CM4… » : `_outils/image_partage.py`),
+**fondu entre vues resserré** (la voiture apparaissait en double, à moitié transparente, entre deux photos), version
+`20261130a`, `distribuer.py`, contrôles 390 (flotte, fiche Uni-Z) et 1440 (accueil) : 0 erreur, 0 débordement,
+**publié** (`49e66e72`) et **vérifié en ligne par le contenu** : 6 pages en 200, prix dans `flotte.json`, `-t` servis,
+og.jpg et 8 images tirées au hasard identiques aux versions floutées.
 
-⚠️ **EN LIGNE AUJOURD'HUI, CE SONT ENCORE LES IMAGES DE LA VAGUE A** : détourées par isnet **à partir des photos
-d'origine**, donc **plaques lisibles** sur le site en ligne (vues 3D et photos de la galerie) **et dans l'historique
-git public** (commit `15431b5`). La publication ci-dessous corrige le site. L'historique, lui, garde les anciens
-fichiers : le réécrire est une opération destructive, **Mongazi tranche** (le dire, ne pas le faire seul).
+**Ce qui reste, dans l'ordre :**
+1. 🤖 **Mesurer la fluidité** dans le vrai Chrome (`_outils/mesure-fluidite.js`, sur `http://localhost:8792/` puis
+   sur le site en ligne) : **pas faite le 30/11, l'extension Claude in Chrome n'était pas connectée**. Référence du
+   29/11 : 36 i/s, pire image 317 ms (Intel HD 5500). Depuis, seuls le fondu et les images ont changé.
+2. 🙋 **Kanel** : le message est-il parti (texte plus bas) ? À ses réponses (8 prix, caution, 24 h ?, photos) :
+   `_donnees/flotte-source.json` (`prix_jour`, `chauffeur` = `au-choix` | `avec`, `prix_source`) → `construire.py` →
+   `distribuer.py` → déploiement → vérification par le contenu. Nouvelles photos d'une voiture : `plaques.py` (et
+   REGARDER les planches de `verifier_plaques.py`), puis `detourer_hd.py <voiture>/<vue> --sans-agrandir` une par une,
+   au premier plan, puis la planche.
+3. 🙋 **Mongazi** : réécrire ou non l'historique git public, qui garde les photos de la vague A aux plaques lisibles
+   (commit `15431b5`). Opération destructive : seulement sur son ordre.
+4. 🤖 **Vague B** : l'espace d'administration de Kanel (Supabase `careasy`), puis vague C, puis Dany Code (Dylan).
 
-⚠️ **NE PAS PUBLIER AVANT L'ÉTAPE 3** : `monde.js` demande désormais les fichiers `-t` (1 200 px), qui n'existent
-qu'après `construire.py`. Publier avant = des voitures qui ne s'affichent pas au téléphone.
-
-**Les étapes, dans l'ordre exact** (depuis `clients/12-careasy-229/`, en bash) :
-
-0. **Mémoire d'abord** : Chrome FERMÉ, et mesurer
-   `powershell -c "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1KB"` (il faut ≥ 2 000 Mo).
-   **Une vue par appel, au PREMIER PLAN** (jamais `run_in_background` : c'est la tâche de fond laissée seule que
-   Claude Code coupe). Environ 1 min par vue.
-1. Les 7 vues :
-   ```bash
-   set -a; . ../../secrets/huggingface.env; set +a
-   export BIREFNET_ESPACE=BrianCassidy/birefnet-background-removal PYTHONIOENCODING=utf-8
-   python _outils/detourer_hd.py toyota-rav4/arriere --sans-agrandir --refaire   # --refaire : coupée en plein travail
-   python _outils/detourer_hd.py toyota-camry/face --sans-agrandir
-   # … puis camry/arriere-34, yaris/avant-34, yaris/profil, yaris/arriere-34, yaris/arriere
-   ```
-   (ou `python _outils/detourer_hd.py --tout --sans-agrandir`, qui saute ce qui a déjà son contrôle, **au premier
-   plan** avec un délai de 10 min.) Chaque vue imprime `<vue> : LxH (avant N px de large)` ; un `⛔` = à refaire.
-2. **REGARDER** : `python _outils/detourer_hd.py --planche` → `_sources/_travail/qc/planche-hd.jpg`, puis chaque
-   `_sources/_travail/controle-hd/<voiture>--<vue>.jpg` (gauche magenta, droite nuit). On cherche : un liseré de
-   décor sur le bord, un morceau de sol ou de mur collé, un rétroviseur ou une antenne coupé, une vitre trouée,
-   une plaque lisible. Une vue ratée se refait avec `--refaire`.
-3. `python _outils/construire.py` → doit finir par `FINI : 12 véhicules` ; vérifier qu'il existe un `-t.webp` et un
-   `-m.webp` à côté de chaque vue dans `site/assets/images/flotte/` et que `site/data/flotte.json` porte les prix
-   (`prix_jour`, `chauffeur`) et la liste `autres` (9 véhicules).
-4. `python _outils/distribuer.py` (sortie 0 obligatoire).
-5. **Contrôle local** : `python -m http.server 8792 --directory site` (au premier plan, ou en fond le temps du
-   contrôle), puis `python _outils/regarder.py index.html --largeur 390` et `--largeur 1440`, idem `flotte.html`,
-   `vehicule.html?v=toyota-camry`, `reserver.html` : **0 erreur, 0 débordement**, et REGARDER les planches
-   (`_sources/_travail/captures/`). Vérifier à l'œil : prix sur la carte de la flotte, « Avec chauffeur » sur
-   l'Uni-Z et le T90, bouton « Sans chauffeur : non » grisé sur leur fiche, liste « Aussi disponibles ».
-6. **Fluidité** : rouvrir Chrome (le vrai, carte graphique), `http://localhost:8792/`, coller
-   `_outils/mesure-fluidite.js` par l'outil javascript, lire `window.__mesure` 14 s plus tard. Référence du 29/11
-   sur ce PC (Intel HD 5500) : **36 i/s, pire image 317 ms**, il restait ~1 750 ms d'images longues dans la boucle
-   3D. Une régression = ips plus bas ou `surDefilement` qui revient en tête de `parScript`.
-7. **Publier** : `set -a; . ../../secrets/cloudflare.env; set +a` puis
-   `wrangler pages deploy _dist --project-name careasy229 --branch main --commit-dirty=true`.
-   Vérifier en ligne PAR LE CORPS (DNS de la box en retard) :
-   `curl -s --resolve careasy229.pages.dev:443:172.66.44.1 -A "Mozilla/5.0" https://careasy229.pages.dev/data/flotte.json | head -c 300`
-   (les prix doivent y être), un `-t.webp` en 200, et les 6 pages en 200.
-8. **git** : stage sélectif `clients/12-careasy-229/` (jamais `-A` : d'autres chantiers traînent dans l'arbre),
-   commit, push. Mettre à jour la ligne 12 de `CLAUDE.md` (la RÉÉCRIRE, pas l'allonger) et le journal.
-9. **Ensuite** : les réponses de Kanel (prix des 8, caution, 24 h ?, photos) → `_donnees/flotte-source.json`
-   (`prix_jour`, `chauffeur` = `au-choix` | `avec`, `prix_source`) → étapes 3, 4, 7. Puis **vague B** (son espace
-   d'administration, Supabase `careasy`), vague C, puis Dany Code (Dylan).
+**Les commandes, pour tout refaire** (depuis `clients/12-careasy-229/`, en bash) :
+```bash
+# mémoire d'abord : Chrome fermé, ≥ 2 000 Mo libres ; UNE vue par appel, au PREMIER PLAN (jamais en tâche de fond)
+set -a; . ../../secrets/huggingface.env; set +a
+export BIREFNET_ESPACE=BrianCassidy/birefnet-background-removal PYTHONIOENCODING=utf-8
+python _outils/detourer_hd.py <voiture>/<vue> --sans-agrandir [--refaire]
+python _outils/detourer_hd.py --planche            # puis REGARDER _sources/_travail/qc/planche-hd.jpg
+python _outils/construire.py                       # ~12 min (toute la galerie) : au premier plan, délai 10 min, ou suivre
+python _outils/image_partage.py                    # si la voiture de l'image de partage a changé
+python _outils/distribuer.py
+python _outils/regarder.py flotte.html --largeur 390 --positions 0.5,0.9   # serveur : python -m http.server 8792 --directory site
+set -a; . ../../secrets/cloudflare.env; set +a
+wrangler pages deploy _dist --project-name careasy229 --branch main --commit-dirty=true
+curl -s --resolve careasy229.pages.dev:443:172.66.44.1 -A Mozilla/5.0 https://careasy229.pages.dev/data/flotte.json | head -c 300
+```
+**Garde-fou isnet** (`GARDE_ISNET` dans `detourer_hd.py`) : quand la planche montre du décor COLLÉ à la voiture
+(plante, mur, objet sur le toit) que BiRefNet a pris pour la voiture, et que l'ancien masque isnet
+(`_sources/_travail/masques/<voiture>--<vue>.png`) avait la voiture ENTIÈRE sans ce décor : ajouter la vue à
+`GARDE_ISNET` et relancer sans `--refaire`. BiRefNet est borné au masque isnet élargi de ~2 px (à 1 %, une frange de
+feuilles restait sur le capot). Le meilleur modèle (ZeroGPU) était encore épuisé le 30/11, et l'espace sans quota ne
+propose rien de mieux que `birefnet-general`.
 
 **Plus tard (quand il y aura du quota)** : refaire les vues en **2x** (vrai « 4K ») sans `--sans-agrandir` :
 Real-ESRGAN x4 puis BiRefNet General-HR en 2048, sur ZeroGPU. Le gratuit tient environ 4 vues par jour ; l'abonnement
@@ -93,14 +78,17 @@ Restent à lui demander ensuite (pas dans ce message, pour le garder court) : le
 Mercedes GLC est bien une autre voiture que la Classe C des photos, les options (livraison, aéroport, hors-ville).
 
 **Détails à ne pas perdre** :
-- **Versions** : tout `site/` est en `?v=20261129e` ; en ligne c'est encore `20261129b`. Toute nouvelle modification
+- **Versions** : tout `site/` est en `?v=20261130a`, en ligne aussi depuis le 30/11. Toute nouvelle modification
   d'un JS ou du CSS = un nouveau suffixe partout (pages ET imports entre modules).
 - ⚠️ La ligne `export const prix = …` de `commun.js` contient des **espaces insécables** (`/ | /g`) : un Edit qui la
   recopie avec des espaces ordinaires casse le formatage des prix. Ajouter du code APRÈS elle, sans la toucher.
 - Le serveur local du contrôle : `python -m http.server 8792 --directory site` ; `regarder.py` lit
   `http://localhost:8792/<page>`.
-- `toyota-rav4/arriere.webp` est modifié dans git alors que sa vue n'a pas de contrôle : elle a été coupée en plein
-  travail, d'où `--refaire` pour elle.
+- Une vue coupée en plein travail (fichier `.webp` écrit mais pas de contrôle dans `controle-hd/`) se refait avec
+  `--refaire` : ses fichiers intermédiaires peuvent être à moitié écrits (cas du RAV4 arrière le 30/11).
+- L'image de partage (`og.jpg`) se fabrique aussi (`_outils/image_partage.py`) : **tout ce qui montre une voiture
+  part des vues floutées**. L'og.jpg de la vague A, faite à la main, montrait la plaque.
+- Le fondu entre deux vues (`fondu()` dans `monde.js`) n'occupe que le tiers central du passage d'une vue à l'autre.
 - La conversation complète du 29-30/11, pour retrouver un mot exact :
   `~/.claude/projects/C--Users-USER-nebula-agency/669f4332-89b9-47c8-b823-3064393d8c8c.jsonl`.
 

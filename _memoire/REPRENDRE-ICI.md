@@ -7,7 +7,7 @@
 
 ---
 
-> 🚗 **CAREASY 229 (30/11)** : une passe faite mais PAS publiée (plaques floutées, détourage BiRefNet, prix de Kanel, fluidité). Reprendre à la lettre par `clients/12-careasy-229/CONTEXT.md`, section « 🔴 REPRENDRE ICI » (7 vues, puis construire, contrôler, mesurer, publier). ⚠️ En ligne, les plaques sont encore lisibles.
+> 🚗 **CAREASY 229 (30/11)** : passe « net, plaques floutées, prix, fluidité » **PUBLIÉE** (https://careasy229.pages.dev). Suite : mesure de fluidité, réponses de Kanel, vague B. Tout : `clients/12-careasy-229/CONTEXT.md`, section « 🔴 REPRENDRE ICI ».
 
 > 🔴 **SPRINT DES FÊTES EN COURS (18-22/11/2026)** : lire d'abord `_memoire/prospection/CERVEAU.md` (le but, la chaîne, les commandes, les consignes de Mongazi, les promesses datées).
 

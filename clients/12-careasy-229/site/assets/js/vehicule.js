@@ -1,9 +1,9 @@
 // LA FICHE D'UNE VOITURE : elle est seule sur sa plaque, au centre de la salle. On la fait tourner au doigt ou en
 // défilant (ses vraies vues, l'une après l'autre), puis ses photos, ce qu'il y a à bord, et le devis.
-import { creerMonde } from "./monde.js?v=20261129e";
-import { contact } from "./contact.js?v=20261129e";
-import { ecouterPremierGeste } from "./son.js?v=20261129e";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, wa, esc, prix, tarif, chauffeurSeul, pucePrix } from "./commun.js?v=20261129e";
+import { creerMonde } from "./monde.js?v=20261130a";
+import { contact } from "./contact.js?v=20261130a";
+import { ecouterPremierGeste } from "./son.js?v=20261130a";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, wa, esc, prix, tarif, chauffeurSeul, pucePrix } from "./commun.js?v=20261130a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });

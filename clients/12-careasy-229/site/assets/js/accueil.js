@@ -2,10 +2,10 @@
 // Le contact (chargement) -> la porte se lève sur trois voitures -> l'une tourne sous le doigt -> Confort, Sécurité,
 // Liberté dans le grand hall -> les services en chapitres -> on longe toute la flotte -> les bornes de la réservation ->
 // les voyants au vert -> la nuit tombe, les phares s'allument, on réserve.
-import { creerMonde } from "./monde.js?v=20261129e";
-import { contact, suivre } from "./contact.js?v=20261129e";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129e";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, tarif, chauffeurSeul, pucePrix, ICONES } from "./commun.js?v=20261129e";
+import { creerMonde } from "./monde.js?v=20261130a";
+import { contact, suivre } from "./contact.js?v=20261130a";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261130a";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, tarif, chauffeurSeul, pucePrix, ICONES } from "./commun.js?v=20261130a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -14,7 +14,7 @@
 ---
 
 ## 1. À reprendre bientôt
-- 🤖 **CarEasy 229 (Kanel), passe du 29/11 pas publiée** : 7 vues à détourer (une par appel, au premier plan, Chrome fermé), planche à regarder, `construire.py`, `distribuer.py`, contrôles, mesure, publication. ⚠️ En ligne, plaques encore lisibles. Pas à pas : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».
+- 🤖 **CarEasy 229** : passe du 29/11 **publiée le 30/11** ; reste la mesure de fluidité dans le vrai Chrome (`_outils/mesure-fluidite.js`, extension non connectée le 30/11), puis la vague B (espace de Kanel). Renvoi : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».
 - 🙋 **CarEasy 229** : message à Kanel parti ? (8 prix, caution, 24 h, photos) · réécrire ou non l'historique git public (photos de la vague A aux plaques lisibles, commit `15431b5`) · Hugging Face PRO (9 $/mois) pour le vrai 2x.
 - ❓ **À trancher par Mongazi (25/11)** :
   - ✅ tranché le 25/11 : le domaine de Max (OVRSZ) est à **20 000 F** (exception pour un ami) ;

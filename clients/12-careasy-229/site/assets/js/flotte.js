@@ -1,10 +1,10 @@
 // LA FLOTTE : une plaque tournante. Les voitures sont posées en cercle ; on fait tourner la plaque au doigt, aux
 // flèches, au clavier ou en défilant, et la voiture qui arrive devant s'allume. Les filtres (catégorie, places, boîte)
 // changent les voitures posées sur la plaque, et la grille du dessous suit.
-import { creerMonde } from "./monde.js?v=20261129e";
-import { contact } from "./contact.js?v=20261129e";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261129e";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix, tarif, chauffeurSeul, pucePrix, wa } from "./commun.js?v=20261129e";
+import { creerMonde } from "./monde.js?v=20261130a";
+import { contact } from "./contact.js?v=20261130a";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261130a";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix, tarif, chauffeurSeul, pucePrix, wa } from "./commun.js?v=20261130a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });

@@ -7,6 +7,9 @@ import * as THREE from "./vendor/three.module.min.js";
 
 const LARGEUR = { citadine: 4.3, berline: 5.1, suv: 5.0, "grand-suv": 5.9, van: 5.6, bus: 11.5 };
 const lisse = (t) => t * t * (3 - 2 * t);
+// le fondu entre deux vues d'une voiture n'occupe que le tiers central du passage (30/11) : sur tout le passage,
+// la voiture restait à moitié transparente, en double, dès qu'on s'arrêtait entre deux photos
+const fondu = (f) => lisse(Math.max(0, Math.min(1, (f - .35) / .3)));
 const melange = (a, b, t) => a + (b - a) * t;
 
 const VERTEX = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
@@ -223,7 +226,7 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
     B.m.material.uniforms.carte.value = tb; B.r.material.uniforms.carte.value = tb;
     A.m.scale.y = Ha; A.m.position.y = Ha / 2 - .02; A.r.scale.y = -Ha; A.r.position.y = -Ha / 2 + .02;
     B.m.scale.y = Hb; B.m.position.y = Hb / 2 - .02; B.r.scale.y = -Hb; B.r.position.y = -Hb / 2 + .02;
-    const fa = 1 - lisse(f), fb = lisse(f);
+    const fa = 1 - fondu(f), fb = fondu(f);
     A.m.material.uniforms.opacite.value = fa * objet.visible; A.r.material.uniforms.opacite.value = fa * objet.visible;
     B.m.material.uniforms.opacite.value = fb * objet.visible; B.r.material.uniforms.opacite.value = fb * objet.visible;
     objet.position = p;
@@ -231,7 +234,7 @@ export function creerMonde(canvas, { base = "assets/images/flotte/", surVoiture 
 
   function opacite(objet, o) {
     objet.visible = o; objet.g.visible = o > .003;                   // une voiture éteinte n'est plus dessinée du tout
-    const [A, B] = objet.couches, f = objet.position != null ? lisse(objet.position % 1) : 0;
+    const [A, B] = objet.couches, f = objet.position != null ? fondu(objet.position % 1) : 0;
     A.m.material.uniforms.opacite.value = (1 - f) * o; A.r.material.uniforms.opacite.value = (1 - f) * o;
     B.m.material.uniforms.opacite.value = f * o; B.r.material.uniforms.opacite.value = f * o;
     objet.ombre.material.opacity = .55 * o; if (objet.anneau) objet.anneau.material.opacity = .55 * o;
