@@ -622,6 +622,27 @@ def controles_navigateur(chemin, largeurs=(390, 1440)):
     srv.shutdown()
 
 
+def controles_resultats(chemin):
+    """(30/11, vague B) NOS RÉSULTATS : les paires lues dans resultats-donnees existent, aucun prix, rien de source en ligne."""
+    import json as _json
+    src = io.open(chemin, encoding="utf-8").read()
+    m = re.search(r'<script id="resultats-donnees" type="application/json">(.*?)</script>', src, re.S)
+    att(bool(m), "le bloc resultats-donnees est dans la page")
+    if not m:
+        return
+    d = _json.loads(m.group(1))
+    cas = d.get("cas", [])
+    att(len(cas) >= 30, "%d patientes dans Nos résultats" % len(cas))
+    manque = [c["id"] + "-" + k for c in cas for k in (["avant", "apres", "mini"] + (["fiche"] if c.get("fiche") else []))
+              if not os.path.exists(os.path.join(RACINE, "assets", "images", "resultats", c["id"] + "-" + k + ".webp"))]
+    att(not manque, "chaque paire a ses images (%s)" % (", ".join(manque[:4]) or "toutes"))
+    att(all(c["cat"] in d["cats"] and c["souci"] in d["soucis"] for c in cas), "chaque cas a sa catégorie et son souci")
+    texte = m.group(1)
+    att(not re.search(r"\d[\d .]*\s*(F|Fr|FCFA)\b", texte), "aucun prix dans les résultats")
+    att(not any(c["id"] == "routine-acne" and c.get("fiche") for c in cas), "la fiche ancienne (prix imprimés) n'est jamais montrée entière")
+    att("_sources/" not in src, "la page ne pointe vers aucun original de la cliente")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--page", default="luxury-skin-clinic.html")
@@ -630,6 +651,8 @@ def main():
     chemin = os.path.join(RACINE, a.page)
     if a.page == "luxury-skin-clinic.html":
         controles_fichier(chemin)
+    if a.page == "index.html":
+        controles_resultats(chemin)
     controles_navigateur(chemin, (a.largeur,) if a.largeur else (390, 1440))
 
     print("")

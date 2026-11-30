@@ -53,6 +53,25 @@ L'expérience : « ce qui me ressemble » (on choisit son souci) → ses cas, ch
 faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → WhatsApp pré-rempli.
 ⏳ À confirmer : AYÓ est-elle sa marque ? Les visages non floutés (04, 09, 17, 23, 11) : à elle de garantir l'accord.
 
+- ✅ **FAITE le 30/11**. `_outils/_resultats.py` : 32 paires (avant, après, vignette, et sa fiche entière sauf la
+  fiche ancienne aux prix imprimés) en WebP dans `assets/images/resultats/`, découpées d'après des cadres **relevés à
+  la main** (`BOITES`, sur `_vues/grille-*.jpg` : le repérage automatique prenait les titres pour des photos) ; planche
+  de contrôle `--planche` → `_vues/resultats-decoupes.jpg` (À REGARDER). `_outils/_resultats_poser.py --version <v>`
+  pose la section dans #temoignages (gardée : le hall et le bouton y mènent). `assets/js/resultats.js` +
+  `resultats.css` : Visage 19 · Corps 5 · Cheveux 8, puis le souci (acné, taches, cernes, peau fragilisée, corps,
+  enfants, chute, edges), un grand comparateur au fil d'or (souris, doigt, clavier), la durée en sceau, ses mots, « J'ai
+  le même souci » (WhatsApp pré-rempli avec le résultat vu), « Voir sa fiche complète », la bande des autres patientes,
+  et une phrase honnête (« ces photos ne sont pas une promesse »). Une seule animation non demandée : le premier passage
+  du fil. QC entrée 23 + 24 (7 contrôles neufs : paires, images, aucun prix, aucun original). Aperçu `fdd2c40d`.
+- ⛔ **Les 127 images de `assets/images/resultats/` ne sont PAS dans git** (dépôt public : une photo de patiente se retire
+  d'un site en un déploiement, pas de l'historique). Elles se refont sur le PC de Cotonou : `python _outils/_resultats.py`
+  (les originaux sont dans `_sources/`). ⚠️ Un déploiement depuis une autre machine les ferait DISPARAÎTRE du site.
+- 🐞 Trouvés en route : `requestIdleCallback(f, 600)` arrêtait le démarrage (le 2e argument est un objet) ; le bouton
+  flottant « Nos résultats » ne se masquait JAMAIS (son animation d'entrée `both` écrasait `.hidden`) ; un `` écrit
+  depuis un heredoc était devenu un vrai caractère de contrôle dans le QC.
+- ⏳ À confirmer par Sabrina : AYÓ est-elle sa marque ? Les visages non floutés (fiches 4b35a9c6, 1f07120c, 629e3824,
+  22dbf88d, 07940580) : elle garantit l'accord des patientes.
+
 ## C. VAGUE C · « au comptoir, mets des gens qui peuvent interagir » (Mongazi, 30/11)
 - Le comptoir d'accueil en demi-lune de la visite 3D de la clinique (station « Accueil », `monde-clinique.js`).
 - Des personnages qui saluent, réagissent au toucher, proposent le rendez-vous. ⛔ Aucun visage GÉNÉRÉ : des

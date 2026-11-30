@@ -100,6 +100,10 @@ node_modules/
 
 # Originaux des images (logo source, rendus IA bruts) — lourds, non déployés
 clients/*/_sources/
+# (30/11) les avant / après des patientes de Luxury Club 229 : en ligne sur le site, JAMAIS dans ce dépôt public
+# (une photo de patiente se retire d'un site en un déploiement, pas de l'historique git). Refaites par
+# `python clients/04-luxury-skin-clinic/_outils/_resultats.py` depuis `_sources/` (sur le PC de Cotonou).
+clients/04-luxury-skin-clinic/assets/images/resultats/
 
 # Planches d essai de _partage/ (verification des decoupes sur fond creme).
 # Regenerables a la demande, elles n ont rien a faire dans un depot public.
