@@ -124,6 +124,14 @@ faire glisser, la durée, le nom du protocole, et « j'ai le même souci » → 
   des quatre visites (le hall avait une note) ; les bruitages au toucher restent.
 - Vérifié : une seule piste par page (INA, clinique, entrée). QC vert. Aperçu `7c0c8922`.
 
+## G. Clinique : « l'ancien, le tout premier et le dernier simultanément » ; hall : « fond blanc, écrit doré, illisible »
+- Sur luxuryclub229.com, la correction F n'était pas encore publiée (le repli en synthèse y jouait toujours). En plus, la
+  TOUTE PREMIÈRE ambiance de synthèse (`Ambiance` dans la clinique, `Audio` dans l'entrée, branchées sur l'ancien bouton
+  `#audio-btn`, masqué) est neutralisée : `start()` vide. Vérifié : une seule piste sur la clinique.
+- Sabrina (vocal 17 h 54, capture de son téléphone) : au téléphone, les étapes du bandeau du HALL étaient des pastilles
+  blanches écrites en crème et en or (le style de la clinique, claire). Elles prennent l'encre et l'or du hall, à toute
+  heure (`salon3d.css`, `.s3d.ent .s3d-pastilles`). Photographié de jour et de nuit.
+
 ## Toujours en attente (d'avant)
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
   le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).

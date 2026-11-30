@@ -388,7 +388,7 @@ button,select,input[type=text],a[class*="-btn"],a[class*="-wa"],a[class*="chip"]
 
 
 <!--SONS--><script src="assets/js/sons.js?v=20261127b" defer></script><!--/SONS-->
-<!--HALL-CSS--><link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130j"><!--/HALL-CSS-->
+<!--HALL-CSS--><link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130k"><!--/HALL-CSS-->
 <!--RES-CSS--><link rel="stylesheet" href="assets/js/resultats.css?v=20261130i"><!--/RES-CSS-->
 </head>
 <body>
@@ -782,13 +782,9 @@ const Audio=(function(){
     o.start(t);o2.start(t);o.stop(t+5.6);o2.stop(t+5.6);
   }
   function loopAmb(){note();ambTimer=setTimeout(loopAmb,2600+Math.random()*2600);}
-  function start(){
-    ensure();if(ctx.state==='suspended')ctx.resume();
-    playing=true;
-    ambGain.gain.cancelScheduledValues(ctx.currentTime);
-    ambGain.gain.linearRampToValueAtTime(.9,ctx.currentTime+2);
-    note();loopAmb();
-  }
+/* (30/11, Mongazi : « l'ancien, le tout premier et le dernier simultanément ») cette TOUTE PREMIÈRE ambiance de synthèse
+   ne joue plus jamais : la musique de la page est la vraie piste (LCMusique). Gardée vide pour que rien ne casse. */
+  function start(){}
   function stop(){
     playing=false;clearTimeout(ambTimer);
     if(ambGain)ambGain.gain.linearRampToValueAtTime(0,ctx.currentTime+1.2);
@@ -2088,7 +2084,7 @@ window.LCMusique=(function(){
 .lc-eq i{height:17px;transform:scaleY(.29);}
 .lc-social a,.btn-add.wa,.cart-wa{animation-iteration-count:3;}
 </style><!--/FLUIDE-->
-<!--HALL-JS--><script type="module" src="assets/js/salon3d/boot-entree.js?v=20261130j"></script><!--/HALL-JS-->
+<!--HALL-JS--><script type="module" src="assets/js/salon3d/boot-entree.js?v=20261130k"></script><!--/HALL-JS-->
 <!--RES-JS--><script src="assets/js/resultats.js?v=20261130i" defer></script><!--/RES-JS-->
 </body>
 </html>

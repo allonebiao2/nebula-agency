@@ -299,3 +299,14 @@
 .ent-depart{position:absolute; inset:0; z-index:7; opacity:0; pointer-events:none; transition:opacity .5s ease;}
 .ent-depart.part{opacity:1; pointer-events:auto;}
 @media (prefers-reduced-motion:reduce){.ent-depart{transition:none;}}
+
+/* (30/11, vocal de Sabrina : « fond blanc avec l'écrit en doré, ça ne se lit pas » au téléphone) : dans le HALL, les
+   étapes du bandeau étaient des pastilles BLANCHES (celles de la clinique, claire) écrites en crème et en or. Le hall a
+   son identité sombre et or : pastilles d'encre, texte crème, numéro or, à toute heure. */
+@media (max-width:760px){
+  .s3d.ent .s3d-pastilles button{background:rgba(20,16,11,.9); border-color:rgba(201,168,76,.4);}
+  .s3d.ent .s3d-pastilles button:not(.on) span,.s3d.ent .s3d-pastilles span{color:#f3eadb;}
+  .s3d.ent .s3d-pastilles button:not(.on) b{background:rgba(201,168,76,.22); color:#ecd9a4;}
+  .s3d.ent .s3d-pastilles button.on{background:var(--s3d-accent); border-color:var(--s3d-accent);}
+  .s3d.ent .s3d-pastilles button.on span,.s3d.ent .s3d-pastilles button.on b{color:#1a140a;}
+}

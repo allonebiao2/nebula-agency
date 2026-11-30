@@ -928,7 +928,7 @@ html body .lc-mute{-webkit-backdrop-filter:none;backdrop-filter:none;
 }
 </style>
 <!--S3D-CSS-->
-<link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130j">
+<link rel="stylesheet" href="assets/js/salon3d/salon3d.css?v=20261130k">
 <!--/S3D-CSS-->
 
 
@@ -1437,9 +1437,9 @@ const Ambiance=(function(){
     o.connect(g);g.connect(gain);o.start(t);o.stop(t+6.2);
   }
   function loop(){note();timer=setTimeout(loop,3200+Math.random()*2600);}
-  function start(){ensure();if(ctx.state==='suspended')ctx.resume();playing=true;
-    gain.gain.cancelScheduledValues(ctx.currentTime);
-    gain.gain.linearRampToValueAtTime(.9,ctx.currentTime+2);note();loop();}
+/* (30/11, Mongazi : « l'ancien, le tout premier et le dernier simultanément ») cette TOUTE PREMIÈRE ambiance de synthèse
+   ne joue plus jamais : la musique de la page est la vraie piste (LCMusique). Gardée vide pour que rien ne casse. */
+  function start(){}
   function stop(){playing=false;clearTimeout(timer);
     if(gain)gain.gain.linearRampToValueAtTime(0,ctx.currentTime+1.2);}
   return{start,stop,isPlaying:()=>playing};
@@ -2953,7 +2953,7 @@ addEventListener('load', mesureBarre);
 /* LA PASSERELLE de la visite 3D : la scène appelle les moteurs de cette page, elle ne les refait pas. */
 window.LC_CLINIC={services:SERVICES,art:ART,artFamille:SVC_ART,book:function(i){startBooking(SERVICES[i]);}};
 </script>
-<script type="module" src="assets/js/salon3d/boot-clinique.js?v=20261130j"></script>
+<script type="module" src="assets/js/salon3d/boot-clinique.js?v=20261130k"></script>
 <!--/S3D-FIN-->
 <!--LM-->
 <script>window.LC_MENU={"soins": true, "raccourcis": [{"t": "Tous les soins et leurs tarifs", "h": "#soins"}, {"t": "Réserver un rendez-vous", "h": "#rdv-booking"}, {"t": "Questions fréquentes", "h": "#questions"}]};</script>
