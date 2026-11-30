@@ -1117,3 +1117,14 @@ Maman Djibom veut des étiquettes RECTANGULAIRES, posées autour de bouteilles d
   mot-symbole, fsType 8). À ouvrir dans Chrome, Edge ou Safari et imprimer à **100 %**. Refaire les SVG seuls :
   `_etiquettes_tour.py --svg`. ⚠️ **Ne pas tirer les SVG du PDF avec PyMuPDF** : il change les dégradés des fruits en
   images de 73 px, floues à l'impression.
+
+## 2026-11-30 · Étiquettes 21 × 7 cm : la composition des jus (note de Maman Djibom, par Mongazi)
+- Sur le devant, sous la phrase de goût : « INGRÉDIENTS » puis la liste, dans l'ordre de sa note :
+  gingembre = ananas, citron, gingembre, miel · bissap = clou de girofle, miel, ananas, bissap, citronnelle ·
+  ananas = ananas, miel. Liste longue sur deux lignes (sur une seule, l'ajustement la réduisait à 1,5 mm).
+- Le gingembre contient du miel : son ruban dit « Naturel · au miel », comme l'ananas et le bissap.
+- ⛔ **Aucune date de péremption** : elle ne peut pas l'écrire sur chaque étiquette (déjà dit le 24/11).
+- Refaire : `python clients/09-au-braise-dor/_outils/_etiquettes_tour.py` (PNG, PDF, planches, SVG). ⚠️ **L'archive
+  `imprimer/tour-50cl/etiquettes-tour-50cl-SVG.zip` n'est PAS refaite par l'outil** : ses fichiers sont rangés sous
+  `Au-Braise-dOr-etiquettes-21x7cm/` (le contenu de `svg/`), à refaire à la main après chaque changement.
+- Les autres formats (ovale, carré 6,5 cm, rectangle 9 × 5,5 cm) n'ont PAS les compositions : elle utilise le 21 × 7 cm.

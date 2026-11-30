@@ -51,8 +51,20 @@ def fronton(x, y, fruit, acc):
     return f'<g transform="translate({x - 325:.1f} {y - 222:.1f})">{F.fronton(fruit, "", acc)}</g>'
 
 
+# (30/11, note de Maman Djibom transmise par Mongazi) : la composition des jus concernés, dans l'ordre de sa note.
+# Aucune date de péremption : elle ne pourrait pas l'écrire sur chaque étiquette (déjà dit le 24/11).
+COMPOSITION = {
+    "gingembre": "ananas, citron, gingembre, miel",
+    "bissap": "clou de girofle, miel, ananas, bissap, citronnelle",
+    "ananas": "ananas, miel",
+}
+# le gingembre contient du miel : son ruban dit ce que disent ceux de l'ananas et du bissap
+RUBAN = {"gingembre": "Naturel · au miel"}
+
+
 def etiquette(j):
     f, petit, nom, _pt, mention, gout, _c, dessin = j
+    mention = RUBAN.get(f, mention)
     fruit, ink, acc = F.PAL[f]
     mx, my, mr = F0 + 225, 350, 178                        # le médaillon du fruit
     tx = F1 - 255                                          # le centre du texte du devant
@@ -77,7 +89,20 @@ def etiquette(j):
           f'<text x="{tx}" y="238" text-anchor="middle" class="petit" fill="{fruit}">{petit.strip()}</text>',
           f'<text x="{tx}" y="352" text-anchor="middle" class="nom" data-max="440" fill="{ink}">{nom}</text>',
           f'<g transform="translate({tx - 325} 0)">{F.ruban(376, mention.upper(), fruit, ink)}</g>',
-          f'<text x="{tx}" y="512" text-anchor="middle" class="gout" data-max="420" fill="{ink}">{gout}</text>']
+          f'<text x="{tx}" y="{492 if f in COMPOSITION else 512}" text-anchor="middle" class="gout" data-max="420" fill="{ink}">{gout}</text>']
+    if f in COMPOSITION:
+        # « INGRÉDIENTS » sur sa ligne, puis la liste ; une liste longue (le bissap) passe sur deux lignes, coupée à la
+        # virgule la plus proche du milieu : sur une seule, l'ajustement la rendrait illisible (1,5 mm)
+        liste = COMPOSITION[f]
+        lignes = [liste]
+        if len(liste) > 30:
+            coupes = [i for i, c in enumerate(liste) if c == ","]
+            k = min(coupes, key=lambda i: abs(i - len(liste) / 2))
+            lignes = [liste[:k + 1], liste[k + 2:]]
+        y0 = 534 if len(lignes) == 1 else 528
+        s.append(f'<text x="{tx}" y="{y0}" text-anchor="middle" class="compoT" fill="{fruit}">INGRÉDIENTS</text>')
+        for n, l in enumerate(lignes):
+            s.append(f'<text x="{tx}" y="{y0 + 32 + n * 28}" text-anchor="middle" class="compo" data-max="440" fill="{ink}">{l}</text>')
 
     # CÔTÉ GAUCHE : la maison
     s += [fronton(LC, 150, fruit, acc),
@@ -108,7 +133,8 @@ EXTRA = (f"svg.lab{{width:{L_MM}mm;height:{H_MM}mm}} .nom{{font-size:118px}} .pe
          ".agite{font:italic 500 25px Fraunces,serif}"
          ".num{font:800 44px Montserrat,sans-serif;letter-spacing:1px}"
          ".srv{font:600 23px Montserrat,sans-serif}"
-         ".site{font:800 25px Montserrat,sans-serif;letter-spacing:1.5px}")
+         ".site{font:800 25px Montserrat,sans-serif;letter-spacing:1.5px}"
+         ".compo{font:600 23px Montserrat,sans-serif} .compoT{font:800 16px Montserrat,sans-serif;letter-spacing:4px}")
 
 CENTRE = """() => { for (const g of document.querySelectorAll('g.marqueC')) {
   const b = g.getBBox(); g.setAttribute('transform', `translate(${+g.dataset.cx - (b.x + b.width / 2)} 0)`); } }"""
