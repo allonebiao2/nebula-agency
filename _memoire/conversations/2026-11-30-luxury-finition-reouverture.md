@@ -1,0 +1,22 @@
+# 2026-11-30 · Luxury Club 229 : dernière passe et RÉOUVERTURE du site
+
+Demande de Mongazi : « finissons le travail de sabrina luxury ».
+
+## Ce qui a été fait
+- Relu le chantier (`clients/04-luxury-skin-clinic/REFONTE-26-11.md`) : l'aperçu portait déjà la vague 7 ; un seul défaut
+  connu restait (vague 6 : le bouton « Son » du cabinet sur le haut du flyer).
+- Captures 390 du cabinet : trois défauts, corrigés dans `salon3d.css` (téléphone, cabinet seulement) :
+  « Son » devient une pastille ronde au bout du bandeau ; plus d'étiquette de point sur le texte des flyers ; à la
+  Mésothérapie, séance et forfait sur une ligne, le bouton « Demander ma consultation » ne se coupe plus.
+- Version `20261130a` sur les trois pages. QC vert : harmonisation 18 + 18, INA 18, clinique 90.
+- Aperçu `6aef118c`, puis **Mongazi : « Rouvrir maintenant »** → `_dist.py --rouvrir`, production `d2feabc9`, vérifiée
+  par le corps (accueil, clinique, INA, cabinet en 200, numéro `2290167975626`, cache sain). `MAINTENANCE.md` supprimé.
+- Zone travaux : la refonte est passée dans « Livrés ».
+
+## Appris
+- Une capture du cabinet prise à 3 s le montre NOIR : ses quatre flyers (900 × 1600) arrivent plus tard en rendu
+  logiciel. Attendre 7 s avant de conclure à un défaut.
+
+## Ce qui attend encore (pas bloquant pour le site)
+- D'elle : photos avant / après (« Nos résultats »), nouveaux soins visage, routines INA (Éclat, Boosters, Acné).
+- De Mongazi : le prix du paiement Mobile Money ; fiche Google et adresse.

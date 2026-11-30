@@ -28,26 +28,26 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 |---|---|---|---|---|
 | 1 | Vitrine 3D au défilement, location de voitures : chargement « le contact », garage, devis en direct, réservation WhatsApp | CarEasy 229 (Kanel) | ses photos, sa flotte, ses prix |  |
 | 2 | Vitrine 3D au défilement, vague 2 après CarEasy | Dany Code (Dylan) | ses assets et son activité |  |
-| 3 | Refonte de sa vitrine ENTIÈREMENT en 3D au défilement : un salon de beauté beau et lumineux, tout son contenu intégré à l'intérieur (soins, tarifs, rendez-vous) | Luxury Skin Clinic (Mme Sabrina, Luxury Club 229) | TOUT est dans clients/04-luxury-skin-clinic/REFONTE-26-11.md (ses 3 flyers d'harmonisation faciale avec tarifs, Cozy fusionné dans INA, l'espace Cozy devient la rubrique Harmonisation faciale, ses vocaux transcrits, le plan A1 → C). ⏳ À venir d'elle : les suppressions dans INA et les nouveaux soins visage. ⏳ Mongazi : le prix du paiement Mobile Money. | À enchaîner tout de suite après les étiquettes d'Au Braisé d'Or (Mongazi, 26/11) |
+| 3 | Aperçu 3D, meubles en « prix sur demande » | Nouva Meubles | 5 meubles pris sur ses pages (ou 5 captures de son catalogue WhatsApp par Mongazi) | ⚠️ en retard (promis « sous 24 h » le 24/11) |
 
 ## 🔜 Vague 2
 
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
-| 4 | Aperçu 3D, meubles en « prix sur demande » | Nouva Meubles | 5 meubles pris sur ses pages (ou 5 captures de son catalogue WhatsApp par Mongazi) | ⚠️ en retard (promis « sous 24 h » le 24/11) |
-| 5 | Aperçu 3D, prêt-à-porter, baskets, montres | ABD SHOP CHIC | 5 modèles pris sur sa page Facebook | ven. 27/11 après-midi |
-| 6 | Aperçu 3D, PC | Yaz computer | 5 PC pris sur sa page Facebook | ven. 27/11 fin de journée |
+| 4 | Aperçu 3D, prêt-à-porter, baskets, montres | ABD SHOP CHIC | 5 modèles pris sur sa page Facebook | ven. 27/11 après-midi |
+| 5 | Aperçu 3D, PC | Yaz computer | 5 PC pris sur sa page Facebook | ven. 27/11 fin de journée |
+| 6 | Aperçu 3D, ensembles montre | BIMF Store | ses photos si elles arrivent ; sinon ensembles d'EXEMPLE marqués comme tels, remplacés ensuite | sous 48 h après son oui |
 
 ## 🔜 Vague 3
 
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
-| 7 | Aperçu 3D, ensembles montre | BIMF Store | ses photos si elles arrivent ; sinon ensembles d'EXEMPLE marqués comme tels, remplacés ensuite | sous 48 h après son oui |
-| 8 | Remplacer les pièces d'exemple de la vitrine par ses vraies pièces | Max · OVRSZ | ses pièces sur cintre, noms, prix, tailles ; en attendant, améliorer ce qu'on peut |  |
+| 7 | Remplacer les pièces d'exemple de la vitrine par ses vraies pièces | Max · OVRSZ | ses pièces sur cintre, noms, prix, tailles ; en attendant, améliorer ce qu'on peut |  |
 
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
 |---|---|---|---|
+| 30/11 | Luxury Skin Clinic (Mme Sabrina, Luxury Club 229) | Refonte de sa vitrine ENTIÈREMENT en 3D au défilement : un salon de beauté beau et lumineux, tout son contenu intégré à l'intérieur (soins, tarifs, rendez-vous) | https://luxuryclub229.com |
 | 26/11 | Au Braisé d'Or (Maman Djibom) | Étiquettes de jus en format RECTANGULAIRE | clients/09-au-braise-dor/imprimer/tour-50cl/ |
 | 26/11 | Luxury Club 229 | Changer la musique d'ambiance du site : une musique de relaxation (spa), à la place de l'ambiance synthétisée actuelle | https://apercu.luxury-club-229.pages.dev |
 | 25/11 | Dayday's Fancy Accessories | Aperçu 3D, un seul catalogue pour ses 3 pubs (montres connectées, tablettes, ventilateurs solaires) | https://daydays-fancy.pages.dev |
