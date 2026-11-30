@@ -387,7 +387,7 @@ géants qui se chevauchaient, passaient par la tranche en tournant, et des blanc
 - La caméra du téléphone recule un peu devant les caissons : le bandeau ne mord plus leur haut.
 - ⛔ **L'hôtesse restait affichée quand on remontait dans la visite** (sa capture : elle couvrait l'étape 12). Elle
   s'efface dès que la visite remplit de nouveau l'écran.
-- ⏳ Au cabinet, le bouton « Son » passe sous le bandeau, sur le haut du flyer : à revoir.
+- ✅ Au cabinet, le bouton « Son » passait sous le bandeau, sur le haut du flyer : réglé le 30/11 (vague 8).
 - QC vert : clinique 90 + 90, INA 18 + 18, harmonisation 18 + 18.
 
 ### Vague 7 · une ambiance réelle par niveau, qui part comme sur la vitrine NEBULA (27/11, Mongazi : « enlève cette musique générique IA pour un son relaxant, le son artificiel basique est toujours présent », puis « 4 sons ultra relaxants, un pour chaque niveau, qui se déclenchent comme sur la vitrine de NEBULA »)
@@ -402,6 +402,19 @@ géants qui se chevauchaient, passaient par la tranche en tournant, et des blanc
   maintenant à chaque geste jusqu'à ce qu'elle joue (pages ET `son.js` du cabinet), jamais si le visiteur l'a coupée.
   Testé : défilement → muette, toucher → la bonne ambiance sur les quatre pages.
 - QC vert sur les 4 pages, aux deux largeurs.
+
+### Vague 8 · le cabinet ne recouvre plus ses flyers au téléphone (30/11, « finissons le travail de Sabrina »)
+- Vu sur les captures 390 : « Son : oui » posé sur l'en-tête du flyer ; l'étiquette du point de zone posée sur le texte
+  imprimé du flyer (« Séance : 160 000 FCFA ») ; à la Mésothérapie (zone, séance ET forfait), le bouton « Demander ma
+  consultation » coupé au bas de la fiche, « Zone suivante » invisible.
+- Corrigé dans `salon3d.css`, téléphone et cabinet seulement (`.s3d.hz`) : le son devient une **pastille ronde au bout du
+  bandeau** (icône haut-parleur, barrée quand il est coupé, `aria-pressed` déjà posé par `son.js`) ; les étiquettes des
+  points sont retirées (le flyer nomme déjà la zone) ; quand il y a un forfait, la zone sans détail (qui redit la puce
+  dorée) disparaît et **séance et forfait se partagent une ligne**. Les deux boutons tiennent dans l'écran.
+- ⚠️ **Une capture prise trop tôt montre un cabinet NOIR** : les quatre flyers (900 × 1600) mettent plus de 3 s à
+  arriver en rendu logiciel. Ce n'est pas un défaut du site ; attendre 7 s avant de conclure.
+- Version `20261130a` (les trois pages). QC vert : harmonisation 18 + 18, INA 18, clinique 90. Aperçu `6aef118c`,
+  vérifié en lisant le corps servi. La production reste en maintenance (503).
 
 ## 4. Les règles du site qui restent vraies (voir `CONTEXT.md`)
 Publier par `_dist` · contraste mesuré sur les pixels rendus · aucun visage ni soin inventé dans une image GÉNÉRÉE par

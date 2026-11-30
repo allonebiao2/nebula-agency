@@ -237,3 +237,30 @@
   /* le bouton son (cabinet) passe sous le bandeau */
   .s3d-son{top:64px;}
 }
+
+/* ---------- au téléphone, le cabinet ne recouvre plus ses flyers (30/11) ----------
+   Les captures du 30/11 : « Son : oui » posé sur l'en-tête du flyer, l'étiquette du point de zone posée sur le texte du
+   flyer (qui nomme déjà la zone et son prix), et à la Mésothérapie (trois prix : zone, séance, forfait) le bouton
+   « Demander ma consultation » coupé au bas de la fiche. Posé en fin de feuille, APRÈS les règles qu'il corrige. */
+@media (max-width:760px){
+  /* le son devient une pastille ronde au bout du bandeau : plus rien ne flotte sur le flyer */
+  .s3d.hz .s3d-pastilles{right:62px; padding-right:6px;}
+  .s3d.hz .s3d-son{top:10px; right:12px; left:auto; bottom:auto; width:44px; height:44px; min-height:44px; padding:0;
+    display:grid; place-items:center; font-size:0; letter-spacing:0; color:var(--s3d-accent);
+    background:rgba(20,16,11,.88); border:1px solid rgba(201,168,76,.32); box-shadow:0 6px 16px rgba(0,0,0,.14);
+    -webkit-backdrop-filter:none; backdrop-filter:none;}
+  .s3d.hz .s3d-son::before{content:""; width:20px; height:20px; background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h3l5-4v14l-5-4H4z' fill='black'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h3l5-4v14l-5-4H4z' fill='black'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12'/%3E%3C/svg%3E") center/contain no-repeat;}
+  .s3d.hz .s3d-son[aria-pressed="false"]{color:rgba(243,236,224,.55);}
+  .s3d.hz .s3d-son[aria-pressed="false"]::before{
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h3l5-4v14l-5-4H4z' fill='black'/%3E%3Cpath d='M16.5 9.5l5 5M21.5 9.5l-5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h3l5-4v14l-5-4H4z' fill='black'/%3E%3Cpath d='M16.5 9.5l5 5M21.5 9.5l-5 5'/%3E%3C/svg%3E") center/contain no-repeat;}
+  /* le flyer nomme déjà chaque zone : au téléphone, le point suffit, son étiquette cachait le prix imprimé */
+  .s3d.hz .s3d-pt span{display:none;}
+  /* trois prix (zone, séance, forfait) : la zone sans détail redit la puce dorée juste au-dessus, on la retire, et la
+     séance et le forfait se partagent une ligne. Le bouton de consultation reste dans l'écran. */
+  .s3d.hz .s3d-prix:has(.hz-forfait) > span:first-child:has(.hz-zone-detail:empty){display:none;}
+  .s3d.hz .s3d-prix:has(.hz-forfait){display:grid; grid-template-columns:1fr 1fr; gap:6px 14px;}
+  .s3d.hz .s3d-prix:has(.hz-forfait) b{font-size:17px;}
+}
