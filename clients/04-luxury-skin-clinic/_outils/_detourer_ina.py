@@ -95,7 +95,7 @@ def main():
     pl = Image.new("RGB", (cols * (t + 6), ((len(noms) + cols - 1) // cols) * (t + 22)), (255, 0, 255))
     d = ImageDraw.Draw(pl)
     for i, n in enumerate(noms):
-        p = Image.open(ICI / man[n]).convert("RGBA")
+        p = Image.open(ICI / man[n].split("?")[0]).convert("RGBA")   # le manifeste porte des ?v=
         p.thumbnail((t, t))
         x, y = (i % cols) * (t + 6), (i // cols) * (t + 22)
         pl.paste(p, (x + (t - p.width) // 2, y + (t - p.height) // 2), p)

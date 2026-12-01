@@ -152,3 +152,17 @@ de bol à chaque étape), étapes du hall lisibles au téléphone, Afro Head Spa
 - La production : `wrangler pages deploy _dist --project-name luxury-club-229 --branch main` est REFUSÉ à Claude par
   le garde-fou ; Mongazi la lance lui-même (au moment où la session attend, sinon elle arrive comme un message).
 - L'Afro Head Spa (flyers complets), ses vocaux, les rappels tous les 30 jours (à trancher).
+
+## I. 01/12 au matin : trois retours de Mme Sabrina (vocal + messages)
+- **Le menu** : « tous les produits, mon panier, faire ma consultation, faut mettre ça EN HAUT, ils n'auront pas la
+  présence d'esprit d'aller en bas ». `menu.js` : les raccourcis de chaque page passent juste sous le titre du menu (le
+  premier en or), avant les familles, les soins ou les techniques. Sur les quatre pages.
+- **Milk Beauty Bar** : « existe uniquement maintenant en 100 g : 100 g 3 000, lot de 2 5 500 ». `variants` :
+  100 g 3 000 F · Lot de 2 5 500 F (vérifié : le lot arrive au panier à 5 500). Nouvelle image.
+- **Bonbon Scrub** : nouvelle image ; sa contenance passe à **150 ml** (c'est ce que dit son étiquette ; c'était 150 g).
+- ⚠️ Les deux photos sont DÉCOUPÉES DES CAPTURES WhatsApp (1170 px) : `milk-beauty-bar-100g.jpg`,
+  `bonbon-scrub-150ml.jpg` (nouveaux noms : `/assets/*` est en cache une heure). Les originaux restent à demander.
+  Détourés pour la 3D et le menu (`_detourer_ina.py` puis `_detours_affiner.py "Milk Beauty Bar" "Bonbon Scrub"`,
+  vérifiés sur magenta), entrées du manifeste en `?v=20261201a`. Corrigé en route : la planche magenta plantait sur
+  les `?v=` du manifeste.
+- QC vert sur les quatre pages. Aperçu publié ; production à la demande de Mongazi.

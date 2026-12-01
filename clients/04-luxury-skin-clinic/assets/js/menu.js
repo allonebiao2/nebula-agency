@@ -23,7 +23,7 @@
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   var FLECHE = '<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg>';
-  var DETOURES = 'assets/images/ina-luxury/_detoures/detoures.json?v=20261126y';
+  var DETOURES = 'assets/images/ina-luxury/_detoures/detoures.json?v=20261201a';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   // un prix ne se coupe jamais en deux lignes (« dès 7 / 500 F » au téléphone, 27/11) : espaces insécables
   var fcfa = function (n) { return Number(n || 0).toLocaleString('fr-FR').replace(/ | | /g, ' ') + ' F'; };
@@ -144,6 +144,7 @@
     '.lm-tech .lm-nom{font-size:clamp(26px,3.6vw,30px);}',
     /* les raccourcis, les univers, WhatsApp */
     '.lm-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}',
+    '.lm-chips-haut{margin:18px 0 28px;}.lm-chips-haut .lm-chip:first-child{background:#c9a84c;border-color:#c9a84c;color:#16120a;}',
     '.lm-sep{display:flex;align-items:center;gap:14px;margin:clamp(36px,7vh,64px) 0 18px;font:500 11.5px/1 "Jost",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#c9a84c;}',
     '.lm-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.4),rgba(201,168,76,0));}',
     '.lm-univers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}',
@@ -195,7 +196,7 @@
   var duree = function (s) { var m = (s.meta || []).filter(function (x) { return /h|min|séance|semaine/i.test(x[0]); })[0]; return m ? m[0] : ''; };
 
   function titre(sur, h2, p) {
-    return '<div class="lm-titre lm-anim" style="--i:0"><div class="lm-sur">' + esc(sur) + '</div><h2>' + h2 + '</h2>' + (p ? '<p>' + esc(p) + '</p>' : '') + '</div>';
+    return '<div class="lm-titre lm-anim" style="--i:0"><div class="lm-sur">' + esc(sur) + '</div><h2>' + h2 + '</h2>' + (p ? '<p>' + esc(p) + '</p>' : '') + '</div><!--/titre-->';
   }
 
   function boutique(det) {
@@ -287,12 +288,15 @@
     else if (CFG.techniques && window.LC_HARMO) h += techniques();
     else h += titre('Luxury Club 229', 'Nos <em>univers</em>', 'Les soins de Mme Sabrina, la boutique INA Luxury, le cabinet d’harmonisation faciale.');
     var n = (h.match(/lm-anim/g) || []).length;
+    /* (01/12, Mme Sabrina : « tous les produits, mon panier, faire ma consultation, faut mettre ça EN HAUT, ils n'auront
+       pas la présence d'esprit d'aller en bas ») : les raccourcis viennent juste sous le titre, avant tout le reste */
     if (CFG.raccourcis && CFG.raccourcis.length) {
-      h += '<div class="lm-chips lm-anim" style="--i:' + (n + 1) + '">' + CFG.raccourcis.map(function (r, i) {
+      var chips = '<div class="lm-chips lm-chips-haut lm-anim" style="--i:1">' + CFG.raccourcis.map(function (r, i) {
         return r.h && r.h.charAt(0) !== '#' && r.h.charAt(0) !== '.'
           ? '<a class="lm-chip" href="' + esc(r.h) + '">' + esc(r.t) + '</a>'
           : '<button type="button" class="lm-chip" data-lm-r="' + i + '">' + esc(r.t) + '</button>';
       }).join('') + '</div>';
+      h = h.indexOf('<!--/titre-->') >= 0 ? h.replace('<!--/titre-->', chips) : chips + h;
     }
     corps.innerHTML = h + univers(det, n + 2);
   }
