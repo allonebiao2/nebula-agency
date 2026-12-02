@@ -27,15 +27,50 @@
 <div id="scene"></div>
 <div id="calque"></div>
 
+<!-- LE CHARGEMENT (Mongazi, 2026-12-02 : « beaucoup plus professionnel, animé dans le style d'Hillary ») : son logo est un
+     buste de couture enroulé d'un ruban magenta. Le buste se dessine, le ruban l'enroule bande par bande au rythme du
+     chargement, un mètre-ruban mesure l'avancée ; prêt, le rideau de cabine s'ouvre sur la boutique (lieu.js, `chargement`). -->
+<div id="chargement" class="chargement" role="status" aria-live="polite" aria-label="Chargement du salon">
+  <div class="ch-pan ch-pan-g" aria-hidden="true"></div><div class="ch-pan ch-pan-d" aria-hidden="true"></div>
+  <div class="ch-coeur">
+    <svg class="ch-buste" viewBox="0 0 200 300" aria-hidden="true">
+      <defs><clipPath id="ch-corps"><path d="M100 34C88 34 78 37 70 41 56 47 47 57 46 70 45 82 51 92 55 102 59 114 56 128 58 142 60 156 66 166 65 178 64 192 55 204 54 220 54 224 56 226 60 226L140 226C144 226 146 224 146 220 145 204 136 192 135 178 134 166 140 156 142 142 144 128 141 114 145 102 149 92 155 82 154 70 153 57 144 47 130 41 122 37 112 34 100 34Z"/></clipPath></defs>
+      <g class="ch-pied"><path pathLength="1" d="M100 226V270M100 270L70 292M100 270L130 292M100 270V294"/></g>
+      <path class="ch-col" pathLength="1" d="M90 36V18Q90 14 94 14H106Q110 14 110 18V36"/>
+      <ellipse class="ch-chapeau" cx="100" cy="13" rx="15" ry="4.5"/>
+      <path class="ch-corps" pathLength="1" d="M100 34C88 34 78 37 70 41 56 47 47 57 46 70 45 82 51 92 55 102 59 114 56 128 58 142 60 156 66 166 65 178 64 192 55 204 54 220 54 224 56 226 60 226L140 226C144 226 146 224 146 220 145 204 136 192 135 178 134 166 140 156 142 142 144 128 141 114 145 102 149 92 155 82 154 70 153 57 144 47 130 41 122 37 112 34 100 34Z"/>
+      <g clip-path="url(#ch-corps)">
+        <path class="ch-bande" pathLength="1" d="M30 240Q100 218 170 196"/>
+        <path class="ch-bande f" pathLength="1" d="M30 208Q100 186 170 162"/>
+        <path class="ch-bande" pathLength="1" d="M30 176Q100 154 170 128"/>
+        <path class="ch-bande f" pathLength="1" d="M30 144Q100 122 170 94"/>
+        <path class="ch-bande" pathLength="1" d="M30 112Q100 88 170 60"/>
+        <path class="ch-bande f epaule" pathLength="1" d="M36 92Q100 58 166 26"/>
+      </g>
+      <path class="ch-traine" pathLength="1" d="M64 218C54 238 38 252 16 262"/>
+    </svg>
+    <p class="ch-maison">Maison de couture · Cotonou</p>
+    <h1 class="ch-nom">HILLARY <em>M.</em> STYL</h1>
+    <div class="ch-mesure"><b>0</b><small>%</small></div>
+    <div class="ch-metre" aria-hidden="true"><i class="ch-fil"></i><i class="ch-aiguille"></i></div>
+    <p class="ch-etape">On déroule le tissu</p>
+  </div>
+  <p class="ch-secours" hidden>Le salon met du temps à venir. <a href="https://hillary-m-styl.pages.dev/">Voir ses créations sur son site</a></p>
+</div>
+<script>
+  /* filet : si le salon ne démarre pas (connexion coupée, vieux téléphone), on ne reste pas devant un rideau fermé */
+  setTimeout(function () { var c = document.getElementById('chargement'); if (c && !window.__monde) { var s = c.querySelector('.ch-secours'); if (s) s.hidden = false; } }, 25000);
+</script>
+
 <div id="ouverture" class="ouverture" role="dialog" aria-label="Entrer dans le salon">
   <!-- on arrive DEHORS, devant l'enseigne d'Hillary : la rue et la façade restent visibles,
        seul un petit bouton de verre invite à entrer (Mongazi, 2026-11-12) -->
   <div class="ouv-carte">
-    <div class="ouv-marque">HILLARY M. STYL<small>Maison de couture · Cotonou</small></div>
-    <button type="button" class="bt bt-plein ouv-entrer" disabled>Entrer</button>
+    <div class="ouv-marque"><b>HILLARY <em>M.</em> STYL</b><small>Maison de couture · Cotonou</small></div>
+    <span class="ouv-pulse"><button type="button" class="bt ouv-entrer" disabled><span>Entrer</span><svg class="ouv-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></span>
     <div class="ouv-barre" aria-hidden="true"><i></i></div>
   </div>
-  <p class="ouv-aide">Touche un point pour avancer · glisse pour regarder</p>
+  <p class="ouv-aide"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8" opacity=".45"/></svg>Touchez un cercle pour avancer</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Glissez pour regarder</span></p>
 </div>
 <noscript><p style="padding:24px">Ce salon en 3D a besoin de JavaScript. Le catalogue complet est aussi sur <a href="https://hillary-m-styl.pages.dev/" style="color:#ff8cc6">le site d'HILLARY M. STYL</a>.</p></noscript>
 

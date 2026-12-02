@@ -44,6 +44,37 @@ const btEntrer = ouverture.querySelector('.ouv-entrer');
 const moteur = creerMoteur(document.getElementById('scene'));
 const { scene, camera } = moteur;
 const q = moteur.qualite;
+
+/* LE CHARGEMENT (index.html, verre.css ; Mongazi, 2026-12-02 : « beaucoup plus professionnel, animé dans le style d'Hillary ») :
+   l'avancée affichée suit les photos réellement chargées, lissée (elle ne recule jamais, elle ne saute pas) ; chaque sixième
+   pose une bande de ruban sur le buste. Prêt (et vu au moins 2,2 s : sinon on ne voit rien sur une connexion rapide), le
+   rideau s'ouvre sur la rue et la boutique. Dans la boucle du moteur : pas de seconde boucle d'images. `?direct` le retire. */
+const chargement = (() => {
+  const el = document.getElementById('chargement');
+  if (!el || params.has('direct')) { if (el) el.remove(); return { viser() {}, pret() {} }; }
+  const chiffre = el.querySelector('.ch-mesure b'), metre = el.querySelector('.ch-metre'), etape = el.querySelector('.ch-etape');
+  const bandes = [...el.querySelectorAll('.ch-bande')], traine = el.querySelector('.ch-traine');
+  const ETAPES = [[0, 'On déroule le tissu'], [0.3, 'On trace le patron'], [0.6, 'On coud les finitions'], [0.88, 'On accroche les robes']];
+  const debut = performance.now();
+  let vise = 0.04, vu = 0, pret = false, ouvert = false, texte = '';
+  const arreter = moteur.chaqueImage((dt) => {
+    if (ouvert) return;
+    /* il avance vers sa cible sans jamais l'atteindre tant que ce n'est pas prêt (une attente qui bouge rassure) */
+    const cible = pret ? 1 : Math.min(0.97, vise);
+    vu = Math.min(cible, vu + Math.max(0.004, (cible - vu) * Math.min(1, dt * 3.2)) * (pret ? 1.6 : 1));
+    const p = Math.round(vu * 100);
+    if (chiffre.textContent !== String(p)) { chiffre.textContent = p; metre.style.setProperty('--p', vu.toFixed(3)); }
+    bandes.forEach((b, i) => { if (vu >= (i + 0.6) / bandes.length) b.classList.add('posee'); });
+    const t = vu >= 0.999 ? 'Le salon est prêt' : ETAPES.filter(e => vu >= e[0]).pop()[1];
+    if (t !== texte) { texte = t; etape.textContent = t; }
+    if (vu >= 0.999 && performance.now() - debut > 2200) {
+      ouvert = true; traine.classList.add('posee');
+      setTimeout(() => el.classList.add('ouvre'), 650);
+      setTimeout(() => { el.remove(); arreter(); }, 2600);
+    }
+  });
+  return { viser(r) { vise = Math.max(vise, r); }, pret() { pret = true; } };
+})();
 scene.background = new THREE.Color(0x0b0a0c);
 const M = { sol: MATIERES.sol(), platre: MATIERES.platre(), laque: MATIERES.laque(), chene: MATIERES.chene(), laiton: MATIERES.laiton(),
   encre: MATIERES.encre(), creme: MATIERES.creme(), porcelaine: MATIERES.porcelaine(), velours: MATIERES.velours(0xa0145c), verre: MATIERES.verre() };
@@ -63,7 +94,11 @@ function photo(nom, ok) {
   return chargeur.load('img/' + nom, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = moteur.anisoMax; charges++; majBarre(); ok && ok(t); },
     undefined, () => { charges++; majBarre(); });
 }
-function majBarre() { barre.style.width = (aCharger ? Math.round(charges / aCharger * 100) : 100) + '%'; if (charges >= aCharger) btEntrer.disabled = false; }
+function majBarre() {
+  barre.style.width = (aCharger ? Math.round(charges / aCharger * 100) : 100) + '%';
+  chargement.viser(aCharger ? charges / aCharger : 1);
+  if (charges >= aCharger) { btEntrer.disabled = false; chargement.pret(); }
+}
 
 const boite = (w, h, p, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, p), m);
 /* ⚠️ la position d'un objet Three.js ne se remplace pas (propriété non modifiable), elle se règle */
@@ -473,7 +508,9 @@ const matNiche = new THREE.MeshBasicMaterial({ map: texteCanvas(256, 384, (g, W,
   poser(halo, 0, lg.y, zMur + 0.085);
   const logoMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 });
   const logo = new THREE.Mesh(new THREE.PlaneGeometry(lg.largeur, lg.largeur * 343 / 620), logoMat); poser(logo, 0, lg.y, zMur + 0.095);
-  photo('logo.png', (t) => { logoMat.map = t; logoMat.opacity = 1; logoMat.needsUpdate = true; });
+  /* le logo NETTOYÉ de son ombre grise (`_outils/photos_hd.py --logo`), celui de la vitrine s'il manque */
+  { aCharger++; const fini = (t) => { if (t) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = moteur.anisoMax; logoMat.map = t; logoMat.opacity = 1; logoMat.needsUpdate = true; } charges++; majBarre(); };
+    chargeur.load('img-hd/logo-mur.png', fini, undefined, () => { charges--; photo('logo.png', (t) => fini(t)); }); }
   interieurs.push({ maj: (n) => { matNiche.color.setScalar(melanger(1, 0.78, n)); } });
 }
 /* les étagères de wax */
@@ -781,7 +818,22 @@ function mannequin(couleur = 0xf2ece2) {
   poser(table, at.table.x, 0, at.table.z, 0.2);
   const mq = mannequin(); poser(mq, at.mannequin.x, 0, at.mannequin.z, 0.3);
   const ruban = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.008, 6, 32), MATIERES.magenta()); ruban.rotation.x = Math.PI / 2 - 0.3; ruban.position.set(at.mannequin.x, 1.6, at.mannequin.z); scene.add(ruban);
-  const drape = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 0.55, 24, 1, true, 0, Math.PI * 1.3), matWax(88, PALETTES_WAX[0], [1.5, 1])); drape.position.set(at.mannequin.x, 1.12, at.mannequin.z); drape.rotation.y = 1.2; scene.add(drape);
+  /* LE RUBAN DE WAX ENROULÉ (2026-12-02, son logo : un buste enroulé d'un ruban). ⚠️ Avant : un cylindre OUVERT tourné
+     du mauvais côté, dont on ne voyait que les deux tranches, deux « bâtons » rayés de part et d'autre du buste (« mauvais
+     découpage », Mongazi). Ici une bande qui suit le profil du buste (rayon lu sur sa courbe, + 1 cm), deux tours et demi. */
+  {
+    const PROFIL = [[0.82, 0.16], [0.94, 0.19], [1.14, 0.15], [1.32, 0.18], [1.42, 0.2], [1.52, 0.16]];
+    const rayon = (y) => { for (let i = 1; i < PROFIL.length; i++) if (y <= PROFIL[i][0]) { const [y0, r0] = PROFIL[i - 1], [y1, r1] = PROFIL[i]; return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return PROFIL[PROFIL.length - 1][1]; };
+    const N = 180, L = 0.085, tours = 2.5, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, yc = 0.9 + t * 0.56, th = t * tours * Math.PI * 2;
+      for (const k of [0, 1]) { const y = yc + (k - 0.5) * L, r = rayon(y) + 0.012; pos.push(Math.cos(th) * r, y, Math.sin(th) * r * 0.75); uv.push(t * 6, k); }
+      if (i < N) { const b = i * 2; idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    const ruban = new THREE.Mesh(geo, matWax(88, PALETTES_WAX[6], [1, 1], { side: THREE.DoubleSide }));
+    ruban.position.set(at.mannequin.x, 0, at.mannequin.z); ruban.rotation.y = 0.3; scene.add(ruban);
+  }
   spot(at.table.x + 0.4, at.table.z + 0.6, 1.0, 0.35);
   poser(mannequin(), 3.3, 0, -4.9, -0.4);
 }

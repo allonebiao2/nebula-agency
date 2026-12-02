@@ -64,7 +64,27 @@ def recoller_alpha():
         print(nom, "détourage recollé")
 
 
+def logo_mur():
+    """Le logo du mur du fond, nettoyé (2026-12-02) : le fichier d'origine porte une ombre GRISE baveuse autour de « H.M.S »
+    (vue dans le salon comme une tache autour des lettres). Les gris clairs deviennent transparents, les gris foncés noirs ;
+    le magenta ne bouge pas. → img-hd/logo-mur.png"""
+    import numpy as np
+    im = np.asarray(Image.open(os.path.join(SRC, "logo.png")).convert("RGBA")).astype(float)
+    rgb, a = im[..., :3], im[..., 3]
+    lum, sat = rgb.mean(2), rgb.max(2) - rgb.min(2)
+    gris = sat < 40
+    garde = np.clip((105 - lum) / 45, 0, 1)
+    a2 = np.where(gris, a * garde, a)
+    rgb2 = np.where(gris[..., None], np.array([24, 18, 20], float), rgb)
+    out = np.dstack([rgb2, a2]).clip(0, 255).astype("uint8")
+    os.makedirs(DST, exist_ok=True)
+    Image.fromarray(out, "RGBA").save(os.path.join(DST, "logo-mur.png"), optimize=True)
+    print("logo-mur.png :", int((a > 10).sum()), "→", int((a2 > 10).sum()), "pixels visibles")
+
+
 def main():
+    if "--logo" in sys.argv:
+        return logo_mur()
     if "--recoller-alpha" in sys.argv:
         return recoller_alpha()
     a = sys.argv[1:]

@@ -2,6 +2,7 @@
 
     python monde/_construire.py              # prépare le lieu pour le serveur local
     python monde/_construire.py --dist       # + assemble monde/_dist/ pour la mise en ligne
+    python monde/_construire.py --partage    # la version à partager (Hillary seule, le strict nécessaire)
 
 ⛔ RÈGLE FONDATRICE (héritée de LE STANDARD) : le catalogue n'est JAMAIS recopié.
 Il est LU, à chaque construction, dans la source de la vitrine d'Hillary, par le
@@ -124,6 +125,42 @@ def assembler_dist() -> Path:
     return dist
 
 
+def assembler_partage() -> Path:
+    """La version À PARTAGER (2026-12-02, Mongazi : « déploie et envoie-moi le lien que je puisse le partager à Hillary ») :
+    Hillary SEULE, donc seulement ce dont elle a besoin. Ni les visiteuses (FBX Mixamo, planches, archives), ni les PNG de
+    cuisson en double, ni `prive/`. Masquée des moteurs (`noindex`, robots), en-têtes de sécurité, une heure de cache sur
+    les fichiers (aucun n'a de `?v=` : jamais `immutable`). → monde/_dist/ (ignoré par git)."""
+    dist = ICI / "_dist"
+    if dist.exists():
+        shutil.rmtree(dist)
+    shutil.copytree(ICI / "socle", dist / "socle", ignore=shutil.ignore_patterns("_*", "*.md", "__pycache__"))
+    src, dst = LIEU, dist / "lieux" / "hillary-m-styl"
+    dst.mkdir(parents=True)
+    for f in ("index.html", "lieu.js", "textes.js", "donnees.js", "plan.json", "verre.css", "faits.json"):
+        shutil.copy2(src / f, dst / f)
+    for d in ("polices", "musique", "img", "img-hd"):
+        shutil.copytree(src / d, dst / d, ignore=shutil.ignore_patterns("*.json") if d == "img-hd" else None)
+    (dst / "cuisson").mkdir()
+    for f in (src / "cuisson").iterdir():
+        if f.suffix != ".png":
+            shutil.copy2(f, dst / "cuisson" / f.name)
+    (dst / "personnages" / "hillary").mkdir(parents=True)
+    for f in (src / "personnages" / "hillary").iterdir():
+        if f.name.startswith("video-"):
+            shutil.copy2(f, dst / "personnages" / "hillary" / f.name)
+    (dist / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<title>Le salon HILLARY M. STYL</title><meta http-equiv="refresh" content="0;url=lieux/hillary-m-styl/">'
+        '<a href="lieux/hillary-m-styl/">Entrer dans le salon HILLARY M. STYL</a>', encoding="utf-8")
+    (dist / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    entetes = ["/*", "  X-Robots-Tag: noindex", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: strict-origin-when-cross-origin",
+               "  X-Frame-Options: SAMEORIGIN", "  Strict-Transport-Security: max-age=31536000", ""]
+    for chemin, age in (("/lieux/hillary-m-styl/img/*", 3600), ("/lieux/hillary-m-styl/img-hd/*", 3600),
+                        ("/lieux/hillary-m-styl/personnages/*", 3600), ("/socle/vendor/*", 86400)):
+        entetes += [chemin, f"  Cache-Control: public, max-age={age}"]
+    (dist / "_headers").write_text("\n".join(entetes) + "\n", encoding="utf-8")
+    return dist
+
+
 def main() -> None:
     v = lire_vitrine()
     preparer_images(v["PIECES"])
@@ -132,6 +169,10 @@ def main() -> None:
     cible = ecrire_donnees(v, faits)
     print(f"✅ {len(v['PIECES'])} pièces, {len(v['PAYS'])} pays, {len(v['MESURES'])} jeux de mesures "
           f"lus dans la vitrine · numéro {v['WHATSAPP']} · {cible.relative_to(RACINE)}")
+    if "--partage" in sys.argv:
+        d = assembler_partage()
+        poids = sum(f.stat().st_size for f in d.rglob("*") if f.is_file())
+        print(f"✅ {d.relative_to(RACINE)} (version à partager) · {sum(1 for f in d.rglob('*') if f.is_file())} fichiers · {poids/1e6:.1f} Mo")
     if "--dist" in sys.argv:
         d = assembler_dist()
         poids = sum(f.stat().st_size for f in d.rglob("*") if f.is_file())

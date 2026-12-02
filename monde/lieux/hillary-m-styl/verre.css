@@ -34,12 +34,70 @@ html, body { caret-color: var(--marque); accent-color: var(--marque); }
 .ouv-carte { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; border-radius: 14px; background: var(--verre); border: 1px solid var(--filet);
   -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); position: relative; overflow: hidden; }
 .ouv-marque { display: flex; flex-direction: column; gap: 1px; color: var(--texte); font: 700 .84rem var(--police-libelle); letter-spacing: .02em; }
-.ouv-marque small { font-weight: 500; font-size: .84rem; color: var(--texte-doux); letter-spacing: 0; }
+.ouv-marque small { font-family: var(--police-libelle); font-weight: 500; font-size: .84rem; color: var(--texte-doux); letter-spacing: 0; }
 .ouv-entrer { min-height: 40px; padding: 0 22px; }
 .ouv-barre { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; margin: 0; width: auto; border-radius: 0; background: transparent; }
 .ouv-barre i { background: var(--marque); }
 .ouv-contenu .ouv-aide, .ouv-aide { margin: 10px 0 0; color: var(--texte); font-size: .76rem; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 .ouverture.partie { opacity: 0; transition: opacity .6s; }
+
+/* ---------- LE CHARGEMENT : le buste qu'on habille, le mètre-ruban, puis le rideau de cabine (2026-12-02) ----------
+   Papier crème et encre (son logo se lit sur fond clair), magenta pour le ruban. Les seules animations sans fin sont en
+   transform (elles vivent même quand le salon se construit), aucune sous un backdrop-filter. */
+.chargement { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; color: #1b1416; overflow: hidden; }
+.ch-pan { position: absolute; top: 0; bottom: 0; width: 50.5%; background:
+    repeating-linear-gradient(90deg, rgba(60,30,20,.045) 0 1px, transparent 1px 22px, rgba(255,255,255,.55) 22px 24px, transparent 24px 46px),
+    radial-gradient(120% 90% at 50% 40%, #fbf7f0 0%, #f1e9dc 70%, #e7dccb 100%);
+  transition: transform 1.35s cubic-bezier(.72,0,.18,1); will-change: transform; }
+.ch-pan-g { left: 0; box-shadow: inset -1px 0 0 rgba(230,0,126,.16); }
+.ch-pan-d { right: 0; box-shadow: inset 1px 0 0 rgba(230,0,126,.16); }
+.ch-coeur { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px;
+  transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.ch-buste { width: min(168px, 40vw); height: auto; overflow: visible; animation: ch-flotte 4.2s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(80,30,40,.16)); }
+@keyframes ch-flotte { 50% { transform: translateY(-5px) rotate(-.6deg); } }
+.ch-buste path { fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ch-corps { fill: #fffaf3 !important; stroke: #1b1416; stroke-width: 1.6; animation: ch-trace 1.3s .15s cubic-bezier(.6,0,.2,1) forwards; }
+.ch-col { stroke: #1b1416; stroke-width: 1.6; animation: ch-trace .6s .1s ease-out forwards; }
+.ch-chapeau { fill: #1b1416; }
+.ch-pied path { stroke: #8a6a3a; stroke-width: 2.2; stroke-linecap: round; animation: ch-trace .9s .5s ease-out forwards; }
+.ch-bande { stroke: #e6007e; stroke-width: 24; transition: stroke-dashoffset .9s cubic-bezier(.65,0,.25,1); }
+.ch-bande.f { stroke: #b8005f; }
+.ch-bande.epaule { stroke-width: 26; }
+.ch-bande.posee, .ch-traine.posee { stroke-dashoffset: 0; }
+.ch-traine { stroke: #e6007e; stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.65,0,.25,1); }
+@keyframes ch-trace { to { stroke-dashoffset: 0; } }
+.ch-maison { margin: 22px 0 6px; font: 600 .68rem var(--police-libelle); letter-spacing: .28em; text-transform: uppercase; color: #8a6a3a; }
+.ch-nom { margin: 0; font: 500 clamp(1.9rem, 7.4vw, 3.1rem)/1 "Bodoni Moda", Georgia, serif; letter-spacing: .04em; color: #1b1416; }
+.ch-nom em { color: #e6007e; font-style: italic; }
+.ch-mesure { margin: 22px 0 8px; display: flex; align-items: baseline; gap: 2px; color: #1b1416; }
+.ch-mesure b { font: italic 500 2.1rem/1 "Bodoni Moda", Georgia, serif; min-width: 2.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.ch-mesure small { font: 600 .8rem var(--police-libelle); color: #8a6a3a; }
+/* le mètre-ruban : un ruban crème gradué (traits tous les 3 px, grands tous les 30), le fil magenta avance, l'aiguille en tête */
+.ch-metre { position: relative; width: min(300px, 74vw); height: 24px; border-radius: 3px; background:
+    linear-gradient(90deg, #1b1416 0 1px, transparent 1px) 0 0 / 30px 11px repeat-x,
+    linear-gradient(90deg, rgba(27,20,22,.55) 0 1px, transparent 1px) 0 0 / 6px 6px repeat-x,
+    #fff6da; box-shadow: 0 1px 0 rgba(138,106,58,.5), 0 6px 14px rgba(80,30,40,.10); overflow: visible; }
+.ch-fil { position: absolute; left: 0; right: 0; top: 15px; height: 2px; background: #e6007e; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.ch-aiguille { position: absolute; top: 8px; left: 0; width: 22px; height: 16px; transform: translateX(calc(var(--p, 0) * min(300px, 74vw) - 4px));
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M1 9 L19 7.6 Q21.5 8 19 8.4 Z' fill='%23c9a254'/%3E%3Cellipse cx='16' cy='8' rx='2' ry='.7' fill='%23fff6da'/%3E%3C/svg%3E"); }
+.ch-etape { margin: 14px 0 0; min-height: 1.2em; font: 600 .7rem var(--police-libelle); letter-spacing: .22em; text-transform: uppercase; color: #6d5a4c; transition: opacity .3s; }
+.ch-secours { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom)); left: 16px; right: 16px; text-align: center; font: .82rem var(--police-texte); color: #1b1416; }
+.ch-secours a { color: #b8005f; font-weight: 600; }
+/* prêt : le cœur se retire, puis les deux pans du rideau glissent (le salon apparaît derrière) */
+.chargement.ouvre .ch-coeur { opacity: 0; transform: translateY(-14px) scale(.98); }
+.chargement.ouvre .ch-pan-g { transform: translateX(-101%); transition-delay: .3s; }
+.chargement.ouvre .ch-pan-d { transform: translateX(101%); transition-delay: .3s; }
+.chargement.ouvre { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ch-buste { animation: none; }
+  .ch-buste path, .ch-bande, .ch-traine { animation: none !important; transition: none !important; stroke-dashoffset: 0; }
+  .ch-bande:not(.posee), .ch-traine:not(.posee) { stroke-dashoffset: 1; }
+  .ch-pan { transition: opacity .6s; } .chargement.ouvre .ch-pan-g, .chargement.ouvre .ch-pan-d { transform: none; opacity: 0; }
+}
+/* la carte « Entrer » sous le rideau, au goût de la maison : son nom en Bodoni (⚠️ `--police-titre` vaut Archivo dans
+   l'interface de verre, exprès : la marque se nomme donc ici, comme dans le chargement) */
+.ouv-marque { font: 500 1.06rem "Bodoni Moda", Georgia, serif !important; letter-spacing: .03em !important; }
+.ouv-barre { display: none; }
 
 /* ---------- le haut de l'écran : trois petits éléments ---------- */
 .hud { top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; gap: 8px; }
@@ -351,3 +409,62 @@ body:has(#ouverture:not(.partie)) :is(.hud, .bt-sac, .bt-carnet, .repere, .point
 .monde-etat { position: fixed; left: 50%; top: calc(max(10px, env(safe-area-inset-top)) + 54px); transform: translateX(-50%); z-index: 5; padding: 4px 10px; border-radius: 8px;
   background: var(--verre-fort); color: var(--texte); font: 600 .72rem var(--police-libelle); letter-spacing: .01em; white-space: nowrap; pointer-events: none; }
 .monde-etat[hidden] { display: none; }
+
+/* ---------- L'ENTRÉE, EN VERRE (Mongazi, 2026-12-02 : « le bouton entrer plus beau, le texte du bas plus frais, une touche
+   plus fraîche qui pulse, qui donne envie de cliquer, qui brille, du glassmorphisme translucide ») ----------
+   La carte est un verre clair teinté de rose (flou 18 px, saturation), le nom en Bodoni ; le bouton est un verre magenta :
+   reflet en haut, éclat de lumière qui le traverse toutes les 3 s, deux ondes qui pulsent autour, flèche qui avance.
+   ⚠️ Toutes les animations sont en transform ou opacity (compositeur) ; aucune ne tourne tant que le bouton est inactif. */
+.ouv-carte { gap: 16px; padding: 10px 10px 10px 18px; border-radius: 24px; overflow: visible;
+  background: linear-gradient(135deg, rgba(255,255,255,.24), rgba(255,255,255,.08) 55%, rgba(255,90,180,.14));
+  border: 1px solid rgba(255,255,255,.42);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(255,255,255,.08), 0 18px 44px rgba(12,4,14,.42);
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+.ouv-marque { gap: 4px; }
+.ouv-marque b { font: 500 1.14rem/1.05 "Bodoni Moda", Georgia, serif; letter-spacing: .05em; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.35); white-space: nowrap; }
+.ouv-marque b em { color: #ff6fbd; font-style: italic; }
+.ouv-marque small { font: 600 .6rem var(--police-libelle) !important; letter-spacing: .2em !important; text-transform: uppercase; color: rgba(255,255,255,.8) !important; white-space: nowrap; }
+.ouv-pulse { position: relative; display: inline-flex; border-radius: 999px; flex: none; }
+.ouv-pulse::before, .ouv-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 999px; border: 2px solid rgba(255,120,200,.8);
+  opacity: 0; pointer-events: none; }
+.ouv-pulse:not(:has(:disabled))::before { animation: ouv-onde 2.4s .2s ease-out infinite; }
+.ouv-pulse:not(:has(:disabled))::after { animation: ouv-onde 2.4s 1.4s ease-out infinite; }
+@keyframes ouv-onde { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(1.22, 1.6); opacity: 0; } }
+.ouv-entrer { position: relative; isolation: isolate; overflow: hidden; min-height: 50px; padding: 0 20px 0 26px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 10px; color: #fff; font: 700 .95rem var(--police-libelle); letter-spacing: .06em; text-transform: none;
+  background: linear-gradient(135deg, rgba(255,105,190,.96) 0%, rgba(232,0,128,.94) 46%, rgba(168,0,90,.96) 100%);
+  border: 1px solid rgba(255,255,255,.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 -10px 18px rgba(110,0,56,.35), 0 10px 28px rgba(230,0,126,.5);
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s, filter .2s; cursor: pointer; }
+.ouv-entrer > * { position: relative; z-index: 2; }
+.ouv-entrer::before { content: ""; position: absolute; left: 2px; right: 2px; top: 1px; height: 52%; border-radius: 999px 999px 45% 45%; z-index: 1;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events: none; }
+.ouv-entrer::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: -45%; width: 32%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.8), rgba(255,255,255,0)); transform: translateX(0) skewX(-20deg); opacity: 0; }
+.ouv-entrer:not(:disabled) { animation: ouv-respire 2.4s ease-in-out infinite; }
+.ouv-entrer:not(:disabled)::after { opacity: 1; animation: ouv-eclat 3s 1s ease-in-out infinite; }
+@keyframes ouv-respire { 50% { transform: scale(1.045); } }
+@keyframes ouv-eclat { 0%, 50% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(560%) skewX(-20deg); } }
+.ouv-fleche { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ouv-entrer:not(:disabled) .ouv-fleche { animation: ouv-avance 1.2s ease-in-out infinite; }
+@keyframes ouv-avance { 50% { transform: translateX(3px); } }
+.ouv-entrer:hover:not(:disabled) { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -10px 18px rgba(110,0,56,.3), 0 14px 34px rgba(230,0,126,.62); }
+.ouv-entrer:active:not(:disabled) { transform: scale(.97); }
+.ouv-entrer:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ouv-entrer:disabled { opacity: .6; cursor: wait; }
+.ouv-aide { margin: 12px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; width: fit-content; max-width: calc(100vw - 32px);
+  padding: 8px 16px; border-radius: 999px; color: #fff; font: 600 .74rem var(--police-libelle); letter-spacing: .02em; text-shadow: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,.07)); border: 1px solid rgba(255,255,255,.32);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 22px rgba(12,4,14,.28);
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+.ouv-aide span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.ouv-aide svg { width: 16px; height: 16px; fill: none; stroke: #ff8cc6; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ouv-aide svg circle:first-child { fill: #ff8cc6; stroke: none; }
+/* l'appel « Venir au comptoir » passe en verre magenta translucide (fixe : rien n'anime sous son flou) */
+.point-etiquette.appel { background: linear-gradient(135deg, rgba(255,90,180,.82), rgba(196,0,107,.78)); border-color: rgba(255,255,255,.55);
+  -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 8px 24px rgba(120,0,66,.4); }
+@media (max-width: 420px) { .ouv-carte { padding-left: 14px; gap: 10px; } .ouv-marque b { font-size: 1rem; } .ouv-entrer { padding: 0 16px 0 20px; } }
+@media (prefers-reduced-motion: reduce) {
+  .ouv-pulse::before, .ouv-pulse::after, .ouv-entrer, .ouv-entrer::after, .ouv-fleche { animation: none !important; }
+}
