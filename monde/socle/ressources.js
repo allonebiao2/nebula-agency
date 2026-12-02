@@ -50,6 +50,11 @@ export function creerRessources(moteur, base = '../../socle/ressources/polyhaven
       materiau.needsUpdate = true;
       return true;
     },
+    /* lancer d'un coup le téléchargement de plusieurs objets (sans les cloner) : `objet()` les trouvera prêts.
+       (2026-12-02 : ils partaient l'un après l'autre, six allers-retours en série derrière le rideau) */
+    precharger(noms) {
+      for (const nom of noms) if (!cacheObjets.has(nom)) cacheObjets.set(nom, new Promise((ok) => gltf.load(`${base}${nom}/${nom}.gltf`, (g) => ok(g.scene), undefined, () => ok(null))));
+    },
     /* un objet scanné (glTF), à sa taille réelle ; le même objet chargé une fois, cloné ensuite */
     async objet(nom) {
       if (!cacheObjets.has(nom)) {

@@ -191,3 +191,30 @@ Ce qu'on en a vu : le visage reste fidèle (comparé agrandi à l'image d'origin
 bouge à peine (d'où le montage de 23 s : calme, calme, `ecouter-2` aller-retour, calme) ; « parler » à 4 pas de calcul a un
 flou de mouvement sur les mains (le détourage par la couleur le garde transparent, c'est juste). Puis : section F de
 `monde/REPRENDRE-ICI.md` (détourer, monter, alléger).
+
+## HILLARY : QUATRE VIDÉOS DE PLUS (2026-12-02, Mongazi : « Hillary plus animée », point 8)
+
+Le quota gratuit de Hugging Face était épuisé ce soir-là (compte et anonyme), et le garde-fou de Claude Code a refusé
+d'envoyer sa photo à WaveSpeed (payant, 0,04 $ restants). Deux chemins : **demain**, `monde/_outils/en_video.py` avec ces
+consignes ; **ou Mongazi les génère dans Google Flow** (Claude ne pilote pas Flow : repéré le 2026-11-20).
+
+Image de départ : `_partage/immersive  store 3D/hillary/hillary-buste-repos.png` (« Frames to video », première image).
+Format **portrait 9:16**, 8 s. Fichiers à déposer dans `_partage/immersive  store 3D/hillary/videos/` sous ces noms.
+
+À ajouter à la fin de CHAQUE consigne (le détourage par la couleur du fond en dépend) :
+```
+Static locked-off camera, identical framing, the same plain light background, the same black outfit and braids, upper body only, no new objects, no text, natural realistic movements.
+```
+
+| Fichier | Sert à | Consigne |
+|---|---|---|
+| `hillary-presenter.mp4` | quand elle montre ses créations (« Mes pièces phares sont sur les podiums ») | `The young woman proudly presents her dress collection to a client standing in front of her: with a warm confident smile she opens her right arm in an elegant sweeping gesture toward her side, as if saying look at these dresses, then brings her hand back to rest. She keeps looking into the camera.` |
+| `hillary-appeler.mp4` | quand elle appelle au comptoir (« Avancez, s'il vous plaît ») | `The young woman sees a client at the entrance and invites them to come closer: friendly smile, she raises her right hand and gently waves it toward herself twice, nodding, then lowers her hand. She looks into the camera.` |
+| `hillary-rire.mp4` | la joie quand une pièce entre dans le sac | `The young woman laughs softly and sincerely at something the client said: a genuine joyful laugh, eyes smiling, she briefly puts her hand on her chest, then smiles warmly at the camera.` |
+| `hillary-reflechir.mp4` | le conseil (« C'est pour quelle occasion ? ») | `The young woman thinks about the best outfit for her client: she tilts her head, rests two fingers on her chin for a moment, then her face lights up with an idea and she smiles at the camera.` |
+
+Ensuite (Claude) : `perso_video.py` avec les réglages d'Hillary (`--fond-uni --buste 1.18 --tete-m 1.68 --hauteur 832
+--boucle allerretour`, section F de `monde/REPRENDRE-ICI.md`), `alleger_videos.py`, puis les brancher dans
+`VIDEOS.hillary.sources` (lieu.js) et `voulue()` (`socle/perso-video.js`) : « appeler » pour l'appel, « presenter » pour
+`h_visite`, « rire » après un ajout au sac, « reflechir » pour `h_conseil`. ⛔ Regarder chaque vidéo (le visage fidèle,
+les mains, aucun objet inventé) avant de la brancher.

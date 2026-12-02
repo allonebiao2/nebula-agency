@@ -83,7 +83,9 @@ const chargement = (() => {
   const maj = () => { vise = Math.max(vise, parts.photos * 0.45 + parts.decor * 0.4 + parts.chauffe * 0.15); if (parts.photos >= 1 && parts.decor >= 1 && parts.chauffe >= 1) pret = true; };
   /* pendant le chargement, la finesse ne bouge pas : les à-coups viennent du chargement, pas de l'appareil */
   moteur.attendre(true);
-  return { part(nom, r) { parts[nom] = Math.max(parts[nom], r); maj(); }, viser(r) { this.part('photos', r); }, pret() { this.part('photos', 1); } };
+  /* le journal du chargement (mesures) : `__chargement` dans la console */
+  const journal = window.__chargement = [];
+  return { part(nom, r) { if (r > parts[nom]) journal.push([Math.round(performance.now()), nom, Math.round(r * 100)]); parts[nom] = Math.max(parts[nom], r); maj(); }, viser(r) { this.part('photos', r); }, pret() { this.part('photos', 1); } };
 })();
 scene.background = new THREE.Color(0x0b0a0c);
 const M = { sol: MATIERES.sol(), platre: MATIERES.platre(), laque: MATIERES.laque(), chene: MATIERES.chene(), laiton: MATIERES.laiton(),
@@ -199,11 +201,14 @@ poser(boite(fac.porte.x2 - fac.porte.x1, 0.05, 0.08, M.laiton), 0, fac.porte.hau
       else if (sat < 40 && mx < 110) { px[i] = 246; px[i + 1] = 243; px[i + 2] = 238; }                 /* le noir devient crème */
     }
     g.putImageData(d, 0, 0);
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = moteur.anisoMax;
     const l = hEns * 0.94, logo = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false });
     poser(new THREE.Mesh(new THREE.PlaneGeometry(l * (c.width / c.height), l), logo), 0, yEns, zEns + 0.06);
   };
-  imgLogo.src = 'img/logo.png';
+  /* le logo NETTOYÉ de son ombre grise (2026-12-02 : sur la capture iPhone de Mongazi, l'enseigne gardait une tache grise
+     autour de « H.M.S ») ; celui de la vitrine s'il manque */
+  imgLogo.onerror = () => { imgLogo.onerror = null; imgLogo.src = 'img/logo.png'; };
+  imgLogo.src = 'img-hd/logo-mur.png';
 }
 
 /* L'IMMEUBLE AU-DESSUS DE LA BOUTIQUE (audit jeu vidéo, vague 1) : sans lui, la façade s'arrêtait
@@ -1120,7 +1125,11 @@ for (const n of pnj.pnj) {
   reperes.ajouter({ id: 'pnj-' + n.id, genre: 'personne', nom: () => (n.connue ? n.nom : 'Une visiteuse'),
     ou: (v) => n.perso.positionTete(v).add(AUTRE.set(0, 0.32, 0)), faire: () => toucherPnj(n.id), si: () => n.etat !== 'joueur' });
 }
-reperes.ajouter({ id: 'hillary', genre: 'personne', nom: 'Hillary', ou: (v) => hillary.positionTete(v).add(AUTRE.set(0, 0.32, 0)), faire: () => toucherHillary() });
+/* 2026-12-02 (« les étiquettes flottent trop haut ») : son nom juste au-dessus de ses cheveux (+18 cm, avant 32 : vu du comptoir il
+   tombait sur le logo du mur), et pas au comptoir, où l'invite « Parler à Hillary » le remplace (deux étiquettes pour une
+   personne) */
+reperes.ajouter({ id: 'hillary', genre: 'personne', nom: 'Hillary', ou: (v) => hillary.positionTete(v).add(AUTRE.set(0, 0.18, 0)), faire: () => toucherHillary(),
+  si: () => deplacement.noeud !== 'comptoir' });
 reperes.ajouter({ id: 'affiches', nom: 'Les affiches', ou: (v) => panneaux[1].getWorldPosition(v).add(AUTRE.set(0, 0.95, 0)), faire: () => (deplacement.noeud !== 'evenements' ? deplacement.allerA('evenements', { puis: () => lireAffiche(1) }) : lireAffiche(1)) });
 reperes.ajouter({ id: 'ecran', nom: F.tiktok ? 'Son TikTok' : 'L\'écran de la maison', ou: (v) => ecranTiktok.getWorldPosition(v).add(AUTRE.set(0.1, 1.1, 0)), faire: () => (deplacement.noeud !== 'tiktok' ? deplacement.allerA('tiktok', { puis: toucherTiktok }) : toucherTiktok()) });
 reperes.ajouter({ id: 'porte', genre: 'porte', nom: () => (deplacement.noeud === 'dehors' ? 'Entrer' : 'Sortir'), ou: (v) => v.set(0, 2.25, fz),
@@ -1132,7 +1141,9 @@ reperes.ajouter({ id: 'porte', genre: 'porte', nom: () => (deplacement.noeud ===
 const invite = document.createElement('button'); invite.type = 'button'; invite.className = 'invite'; calque.appendChild(invite);
 const INVITES = {
   /* ⚠️ ancrée sur le COMPTOIR, pas sur sa tête : sa tête respire, et un bouton qui tremble se vise mal au pouce */
-  comptoir: { t: 'Parler à Hillary', ou: () => new THREE.Vector3(plan.comptoir.x, 2.2, plan.comptoir.z - 0.4), faire: () => parlerHillary() },
+  /* posée SUR le comptoir, à sa droite (à 2,2 m elle flottait sur le logo du mur, au-dessus d'elle) */
+  /* ⚠️ à 42 cm d'elle, pas plus : au téléphone le champ horizontal ne fait que ±21° au comptoir (à 78 cm, l'invite sortait du cadre) */
+  comptoir: { t: 'Parler à Hillary', ou: () => new THREE.Vector3(plan.comptoir.x + 0.42, plan.comptoir.hauteur + 0.18, plan.comptoir.z + 0.15), faire: () => parlerHillary() },
   tiktok: { t: F.tiktok ? `Voir ${F.tiktok.compte}` : 'Regarder l\'écran', ou: () => ecranTiktok.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 1.05, 0)), faire: () => toucherTiktok() },
   evenements: { t: 'Lire les affiches', ou: () => panneaux[1].getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.95, 0)), faire: () => lireAffiche(1) },
 };
@@ -1341,7 +1352,10 @@ const guide = (() => {
       'Balade-toi : les cercles lumineux au sol t\'emmènent partout dans le salon.',
       'Les points roses sont sur mes créations : touche une robe, on s\'approche, et tu vois son prix et ses détails.',
       'Une pièce te plaît ? Mets-la dans le sac, puis reviens me voir : on fait le point ensemble.'],
-    () => { if (!dialogue.actif) dialogue.ouvrir('h_accueil'); }, { saluer: true });
+    /* la conversation d'accueil s'ouvre d'elle-même SEULEMENT si on ne lui a pas déjà parlé entre-temps, qu'on est toujours au
+       comptoir et que rien d'autre n'est ouvert (fiche, commande) : sinon elle s'imposait par-dessus (vu par le QC) */
+    () => { if (!dialogue.actif && !ctx.vuHillary && deplacement.noeud === 'comptoir' && !deplacement.enMarche
+      && !document.body.classList.contains('en-fiche') && !document.body.classList.contains('en-cadran')) dialogue.ouvrir('h_accueil'); }, { saluer: true });
   };
   deplacement.surArrivee.push((id) => {
     if (id === 'dehors') return;
@@ -1562,8 +1576,10 @@ maquette.textContent = 'Maquette · personnages et décor provisoires'; calque.a
 majBarre();
 /* les shaders se compilent EN PARALLÈLE derrière le rideau (KHR_parallel_shader_compile) : sinon la première image les compile
    tous d'un bloc et fige la page (37 s mesurées sur l'Intel HD 5500 du PC, le 2026-12-02) */
-if (document.getElementById('chargement')) await moteur.renderer.compileAsync(scene, camera).catch(() => {});
-moteur.demarrer();
+/* ⚡ sans l'attendre (2026-12-02) : attendue ici, elle retenait tout le reste du chargement (le décor, les objets, la lumière
+   cuite ne partaient qu'après) ; maintenant elle tourne pendant les téléchargements, et la boucle démarre à sa fin */
+const compilation = document.getElementById('chargement') ? moteur.renderer.compileAsync(scene, camera).catch(() => {}) : Promise.resolve();
+compilation.then(() => { (window.__chargement || []).push([Math.round(performance.now()), 'compilation', 100]); moteur.demarrer(); });
 /* la carte de titre (référence : 6 s, en bas à gauche, le lieu, l'heure, le temps qu'il fait) */
 function carteDeTitre() {
   const c = document.createElement('div'); c.className = 'carte-titre';
@@ -1603,10 +1619,14 @@ const poserAuSol = (o, x, z, hauteurVisee = null, ry = 0) => {
 };
 async function embellir() {
   chargerWaxPhotos('../../socle/ressources/wax/');   /* les vrais imprimés sur les rouleaux */
-  await R.eclairage('photo_studio_loft_hall', 0.6);
-  chargement.part('decor', 0.15);
+  /* ⚡ TOUT PART EN MÊME TEMPS (2026-12-02, Mongazi : le chargement trop long) : la lumière cuite (2 Mo), les six objets
+     scannés, l'éclairage photographié et les quatre matières se téléchargent en parallèle ; on les POSE ensuite dans l'ordre.
+     Avant : l'éclairage, puis les matières, puis chaque objet l'un après l'autre, puis la lumière cuite. */
+  cuissonEnVol = chargerCuisson();
+  R.precharger(['potted_plant_04', 'modern_arm_chair_01', 'coffee_table_round_01', 'ceramic_vase_01', 'brass_vase_01', 'modern_ceiling_lamp_01']);
+  const eclairage = R.eclairage('photo_studio_loft_hall', 0.6).then(() => chargement.part('decor', 0.15));
   const mapSol = M.sol.map;
-  await Promise.all([
+  await Promise.all([eclairage,
     /* LE SOL DE SES IMAGES : crème poli, presque uni, de grandes dalles ; du marbre scanné on garde le relief
        et la rugosité (le poli inégal d'une vraie pierre), pas ses veines beiges (avant : un marbre beige) */
     R.matiere(M.sol, 'marble_01', { repeat: [8, 6], relief: 0.18 }).then(() => { M.sol.map = mapSol; M.sol.color.set(0xffffff); M.sol.roughness = 0.2; M.sol.needsUpdate = true; }),
@@ -1647,7 +1667,9 @@ async function embellir() {
   document.body.classList.add('embelli');
   chargement.part('decor', 0.7);
   await appliquerCuisson().catch(e => console.warn('lumière cuite non appliquée', e));
-  try { poserRefletSol(); } catch (e) { console.warn('reflet du sol non posé', e); }
+  chargement.part('decor', 0.85);
+  await poserRefletSol().catch((e) => console.warn('reflet du sol non posé', e));
+  chargement.part('decor', 0.92);
   await fusionnerDecor().catch(e => console.warn('décor non fusionné', e));
   chargement.part('decor', 1);
   await prechauffer();
@@ -1668,7 +1690,7 @@ async function prechauffer() {
   await new Promise((fini) => {
     let i = 0;
     const arreter = moteur.chaqueImage(() => {
-      for (let n = 0; n < 4 && i < liste.length; n++, i++) { try { moteur.renderer.initTexture(liste[i]); } catch (e) { /* une texture pas prête : rendue plus tard */ } }
+      for (let n = 0; n < 8 && i < liste.length; n++, i++) { try { moteur.renderer.initTexture(liste[i]); } catch (e) { /* une texture pas prête : rendue plus tard */ } }
       chargement.part('chauffe', liste.length ? 0.8 * i / liste.length : 0.8);
       if (i >= liste.length) { arreter(); fini(); }
     });
@@ -1912,15 +1934,26 @@ async function exporterDecor() {
    ⚠️ La bande GAUCHE de la carte est blanche : un maillage qui partage une matière cuite sans avoir
    d'`uv1` lit (0, 0), donc du blanc, donc rien ne change pour lui. `?sans-cuisson` pour comparer. */
 const cuisson = { appliquee: 0, total: 0, facteur: 1 };   /* `facteur` : pour régler la lumière cuite à l'œil, en direct */
-async function appliquerCuisson() {
-  if (params.has('sans-cuisson')) return;
+/* le téléchargement de la lumière cuite, lancé dès le début du décor (`embellir`) : sa géométrie, sa carte d'occlusion ET sa
+   carte de lumière partent ensemble ; `appliquerCuisson` les attend au lieu de les demander */
+let cuissonEnVol = null;
+async function chargerCuisson() {
+  if (params.has('sans-cuisson')) return null;
   let info;
-  try { const r = await fetch('cuisson/cuisson.json', { cache: 'no-cache' }); if (!r.ok) return; info = await r.json(); } catch { return; }
+  try { const r = await fetch('cuisson/cuisson.json', { cache: 'no-cache' }); if (!r.ok) return null; info = await r.json(); } catch { return null; }
   const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
-  const [g, carte] = await Promise.all([
+  const [g, carte, lum] = await Promise.all([
     new GLTFLoader().loadAsync('cuisson/' + info.geometrie + '?v=' + info.version),
     new THREE.TextureLoader().loadAsync('cuisson/' + info.occlusion + '?v=' + info.version),
+    info.lumiere && !params.has('sans-lumiere-cuite') ? new THREE.TextureLoader().loadAsync('cuisson/' + info.lumiere + '?v=' + info.version).catch(() => null) : null,
   ]);
+  return { info, g, carte, lum };
+}
+async function appliquerCuisson() {
+  if (params.has('sans-cuisson')) return;
+  const charge = await (cuissonEnVol || chargerCuisson());
+  if (!charge) return;
+  const { info, g, carte } = charge;
   carte.flipY = false; carte.channel = 1; carte.colorSpace = THREE.NoColorSpace;
   carte.anisotropy = 4; carte.needsUpdate = true;
   const cuit = new Map(), cuitObj = new Map(), zoneDe = new Map();
@@ -1952,7 +1985,7 @@ async function appliquerCuisson() {
      ⚠️ Une matière partagée avec le dehors ou avec un objet non cuit est CLONÉE pour le dedans : sinon le
      dehors perdrait ses lampes, ou un objet sans `uv1` prendrait une lumière plate. */
   if (info.lumiere && !params.has('sans-lumiere-cuite')) {
-    const lum = await new THREE.TextureLoader().loadAsync('cuisson/' + info.lumiere + '?v=' + info.version);
+    const lum = charge.lum || await new THREE.TextureLoader().loadAsync('cuisson/' + info.lumiere + '?v=' + info.version);
     lum.flipY = false; lum.channel = 1; lum.colorSpace = THREE.SRGBColorSpace; lum.anisotropy = 4; lum.needsUpdate = true;
     const autres = new Set();
     scene.traverse((o) => { if (o.isMesh && zoneDe.get(o) !== 'dedans') for (const m of [].concat(o.material)) if (m) autres.add(m); });
@@ -2022,7 +2055,7 @@ function eclairerCuit(m, lum, info) {
    ⚠️ La matière du sol a déjà sa lumière cuite (`eclairerCuit`) : les deux retouches du shader s'ENCHAÎNENT.
    ⚠️ L'environnement apporte aussi de la lumière DIFFUSE : `irradiance` la règle à part, sans toucher au reflet. */
 const refletSol = { prises: 0, actif: false, irradiance: Number(params.get('reflet-irr') || 0.8), force: Number(params.get('reflet-force') || 2.4), signature: '' };   /* réglables à l'essai : ?reflet-force=…&reflet-irr=… */
-function poserRefletSol() {
+async function poserRefletSol() {
   if (q.reflets || params.has('sans-reflet') || refletSol.actif) return;
   const r = moteur.renderer, mat = sol.material;   /* ⚠️ la matière réellement posée (la cuisson peut l'avoir clonée) */
   const flottant = r.extensions.has('EXT_color_buffer_half_float') || r.extensions.has('EXT_color_buffer_float');
@@ -2068,6 +2101,11 @@ function poserRefletSol() {
         .replace(IRR, 'return PI * envMapColor.rgb * envMapIntensity * uIrradiance;'));
   };
   mat.customProgramCacheKey = () => cle() + '|reflet';
+  /* ⚡ (2026-12-02) les shaders de la prise (rendu vers une cible : d'autres variantes que l'écran) se compilent EN PARALLÈLE
+     avant elle : sinon les six faces les compilaient d'un bloc, 10 s de page figée sur l'Intel HD 5500 */
+  { const avantCible = r.getRenderTarget(); r.setRenderTarget(cible, 0);
+    try { await r.compileAsync(scene, cam.children[0]); } catch (e) { /* rien : la prise compilera elle-même */ }
+    r.setRenderTarget(avantCible); }
   /* la première photo d'un coup (le sol ne doit pas rester sans reflet), les suivantes face par face */
   commencer(); while (face >= 0) uneFace();
   refletSol.actif = true;

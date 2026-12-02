@@ -34,6 +34,17 @@
 >   « On valide ? ». Menu à QUATRE choix (la croix n'en montre pas plus). **Toucher une robe : on marche jusqu'à elle, la
 >   fiche s'ouvre ensuite.** QC 77/78 (le 78e : un raté du serveur local sur une texture de plante, servie en ligne).
 
+> **2026-12-02, 21 h-22 h (ses points 1, 8, 2, 3)** : **1 · chargement** 55 → 38 s en ligne sur ce PC : objets, éclairage,
+> matières et lumière cuite téléchargés EN PARALLÈLE (`R.precharger`, `chargerCuisson`/`cuissonEnVol`), compilation des shaders
+> en tâche de fond (`compilation.then(demarrer)`), variantes du reflet du sol précompilées (`poserRefletSol` async : 10 s de
+> page figée sinon), préchauffage 8 textures/image ; journal `window.__chargement`. Restent sur ce PC ~10 s de module +
+> compilation et ~6 s de fusion du décor. **8 · vidéos d'Hillary** : quota Hugging Face épuisé (compte + anonyme), le
+> garde-fou a refusé l'envoi de sa photo à WaveSpeed : les 4 consignes (présenter, appeler, rire, réfléchir) sont dans
+> `personnages/CONSIGNES.md`, pour Flow (Mongazi) ou pour `en_video.py` dès le quota revenu. **2 · enseigne** de la façade
+> sur `img-hd/logo-mur.png` (plus d'ombre grise). **3 · étiquettes** : « Hillary » à +18 cm de sa tête et cachée au comptoir,
+> « Parler à Hillary » posée sur le comptoir à 42 cm d'elle (à 78 cm elle sortait du cadre au téléphone) ; la conversation
+> d'accueil ne s'impose plus si on lui a déjà parlé. QC 78/78, en ligne `6dc0f5b1`, 18/18 fichiers vérifiés.
+
 > **2026-12-02, 20 h-21 h** : **passe compacte** (icônes du haut 30 px au lieu de 40, sous-titres, bulles, croix de
 > choix, étiquettes, carte « Entrer » réduits d'un tiers ; la croix de choix descend à 66 % de l'écran, sous le visage
 > d'Hillary) ; **dialogues plus rapides** (écriture +50 %, avance automatique et sous-titres ~25 % plus courts) ;
