@@ -34,6 +34,14 @@
 >   « On valide ? ». Menu à QUATRE choix (la croix n'en montre pas plus). **Toucher une robe : on marche jusqu'à elle, la
 >   fiche s'ouvre ensuite.** QC 77/78 (le 78e : un raté du serveur local sur une texture de plante, servie en ligne).
 
+> **2026-12-02, 22 h (« optimise la boutique pour la vente, l'effet waouh »)** : leviers honnêtes seulement (compétence
+> marketing-psychology : AIDA, pic, jobs-to-be-done, regret, boucle ouverte ; aucune fausse urgence, aucun faux avis) :
+> **carte d'aperçu du lien** (`og.jpg` 1200 × 630, rendue d'une vraie capture + titre Bodoni, balises OG sur la page ET à la
+> racine, ignorée par git) ; **plaques** « prix · sur mesure, N jours » ; **affiche qui s'illumine** sous le regard (< 3,4 m,
+> halo chaud additif, photo 0,92 → 1) ; **fiche** : le mot d'Hillary (`motHillary`, faits seuls) et « Rien n'est payé ici :
+> Hillary confirme sur WhatsApp, puis Mobile Money » (`creerBoutique({ mot, rassurer })`) ; **sac** plein qui ondule ;
+> chargement fini sur « Hillary vous attend ». QC 78/78, en ligne `a104bcf8`, 20/20 fichiers vérifiés.
+
 > **2026-12-02, 21 h-22 h (ses points 1, 8, 2, 3)** : **1 · chargement** 55 → 38 s en ligne sur ce PC : objets, éclairage,
 > matières et lumière cuite téléchargés EN PARALLÈLE (`R.precharger`, `chargerCuisson`/`cuissonEnVol`), compilation des shaders
 > en tâche de fond (`compilation.then(demarrer)`), variantes du reflet du sol précompilées (`poserRefletSol` async : 10 s de

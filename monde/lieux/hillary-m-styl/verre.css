@@ -526,3 +526,17 @@ body:has(#ouverture:not(.partie)) :is(.hud, .bt-sac, .bt-carnet, .repere, .point
 /* la croix de choix sous le visage de celle qui parle (au centre, elle couvrait le visage d'Hillary : capture du 2026-12-02) */
 .dialogue.en-choix .dlg-croix { top: 66%; }
 @media (max-width: 600px) { .dialogue.en-choix .dlg-croix { top: 68%; } }
+
+/* ---------- LA FICHE QUI VEND (2026-12-02) : le mot d'Hillary, et ce qui se passe après ---------- */
+.fiche-mot { margin: 2px 0 10px; padding: 8px 10px; border-left: 2px solid #ff8cc6; border-radius: 0 8px 8px 0; background: rgba(255,140,198,.08);
+  font: italic 500 .9rem/1.4 "Bodoni Moda", Georgia, serif; color: var(--texte); }
+.fiche-mot b { display: block; margin-bottom: 2px; font: 700 .62rem var(--police-libelle); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #ff8cc6; }
+.fiche-rassure { margin: 8px 0 0; font: 500 .72rem/1.4 var(--police-libelle); color: var(--texte-doux); }
+.fiche-rassure::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #9be3b7; vertical-align: .05em; }
+
+/* le sac qui contient une pièce appelle doucement (une commande commencée reste à finir) : une onde, en transform et opacité */
+.bt-sac.plein { overflow: visible; }
+.bt-sac.plein::after { content: ""; position: absolute; inset: -3px; border-radius: 10px; border: 1.5px solid rgba(255,140,198,.85); pointer-events: none;
+  animation: sac-onde 2.6s ease-out infinite; }
+@keyframes sac-onde { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.45); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bt-sac.plein::after { animation: none; opacity: 0; } }

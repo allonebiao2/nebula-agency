@@ -25,7 +25,9 @@ function dateDispo(j) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(
 function dateFr(d) { return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}` + (d.getFullYear() !== new Date().getFullYear() ? ` ${d.getFullYear()}` : ''); }
 
 /* `imgFiche` : le dossier des photos de la FICHE, vues en grand (la haute définition) ; la photo ordinaire si elle manque */
-export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panier', imgBase = 'img/', imgFiche = imgBase, marque = 'HILLARY M. STYL' }) {
+/* `mot(p)` : une phrase de la vendeuse sur la pièce (le lieu la compose, à partir des seuls faits du catalogue) ; `rassurer` :
+   la ligne sous les boutons (ce qui se passe après, sans surprise) */
+export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panier', imgBase = 'img/', imgFiche = imgBase, marque = 'HILLARY M. STYL', mot = null, rassurer = '' }) {
   const D = donnees;
   const pieceDe = (id) => D.pieces.find(p => p.id === id) || null;
   let panier = [];
@@ -157,6 +159,7 @@ export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panie
         <div class="fiche-infos">
           <h2>${esc(p.nom)}</h2>
           <p class="fiche-ds"><b class="fiche-genre">${esc(p.cat === 'sm' ? 'Sur-mesure' : 'Prêt-à-porter')}${p.tag ? ' · ' + esc(p.tag) : ''}.</b>${p.ds ? ' ' + esc(p.ds) : ''}</p>
+          ${mot && mot(p) ? `<p class="fiche-mot"><b>${esc(mot.qui || 'La maison')}</b>${esc(mot(p))}</p>` : ''}
           <div class="fiche-stats">
             <div class="stat"><span>Prix</span><b>${devis ? 'Sur devis' : fcfa(p.prix)}</b>${!devis && p.eur ? `<small>${p.eur} € · ${p.usd} $</small>` : ''}</div>
             <div class="stat"><span>Délai</span><b>${libDelai(p.jmin, p.jmax)}</b><small>confection normale</small></div>
@@ -170,6 +173,7 @@ export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panie
             ${mode === 'presentation' ? '<button type="button" class="bt bt-ligne" data-a="autre">Une autre</button>' : ''}
             <button type="button" class="bt bt-ligne" data-a="fermer">${mode === 'presentation' ? 'Retour' : 'Fermer'}</button>
           </div>
+          ${rassurer ? `<p class="fiche-rassure">${esc(rassurer)}</p>` : ''}
         </div>
       </div>`;
     /* la photo haute définition absente : la photo ordinaire prend sa place, sans image cassée */

@@ -164,7 +164,7 @@ def assembler_partage() -> Path:
     shutil.copytree(ICI / "socle", dist / "socle", ignore=shutil.ignore_patterns("_*", "*.md", "__pycache__"))
     src, dst = LIEU, dist / "lieux" / "hillary-m-styl"
     dst.mkdir(parents=True)
-    for f in ("index.html", "lieu.js", "textes.js", "donnees.js", "plan.json", "verre.css", "faits.json"):
+    for f in ("index.html", "lieu.js", "textes.js", "donnees.js", "plan.json", "verre.css", "faits.json", "og.jpg"):
         shutil.copy2(src / f, dst / f)
     for d in ("polices", "musique", "img", "img-hd"):
         shutil.copytree(src / d, dst / d, ignore=shutil.ignore_patterns("*.json") if d == "img-hd" else None)
@@ -182,7 +182,9 @@ def assembler_partage() -> Path:
     liens = "".join(f'<link rel="modulepreload" href="{m}">' for m in mods)
     page = page.replace('<script type="module" src="lieu.js"></script>', liens + '<script type="module" src="lieu.js"></script>', 1)
     (dst / "index.html").write_text(page, encoding="utf-8")
-    (dist / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+    # la racine porte AUSSI l'aperçu : c'est elle qu'on partage (WhatsApp lit la page du lien, pas celle de la redirection)
+    og = "".join(l for l in (LIEU / "index.html").read_text(encoding="utf-8").splitlines(True) if 'property="og:' in l or 'name="twitter:' in l)
+    (dist / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">' + "".join(og.splitlines()) +
         '<title>Le salon HILLARY M. STYL</title><meta http-equiv="refresh" content="0;url=lieux/hillary-m-styl/">'
         '<a href="lieux/hillary-m-styl/">Entrer dans le salon HILLARY M. STYL</a>', encoding="utf-8")
     (dist / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")

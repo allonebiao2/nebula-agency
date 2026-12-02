@@ -71,7 +71,7 @@ const chargement = (() => {
     const p = Math.round(vu * 100);
     if (chiffre.textContent !== String(p)) { chiffre.textContent = p; metre.style.setProperty('--p', vu.toFixed(3)); }
     bandes.forEach((b, i) => { if (vu >= (i + 0.6) / bandes.length) b.classList.add('posee'); });
-    const t = vu >= 0.999 ? 'Le salon est prêt' : ETAPES.filter(e => vu >= e[0]).pop()[1];
+    const t = vu >= 0.999 ? 'Hillary vous attend' : ETAPES.filter(e => vu >= e[0]).pop()[1];
     if (t !== texte) { texte = t; etape.textContent = t; }
     if (vu >= 0.999 && performance.now() - debut > 2200) {
       ouvert = true; traine.classList.add('posee');
@@ -318,7 +318,17 @@ function plaque(p, w = 1024, h = 220) {
   return texteCanvas(w, h, (g, W, Hh) => {
     g.fillStyle = '#141215'; g.fillRect(0, 0, W, Hh);
     g.fillStyle = '#f4efe6'; g.font = '500 80px "Bodoni Moda", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(p.nom, W / 2, Hh * 0.38, W - 60);
+    g.fillText(p.nom, W / 2, Hh * 0.34, W - 60);
+    /* 2026-12-02 (vente) : le prix ET ce qu'on achète vraiment, une pièce cousue pour soi, à une date */
+    if (p.prix != null && p.jmin != null) {
+      const prix = fcfa(p.prix), suite = `  ·  sur mesure, ${libDelai(p.jmin, p.jmax)}`;
+      g.font = '600 50px Archivo, Arial, sans-serif'; const w1 = g.measureText(prix).width;
+      g.font = '500 40px Archivo, Arial, sans-serif'; const w2 = g.measureText(suite).width;
+      const x0 = (W - w1 - w2) / 2; g.textAlign = 'left';
+      g.fillStyle = '#e3c27a'; g.font = '600 50px Archivo, Arial, sans-serif'; g.fillText(prix, x0, Hh * 0.76);
+      g.fillStyle = '#d8cfc2'; g.font = '500 40px Archivo, Arial, sans-serif'; g.fillText(suite, x0 + w1, Hh * 0.77);
+      return;
+    }
     g.fillStyle = '#e3c27a'; g.font = '600 52px Archivo, Arial, sans-serif';
     g.fillText(p.prix != null ? fcfa(p.prix) : 'Sur devis', W / 2, Hh * 0.76);
   });
@@ -338,9 +348,9 @@ function totem(p, w = 0.92, h = 1.92, deuxFaces = false) {
   if (p.img) {
     /* G1 : la photo est rendue TELLE QU'ELLE EST (ni brume, ni tone mapping, qui la grisaient et la délavaient) : une
        affiche rétroéclairée, comme dans les vitrines de luxe. Sa version haute définition arrive quand on s'approche (`HD`). */
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.03, opacity: 0, toneMapped: false, fog: false, color: new THREE.Color(0.96, 0.96, 0.96) });
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.03, opacity: 0, toneMapped: false, fog: false, color: new THREE.Color(0.92, 0.92, 0.92) });
     const ph = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); ph.position.set(0, 0.24 + (h - 0.3) / 2, 0.006); g.add(ph);
-    g.userData.centre = 0.24 + (h - 0.34) / 2;
+    g.userData.centre = 0.24 + (h - 0.34) / 2; g.userData.w = w; g.userData.h = h;
     photosHd.push({ g, mat, nom: p.img, hd: null });
     photo(p.img, (t) => {
       mat.map = t; mat.opacity = 1; mat.needsUpdate = true;
@@ -466,6 +476,33 @@ const HD = (() => {
   });
   return { get chargees() { return photosHd.filter(x => x.hd instanceof THREE.Texture).length; }, maxi };
 })();
+
+/* L'AFFICHE QUI S'ALLUME SOUS LE REGARD (2026-12-02, Mongazi : « l'effet waouh, donner envie d'acheter ») : la pièce qu'on
+   regarde de près (moins de 3,4 m, au centre du regard) prend tout son éclat et un halo de lumière chaude se pose derrière elle,
+   comme un projecteur qui la choisit. Un seul halo dessiné, un matériau par affiche (son intensité), rien quand on s'éloigne. */
+{
+  const tex = texteCanvas(256, 256, (g, W, Hh) => { const gr = g.createRadialGradient(W / 2, Hh / 2, 0, W / 2, Hh / 2, W / 2);
+    gr.addColorStop(0, 'rgba(255,214,160,0.95)'); gr.addColorStop(0.5, 'rgba(255,190,130,0.38)'); gr.addColorStop(1, 'rgba(255,190,130,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, Hh); });
+  for (const e of photosHd) {
+    const { w = 0.92, h = 1.92 } = e.g.userData;
+    const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
+    e.halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.1, h * 1.45), m); e.halo.position.set(0, h / 2, -0.04); e.halo.visible = false; e.halo.renderOrder = -1;
+    e.g.add(e.halo); e.f = 0;
+  }
+  const ici = new THREE.Vector3(), vers = new THREE.Vector3(), regard = new THREE.Vector3();
+  moteur.chaqueImage((dt) => {
+    camera.getWorldDirection(regard);
+    for (const e of photosHd) {
+      e.g.getWorldPosition(ici); ici.y += e.g.userData.centre || 1;
+      const d = ici.distanceTo(camera.position), face = vers.subVectors(ici, camera.position).normalize().dot(regard);
+      const vise = d < 3.4 && face > 0.86 ? 1 : 0;
+      if (vise === 0 && e.f < 0.005) { if (e.halo.visible) { e.halo.visible = false; e.mat.color.setScalar(0.92); } continue; }
+      e.f += (vise - e.f) * Math.min(1, dt * 3.5);
+      e.halo.visible = true; e.halo.material.opacity = 0.5 * e.f;
+      e.mat.color.setScalar(0.92 + 0.08 * e.f);
+    }
+  });
+}
 
 /* ================================================================
    3 · LE COMPTOIR, LE MUR DU FOND, LES TISSUS
@@ -1019,7 +1056,18 @@ const visiteuses = (AVEC_VISITEUSES ? [
 ] : []).map(v => ({ ...v, nom: PERSONNES[v.id].nom, couleur: PERSONNES[v.id].couleur, texte: PERSONNES[v.id].texte }));
 for (const v of visiteuses) personnes[v.id].perso = v.perso;
 
-const boutique = creerBoutique({ calque, donnees: D, son, cleStockage: 'monde:hms:panier', imgBase: 'img/', imgFiche: params.has('sans-hd') ? 'img/' : 'img-hd/' });
+/* LA VENTE DANS LA FICHE (2026-12-02, Mongazi : « optimise la boutique pour la vente ») : le mot d'Hillary (la confiance d'une
+   personne, pas d'une étiquette) et ce qui se passe après (lever la peur de regretter). ⛔ Rien d'inventé : sur mesure, délais,
+   express et prix viennent de la pièce ; « rien n'est payé ici » et le Mobile Money sont la règle de la maison. */
+const motHillary = (p) => {
+  if (!p) return '';
+  const delai = libDelai(p.jmin, p.jmax), express = p.expMin != null ? ` Pressé ? En express, ${libDelai(p.expMin, p.expMax)}.` : '';
+  if (p.typeLibre) return `Dis-moi ton idée : je la dessine avec toi, puis je la couds à tes mesures.${express}`;
+  return `Je la couds à tes mesures, en ${delai}.${express}`;
+};
+motHillary.qui = 'Hillary';
+const boutique = creerBoutique({ calque, donnees: D, son, cleStockage: 'monde:hms:panier', imgBase: 'img/', imgFiche: params.has('sans-hd') ? 'img/' : 'img-hd/',
+  mot: motHillary, rassurer: 'Rien n’est payé ici : Hillary confirme ta commande sur WhatsApp, puis tu règles par Mobile Money.' });
 const dialogue = creerDialogue({ calque, son, deplacement, personnes, ctx });
 const options = creerOptions({ moteur, calque, son });
 /* le carnet : tout ce qu'on apprend de vrai sur la maison, en explorant les réponses */

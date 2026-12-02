@@ -147,6 +147,7 @@ monde/_vues/
 monde/_dist/
 monde/lieux/*/img/
 monde/lieux/*/img-hd/
+monde/lieux/*/og.jpg
 monde/lieux/*/polices/
 monde/lieux/*/donnees.js
 
