@@ -69,7 +69,7 @@ const PRESETS = {
      surveiller() monte tant que la cadence tient 58 i/s et redescend sous 50. (Avant : 1,0 en « moyenne », soit le TIERS
      de la définition d'un iPhone, et 1,6 en « haute ».) */
   basse:   { nom: 'basse',   dpr: 0.8, plafond: 1,   plancher: 0.6,  halo: false, reflets: false, pluie: 350,  ombres: false },
-  moyenne: { nom: 'moyenne', dpr: 1.5, plafond: 3,   plancher: 0.75, halo: false, reflets: false, pluie: 800,  ombres: false },
+  moyenne: { nom: 'moyenne', dpr: 1.5, plafond: 3,   plancher: 0.85, halo: false, reflets: false, pluie: 800,  ombres: false },
   haute:   { nom: 'haute',   dpr: 2,   plafond: 3,   plancher: 1,    halo: true,  reflets: true,  pluie: 1500, ombres: false, cinema: true },
 };
 
@@ -95,7 +95,14 @@ export function creerMoteur(conteneur) {
   /* ⚠️ PAS d'anticrénelage matériel (MSAA) par défaut (mesuré le 2026-12-02, Intel HD 5500, même vue : 30 → 41 i/s à la
      finesse 0,85, 37 → 53 à 0,7). La finesse visée (2x l'écran) lisse déjà les bords, et en qualité haute le composeur le
      contournait (il a son SMAA). `?msaa` le remet, pour comparer. */
-  const renderer = new THREE.WebGLRenderer({ antialias: new URLSearchParams(location.search).has('msaa'), powerPreference: 'high-performance', preserveDrawingBuffer: false });
+  /* ⚠️ 2026-12-02, le soir, sur l'écran de Mongazi : SANS MSAA, à la finesse 0,75, les bords tournaient en escaliers (« énormément
+     de déformation visuelle, très moche »). Le MSAA revient sur les écrans ordinaires ; il reste coupé là où l'écran est déjà
+     dense (2x et plus : téléphones, écrans Retina), où l'escalier ne se voit plus. `?msaa` / `?sans-msaa` pour forcer. */
+  const pQ = new URLSearchParams(location.search);
+  /* ⚠️ et sur l'iPhone de Mongazi, sans MSAA, la finesse tombée à 1 donnait des escaliers de 3 points : le MSAA est donc
+     PARTOUT (sur un téléphone, carte graphique « à tuiles », il ne coûte presque rien). */
+  const msaa = !pQ.has('sans-msaa');
+  const renderer = new THREE.WebGLRenderer({ antialias: msaa, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   /* AgX : les hautes lumières se désaturent comme sur une vraie caméra (ACES « brûle » les blancs crème) */
   /* `?sans-look` : l'AgX nu d'avant (pour comparer) */
@@ -170,8 +177,9 @@ export function creerMoteur(conteneur) {
   plafondMax = plafondDpr;
   /* au téléphone, jamais sous 1 pixel par point : l'écran est petit (390 × 844 = 0,33 Mpx, ce que même l'Intel HD 5500 tient
      à 57 i/s), et c'est là que Mongazi voyait les expositions « ultra floues » */
-  const plancherDpr = Math.min(matchMedia('(pointer: coarse)').matches ? Math.max(1, qualite.plancher) : qualite.plancher, natif);
-  let dpr = dprForce || Math.min(plafondDpr, Math.max(plancherDpr, Math.min(natif * 1.25, qualite.dpr)));
+  const tactile = matchMedia('(pointer: coarse)').matches;
+  const plancherDpr = Math.min(tactile && qualite.nom !== 'basse' ? Math.max(1.5, qualite.plancher) : qualite.plancher, natif);
+  let dpr = dprForce || Math.min(plafondDpr, Math.max(plancherDpr, Math.min(natif * 1.25, tactile && qualite.nom !== 'basse' ? 2 : qualite.dpr)));
   function redimensionner() {
     const w = conteneur.clientWidth || innerWidth, h = conteneur.clientHeight || innerHeight;
     renderer.setPixelRatio(dpr);
@@ -201,8 +209,9 @@ export function creerMoteur(conteneur) {
      de 58 i/s pendant 4 s : on remonte de 0,25, jamais au-dessus d'une finesse qui a déjà fait saccader (pas de va-et-vient).
      ⚠️ un écran à 60 Hz plafonne la mesure à 60 i/s : « tient 58 » veut dire « tient l'écran ». */
   let fenetre = [], dernierAjustement = 0, bonnes = 0, sereines = 0;
+  let enAttente = false;
   function surveiller(dt) {
-    if (qualite.force || dprForce) return;
+    if (qualite.force || dprForce || enAttente) return;
     fenetre.push(dt);
     if (fenetre.length < 60) return;
     const tri = fenetre.slice().sort((a, b) => a - b);
@@ -241,6 +250,8 @@ export function creerMoteur(conteneur) {
   const moteur = {
     THREE, renderer, scene, camera, qualite,
     /* la finesse en cours, son plafond, et le filtrage maximal de la carte (16 en général) : lus par `?mesure` et par le lieu */
+    /* pendant un chargement, la finesse ne bouge pas (les à-coups viennent du chargement, pas de l'appareil) */
+    attendre(v) { enAttente = !!v; fenetre = []; bonnes = 0; sereines = 0; dernierAjustement = tempsTotal; },
     get dpr() { return dpr; }, get plafondDpr() { return plafondDpr; }, anisoMax: renderer.capabilities.getMaxAnisotropy(),
     /* flou de profondeur de champ : net à `distance` mètres, le reste se floute (qualité haute seulement) */
     flou(actif, distance = 2) { if (!flouPasse) return; flouPasse.enabled = !!actif; flouPasse.uniforms.focus.value = distance; },

@@ -51,12 +51,18 @@ const q = moteur.qualite;
    rideau s'ouvre sur la rue et la boutique. Dans la boucle du moteur : pas de seconde boucle d'images. `?direct` le retire. */
 const chargement = (() => {
   const el = document.getElementById('chargement');
-  if (!el || params.has('direct')) { if (el) el.remove(); return { viser() {}, pret() {} }; }
+  if (!el || params.has('direct')) { if (el) el.remove(); return { part() {}, viser() {}, pret() {} }; }
   const chiffre = el.querySelector('.ch-mesure b'), metre = el.querySelector('.ch-metre'), etape = el.querySelector('.ch-etape');
   const bandes = [...el.querySelectorAll('.ch-bande')], traine = el.querySelector('.ch-traine');
-  const ETAPES = [[0, 'On déroule le tissu'], [0.3, 'On trace le patron'], [0.6, 'On coud les finitions'], [0.88, 'On accroche les robes']];
+  const ETAPES = [[0, 'On déroule le tissu'], [0.3, 'On trace le patron'], [0.55, 'On coud les finitions'], [0.8, 'On accroche les robes'], [0.93, 'On allume la lumière']];
   const debut = performance.now();
+  /* 2026-12-02, le soir (Mongazi : « le chargement doit bien charger la page, faut pas que ça bug une fois dedans ») : trois
+     phases, et le rideau n'ouvre qu'à la fin de la troisième. Les photos (45 %), le décor détaillé (matières scannées, objets,
+     lumière cuite, fusion : 40 %), puis le PRÉCHAUFFAGE (chaque texture montée dans la carte graphique, chaque shader compilé :
+     15 %). Avant, tout cela arrivait APRÈS l'entrée et faisait saccader la visite. Filet : 45 s au plus. */
+  const parts = { photos: 0, decor: 0, chauffe: 0 };
   let vise = 0.04, vu = 0, pret = false, ouvert = false, texte = '';
+  setTimeout(() => { pret = true; }, 45000);
   const arreter = moteur.chaqueImage((dt) => {
     if (ouvert) return;
     /* il avance vers sa cible sans jamais l'atteindre tant que ce n'est pas prêt (une attente qui bouge rassure) */
@@ -69,11 +75,15 @@ const chargement = (() => {
     if (t !== texte) { texte = t; etape.textContent = t; }
     if (vu >= 0.999 && performance.now() - debut > 2200) {
       ouvert = true; traine.classList.add('posee');
+      btEntrer.disabled = false; moteur.attendre(false);
       setTimeout(() => el.classList.add('ouvre'), 300);
       setTimeout(() => { el.remove(); arreter(); }, 2600);
     }
   });
-  return { viser(r) { vise = Math.max(vise, r); }, pret() { pret = true; } };
+  const maj = () => { vise = Math.max(vise, parts.photos * 0.45 + parts.decor * 0.4 + parts.chauffe * 0.15); if (parts.photos >= 1 && parts.decor >= 1 && parts.chauffe >= 1) pret = true; };
+  /* pendant le chargement, la finesse ne bouge pas : les à-coups viennent du chargement, pas de l'appareil */
+  moteur.attendre(true);
+  return { part(nom, r) { parts[nom] = Math.max(parts[nom], r); maj(); }, viser(r) { this.part('photos', r); }, pret() { this.part('photos', 1); } };
 })();
 scene.background = new THREE.Color(0x0b0a0c);
 const M = { sol: MATIERES.sol(), platre: MATIERES.platre(), laque: MATIERES.laque(), chene: MATIERES.chene(), laiton: MATIERES.laiton(),
@@ -96,12 +106,9 @@ function photo(nom, ok) {
 }
 function majBarre() {
   barre.style.width = (aCharger ? Math.round(charges / aCharger * 100) : 100) + '%';
-  const r = aCharger ? charges / aCharger : 1;
-  chargement.viser(r);
-  /* ⚠️ en ligne (2026-12-02), attendre les 26 photos des robes faisait 22 à 26 s de rideau fermé : on commence DEHORS,
-     devant la façade, où aucune ne se voit. À 60 %, on ouvre ; les autres arrivent pendant la rue et la marche vers la porte
-     (chaque affiche apparaît en fondu quand sa photo est là). */
-  if (r >= 0.6 && aCharger > 4) { btEntrer.disabled = false; chargement.pret(); }
+  chargement.part('photos', aCharger ? charges / aCharger : 1);
+  /* le bouton « Entrer » s'active quand le RIDEAU s'ouvre (tout chargé, tout préchauffé) ; sans rideau (`?direct`), ici */
+  if (charges >= aCharger && !document.getElementById('chargement')) btEntrer.disabled = false;
 }
 
 const boite = (w, h, p, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, p), m);
@@ -312,7 +319,7 @@ function plaque(p, w = 1024, h = 220) {
   });
 }
 const photosHd = [];
-function totem(p, w = 0.92, h = 1.92) {
+function totem(p, w = 0.92, h = 1.92, deuxFaces = false) {
   const g = new THREE.Group();
   const cadre = new THREE.Group(); g.add(cadre);
   const e = 0.03;
@@ -335,7 +342,24 @@ function totem(p, w = 0.92, h = 1.92) {
       const r = t.image.width / t.image.height, hh = h - 0.34, ww = w - 0.08;
       if (r > ww / hh) ph.scale.set(ww, ww / r, 1); else ph.scale.set(hh * r, hh, 1);
       ph.position.y = 0.24 + ph.scale.y / 2;
+      if (dos2 && !p.img2) poserDos(t);
     });
+    /* LES DEUX FACES (2026-12-02 : vue de la rue, l'affiche montrait son dos crème, « un panneau vide ») : sur un podium, le
+       dos porte la vue de dos de la pièce quand elle existe, sinon sa photo de face, et sa plaque nom-prix */
+    let dos2 = null, poserDos = null;
+    if (deuxFaces) {
+      const md = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.03, opacity: 0, toneMapped: false, fog: false, color: new THREE.Color(0.96, 0.96, 0.96) });
+      dos2 = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), md); dos2.rotation.y = Math.PI; dos2.position.set(0, 0.24 + (h - 0.3) / 2, -0.026); g.add(dos2);
+      const fondDos = new THREE.Mesh(new THREE.PlaneGeometry(w - e, h - e), new THREE.MeshBasicMaterial({ color: 0xfff4e4 })); fondDos.rotation.y = Math.PI; fondDos.position.set(0, h / 2, -0.022); g.add(fondDos);
+      const plDos = new THREE.Mesh(new THREE.PlaneGeometry(w - e, 0.2), new THREE.MeshBasicMaterial({ map: plaque(p) })); plDos.rotation.y = Math.PI; plDos.position.set(0, 0.12, -0.028); g.add(plDos);
+      poserDos = (t) => {
+        md.map = t; md.opacity = 1; md.needsUpdate = true;
+        const r = t.image.width / t.image.height, hh = h - 0.34, ww = w - 0.08;
+        if (r > ww / hh) dos2.scale.set(ww, ww / r, 1); else dos2.scale.set(hh * r, hh, 1);
+        dos2.position.y = 0.24 + dos2.scale.y / 2;
+      };
+      if (p.img2) photo(p.img2, poserDos);
+    }
   } else {
     const t = texteCanvas(256, 512, (c, W, Hh) => {
       c.fillStyle = '#fff4e4'; c.fillRect(0, 0, W, Hh); c.strokeStyle = '#e6007e'; c.lineWidth = 3;
@@ -357,7 +381,7 @@ for (const pd of plan.podiums) {
   const n = pd.pieces.length;
   pd.pieces.forEach((id, k) => {
     const p = pieceDe(id); if (!p) return;
-    const t = totem(p);
+    const t = totem(p, 0.92, 1.92, true);
     let ang;
     if (n === 1) ang = Math.atan2(-pd.x, 2.4 - pd.z);          /* tourné vers l'allée centrale */
     else ang = (k / n) * Math.PI * 2;                           /* en couronne, la première face à l'entrée */
@@ -857,7 +881,7 @@ for (const pl of plan.plantes) {
    donc libre. Plein sud (l'ancien réglage), le soleil entrait de biais toute la journée d'octobre à février et jamais de
    mai à juillet ; au sud-ouest il entre par la vitrine TOUS les après-midi de l'année (en face vers 14 h, et à l'heure
    dorée il traverse toute la pièce), et le matin la lumière reste douce. */
-const ciel = creerCiel(moteur, { facadeZ: fz, largeur: LX * 2, lieu: COTONOU, capFacade: 215 });
+const ciel = creerCiel(moteur, { facadeZ: fz, largeur: LX * 2, lieu: COTONOU, capFacade: 215, vieRue: params.has('rue-vivante') });
 /* LE SOLEIL DANS LA VITRINE (vague 2) : chaque ouverture de la façade projetée sur le sol le long du vrai soleil */
 const soleilVitrine = creerSoleilVitrine({ moteur, ciel, facadeZ: fz, piece: { x1: -LX, x2: LX, z1: -LZ, z2: fz },
   ouvertures: [
@@ -1015,6 +1039,8 @@ const monde = {
      Hillary lève la carte du lookbook de la pièce (SA vraie photo), on la voit de face, elle la retourne : le dos (les
      photos de dos existent pour une partie des pièces), puis la fiche s'ouvre. Toucher l'écran passe la scène. */
   presenterPiece(id) { return presenterCarte(id); },
+  /* Hillary envoie vers les créations : le cercle du mur bat, l'objectif le dit */
+  allerAuxCreations() { deplacement.appeler('creations', 'Voir les créations'); monde.objectif('Voir les créations : touche une robe pour la voir de près.', 'Les podiums au centre, le grand mur à droite.'); },
   montrerPiece(id) { const t = totems[id]; if (t) { const p = new THREE.Vector3(); t.getWorldPosition(p); p.y += 1.1; deplacement.tournerVers(p); } },
   ouvrirTiktok(abonner = false) {
     if (!F.tiktok) return;
@@ -1153,8 +1179,12 @@ function panneau(titre, lignes) {
 function toucherPiece(id) {
   const t = totems[id], p = new THREE.Vector3(); t.getWorldPosition(p); p.y += t.userData.centre != null ? t.userData.centre : (t.position.y > 1 ? 0.6 : 1.0);
   const d = Math.hypot(p.x - camera.position.x, p.z - camera.position.z);
-  if (d < 3.6) { deplacement.tournerVers(p); boutique.ouvrirFiche(id); }
-  else deplacement.allerVoir(p, { puis: () => boutique.ouvrirFiche(id) });
+  /* ON S'APPROCHE D'ABORD (Mongazi, 2026-12-02 : « le déplacement se fait d'abord vers l'exposition, ensuite elle s'ouvre, où
+     on voit mieux ») : on marche jusqu'à l'affiche, on la regarde un instant, puis la fiche s'ouvre. Déjà tout près : on
+     se tourne vers elle. */
+  const ouvrir = () => setTimeout(() => { boutique.ouvrirFiche(id); vente.vue(id); }, 550);
+  if (d < 1.9) { deplacement.tournerVers(p); ouvrir(); }
+  else deplacement.allerPres(p, { distance: p.y > 2 ? 2.3 : 1.7, puis: ouvrir });
 }
 /* Mongazi : « on va vers lui avec l'animation, ensuite il y aura des options : parler, etc.,
    et là la discussion commence ». Elle s'arrête et se tourne dès qu'on la choisit. */
@@ -1295,18 +1325,56 @@ const guide = (() => {
     if (dialogue.actif) { if (!attente) { attente = () => { attente = null; setTimeout(g.expliquer, 600); }; dialogue.surFermeture.push(() => attente && attente()); } return; }
     g.etape = 2; deplacement.finAppel();
     /* l'objectif change TOUT DE SUITE (les quatre phrases durent 19 s : il disait encore « Venir au comptoir » pendant tout ce temps) */
-    monde.objectif('Visiter : touchez une robe pour la voir en grand.', 'Mes créations sont sur le mur de droite et sur les podiums.');
-    dire(['Bienvenue, je suis Hillary.',
-      'Baladez-vous : les cercles lumineux au sol vous emmènent partout dans le salon.',
-      'Les points roses sont sur mes créations : touchez une robe pour la voir en grand, avec son prix et ses détails.',
-      'Une pièce vous plaît ? Mettez-la dans le sac : je reçois votre commande sur WhatsApp.']);
+    monde.objectif('Visiter : touche une robe pour la voir de près.', 'Les podiums au centre, le grand mur à droite.');
+    /* elle vouvoie à l'entrée (« avancez, s'il vous plaît »), puis propose le « tu » : ses dialogues tutoient */
+    dire(['Bonne arrivée ! Moi c\'est Hillary. On se dit « tu » ? Ici, on est en famille.',
+      'Balade-toi : les cercles lumineux au sol t\'emmènent partout dans le salon.',
+      'Les points roses sont sur mes créations : touche une robe, on s\'approche, et tu vois son prix et ses détails.',
+      'Une pièce te plaît ? Mets-la dans le sac, puis reviens me voir : on fait le point ensemble.'],
+    () => { if (!dialogue.actif) dialogue.ouvrir('h_accueil'); });
   };
   deplacement.surArrivee.push((id) => {
     if (id === 'dehors') return;
     if (id === 'comptoir') { if (g.etape === 1 || g.etape === 0) setTimeout(g.expliquer, 900); return; }
     if (g.etape === 0) setTimeout(g.appeler, 1500);
   });
+  g.dire = dire;
   return g;
+})();
+
+/* LA VENDEUSE PENDANT LA VISITE (2026-12-02) : Hillary ne laisse pas filer. Trois pièces regardées sans rien dans le sac :
+   elle propose son conseil. Une pièce entre dans le sac : elle félicite et invite à faire le point. Chaque fois le cercle du
+   comptoir bat ; en y arrivant, la conversation s'ouvre d'elle-même. Jamais pendant une fiche ou un dialogue, jamais deux
+   relances en moins de 70 s. */
+const vente = (() => {
+  const vues = new Set(); let derniere = -1e9, attendu = null, tailleAvant = boutique.panier().length;
+  const libre = () => !dialogue.actif && !document.body.classList.contains('en-fiche') && !document.body.classList.contains('en-cadran');
+  function relancer(lignes, etiquette, noeud) {
+    if (moteur.temps() - derniere < 70 || guide.etape < 2) return;
+    const essayer = (n = 0) => {
+      if (!libre()) { if (n < 40) setTimeout(() => essayer(n + 1), 1500); return; }
+      /* déjà au comptoir : une phrase, pas une conversation imposée (le visiteur choisit d'en ouvrir une) */
+      if (deplacement.noeud === 'comptoir') { derniere = moteur.temps(); guide.dire([lignes[0]]); return; }
+      derniere = moteur.temps(); attendu = noeud;
+      hillary.geste('saluer'); setTimeout(() => hillary.geste('comptoir'), 1800);
+      guide.dire(lignes); deplacement.appeler('comptoir', etiquette);
+    };
+    essayer();
+  }
+  deplacement.surArrivee.push((id) => {
+    if (id === 'comptoir' && attendu) { const n = attendu; attendu = null; setTimeout(() => { if (libre()) dialogue.ouvrir(n); }, 700); }
+  });
+  boutique.surChange.push(() => {
+    const n = boutique.panier().length;
+    if (n > tailleAvant) setTimeout(() => relancer(['Très bon choix !', 'Viens au comptoir quand tu veux : on fait le point ensemble.'], 'Faire le point avec Hillary', 'h_point'), 2200);
+    tailleAvant = n;
+  });
+  return {
+    vue(id) {
+      vues.add(id);
+      if (vues.size === 3 && !boutique.panier().length) setTimeout(() => relancer(['Tu hésites ? Viens me voir, je te conseille.'], 'Hillary te conseille', 'h_conseil'), 4000);
+    },
+  };
 })();
 
 /* ---------- la course d'Afi : elle vient d'elle-même ---------- */
@@ -1483,6 +1551,9 @@ maquette.textContent = 'Maquette · personnages et décor provisoires'; calque.a
 
 /* ---------- l'ouverture : les portes, puis on entre depuis le trottoir ---------- */
 majBarre();
+/* les shaders se compilent EN PARALLÈLE derrière le rideau (KHR_parallel_shader_compile) : sinon la première image les compile
+   tous d'un bloc et fige la page (37 s mesurées sur l'Intel HD 5500 du PC, le 2026-12-02) */
+if (document.getElementById('chargement')) await moteur.renderer.compileAsync(scene, camera).catch(() => {});
 moteur.demarrer();
 /* la carte de titre (référence : 6 s, en bas à gauche, le lieu, l'heure, le temps qu'il fait) */
 function carteDeTitre() {
@@ -1522,8 +1593,9 @@ const poserAuSol = (o, x, z, hauteurVisee = null, ry = 0) => {
   o.position.set(x, -b2.min.y, z); o.rotation.y = ry; scene.add(o); return o;
 };
 async function embellir() {
-  chargerWaxPhotos('../../socle/ressources/wax/');   /* les vrais imprimés sur les rouleaux, après le premier écran */
+  chargerWaxPhotos('../../socle/ressources/wax/');   /* les vrais imprimés sur les rouleaux */
   await R.eclairage('photo_studio_loft_hall', 0.6);
+  chargement.part('decor', 0.15);
   const mapSol = M.sol.map;
   await Promise.all([
     /* LE SOL DE SES IMAGES : crème poli, presque uni, de grandes dalles ; du marbre scanné on garde le relief
@@ -1534,6 +1606,7 @@ async function embellir() {
     R.matiere(M.chene, 'oak_veneer_01', { repeat: [1, 2] }).then(() => { M.chene.color.setRGB(1.55, 1.38, 1.18); }),
     R.matiere(M.velours, 'velour_velvet', { repeat: [2, 2], teinte: 0xd8307f }),
   ]);
+  chargement.part('decor', 0.45);
   /* les plantes */
   for (let i = 0; i < plan.plantes.length; i++) {
     const o = await R.objet('potted_plant_04'); if (!o) break;
@@ -1563,9 +1636,36 @@ async function embellir() {
     l.position.set(plan.comptoir.x + x, H - b.max.y, plan.comptoir.z + 0.1); scene.add(l);
   }
   document.body.classList.add('embelli');
+  chargement.part('decor', 0.7);
   await appliquerCuisson().catch(e => console.warn('lumière cuite non appliquée', e));
   try { poserRefletSol(); } catch (e) { console.warn('reflet du sol non posé', e); }
   await fusionnerDecor().catch(e => console.warn('décor non fusionné', e));
+  chargement.part('decor', 1);
+  await prechauffer();
+}
+
+/* LE PRÉCHAUFFAGE (2026-12-02) : derrière le rideau, chaque texture de la scène est montée dans la carte graphique (quatre
+   par image, jamais d'à-coup visible), puis chaque shader est compilé. Sinon, la première fois qu'on regarde l'atelier ou le
+   mur des créations, le téléphone s'arrête une fraction de seconde pour le faire : la saccade « une fois dedans ». */
+async function prechauffer() {
+  const vues = new Set();
+  scene.traverse((o) => {
+    const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    for (const m of mats) for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'lightMap', 'emissiveMap', 'alphaMap', 'bumpMap']) {
+      const t = m[k]; if (t && t.isTexture && !t.isVideoTexture && t.image) vues.add(t);
+    }
+  });
+  const liste = [...vues];
+  await new Promise((fini) => {
+    let i = 0;
+    const arreter = moteur.chaqueImage(() => {
+      for (let n = 0; n < 4 && i < liste.length; n++, i++) { try { moteur.renderer.initTexture(liste[i]); } catch (e) { /* une texture pas prête : rendue plus tard */ } }
+      chargement.part('chauffe', liste.length ? 0.8 * i / liste.length : 0.8);
+      if (i >= liste.length) { arreter(); fini(); }
+    });
+  });
+  try { await moteur.renderer.compileAsync(scene, camera); } catch (e) { try { moteur.renderer.compile(scene, camera); } catch (e2) { /* rien */ } }
+  chargement.part('chauffe', 1);
 }
 
 /* R14 · MOINS D'APPELS DE DESSIN (Mongazi, 2026-11-13 : « le maximum d'images/s possible ») : le décor fixe CUIT
@@ -1631,7 +1731,9 @@ async function fusionnerDecor() {
     if (fixe) o.traverse((x) => { if (!bouge.has(x)) { x.matrixAutoUpdate = false; fusionDecor.figes = (fusionDecor.figes || 0) + 1; } });
   }
 }
-setTimeout(() => embellir().catch(e => console.warn('embellissement incomplet', e)), params.has('direct') ? 200 : 2500);
+/* le décor détaillé fait partie du CHARGEMENT (le rideau attend sa fin) : il part tout de suite ; s'il échoue, le salon
+   s'ouvre quand même, en version simple */
+setTimeout(() => embellir().catch(e => { console.warn('embellissement incomplet', e); chargement.part('decor', 1); chargement.part('chauffe', 1); }), 200);
 
 /* AFI, LE PREMIER VRAI PERSONNAGE (TRELLIS.2 puis Mixamo, 2026-11-12) : son corps et ses
    sept animations arrivent après l'ouverture ; d'ici là, et si le chargement échoue, sa
@@ -2017,4 +2119,4 @@ if (mondePhoto) {
 }
 
 /* pour les contrôles automatiques */
-window.__monde = { HD, guide, etatWax, soleilVitrine, faisceauxVus, persoVideos, mondePhoto, son, monde, exporterDecor, clesCuisson, cuisson, refletSol, fusionDecor, sol, moteur, deplacement, dialogue, boutique, pnj, ciel, ctx, totems, hillary, plan, F, D, carnet, options, toucherPnj, toucherHillary };
+window.__monde = { HD, guide, vente, toucherPiece, etatWax, soleilVitrine, faisceauxVus, persoVideos, mondePhoto, son, monde, exporterDecor, clesCuisson, cuisson, refletSol, fusionDecor, sol, moteur, deplacement, dialogue, boutique, pnj, ciel, ctx, totems, hillary, plan, F, D, carnet, options, toucherPnj, toucherHillary };

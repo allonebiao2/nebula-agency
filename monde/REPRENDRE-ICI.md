@@ -18,6 +18,22 @@
 
 ## ⚡⚡⚡ ÉTAT DU 2026-12-02 · LE PLUS RÉCENT (la section du 2026-11-16 reste valable pour tout le reste)
 
+> **2026-12-02, 18 h-20 h (retours de Mongazi sur son PC et son iPhone)** :
+> - **MSAA revenu PARTOUT** (sans lui : escaliers énormes ; sur iPhone la finesse tombait à 1 point pour 3) ; finesse
+>   minimale 1,5 au téléphone, 0,85 au PC, figée pendant le chargement (`moteur.attendre`).
+> - **Le rideau attend TOUT** (photos 45 %, décor détaillé + lumière cuite + fusion 40 %, `prechauffer()` 15 % : chaque
+>   texture montée, `compileAsync`), et les shaders se compilent en parallèle AVANT la première image (37 s de page figée sur
+>   l'Intel HD 5500 sinon). Filet : 45 s. ⚠️ Sur ce PC, le rideau met ~50 s en ligne (dedans : 27 i/s, pire image 85 ms
+>   au lieu de 692) ; non mesuré sur iPhone. Piste suivante : charger les objets du décor en parallèle (boucle d'`await`).
+> - **Rue sans zems ni passants dessinés** (`vieRue`, `?rue-vivante` pour les revoir).
+> - **Affiches des podiums à deux faces** (vu de la rue, le dos crème passait pour un panneau vide) → 155 maillages cuits.
+> - **La vendeuse** (`vente`, `guide.dire`, textes `h_accueil`, `h_visite`, `h_regarde`, `h_point`) : à l'entrée elle
+>   vouvoie et appelle ; au comptoir elle propose le « tu », explique, puis ouvre la conversation (montrer ses créations,
+>   conseil, le point) ; « montre-moi » fait battre le cercle des créations ; 3 pièces vues sans achat ou une pièce au sac :
+>   elle relance et appelle au comptoir (70 s entre deux) ; « faire le point » relit le sac (noms, prix, total, délai) puis
+>   « On valide ? ». Menu à QUATRE choix (la croix n'en montre pas plus). **Toucher une robe : on marche jusqu'à elle, la
+>   fiche s'ouvre ensuite.** QC 77/78 (le 78e : un raté du serveur local sur une texture de plante, servie en ligne).
+
 > 🟢 **EN LIGNE le 2026-12-02 au soir : https://salon-hillary.pages.dev** (Cloudflare Pages `salon-hillary`, `noindex` +
 > robots), publié à la demande de Mongazi pour le PARTAGER À HILLARY (« déploie et envoie-moi le lien que je puisse le
 > partager à Hillary »). Publier = `python monde/_construire.py --partage` puis

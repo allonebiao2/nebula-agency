@@ -65,11 +65,14 @@ export function dialoguesHillary({ D, F, boutique, ctx, monde }) {
     const meteo = c.ciel.pluie > 0.5 ? ' Il pleut fort dehors, mets-toi à l\'aise.' : c.ciel.pluie > 0 ? ' Un peu de pluie ? Ici on est au sec.' : '';
     return base + meteo;
   };
+  /* ⚠️ QUATRE choix au plus : la croix de choix a quatre branches (un cinquième disparaissait). La vendeuse d'abord : le
+     point (sac plein) ou la visite des créations (sac vide) ; « valider » passe par le point. (« Parle-moi de toi » sort du
+     menu le 2026-12-02 : `h_toi` reste dans le registre.) */
   const menu = (c) => [
+    boutique.panier().length ? { t: 'Faire le point', va: 'h_point' } : { t: 'Montre-moi tes créations', va: 'h_visite' },
     { t: 'Conseille-moi une tenue', va: 'h_conseil' },
     c.quete === 1 ? { t: 'Une tenue en moins de cinq jours, c\'est possible ?', va: 'h_quete' } : { t: 'Les délais et la livraison', va: 'h_delais' },
     { t: 'Parle-moi de la maison', va: 'h_maison' },
-    boutique.panier().length ? { t: 'Valider ma commande', va: 'h_cest_tout' } : { t: 'Parle-moi de toi', va: 'h_toi' },
   ];
 
   /* présenter une pièce : la réplique, puis sa fiche, puis la suite selon le choix */
@@ -95,6 +98,34 @@ export function dialoguesHillary({ D, F, boutique, ctx, monde }) {
     hillary: (c) => {
       const premier = !c.vuHillary; c.vuHillary = true;
       return { qui: 'hillary', dit: premier ? [salut(c), 'Qu\'est-ce qui te ferait plaisir ?'] : [pick(['Oui ? Je t\'écoute.', 'Dis-moi tout.', 'Je suis là.'])], choix: menu(c) };
+    },
+    /* ---------- LA VENDEUSE (Mongazi, 2026-12-02 : « tout un workflow, être une bonne vendeuse, donner envie d'acheter, dire
+       d'aller voir les tenues exposées, faire le point chez elle ») : l'accueil au comptoir, la visite guidée vers les
+       créations, et LE POINT (le sac relu pièce par pièce, le total, le délai, puis la commande). ⛔ Rien d'inventé : les
+       noms, prix et délais viennent du catalogue. */
+    h_accueil: (c) => { c.vuHillary = true; return { qui: 'hillary', dit: ['Je te montre mes créations ?'], choix: [
+      { t: 'Oui, montre-moi', va: 'h_visite' },
+      { t: 'Conseille-moi une tenue', va: 'h_conseil' },
+      boutique.panier().length ? { t: 'Faire le point', va: 'h_point' } : null,
+      { t: 'Je regarde d\'abord', va: 'h_regarde' }].filter(Boolean) }; },
+    h_visite: () => ({ qui: 'hillary', dit: ['Mes pièces phares sont sur les podiums, au centre.', 'Toutes les autres t\'attendent sur le grand mur. Suis le cercle, et touche celle qui te plaît.'],
+      alors: () => { monde.allerAuxCreations && monde.allerAuxCreations(); return null; } }),
+    h_regarde: () => ({ qui: 'hillary', dit: ['Prends ton temps. Touche une robe pour la voir de près, et reviens me voir : on fera le point.'] }),
+    h_point: () => {
+      const sac = boutique.panier();
+      if (!sac.length) return { qui: 'hillary', dit: ['Ton sac est encore vide. Touche une robe qui te plaît : je te dis tout sur elle.'], choix: [
+        { t: 'Montre-moi tes créations', va: 'h_visite' }, { t: 'Conseille-moi une tenue', va: 'h_conseil' }] };
+      const t = boutique.totaux(), j = boutique.joursConfection();
+      const lignes = sac.map(l => { const p = boutique.pieceDe(l.id), v = boutique.prixLigne(l); return `${p ? p.nom : l.id}${l.qte > 1 ? ' × ' + l.qte : ''}, ${v == null ? 'sur devis' : fcfa(v)}${l.express ? ' en express' : ''}`; });
+      return { qui: 'hillary', dit: [
+        t.articles > 1 ? `On fait le point. Dans ton sac, ${t.articles} pièces.` : 'On fait le point. Dans ton sac, une pièce.',
+        lignes.join(' ; ') + '.',
+        t.devis ? 'Une partie est sur devis : je te donne le prix sur WhatsApp.' : `Ça fait ${fcfa(t.fcfa)}, hors livraison.`,
+        j ? `Comptez ${j} jours de confection au plus, tout est fait main.` : null,
+        'On valide ?'].filter(Boolean), choix: [
+        { t: 'Oui, je valide', va: 'h_valider' },
+        { t: 'Ajouter une autre pièce', va: 'h_visite' },
+        { t: 'Conseille-moi encore', va: 'h_conseil' }] };
     },
     h_menu: (c) => ({ qui: 'hillary', dit: [pick(['Autre chose ?', 'Je t\'écoute.'])], choix: menu(c) }),
     h_encore: (c) => ({ qui: 'hillary', dit: ['Pas de souci. Tu veux voir autre chose ?'], choix: [

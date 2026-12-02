@@ -350,7 +350,7 @@ export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panie
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && cadran.classList.contains('ouvert')) fermerCadran(); });
 
   majCompte();
-  const boutique = { pieceDe, panier: () => panier, ajouter, ouvrirFiche, fermerFiche, ouvrirCadran, fermerCadran, toast, totaux, message, lienWhatsapp,
+  const boutique = { pieceDe, panier: () => panier, prixLigne, joursConfection, libDelaiLigne, ajouter, ouvrirFiche, fermerFiche, ouvrirCadran, fermerCadran, toast, totaux, message, lienWhatsapp,
     vider() { panier = []; sauver(); }, surValider: [], surEnvoi: [], surChange, cmd };
   return boutique;
 }

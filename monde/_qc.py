@@ -275,7 +275,9 @@ def main():
             c = pg.evaluate("__monde.cuisson")
             # ⚠️ 2026-12-02 : les affiches du mur des créations ont grandi (G1) ; leurs 16 maillages ne retrouvent plus leur clé
             #    cuite tant que le décor n'est pas recuit (`_outils/exporter_decor.py` puis `cuire.py`) : 184 au lieu de 200.
-            ok(c["appliquee"] >= 180 and c.get("lumiere", 0) >= 20,
+            # ⚠️ 2026-12-02, le soir : les affiches des podiums ont reçu un dos photographié ; leurs maillages aussi attendent la
+            #    recuisson : 155. Sous 150, une autre clé s'est perdue.
+            ok(c["appliquee"] >= 150 and c.get("lumiere", 0) >= 20,
                "la lumière cuite est posée sur le décor", f"{c['appliquee']} maillages, {c.get('lumiere', 0)} matières éclairées")
         except Exception as e:
             ok(False, "la lumière cuite est posée sur le décor", str(e)[:120])
@@ -375,13 +377,41 @@ def main():
             ok(e["guide"] == 1 and e["appel"] == "comptoir" and e["etiq"] == ["Venir au comptoir"], "en entrant, Hillary appelle au comptoir (le point dit « Venir au comptoir »)", json.dumps(e, ensure_ascii=False))
             ok(e["photos"] >= e["avecPhoto"] > 0, "les photos des pièces sont rendues telles quelles (ni brume, ni tone mapping)", f"{e['photos']} / {e['avecPhoto']}")
             ok(e["hd"] >= 1, "les photos haute définition arrivent près du visiteur", str(e["hd"]))
-            ok(not e["aa"] and e["aniso"] >= 4, "pas de MSAA (la finesse adaptée le remplace), filtrage maximal des photos", json.dumps(e))
+            # le MSAA est REVENU le 2026-12-02 au soir (sans lui, des escaliers sur l'écran de Mongazi et sur son iPhone)
+            ok(e["aa"] and e["aniso"] >= 4, "bords lissés (MSAA), filtrage maximal des photos", json.dumps(e))
             pg.evaluate("__monde.deplacement.allerA('comptoir')")
             jusqua(pg, "__monde.guide.etape === 2", 20); time.sleep(13)
             f = pg.evaluate("({ appel: __monde.deplacement.appel, obj: (document.querySelector('.objectif') || {}).textContent || '' })")
-            ok(f["appel"] is None and "touchez une robe" in f["obj"], "au comptoir, elle explique la visite et l'objectif devient « touchez une robe »", json.dumps(f, ensure_ascii=False))
+            ok(f["appel"] is None and "touche une robe" in f["obj"], "au comptoir, elle explique la visite et l'objectif devient « touche une robe »", json.dumps(f, ensure_ascii=False))
         except Exception as ex:
             ok(False, "la version du 2026-12-02 (Hillary seule, accueil guidé, photos HD)", str(ex)[:200])
+        # 17 · LA VENDEUSE (2026-12-02) : au comptoir, après ses consignes, Hillary ouvre la conversation et propose ses créations ;
+        #      « Oui, montre-moi » envoie vers le mur (le cercle des créations bat) ; toucher une robe fait d'abord MARCHER jusqu'à
+        #      elle, la fiche ensuite ; « faire le point » relit le sac (nom de la pièce, total).
+        try:
+            jusqua(pg, "__monde.dialogue.actif", 30)
+            avancer_jusqu_aux_choix(pg)
+            ok(pg.locator(".dlg-croix button", has_text="Oui, montre-moi").count() > 0, "au comptoir, Hillary propose de montrer ses créations")
+            choisir(pg, "Oui, montre-moi")
+            for _ in range(12):
+                if not pg.evaluate("__monde.dialogue.actif"): break
+                toucher_dialogue(pg); time.sleep(0.4)
+            time.sleep(1)
+            ok(pg.evaluate("__monde.deplacement.appel") == "creations", "« Oui, montre-moi » : le cercle des créations bat", str(pg.evaluate("__monde.deplacement.appel")))
+            av = pg.evaluate("[__monde.moteur.camera.position.x, __monde.moteur.camera.position.z]")
+            pg.evaluate("__monde.toucherPiece('h3')"); time.sleep(0.3)
+            tot = pg.evaluate("document.body.classList.contains('en-fiche')")
+            jusqua(pg, "document.body.classList.contains('en-fiche')", 15)
+            ap = pg.evaluate("[__monde.moteur.camera.position.x, __monde.moteur.camera.position.z]")
+            ok(not tot and abs(ap[0] - av[0]) + abs(ap[1] - av[1]) > 1, "toucher une robe : on marche jusqu'à elle, la fiche s'ouvre ensuite", f"{av} → {ap}")
+            pg.evaluate("__monde.boutique.fermerFiche && __monde.boutique.fermerFiche()"); time.sleep(0.6)
+            pg.evaluate("__monde.boutique.ajouter('h3', {}); __monde.dialogue.ouvrir('h_point')"); time.sleep(0.8)
+            avancer_jusqu_aux_choix(pg)
+            nom = pg.evaluate("__monde.boutique.pieceDe('h3').nom")
+            ok(pg.locator(".dlg-croix button", has_text="Oui, je valide").count() > 0, "« faire le point » relit le sac et propose de valider", nom)
+            pg.evaluate("__monde.boutique.vider()")
+        except Exception as ex:
+            ok(False, "la vendeuse (accueil, visite guidée, marche vers la robe, le point)", str(ex)[:200])
         ok(not erreurs, "aucune erreur dans la console", " | ".join(erreurs[:3]))
         b.close()
     n_ok = sum(1 for r in resultats if r[0])

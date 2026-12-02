@@ -242,7 +242,9 @@ function dessinPassant(allure) {
 /* `capFacade` : vers où REGARDE la façade, en degrés de boussole (0 = nord, 90 = est, 180 = sud, 270 = ouest). Dans la
    scène la façade regarde +z. ⚠️ `positionSoleil` rend un azimut compté DEPUIS LE SUD, vers l'ouest (convention de
    Meeus) : azimut de boussole = azimut + 180. Par défaut 180 (plein sud : l'ancien comportement, soleil en face à midi). */
-export function creerCiel(moteur, { facadeZ = 6, largeur = 16, lieu = COTONOU, relais = '/api/meteo', capFacade = 180 } = {}) {
+/* `vieRue: false` : ni zems ni passants dessinés dans la rue (Mongazi, 2026-12-02 : « enlève ces personnages en 2D derrière et
+   les voitures », des images plates qui ne font pas professionnel) */
+export function creerCiel(moteur, { facadeZ = 6, largeur = 16, lieu = COTONOU, relais = '/api/meteo', capFacade = 180, vieRue = true } = {}) {
   const { scene } = moteur;
   const q = moteur.qualite;
   const etat = { heure: maintenant(lieu), soleil: { elevation: 30, azimut: 0 }, jour: 1, nuit: 0, dore: 0,
@@ -289,7 +291,7 @@ export function creerCiel(moteur, { facadeZ = 6, largeur = 16, lieu = COTONOU, r
     m.visible = false; groupe.add(m);
     zems.push({ m, mat, v: 0, actif: false });
   }
-  let prochainZem = 2;
+  let prochainZem = vieRue ? 2 : Infinity;
 
   /* P28 : les passants (au plus quatre à la fois), sur le trottoir devant la vitrine */
   const passants = ALLURES.map((al) => {
@@ -298,7 +300,7 @@ export function creerCiel(moteur, { facadeZ = 6, largeur = 16, lieu = COTONOU, r
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.8), mat); m.visible = false; groupe.add(m);
     return { m, mat, tx, v: 0, actif: false, dist: 0 };
   });
-  let prochainPassant = 1.5;
+  let prochainPassant = vieRue ? 1.5 : Infinity;
 
   /* la pluie */
   const N = q.pluie;
