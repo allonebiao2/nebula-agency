@@ -6,8 +6,8 @@
 
 Pour chaque client, dans `clients/<dossier>/assets/docs/` :
   · Carte_Visite_<Marque>.pdf          85 × 55 mm + 3 mm de fond perdu (91 × 61), page 1 recto, page 2 verso : pour l'imprimeur
-  · Carte_Visite_<Marque>_A4.pdf       10 cartes par feuille avec traits de coupe, page 1 rectos, page 2 versos (miroir pour
-                                       le recto-verso bord long) : pour imprimer soi-même
+  · Carte_Visite_<Marque>_A4.pdf       planche de présentation : 4 lignes, le recto et le verso côte à côte, traits de coupe
+  · Carte_Visite_<Marque>_A4_recto-verso.pdf   8 cartes séparées, page 1 rectos, page 2 versos (recto-verso bord long)
   · Carte_Visite_<Marque>_recto.png / _verso.png   aperçus
 Le QR est DÉCODÉ sur le verso rendu (pas seulement fabriqué) : la carte n'est livrée que s'il mène à la bonne adresse.
 Références (Pinterest, 02/12) : vidéastes = carte noire sobre, ouverture de diaphragme au recto, QR à droite au verso ;
@@ -98,21 +98,27 @@ def fabriquer(cle):
     recto, verso = c["recto"](), c["verso"](qr)
     html = tete + recto + verso + "</body></html>"
     f = os.path.join(R, "clients", c["dossier"], "assets", "docs", f"_carte-{cle}.html"); open(f, "w", encoding="utf-8").write(html)
-    # la planche A4 : 2 × 5 cartes au format fini (85 × 55), traits de coupe ; les versos en miroir (recto-verso bord long)
-    def planche(face, miroir=False):
-        cases = []
-        for rang in range(5):
-            for col in range(2):
-                x = 20 + (1 - col if miroir else col) * 85; y = 11 + rang * 55
-                cases.append(f'<div style="position:absolute;left:{x}mm;top:{y}mm;width:85mm;height:55mm;overflow:hidden">'
-                             f'<div style="position:absolute;left:-3mm;top:-3mm">{face}</div></div>')
-        traits = "".join(f'<i style="position:absolute;left:{x}mm;top:4mm;width:.1mm;height:5mm;background:#888"></i><i style="position:absolute;left:{x}mm;top:288mm;width:.1mm;height:5mm;background:#888"></i>' for x in (20, 105, 190))
-        traits += "".join(f'<i style="position:absolute;top:{y}mm;left:13mm;height:.1mm;width:5mm;background:#888"></i><i style="position:absolute;top:{y}mm;left:192mm;height:.1mm;width:5mm;background:#888"></i>' for y in (11, 66, 121, 176, 231, 286))
-        return f'<div style="position:relative;width:210mm;height:297mm;page-break-after:always">{"".join(cases)}{traits}</div>'
-    a4 = (f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{U(c["polices"])}"><style>@page{{size:A4;margin:0}}'
-          f'*{{box-sizing:border-box}} html,body{{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}} .carte{{position:relative;width:91mm;height:61mm;overflow:hidden}}</style></head><body>'
-          + planche(recto) + planche(verso, True) + "</body></html>")
+    # Les planches A4 (Mongazi, 02/12 : « pas droit, pas découpé, je ne vois pas les QR »). Les cartes ne se touchent
+    # plus : 8 mm entre deux cartes, des traits de coupe à chaque coin, des marges que toute imprimante sait tenir.
+    #   · la planche de présentation : sur chaque ligne le RECTO et le VERSO côte à côte (le QR se voit partout) ;
+    #   · la planche recto-verso : page 1 les rectos, page 2 les versos en miroir (impression recto-verso, bord long).
+    L, H, G = 85, 55, 8
+    def case(face, x, y):
+        coins = ""
+        for cx, cy, dx, dy in ((x, y, -1, -1), (x + L, y, 1, -1), (x, y + H, -1, 1), (x + L, y + H, 1, 1)):
+            coins += (f'<i style="position:absolute;left:{cx + (1 if dx > 0 else -4.5)}mm;top:{cy - .05}mm;width:3.5mm;height:.1mm;background:#666"></i>'
+                      f'<i style="position:absolute;left:{cx - .05}mm;top:{cy + (1 if dy > 0 else -4.5)}mm;width:.1mm;height:3.5mm;background:#666"></i>')
+        return (f'<div style="position:absolute;left:{x}mm;top:{y}mm;width:{L}mm;height:{H}mm;overflow:hidden">'
+                f'<div style="position:absolute;left:-3mm;top:-3mm">{face}</div></div>' + coins)
+    x0, y0 = (210 - 2 * L - G) / 2, (297 - 4 * H - 3 * G) / 2
+    def page(faces):
+        return f'<div style="position:relative;width:210mm;height:297mm;page-break-after:always">{"".join(case(f, x0 + col * (L + G), y0 + rang * (H + G)) for rang, ligne in enumerate(faces) for col, f in enumerate(ligne))}</div>'
+    tete_a4 = (f'<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{U(c["polices"])}"><style>@page{{size:A4;margin:0}}'
+               f'*{{box-sizing:border-box}} html,body{{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}} .carte{{position:relative;width:91mm;height:61mm;overflow:hidden}} .carte p{{margin:0}}</style></head><body>')
+    a4 = tete_a4 + page([[recto, verso]] * 4) + "</body></html>"
+    a4rv = tete_a4 + page([[recto, recto]] * 4) + page([[verso, verso]] * 4) + "</body></html>"
     fa4 = os.path.join(R, "clients", c["dossier"], "assets", "docs", f"_carte-{cle}-a4.html"); open(fa4, "w", encoding="utf-8").write(a4)
+    frv = os.path.join(R, "clients", c["dossier"], "assets", "docs", f"_carte-{cle}-rv.html"); open(frv, "w", encoding="utf-8").write(a4rv)
     nom = f"Carte_Visite_{c['marque']}"
     with sync_playwright() as p:
         nav = p.chromium.launch()
@@ -124,8 +130,11 @@ def fabriquer(cle):
         pg2 = nav.new_page(viewport={"width": 794, "height": 1123})
         pg2.goto("file:///" + fa4.replace("\\", "/")); pg2.wait_for_timeout(900)
         pg2.pdf(path=os.path.join(out, nom + "_A4.pdf"), format="A4", print_background=True, margin={"top": "0", "right": "0", "bottom": "0", "left": "0"})
+        pg2.screenshot(path=os.path.join(out, nom + "_A4.png"), full_page=True)
+        pg2.goto("file:///" + frv.replace("\\", "/")); pg2.wait_for_timeout(900)
+        pg2.pdf(path=os.path.join(out, nom + "_A4_recto-verso.pdf"), format="A4", print_background=True, margin={"top": "0", "right": "0", "bottom": "0", "left": "0"})
         nav.close()
-    os.remove(f); os.remove(fa4)
+    os.remove(f); os.remove(fa4); os.remove(frv)
     lu, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imread(os.path.join(out, nom + "_verso.png")))
     print(f"{cle} : QR décodé sur la carte = {lu!r}")
     assert lu == c["url"], f"le QR de {cle} ne mène pas à {c['url']}"
