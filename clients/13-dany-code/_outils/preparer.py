@@ -157,7 +157,8 @@ def photos(seule=None, sans_ia=False):
         else:
             x2 = im.resize((w * 2, h * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2)); methode = "Lanczos 2x"
         x2.save(cible, "WEBP", quality=90, method=6)
-        m = x2.copy(); m.thumbnail((900, 900), Image.LANCZOS); m.save(os.path.join(out, nom + "-m.webp"), "WEBP", quality=84, method=6)
+        for suf, cote, q in (("-t", 2048, 88), ("-m", 1080, 84)):           # textures 3D (PC 4K) et téléphone
+            m = x2.copy(); m.thumbnail((cote, cote), Image.LANCZOS); m.save(os.path.join(out, nom + suf + ".webp"), "WEBP", quality=q, method=6)
         im.save(os.path.join(TRAVAIL, nom + "-1x.png"))
         print(f"{nom} : {w}×{h} → {x2.width}×{x2.height} ({methode}), {os.path.getsize(cible) // 1024} Ko", flush=True)
 
