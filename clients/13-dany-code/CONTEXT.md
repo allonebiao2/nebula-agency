@@ -42,6 +42,9 @@ Dylan n'a pas validé), vérifié par le contenu servi. Version `20261202b` part
   un bouton = le bip REC (synthétisé) ; « Coupez ! » = un vrai clap (« JM_MOVIE_Clapperboard », 98185). Le son au toucher
   du socle est coupé (`sonsAuToucher: false`) pour ne pas doubler. Module `son.js` du socle au caractère près.
   L'ancienne nappe calculée (`_outils/musique.py`) n'écrit plus que dans `_sources/_travail/`.
+  ⛔ **Les MP3 du site ne sont PAS dans git** (licence Pixabay, dépôt public) : `python _outils/sons_pixabay.py` les refait
+  depuis `_sources/son/` avant de publier depuis un autre poste. Ils ont été poussés par erreur dans le commit `37e2d32`
+  puis retirés : ils restent dans l'historique public (le réécrire = opération destructive, sur ordre de Mongazi seulement).
 - **FR + EN** : langue du téléphone, bouton FR/EN, toutes les clés dans `TEXTES` de `commun.js` (le QC vérifie la parité).
 - **Médias** : 9 photos agrandies 2x par Real-ESRGAN (Hugging Face) sauf `evenement-ong` (quota ZeroGPU épuisé : Lanczos,
   à refaire), planche des visages REGARDÉE (aucun détail inventé visible) ; 6 vidéos en H.264 (PC 1080p 60 i/s, téléphone

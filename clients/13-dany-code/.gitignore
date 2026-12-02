@@ -2,3 +2,5 @@ _dist/
 _sources/
 # les vidéos (30 Mo) se refont depuis ses originaux : python _outils/preparer.py videos
 site/assets/videos/*.mp4
+# licence Pixabay : jamais de fichier Pixabay dans le dépôt public (python _outils/sons_pixabay.py les refait)
+site/assets/son/*.mp3
