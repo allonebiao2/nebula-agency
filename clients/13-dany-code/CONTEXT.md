@@ -16,6 +16,7 @@ Dylan n'a pas validé), vérifié par le contenu servi. Version `20261202b` part
   (`forcer(1.5)`, `ratio`, `ips`). Mesuré dans le Chrome de Mongazi (Intel HD 5500, 1366 × 768) : prêt en 2,1 s,
   52 puis 55 i/s, pire image 167 ms au second passage.
 
+- **Cartes de visite** (02/12) : `assets/docs/Carte_Visite_DANY_CODE.pdf` (imprimeur, 85 × 55 + 3 mm) et `_A4.pdf` (10 par feuille), QR décodé vers danycode.pages.dev ; refaites par `python scripts/cartes_visite.py dany-code`.
 ## Ce qui est construit (02/12)
 - **Accueil = le voyage « Dans l'objectif »** (`site/assets/js/objectif.js`) : 6 anneaux d'objectif (fût moleté qui
   tourne avec le défilement, gravure « DANY CODE · 0X · GESTE · f/1.4 », diaphragme à 9 lamelles en spirale qui s'ouvre

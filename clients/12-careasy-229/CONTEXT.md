@@ -102,6 +102,7 @@ Mercedes GLC est bien une autre voiture que la Classe C des photos, les options 
 - La conversation complète du 29-30/11, pour retrouver un mot exact :
   `~/.claude/projects/C--Users-USER-nebula-agency/669f4332-89b9-47c8-b823-3064393d8c8c.jsonl`.
 
+- **Cartes de visite** (02/12) : `assets/docs/Carte_Visite_CAREASY_229.pdf` (imprimeur, 85 × 55 + 3 mm) et `_A4.pdf` (10 par feuille), QR décodé vers careasy229.pages.dev ⚠️ à refaire si un nom de domaine arrive ; `python scripts/cartes_visite.py careasy`.
 ## La commande (formulaire nebula-agency.online, 29/11)
 
 - **Kanel KOTY** · marque Careasy229 · Calavi, agence à **Bidossèsi** · WhatsApp **+229 01 67 21 11 32**
