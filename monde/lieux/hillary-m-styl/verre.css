@@ -469,3 +469,60 @@ body:has(#ouverture:not(.partie)) :is(.hud, .bt-sac, .bt-carnet, .repere, .point
 @media (prefers-reduced-motion: reduce) {
   .ouv-pulse::before, .ouv-pulse::after, .ouv-entrer, .ouv-entrer::after, .ouv-fleche { animation: none !important; }
 }
+
+/* ---------- LA PASSE COMPACTE (Mongazi, 2026-12-02 au soir : « les icônes en tête sont trop grosses et prennent trop
+   d'espace », « réduire drastiquement la taille des bulles, ça prend trop de place ») ----------
+   Le salon doit occuper l'écran, pas l'interface. Tout descend d'un tiers environ : icônes 30 px (40 avant), textes
+   0,66 à 0,8 rem, bulles et choix resserrés. Les zones de toucher restent ≥ 30 px. */
+.hud { top: max(8px, env(safe-area-inset-top)); left: 8px; right: 8px; gap: 6px; }
+.hud-marque { padding: 3px; border-radius: 8px; }
+.hud-marque img { height: 15px; padding: 1px 4px; border-radius: 5px; }
+.hud-ciel { font-size: .64rem; }
+.hud-son { width: 30px; height: 30px; border-radius: 8px; }
+.hud-son svg { width: 14px; height: 14px; }
+.bt-sac, .bt-carnet { width: 30px; height: 30px; right: 8px; border-radius: 8px; }
+.bt-sac { top: calc(max(8px, env(safe-area-inset-top)) + 38px); }
+.bt-carnet { top: calc(max(8px, env(safe-area-inset-top)) + 74px); }
+.bt-sac svg, .bt-carnet svg { width: 14px; height: 14px; }
+.bt-sac .compte, .bt-carnet .compte { top: -4px; right: -4px; min-width: 14px; height: 14px; padding: 0 3px; font-size: .56rem; line-height: 14px; }
+.objectif { top: calc(max(8px, env(safe-area-inset-top)) + 38px); left: 8px; max-width: min(230px, 62vw); padding: 4px 8px; border-radius: 8px; font-size: .66rem; line-height: 1.35; }
+.objectif small { font-size: .6rem; }
+.objectif.replie { max-width: min(52vw, 220px); padding: 4px 8px; }
+.st-ligne { padding: 3px 7px; font-size: .74rem; line-height: 1.35; }
+.st-ligne b { font-size: .7rem; }
+.soustitres { left: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); gap: 3px; max-width: min(460px, 84vw); }
+.dlg-nom { padding: 3px 6px; font-size: .7rem; }
+.dlg-texte { max-width: 40ch; padding: 3px 8px 4px; font-size: .8rem; line-height: 1.38; }
+.dlg-partir { min-height: 30px; padding: 0 10px; border-radius: 8px; font-size: .7rem; top: max(8px, env(safe-area-inset-top)); right: 8px; }
+.dialogue.en-choix .dlg-croix { width: min(420px, calc(100vw - 24px)); grid-template-columns: 1fr 18px 1fr; grid-template-rows: auto 18px auto; gap: 5px 7px; }
+.dialogue.en-choix .losange { width: 9px; height: 9px; border-width: 1.2px; border-radius: 3px; }
+.ch { min-height: 30px; padding: 4px 9px; border-radius: 7px; font-size: .72rem; line-height: 1.2; }
+.ch.neuf::after { width: 5px; height: 5px; }
+.options { min-width: 136px; padding: 6px; gap: 3px; border-radius: 10px; }
+.options button, .options .bt { min-height: 30px; padding: 0 10px; font-size: .72rem; border-radius: 7px; }
+.opt-titre { font-size: .74rem; } .opt-titre small { font-size: .6rem; }
+.repere i { width: 10px; height: 10px; border-width: 1.5px; }
+.repere span { padding: 3px 7px; border-radius: 6px; font-size: .66rem; }
+.point-etiquette { min-height: 24px; padding: 2px 8px; font-size: .64rem; border-radius: 6px; }
+.point-etiquette.appel { min-height: 32px; padding: 5px 12px; font-size: .74rem; border-radius: 16px; }
+.carte-titre b { font-size: .95rem; }
+.carte-titre span { font-size: .66rem; }
+.maquette, .maquette { font-size: .56rem !important; padding: 2px 7px; }
+@media (max-width: 600px) {
+  .dlg-corps { left: 8px; right: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .dlg-texte { font-size: .78rem; }
+  .ch { font-size: .7rem; padding: 4px 8px; }
+  .dialogue.en-choix .dlg-croix { grid-template-columns: 1fr 14px 1fr; grid-template-rows: auto 14px auto; gap: 4px 5px; }
+}
+/* la carte « Entrer » et l'aide, plus discrètes aussi */
+.ouv-carte { gap: 12px; padding: 8px 8px 8px 14px; border-radius: 20px; }
+.ouv-marque b { font-size: .98rem; }
+.ouv-marque small { font-size: .52rem !important; letter-spacing: .18em !important; }
+.ouv-entrer { min-height: 42px; padding: 0 16px 0 20px; font-size: .86rem; gap: 8px; }
+.ouv-fleche { width: 15px; height: 15px; }
+.ouv-aide { margin-top: 8px; padding: 6px 12px; gap: 4px 12px; font-size: .66rem; }
+.ouv-aide svg { width: 13px; height: 13px; }
+@media (max-width: 420px) { .ouv-marque b { font-size: .9rem; } .ouv-entrer { padding: 0 14px 0 17px; } }
+/* la croix de choix sous le visage de celle qui parle (au centre, elle couvrait le visage d'Hillary : capture du 2026-12-02) */
+.dialogue.en-choix .dlg-croix { top: 66%; }
+@media (max-width: 600px) { .dialogue.en-choix .dlg-croix { top: 68%; } }

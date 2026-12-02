@@ -34,6 +34,13 @@
 >   « On valide ? ». Menu à QUATRE choix (la croix n'en montre pas plus). **Toucher une robe : on marche jusqu'à elle, la
 >   fiche s'ouvre ensuite.** QC 77/78 (le 78e : un raté du serveur local sur une texture de plante, servie en ligne).
 
+> **2026-12-02, 20 h-21 h** : **passe compacte** (icônes du haut 30 px au lieu de 40, sous-titres, bulles, croix de
+> choix, étiquettes, carte « Entrer » réduits d'un tiers ; la croix de choix descend à 66 % de l'écran, sous le visage
+> d'Hillary) ; **dialogues plus rapides** (écriture +50 %, avance automatique et sous-titres ~25 % plus courts) ;
+> **mouvements d'Hillary** : chaque prise de parole porte un numéro (la fin d'une réplique coupait la suivante, sa vidéo
+> sautait de « parler » à « écouter »), le salut se joue AVANT de parler, plus de double salut à l'arrivée. QC 78/78,
+> en ligne `f8cacdb0`, 17/17 fichiers vérifiés.
+
 > 🟢 **EN LIGNE le 2026-12-02 au soir : https://salon-hillary.pages.dev** (Cloudflare Pages `salon-hillary`, `noindex` +
 > robots), publié à la demande de Mongazi pour le PARTAGER À HILLARY (« déploie et envoie-moi le lien que je puisse le
 > partager à Hillary »). Publier = `python monde/_construire.py --partage` puis

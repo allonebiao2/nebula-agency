@@ -1290,7 +1290,8 @@ moteur.chaqueImage((dt, t) => {
   hillary.maj(dt, t);
 });
 deplacement.surArrivee.push((id) => {
-  if (id === 'comptoir' && !hillaryAccueil && !dialogue.actif) { hillaryAccueil = true; hillary.geste('saluer'); setTimeout(() => hillary.geste('repos'), 1800); }
+  /* la première arrivée, c'est l'accueil guidé qui salue (deux saluts superposés se coupaient) */
+  if (id === 'comptoir' && !hillaryAccueil && !dialogue.actif && guide.etape >= 2) { hillaryAccueil = true; hillary.geste('saluer'); setTimeout(() => hillary.geste('repos'), 1800); }
 });
 
 /* ---------- L'ACCUEIL GUIDÉ (Mongazi, 2026-12-02) ----------
@@ -1304,19 +1305,28 @@ deplacement.surArrivee.push((id) => {
 const guide = (() => {
   const g = { etape: 0 };
   let attente = null;
-  /* elle dit des phrases à la suite, la bouche animée le temps qu'elles durent */
-  function dire(lignes, puis) {
-    let t = 0;
-    hillary.parler(true, 'affirmation');
-    lignes.forEach((l, i) => { const d = (1.6 + l.length * 0.055) * 1000; setTimeout(() => dialogue.sousTitre('hillary', l, d + 400), t); t += d * 0.82; });
-    setTimeout(() => { hillary.parler(false); puis && puis(); }, t + 600);
+  /* elle dit des phrases à la suite, la bouche animée le temps qu'elles durent.
+     ⚠️ 2026-12-02 (« corrige les défauts de ses mouvements ») : chaque prise de parole porte un NUMÉRO ; seule la dernière
+     referme la bouche (avant, la fin d'une réplique coupait la suivante : sa vidéo sautait de « parler » à « écouter » en
+     pleine phrase). Et le salut se joue AVANT de parler (parler l'interrompait aussitôt). Rythme plus vif (+25 %). */
+  let prise = 0;
+  function dire(lignes, puis, { saluer = false } = {}) {
+    const n = ++prise;
+    const parler = () => {
+      if (n !== prise) return;
+      let t = 0;
+      hillary.parler(true, 'affirmation');
+      lignes.forEach((l) => { const d = (1.1 + l.length * 0.042) * 1000; setTimeout(() => { if (n === prise) dialogue.sousTitre('hillary', l, d + 300); }, t); t += d * 0.85; });
+      setTimeout(() => { if (n === prise) hillary.parler(false); puis && puis(); }, t + 400);
+    };
+    if (saluer) { hillary.parler(false); hillary.geste('saluer'); setTimeout(() => { hillary.geste('comptoir'); parler(); }, 1300); }
+    else parler();
   }
   g.appeler = () => {
     if (g.etape !== 0) return;
     if (dialogue.actif) { setTimeout(g.appeler, 2000); return; }
     g.etape = 1;
-    hillary.geste('saluer'); setTimeout(() => hillary.geste('comptoir'), 1800);
-    dire([ctx.visites > 1 ? 'Re-bonjour, bonne arrivée !' : 'Bonne arrivée chez HILLARY M. STYL !', 'Avancez, s’il vous plaît : venez jusqu’au comptoir.']);
+    dire([ctx.visites > 1 ? 'Re-bonjour, bonne arrivée !' : 'Bonne arrivée chez HILLARY M. STYL !', 'Avancez, s’il vous plaît : venez jusqu’au comptoir.'], null, { saluer: true });
     deplacement.appeler('comptoir', 'Venir au comptoir');
     monde.objectif('Venir au comptoir : Hillary vous attend au fond du salon.', 'Touchez le cercle lumineux au sol.');
   };
@@ -1331,7 +1341,7 @@ const guide = (() => {
       'Balade-toi : les cercles lumineux au sol t\'emmènent partout dans le salon.',
       'Les points roses sont sur mes créations : touche une robe, on s\'approche, et tu vois son prix et ses détails.',
       'Une pièce te plaît ? Mets-la dans le sac, puis reviens me voir : on fait le point ensemble.'],
-    () => { if (!dialogue.actif) dialogue.ouvrir('h_accueil'); });
+    () => { if (!dialogue.actif) dialogue.ouvrir('h_accueil'); }, { saluer: true });
   };
   deplacement.surArrivee.push((id) => {
     if (id === 'dehors') return;
@@ -1356,8 +1366,7 @@ const vente = (() => {
       /* déjà au comptoir : une phrase, pas une conversation imposée (le visiteur choisit d'en ouvrir une) */
       if (deplacement.noeud === 'comptoir') { derniere = moteur.temps(); guide.dire([lignes[0]]); return; }
       derniere = moteur.temps(); attendu = noeud;
-      hillary.geste('saluer'); setTimeout(() => hillary.geste('comptoir'), 1800);
-      guide.dire(lignes); deplacement.appeler('comptoir', etiquette);
+      guide.dire(lignes, null, { saluer: true }); deplacement.appeler('comptoir', etiquette);
     };
     essayer();
   }

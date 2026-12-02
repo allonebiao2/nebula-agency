@@ -44,7 +44,7 @@ export function creerDialogue({ calque, son, deplacement, personnes, registre = 
     const l = el('p', 'st-ligne', `<b style="--c:${p.couleur};--c-texte:${p.texte || '#15110f'}">${esc(p.nom)}</b><span>${esc(texte)}</span>`);
     st.appendChild(l);
     while (st.children.length > 3) st.firstChild.remove();
-    const d = duree || (1.6 + texte.length * 0.055) * 1000;
+    const d = duree || (1.2 + texte.length * 0.045) * 1000;
     setTimeout(() => { l.classList.add('part'); setTimeout(() => l.remove(), 600); }, d);
   }
 
@@ -85,7 +85,7 @@ export function creerDialogue({ calque, son, deplacement, personnes, registre = 
     let i = 0; const lent = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (lent) { t.textContent = texte; boite.classList.add('peut-suivre'); return; }
     tapeur = setInterval(() => {
-      i += 2; t.textContent = texte.slice(0, i);
+      i += 3; t.textContent = texte.slice(0, i);   /* 2026-12-02 : « les discussions doivent être assez rapides » (+50 %) */
       if (i >= texte.length) { clearInterval(tapeur); tapeur = null; boite.classList.add('peut-suivre'); }
     }, 18);
     return () => { if (tapeur) { clearInterval(tapeur); tapeur = null; t.textContent = texte; boite.classList.add('peut-suivre'); return true; } return false; };
@@ -96,10 +96,10 @@ export function creerDialogue({ calque, son, deplacement, personnes, registre = 
   function attendreSuite(texte) {
     return new Promise((ok) => {
       const finirFrappe = ecrire(texte);
-      const duree = (1.5 + texte.length * 0.045) * 1000 + texte.length * 9;
+      const duree = (1.0 + texte.length * 0.036) * 1000 + texte.length * 6;
       const suivre = () => { clearTimeout(minuteur); minuteur = null; attente = null; ok(); };
       minuteur = setTimeout(suivre, duree);
-      attente = () => { if (finirFrappe && finirFrappe()) { clearTimeout(minuteur); minuteur = setTimeout(suivre, 900 + texte.length * 25); return; } suivre(); };
+      attente = () => { if (finirFrappe && finirFrappe()) { clearTimeout(minuteur); minuteur = setTimeout(suivre, 600 + texte.length * 18); return; } suivre(); };
     });
   }
   boite.addEventListener('pointerup', (e) => { if (e.target.closest('.dlg-croix')) return; if (attente) { son && son.clic(); attente(); } });
