@@ -39,3 +39,20 @@ comptoir, elle donne les consignes de visite. Ses mots exacts sont dans `monde/V
 - La preuve écrite de l'accord d'Hillary avant toute mise en ligne (le lien est local pour l'instant).
 - Refaire les 23 photos en IA quand le quota revient.
 - G3 (robes en volume), G4 (Hillary plus animée), G5 (Hillary qui vend) : `monde/A-FAIRE.md` § G.
+
+## La soirée : en ligne, puis validé (« J'adore, garde en mémoire »)
+Publié pour être partagé à Hillary (salon-hillary.pages.dev), puis une série de retours de Mongazi sur son PC et son iPhone,
+chacun corrigé, vérifié (QC, captures regardées, fichiers servis comparés au disque) et republié :
+- escaliers sur les bords → MSAA partout, finesse minimale 1,5 au téléphone ;
+- « ça bug une fois dedans » → le rideau attend tout et préchauffe la carte graphique ;
+- icônes et bulles trop grosses → interface compacte ; dialogues plus rapides ; parole d'Hillary qui ne se coupe plus ;
+- « la vendeuse » → accueil, visite des créations, relances, faire le point ; marcher jusqu'à la robe avant la fiche ;
+- chargement long → téléchargements en parallèle, compilation et reflet en tâche de fond (55 → 38 s) ;
+- « optimise pour la vente, l'effet waouh » → aperçu du lien, plaques prix + délai, affiche qui s'illumine, fiche qui vend ;
+- « on doit voir Hillary depuis la rue » (6 questions, ses réponses) → allée dégagée, marche toujours visible, projecteur, salut.
+
+**Validé à 23 h** : commit `31933bb`, déploiement `cf9b072e`. La méthode qui a marché : six questions en deux séries,
+recommandation en premier, puis construire, vérifier en REGARDANT, publier.
+
+Ce qui attend : les 4 vidéos d'Hillary (consignes dans `monde/lieux/hillary-m-styl/personnages/CONSIGNES.md`), la recuisson
+de la lumière du décor (mur, podiums), les vrais avis de ses clientes, sa preuve écrite d'accord.

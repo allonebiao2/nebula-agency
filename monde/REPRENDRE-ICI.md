@@ -16,6 +16,17 @@
 
 ---
 
+## ✅✅ L'ÉTAT VALIDÉ PAR MONGAZI (2026-12-02, 23 h) : LA RÉFÉRENCE À NE PAS CASSER
+
+> « J'adore, j'aime bien le résultat actuel, garde en mémoire. »
+
+Commit **`31933bb`** sur `main`, déploiement Cloudflare **`cf9b072e`** (projet `salon-hillary`), **https://salon-hillary.pages.dev**,
+QC 78/78. Tout ce que décrit la section ci-dessous (chargement, entrée en verre, Hillary seule et visible de la rue, vendeuse,
+marche visible, affiches nettes et qui s'illuminent, fiche qui vend, interface compacte) est VALIDÉ : on n'en défait rien sans
+qu'il le demande, et chaque changement futur se compare à cet état, captures regardées à l'appui. Revenir dessus : « Rollback »
+vers `cf9b072e` dans Cloudflare Pages, ou redéployer ce commit (`python monde/_construire.py --partage` puis
+`wrangler pages deploy monde/_dist --project-name salon-hillary --branch main --commit-dirty=true`).
+
 ## ⚡⚡⚡ ÉTAT DU 2026-12-02 · LE PLUS RÉCENT (la section du 2026-11-16 reste valable pour tout le reste)
 
 > **2026-12-02, 18 h-20 h (retours de Mongazi sur son PC et son iPhone)** :
