@@ -103,6 +103,8 @@ INA Luxury (**600×800, 3:4, fond blanc, JPEG q78**).
 
 ## État d'avancement
 
+> **01/12/2026** : production = `4f03f4f7` (30/11 au soir : hall 3D, Nos résultats en 4 onglets, une seule musique par page, Vitaminothérapie, Afro Head Spa). **En aperçu `f4de5d90`** (commit `4ddafb9`) : raccourcis en haut du menu, Milk Beauty Bar 100 g 3 000 F / lot de 2 5 500 F, Bonbon Scrub 150 ml ; production quand Mongazi dit « publie ». Tout le détail : `VAGUES-30-11.md` (§ 0 à I) et `_memoire/conversations/2026-12-01-luxury-sabrina-semelle-travaux.md`.
+
 - [x] Brief v2 reçu et intégré
 - [x] index.html — hub Luxury Club 229
 - [x] ina-luxury.html — 37 produits, nav 4 niveaux, panier (incl. Savon Noir Papaya & Clarté Black Soap, 2026-05-27)
