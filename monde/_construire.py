@@ -125,6 +125,34 @@ def assembler_dist() -> Path:
     return dist
 
 
+def modules_salon(lieu: Path) -> list:
+    """Tous les modules JavaScript que `lieu.js` importe, de proche en proche (carte d'imports comprise). En ligne, le
+    navigateur les découvrait en cascade : 13 s avant que le salon démarre depuis Cotonou (mesuré le 2026-12-02)."""
+    import re, os
+    imap = {"three": "../../socle/vendor/three/three.module.min.js", "three/addons/": "../../socle/vendor/three/addons/"}
+    motif = re.compile(r"""(?:import|export)\s*[{*\w][^'";]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]""")
+    def resoudre(spec, depuis):
+        if spec in imap:
+            return os.path.normpath(os.path.join(lieu, imap[spec]))
+        for k, v in imap.items():
+            if k.endswith("/") and spec.startswith(k):
+                return os.path.normpath(os.path.join(lieu, v + spec[len(k):]))
+        if spec.startswith("."):
+            return os.path.normpath(os.path.join(os.path.dirname(depuis), spec))
+        return None
+    vus, pile = [], [os.path.join(lieu, "lieu.js")]
+    while pile:
+        f = pile.pop()
+        if f in vus or not os.path.exists(f):
+            continue
+        vus.append(f)
+        for m in motif.finditer(open(f, encoding="utf-8", errors="ignore").read()):
+            r = resoudre(m.group(1) or m.group(2), f)
+            if r:
+                pile.append(r)
+    return [os.path.relpath(f, lieu).replace(os.sep, "/") for f in vus[1:]]
+
+
 def assembler_partage() -> Path:
     """La version À PARTAGER (2026-12-02, Mongazi : « déploie et envoie-moi le lien que je puisse le partager à Hillary ») :
     Hillary SEULE, donc seulement ce dont elle a besoin. Ni les visiteuses (FBX Mixamo, planches, archives), ni les PNG de
@@ -148,6 +176,12 @@ def assembler_partage() -> Path:
     for f in (src / "personnages" / "hillary").iterdir():
         if f.name.startswith("video-"):
             shutil.copy2(f, dst / "personnages" / "hillary" / f.name)
+    # tous les modules préchargés EN PARALLÈLE dès la page (au lieu d'une cascade d'allers-retours)
+    mods = modules_salon(LIEU)
+    page = (dst / "index.html").read_text(encoding="utf-8")
+    liens = "".join(f'<link rel="modulepreload" href="{m}">' for m in mods)
+    page = page.replace('<script type="module" src="lieu.js"></script>', liens + '<script type="module" src="lieu.js"></script>', 1)
+    (dst / "index.html").write_text(page, encoding="utf-8")
     (dist / "index.html").write_text('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
         '<title>Le salon HILLARY M. STYL</title><meta http-equiv="refresh" content="0;url=lieux/hillary-m-styl/">'
         '<a href="lieux/hillary-m-styl/">Entrer dans le salon HILLARY M. STYL</a>', encoding="utf-8")

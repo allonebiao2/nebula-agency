@@ -69,7 +69,7 @@ const chargement = (() => {
     if (t !== texte) { texte = t; etape.textContent = t; }
     if (vu >= 0.999 && performance.now() - debut > 2200) {
       ouvert = true; traine.classList.add('posee');
-      setTimeout(() => el.classList.add('ouvre'), 650);
+      setTimeout(() => el.classList.add('ouvre'), 300);
       setTimeout(() => { el.remove(); arreter(); }, 2600);
     }
   });
@@ -96,8 +96,12 @@ function photo(nom, ok) {
 }
 function majBarre() {
   barre.style.width = (aCharger ? Math.round(charges / aCharger * 100) : 100) + '%';
-  chargement.viser(aCharger ? charges / aCharger : 1);
-  if (charges >= aCharger) { btEntrer.disabled = false; chargement.pret(); }
+  const r = aCharger ? charges / aCharger : 1;
+  chargement.viser(r);
+  /* ⚠️ en ligne (2026-12-02), attendre les 26 photos des robes faisait 22 à 26 s de rideau fermé : on commence DEHORS,
+     devant la façade, où aucune ne se voit. À 60 %, on ouvre ; les autres arrivent pendant la rue et la marche vers la porte
+     (chaque affiche apparaît en fondu quand sa photo est là). */
+  if (r >= 0.6 && aCharger > 4) { btEntrer.disabled = false; chargement.pret(); }
 }
 
 const boite = (w, h, p, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, p), m);

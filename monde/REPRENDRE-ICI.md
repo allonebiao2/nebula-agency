@@ -18,6 +18,17 @@
 
 ## ⚡⚡⚡ ÉTAT DU 2026-12-02 · LE PLUS RÉCENT (la section du 2026-11-16 reste valable pour tout le reste)
 
+> 🟢 **EN LIGNE le 2026-12-02 au soir : https://salon-hillary.pages.dev** (Cloudflare Pages `salon-hillary`, `noindex` +
+> robots), publié à la demande de Mongazi pour le PARTAGER À HILLARY (« déploie et envoie-moi le lien que je puisse le
+> partager à Hillary »). Publier = `python monde/_construire.py --partage` puis
+> `wrangler pages deploy monde/_dist --project-name salon-hillary --branch main --commit-dirty=true` (fichiers servis vérifiés
+> au MD5). ⏳ **Sa preuve écrite d'accord reste à déposer** dans `_partage/immersive  store 3D/hillary/` (qu'elle réponde
+> « d'accord » au lien suffit, en capture). Le soir même : **nouveau chargement** (buste dessiné puis enroulé d'un ruban
+> magenta, mètre-ruban, rideau de cabine, ouvert à 60 % chargé : 22 s de rideau fermé en ligne sinon), **entrée en verre**
+> (bouton magenta qui respire, ondes, éclat), **découpes** : le drapé du buste de l'atelier (cylindre ouvert à l'envers, deux
+> « bâtons ») devenu un ruban de wax enroulé, le logo du mur nettoyé de son ombre grise (`photos_hd.py --logo`) et ramené à
+> 1,6 m dans l'arche. Les 26 détourages de robes ont été vérifiés sur magenta : propres.
+
 Mongazi a rouvert le salon (gelé depuis le 20/11) : ses mots exacts sont dans `VAGUES.md`, « LA PASSE DU 2026-12-02 ».
 **Fait ce jour-là** (G1 et G2 du cap, plus un accueil guidé) :
 
