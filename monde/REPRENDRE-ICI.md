@@ -27,6 +27,18 @@ qu'il le demande, et chaque changement futur se compare à cet état, captures r
 vers `cf9b072e` dans Cloudflare Pages, ou redéployer ce commit (`python monde/_construire.py --partage` puis
 `wrangler pages deploy monde/_dist --project-name salon-hillary --branch main --commit-dirty=true`).
 
+> **Après la validation, 2026-12-02 vers minuit (« Hillary se fige », « une ossature bizarre », « l'ultime qualité et la
+> fluidité maximale »)** :
+> - ses 4 vidéos passées de **16 à 32 i/s** par interpolation de mouvement (`_outils/fluidifier_videos.py`, ffmpeg
+>   `minterpolate`, images clés toutes les 0,5 s ; originales dans `personnages/hillary/_16ips/`, jamais publiées) ;
+> - `perso-video.js` : plus de retour à la première image en changeant de vidéo (sauf le salut), le fondu attend que la
+>   nouvelle JOUE, chien de garde (vidéo mise en pause ou calée : relancée), reprise au retour d'onglet et au premier toucher ;
+> - `sansRepli3d` : le **mannequin 3D d'Hillary ne s'affiche plus jamais** (c'était « l'ossature »), sauf vidéos illisibles ;
+> - ses vidéos en **pleine définition partout** et **téléchargées en entier** pendant le chargement (blob) : en ligne, la
+>   lecture en continu faisait 6 gels jusqu'à 1,2 s ; le rideau les attend (40 s au plus, filet global 75 s).
+> Mesuré en ligne (`ac01880b`) : **0 gel** sur 43 s de jeu, 4 vidéos prêtes avant le rideau, mannequin jamais visible.
+> QC 78/78. ⚠️ Les versions `-tel` restent à 16 i/s : elles ne servent plus à Hillary.
+
 ## ⚡⚡⚡ ÉTAT DU 2026-12-02 · LE PLUS RÉCENT (la section du 2026-11-16 reste valable pour tout le reste)
 
 > **2026-12-02, 18 h-20 h (retours de Mongazi sur son PC et son iPhone)** :

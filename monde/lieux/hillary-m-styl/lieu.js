@@ -62,7 +62,7 @@ const chargement = (() => {
      15 %). Avant, tout cela arrivait APRÈS l'entrée et faisait saccader la visite. Filet : 45 s au plus. */
   const parts = { photos: 0, decor: 0, chauffe: 0 };
   let vise = 0.04, vu = 0, pret = false, ouvert = false, texte = '';
-  setTimeout(() => { pret = true; }, 45000);
+  setTimeout(() => { pret = true; }, 75000);   /* filet : le chargement complet (vidéos entières comprises) ne dépasse jamais 75 s */
   const arreter = moteur.chaqueImage((dt) => {
     if (ouvert) return;
     /* il avance vers sa cible sans jamais l'atteindre tant que ce n'est pas prêt (une attente qui bouge rassure) */
@@ -1049,6 +1049,8 @@ try { ctx.visites = (+localStorage.getItem('monde:hms:visites') || 0) + 1; local
 const hillary = creerPersonnage({ nom: 'Hillary', age: 26, taille: 1.68,peau: 0x6a452f, haut: { couleur: 0xe6007e }, bas: { type: 'jupe', wax: 7, palette: PALETTES_WAX[6], ampleur: 0.3 }, coiffe: 'chignon', boucles: true, manchesLongues: false });
 hillary.racine.position.set(plan.hillary.x, 0, plan.hillary.z); hillary.racine.rotation.y = capVersRotation(plan.hillary.cap);
 scene.add(hillary.racine); hillary.geste('comptoir');
+/* son mannequin 3D de secours ne se montre jamais (« une ossature bizarre », 2026-12-02) : elle est en vidéo ; `?sans-video` le garde */
+if (!params.has('sans-video')) hillary.corps.visible = false;
 deplacement.ajouterInteractif(hillary.hitbox, { type: 'hillary' });
 personnes.hillary.perso = hillary;
 
@@ -1738,6 +1740,16 @@ async function embellir() {
    par image, jamais d'à-coup visible), puis chaque shader est compilé. Sinon, la première fois qu'on regarde l'atelier ou le
    mur des créations, le téléphone s'arrête une fraction de seconde pour le faire : la saccade « une fois dedans ». */
 async function prechauffer() {
+  /* Hillary d'abord : ses vidéos chargées et lisibles (sinon on la verrait apparaître une fois dedans, ou son mannequin) */
+  await new Promise((fini) => {
+    const t0 = performance.now();
+    const arreter = moteur.chaqueImage(() => {
+      const pv = persoVideos.hillary, n = pv ? Object.keys(VIDEOS.hillary.sources).length : 1;
+      const ok = pv && pv.etat.pret && (pv.etat.charge >= n || pv.etat.erreur);
+      chargement.part('chauffe', pv ? 0.3 * Math.min(1, pv.etat.charge / n) : 0);
+      if (ok || performance.now() - t0 > 40000) { arreter(); fini(); }   /* ses vidéos se téléchargent EN ENTIER (6 Mo) : 40 s au plus */
+    });
+  });
   const vues = new Set();
   scene.traverse((o) => {
     const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
@@ -1750,7 +1762,7 @@ async function prechauffer() {
     let i = 0;
     const arreter = moteur.chaqueImage(() => {
       for (let n = 0; n < 8 && i < liste.length; n++, i++) { try { moteur.renderer.initTexture(liste[i]); } catch (e) { /* une texture pas prête : rendue plus tard */ } }
-      chargement.part('chauffe', liste.length ? 0.8 * i / liste.length : 0.8);
+      chargement.part('chauffe', 0.3 + (liste.length ? 0.5 * i / liste.length : 0.5));
       if (i >= liste.length) { arreter(); fini(); }
     });
   });
@@ -1862,7 +1874,8 @@ const VIDEOS = {
 };
 function creerVideo(id) {
   const v = VIDEOS[id], p = personnes[id] && personnes[id].perso; if (!v || !p || persoVideos[id]) return;
-  persoVideos[id] = creerPersoVideo({ moteur, perso: p, taille: v.taille, sources: v.sources, leger: q.nom !== 'haute',
+  /* Hillary : toujours en PLEINE définition (Mongazi, 2026-12-02 : « l'ultime qualité ») et jamais de mannequin de secours */
+  persoVideos[id] = creerPersoVideo({ moteur, perso: p, taille: v.taille, sources: v.sources, leger: id !== 'hillary' && q.nom !== 'haute', sansRepli3d: id === 'hillary',
     actif: v.toujours ? () => true : () => { const n = pnj.parId[id]; return !!n && (n.etat === 'joueur' || n.etat === 'retenue'); },
     /* le jour : la lumière neutre de la vitrine ; le soir : plus bas et plus chaud (mesuré sur les captures du
        2026-11-14 : le manteau rejoint la teinte du sol), et la lumière qui tombe des spots */
@@ -1876,7 +1889,8 @@ function creerVideo(id) {
    chargent QUE lorsqu'on va lui parler (on la touche, ou elle vient vers nous) : avant, les dix vidéos (11,6 Mo)
    partaient toutes à la 9e seconde, qu'on parle à quelqu'un ou non. Hors qualité « haute », la version légère
    (4,7 Mo pour les dix). Le temps qu'elle arrive, la 3D reste, puis la vidéo prend sa place en fondu. */
-setTimeout(() => creerVideo('hillary'), params.has('direct') ? 400 : 2800);
+/* ses vidéos font partie du CHARGEMENT (le rideau les attend, `prechauffer`) : elles partent tout de suite */
+setTimeout(() => creerVideo('hillary'), params.has('direct') ? 400 : 300);
 moteur.chaqueImage(() => {
   for (const id in VIDEOS) {
     if (persoVideos[id] || VIDEOS[id].toujours) continue;

@@ -55,9 +55,12 @@ function boiteVideos() {
    qui tombe d'en haut) */
 /* `leger` : prendre la version légère de chaque vidéo (`…-tel.mp4`, `_outils/alleger_videos.py`) : le téléphone, la 3G.
    Si elle n'existe pas, on retombe sur la version pleine. */
-export function creerPersoVideo({ moteur, perso, sources, taille, actif = () => false, teinte = () => 1, leger = false }) {
+/* `sansRepli3d` (2026-12-02, Mongazi : « une ossature bizarre apparaît au niveau d'Hillary ») : le mannequin 3D de secours ne
+   s'affiche JAMAIS, sauf si toutes ses vidéos sont illisibles. Pour quelqu'un qui est TOUJOURS en vidéo (Hillary). */
+export function creerPersoVideo({ moteur, perso, sources, taille, actif = () => false, teinte = () => 1, leger = false, sansRepli3d = false }) {
   if (new URLSearchParams(location.search).has('sans-video')) return null;
   const { scene, camera } = moteur;
+  if (sansRepli3d) { const c3 = perso.modele3d || perso.corps; if (c3) c3.visible = false; }   /* dès maintenant, pas seulement une fois prête */
   const clips = {};
   const groupe = new THREE.Group(); groupe.visible = false; groupe.userData.garder = true; scene.add(groupe);
   let courant = null, montre = 0, vise = 0, temps = 0;
@@ -77,13 +80,21 @@ export function creerPersoVideo({ moteur, perso, sources, taille, actif = () => 
     const video = Object.assign(document.createElement('video'), { muted: true, loop: !meta.une_fois, playsInline: true, preload: 'auto', crossOrigin: 'anonymous', disableRemotePlayback: true });
     video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', ''); video.setAttribute('muted', '');
     video.defaultPlaybackRate = meta.vitesse || 1; video.playbackRate = meta.vitesse || 1;
-    let replie = !leger;
+    let replie = !leger || sansRepli3d;
     video.addEventListener('error', () => {
       if (!replie) { replie = true; video.src = base + '.mp4'; return; }   /* pas de version légère : la pleine */
       etat.erreur = 'vidéo illisible : ' + base;
     });
     boiteVideos().appendChild(video);
-    video.src = base + (leger ? '-tel.mp4' : '.mp4');
+    /* ⚠️ EN ENTIER, AVANT DE JOUER (2026-12-02, mesuré en ligne : 6 gels jusqu'à 1,2 s quand la lecture attendait le réseau, aucun
+       en local) : pour quelqu'un qu'on voit tout le temps (`sansRepli3d`), la vidéo est téléchargée entière pendant le
+       chargement et lue depuis la mémoire ; plus aucune attente réseau pendant la visite. Si ce téléchargement échoue : lecture
+       en continu, comme avant. */
+    const url = base + (leger ? '-tel.mp4' : '.mp4');
+    if (sansRepli3d) {
+      try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); video.src = URL.createObjectURL(await r.blob()); }
+      catch (e) { video.src = url; }
+    } else video.src = url;
     const tex = new THREE.VideoTexture(video); tex.colorSpace = THREE.NoColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
     const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, toneMapped: false,
       uniforms: { carte: { value: tex }, teinte: { value: new THREE.Color(1, 1, 1) }, opacite: { value: 0 }, chute: { value: 0 }, fonduBas: { value: meta.fondu_bas || 0 } } });
@@ -140,12 +151,17 @@ export function creerPersoVideo({ moteur, perso, sources, taille, actif = () => 
   }
   /* LE FONDU ENTRE DEUX VIDÉOS (« écouter » ↔ « parler ») : la nouvelle repart de sa première image et monte en
      0,25 s PAR-DESSUS l'ancienne, qui reste pleine (sinon le décor transparaît à mi-fondu), puis l'ancienne s'efface. */
+  /* ⚠️ 2026-12-02 (« Hillary se fige à certains moments ») : on ne ramène PLUS une vidéo en boucle à sa première image en la
+     reprenant (le décodeur devait chercher l'image clé : l'image se figeait un instant à chaque changement, toutes les 8 s
+     pendant une longue réplique) ; seul un geste joué une fois (le salut) repart du début. Et la nouvelle ne monte qu'une fois
+     qu'elle JOUE vraiment (son temps avance) ; d'ici là, l'ancienne reste là et continue de jouer. */
   function jouer(nom) {
     if (nom === courant) return;
     const c = clips[nom];
-    try { c.video.currentTime = 0; } catch (e) { /* rien */ }
+    if (c.meta.une_fois) { try { c.video.currentTime = 0; } catch (e) { /* rien */ } }
     c.video.playbackRate = c.meta.vitesse || 1;
     const p = c.video.play(); if (p && p.catch) p.catch(() => {});
+    c.attente = courant ? { t: c.video.currentTime, depuis: temps } : null;
     c.plan.visible = true; c.plan.renderOrder = 4;
     if (courant && clips[courant]) clips[courant].plan.renderOrder = 3;
     if (!courant) c.poids = 1;   /* la première : pas de fondu entre vidéos (c'est le fondu avec la 3D qui joue) */
@@ -153,6 +169,10 @@ export function creerPersoVideo({ moteur, perso, sources, taille, actif = () => 
   }
   function fondre(dt) {
     const c = clips[courant]; if (!c) return;
+    if (c.attente) {
+      if ((!c.video.paused && Math.abs(c.video.currentTime - c.attente.t) > 0.02) || temps - c.attente.depuis > 1) c.attente = null;
+      else return;
+    }
     c.poids = Math.min(1, c.poids + dt / 0.25);
     for (const [k, o] of Object.entries(clips)) {
       if (k === courant) continue;
@@ -160,6 +180,26 @@ export function creerPersoVideo({ moteur, perso, sources, taille, actif = () => 
       if (o.poids <= 0 && o.plan.visible) { o.plan.visible = false; o.video.pause(); }
     }
   }
+
+  /* LE CHIEN DE GARDE (2026-12-02) : la vidéo affichée ne reste jamais figée. Mise en pause par le navigateur (téléphone en
+     économie d'énergie, onglet repris, lecture refusée) : relancée ; calée (son temps n'avance plus depuis 1,2 s) : poussée
+     d'un centième de seconde, puis rechargée si elle ne repart pas. */
+  let relance = 0;
+  function garder() {
+    const c = clips[courant]; if (!c) return;
+    const v = c.video, fini = c.meta.une_fois && v.ended;
+    if (fini) return;
+    if (v.paused) { if (temps - relance > 0.4) { relance = temps; const p = v.play(); if (p && p.catch) p.catch(() => {}); } c.cale = null; return; }
+    if (!c.cale || Math.abs(v.currentTime - c.cale.t) > 0.001) { c.cale = { t: v.currentTime, depuis: temps, coups: 0 }; return; }
+    if (temps - c.cale.depuis > 1.2) {
+      c.cale.depuis = temps; c.cale.coups++;
+      try { if (c.cale.coups < 3) v.currentTime = (v.currentTime + 0.01) % Math.max(0.1, v.duration || 1); else { v.load(); v.play().catch(() => {}); c.cale.coups = 0; } } catch (e) { /* rien */ }
+    }
+  }
+  /* au retour sur l'onglet, et au premier toucher (un iPhone en économie d'énergie ne lance une vidéo qu'après un geste) */
+  const reprendre = () => { const c = clips[courant]; if (c && c.video.paused && !(c.meta.une_fois && c.video.ended)) c.video.play().catch(() => {}); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) reprendre(); });
+  addEventListener('pointerdown', reprendre, { passive: true });
 
   const coul = new THREE.Color();
   moteur.chaqueImage((dt) => {
@@ -180,9 +220,11 @@ export function creerPersoVideo({ moteur, perso, sources, taille, actif = () => 
     etat.montre = montre;
     groupe.visible = montre > 0.002;
     /* la 3D s'efface dès que la vidéo couvre (plus de double image), et revient avant qu'elle parte */
-    const corps3d = perso.modele3d || perso.corps; if (corps3d) corps3d.visible = montre < 0.6;
+    const corps3d = perso.modele3d || perso.corps;
+    if (corps3d) corps3d.visible = sansRepli3d ? (!!etat.erreur && charge === 0) : montre < 0.6;
     if (!groupe.visible) { if (courant) { for (const o of Object.values(clips)) { o.video.pause(); o.plan.visible = false; o.poids = 0; } courant = null; etat.clip = null; } return; }
     if (nom) jouer(nom);
+    garder();
     fondre(dt);
     const r = perso.racine.position;
     groupe.position.set(r.x, r.y, r.z);
