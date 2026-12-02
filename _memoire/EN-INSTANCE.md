@@ -14,6 +14,7 @@
 ---
 
 ## 1. À reprendre bientôt
+- 🙋 **Dany Code (Dylan)** : site EN LIGNE le 02/12 (https://danycode.pages.dev, `noindex`), à lui envoyer et à faire valider. Attendus de lui : ses originaux 4K et ses clips finis, les liens Instagram, YouTube, LinkedIn, l'accord écrit des personnes photographiées, la confirmation des formats proposés (clip, pub, film d'entreprise, événement, réseaux, portrait). 🤖 Refaire `evenement-ong` en 2x IA quand le quota Hugging Face revient (`preparer.py photos evenement-ong`). Renvoi : `clients/13-dany-code/CONTEXT.md`.
 - 🤖 **CarEasy 229** : passe du 02/12 **publiée** (`fb7d30c5`). Reste la vague B (espace de Kanel) et les réponses de Kanel. Renvoi : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».
 - 🙋 **CarEasy 229** : message à Kanel parti ? (8 prix, caution, 24 h, photos) · réécrire ou non l'historique git public (photos de la vague A aux plaques lisibles, commit `15431b5`) · Hugging Face PRO (9 $/mois) pour le vrai 2x.
 - ❓ **À trancher par Mongazi (25/11)** :

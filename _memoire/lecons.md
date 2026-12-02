@@ -3075,3 +3075,15 @@ de haut. Ce que toutes les photos d'un même objet partagent, c'est la **hauteur
 réelle (un peu plus en trois-quarts, prise d'en haut) garde la même taille quand l'objet tourne. Se vérifie sur une
 planche de toutes les vues côte à côte, à l'échelle calculée, pas au jugé dans la 3D.
 
+## 2026-12-02 · Une petite carte graphique ne reçoit pas dix textures d'un coup (Dany Code)
+Décoder hors du fil principal (ImageBitmap) ne suffit pas : l'ENVOI à la carte graphique (`initTexture`, mipmaps
+compris) reste sur le fil principal. Dix photos envoyées d'un bloc figeaient l'aiguille du chargement. Remède : une file,
+UNE texture envoyée par image affichée, et le chargement n'attend que ce qu'on voit en premier. Même famille : chaque
+vidéo posée en texture renvoie une image entière à chaque image affichée, donc deux vidéos jouées au plus.
+
+## 2026-12-02 · Une interligne serrée rogne les accents majuscules
+Un titre géant en `line-height: .8` dans un masque (`overflow: hidden`, `clip-path: inset(0 …)`) ou peint par son fond
+(`background-clip: text`) perd ses accents : À, É, Ê dépassent de la boîte et sont coupés (« A COTONOU » au lieu de
+« À COTONOU »). Le masque doit déborder vers le haut (`inset(-.3em …)`, `padding-top` compensé par une marge négative),
+et cela se voit seulement en REGARDANT la capture, jamais dans le code.
+

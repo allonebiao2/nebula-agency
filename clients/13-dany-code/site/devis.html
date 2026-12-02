@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Votre demande · DANY CODE STUDIO, Cotonou</title>
+<meta name="description" content="Composez votre demande (clip, publicité, film d'entreprise, événement) : le message WhatsApp pour DANY CODE STUDIO s'écrit tout seul.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0718">
+<link rel="icon" href="assets/images/logo/favicon.png?v=20261202a">
+<link rel="apple-touch-icon" href="assets/images/logo/apple-touch.png?v=20261202a">
+<meta property="og:title" content="Votre demande · DANY CODE STUDIO">
+<meta property="og:image" content="assets/images/og.jpg?v=20261202a">
+<link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/dany.css?v=20261202a">
+</head>
+<body class="entre">
+<main class="page">
+  <p class="kicker">DANY CODE STUDIO · Cotonou</p>
+  <h1 data-t="devis.titre">Votre demande</h1>
+  <p class="chapo" data-t="devis.chapo">Cochez ce qu'il vous faut. Le message WhatsApp s'écrit à droite, vous n'avez plus qu'à l'envoyer.</p>
+  <div class="devis">
+    <form id="demande" novalidate>
+      <fieldset><legend><small>01</small><span data-t="d.qui">Vous êtes</span></legend><div class="choix" data-choix="qui"></div></fieldset>
+      <fieldset><legend><small>02</small><span data-t="d.quoi">Ce qu'il vous faut</span></legend><div class="choix" data-choix="quoi"></div></fieldset>
+      <fieldset><legend><small>03</small><span data-t="d.format">Le format</span></legend><div class="choix" data-choix="format"></div></fieldset>
+      <fieldset><legend><small>04</small><span data-t="d.quand">Quand et où</span></legend>
+        <label class="champ"><span data-t="c.date">Date souhaitée</span><input type="date" name="date"></label>
+        <label class="champ"><span data-t="c.lieu">Lieu du tournage</span><input type="text" name="lieu" data-t-ph="c.lieu.ph" placeholder="Cotonou" autocomplete="address-level2"></label>
+      </fieldset>
+      <fieldset><legend><small>05</small><span data-t="d.vous">Vous</span></legend>
+        <label class="champ"><span data-t="c.prenom">Votre prénom</span><input type="text" name="prenom" autocomplete="given-name" required></label>
+        <label class="champ"><span data-t="c.message">Votre idée en quelques mots (facultatif)</span><textarea name="idee"></textarea></label>
+      </fieldset>
+    </form>
+    <aside class="apercu" aria-live="polite">
+      <p class="kicker" data-t="apercu">Le message qui part</p>
+      <pre id="message"></pre>
+      <a id="envoyer" class="btn btn-wa" href="https://wa.me/2290196743461" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-t="envoyer">Envoyer sur WhatsApp</span></a>
+      <p id="erreur" class="erreur" role="alert" hidden></p>
+    </aside>
+  </div>
+</main>
+<script type="module" src="assets/js/devis.js?v=20261202a"></script>
+</body>
+</html>

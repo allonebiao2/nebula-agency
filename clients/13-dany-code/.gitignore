@@ -1,0 +1,4 @@
+_dist/
+_sources/
+# les vidéos (30 Mo) se refont depuis ses originaux : python _outils/preparer.py videos
+site/assets/videos/*.mp4

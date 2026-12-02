@@ -7,12 +7,6 @@
    "echeance": ""
   },
   {
-   "client": "Dany Code (Dylan)",
-   "travail": "Vitrine 3D au défilement, vague 2 après CarEasy",
-   "besoin": "ses assets et son activité",
-   "echeance": ""
-  },
-  {
    "client": "Nouva Meubles",
    "travail": "Aperçu 3D, meubles en « prix sur demande »",
    "besoin": "5 meubles pris sur ses pages (ou 5 captures de son catalogue WhatsApp par Mongazi)",
@@ -103,6 +97,12 @@
    "client": "Luxury Skin Clinic (Mme Sabrina, Luxury Club 229)",
    "travail": "Refonte de sa vitrine ENTIÈREMENT en 3D au défilement : un salon de beauté beau et lumineux, tout son contenu intégré à l'intérieur (soins, tarifs, rendez-vous)",
    "lien": "https://luxuryclub229.com"
+  },
+  {
+   "date": "02/12",
+   "client": "Dany Code (Dylan)",
+   "travail": "Vitrine 3D au défilement, vague 2 après CarEasy",
+   "lien": "https://danycode.pages.dev"
   }
  ]
 }
