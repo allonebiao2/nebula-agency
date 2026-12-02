@@ -290,6 +290,8 @@ def main():
             ok(abs(pg.evaluate("__monde.deplacement.position.y") - 1.52) < 0.03, "les yeux à 1,52 m, sous ceux des personnages")
             r = pg.evaluate("""async () => {
               const D = __monde.deplacement, v = document.querySelector('.fondu-noir'), attendre = (ms) => new Promise(r => setTimeout(r, ms));
+              /* depuis le 2026-12-02 on MARCHE tout trajet (plus d'ellipse par défaut) : on remet l'ellipse le temps de ce test */
+              const fonduAvant = D.fonduLong; D.fonduLong = 8;
               const jusqua = async (f, ms) => { const t0 = performance.now(); while (!f() && performance.now() - t0 < ms) await attendre(50); };
               /* ⚠️ Afi vient d'elle-même dans les premières secondes (P48) : sa conversation ne doit pas couper le test */
               if (__monde.pnj.annulerAbordage) __monde.pnj.annulerAbordage(); __monde.dialogue.fermer(); await attendre(300);
@@ -305,6 +307,7 @@ def main():
                  prouve rien : un voile qui repart d'un fondu pas encore remonté devient noir en 120 ms (la transition
                  inversée est raccourcie par le navigateur), et c'est juste */
               const max = leve ? leve[2] : 0;
+              D.fonduLong = fonduAvant;
               const p = D.position; return { max, noir_ms: leve ? Math.round(leve[0] - noir[0]) : null, noeud: D.noeud, x: p.x, z: p.z, marche: D.enMarche, dialogue: __monde.dialogue.actif }; }""")
             pt = next(p for p in donnees_plan()["points"] if p["id"] == "creations")
             ok(r["max"] > 0.95 and r["noeud"] == "creations" and not r["marche"] and abs(r["x"] - pt["x"]) < 0.3 and abs(r["z"] - pt["z"]) < 0.3,

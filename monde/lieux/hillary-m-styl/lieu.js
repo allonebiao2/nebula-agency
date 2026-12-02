@@ -76,6 +76,8 @@ const chargement = (() => {
     if (vu >= 0.999 && performance.now() - debut > 2200) {
       ouvert = true; traine.classList.add('posee');
       btEntrer.disabled = false; moteur.attendre(false);
+      /* vue de la rue, à travers la porte, elle salue une fois (Mongazi, 2026-12-02 : « elle salue de loin ») */
+      setTimeout(() => { if (deplacement.noeud === 'dehors' && !dialogue.actif) { hillary.geste('saluer'); setTimeout(() => hillary.geste('comptoir'), 1800); } }, 2800);
       setTimeout(() => el.classList.add('ouvre'), 300);
       setTimeout(() => { el.remove(); arreter(); }, 2600);
     }
@@ -398,10 +400,16 @@ for (const pd of plan.podiums) {
     const p = pieceDe(id); if (!p) return;
     const t = totem(p, 0.92, 1.92, true);
     let ang;
-    if (n === 1) ang = Math.atan2(-pd.x, 2.4 - pd.z);          /* tourné vers l'allée centrale */
+    if (n === 1 || pd.cote) ang = Math.atan2(-pd.x, 2.4 - pd.z);   /* tourné vers l'allée centrale */
     else ang = (k / n) * Math.PI * 2;                           /* en couronne, la première face à l'entrée */
-    const rr = n === 1 ? 0 : pd.r * 0.52;
-    t.position.set(pd.x + Math.sin(ang) * rr, pd.h, pd.z + Math.cos(ang) * rr); t.rotation.y = ang;
+    if (pd.cote) {
+      /* CÔTE À CÔTE (2026-12-02) : les affiches du podium se rangent l'une à côté de l'autre, toutes tournées vers l'allée */
+      const dec = (k - (n - 1) / 2) * 0.98;
+      t.position.set(pd.x + Math.cos(ang) * dec, pd.h, pd.z - Math.sin(ang) * dec); t.rotation.y = ang;
+    } else {
+      const rr = n === 1 ? 0 : pd.r * 0.52;
+      t.position.set(pd.x + Math.sin(ang) * rr, pd.h, pd.z + Math.cos(ang) * rr); t.rotation.y = ang;
+    }
     scene.add(t); totems[id] = t;
   });
 }
@@ -1017,6 +1025,9 @@ const faisceauxVus = creerFaisceaux({ moteur, projecteurs: faisceauxCreations.ma
 
 const son = creerSon();
 deplacement.surPas.push(() => son.pas());
+/* au comptoir, la musique baisse de moitié : on entend Hillary (2026-12-02) ; elle remonte dès qu'on repart */
+deplacement.surArrivee.push((id) => son.attenuer(id === 'comptoir'));
+deplacement.surDepart.push(() => son.attenuer(false));
 /* P27 : au tonnerre, toutes tournent la tête vers la vitrine, et la plus proche le dit */
 const TONNERRE = { maman: 'Eh ! Ça va tomber fort.', afi: 'La pluie de Cotonou… Ça m\'avait manqué.', senami: 'Waouh, tu as entendu ?' };
 ciel.surEclair.push(() => { const d = 0.8 + Math.random() * 2.5; son.tonnerre(d); setTimeout(() => pnj.reagir(new THREE.Vector3(0, 1.9, fz + 2.5), { lignes: TONNERRE }), d * 1000 + 350); });
@@ -1855,7 +1866,11 @@ function creerVideo(id) {
     actif: v.toujours ? () => true : () => { const n = pnj.parId[id]; return !!n && (n.etat === 'joueur' || n.etat === 'retenue'); },
     /* le jour : la lumière neutre de la vitrine ; le soir : plus bas et plus chaud (mesuré sur les captures du
        2026-11-14 : le manteau rejoint la teinte du sol), et la lumière qui tombe des spots */
-    teinte: () => ({ r: melanger(1, 0.6, nuitCuite), g: melanger(0.985, 0.53, nuitCuite), b: melanger(0.955, 0.44, nuitCuite), chute: melanger(0.06, 0.3, nuitCuite) }) });
+    teinte: () => (id === 'hillary'
+      /* LE PROJECTEUR SUR HILLARY (2026-12-02, Mongazi : « on doit pouvoir la voir depuis la rue ») : un cran plus lumineuse que
+         le salon, et moins assombrie le soir, comme sous une douche de lumière chaude */
+      ? { r: melanger(1.07, 0.8, nuitCuite), g: melanger(1.05, 0.72, nuitCuite), b: melanger(1.0, 0.6, nuitCuite), chute: melanger(0.03, 0.18, nuitCuite) }
+      : { r: melanger(1, 0.6, nuitCuite), g: melanger(0.985, 0.53, nuitCuite), b: melanger(0.955, 0.44, nuitCuite), chute: melanger(0.06, 0.3, nuitCuite) }) });
 }
 /* LA RÈGLE 3G (vague 6, 2026-11-15) : Hillary d'abord (on la voit dès l'entrée) ; les vidéos d'une visiteuse ne se
    chargent QUE lorsqu'on va lui parler (on la touche, ou elle vient vers nous) : avant, les dix vidéos (11,6 Mo)
@@ -1892,6 +1907,18 @@ function clesCuisson() {
   }
   return cles;
 }
+/* la lumière qui la désigne : un halo chaud dans l'arche, derrière elle, visible de la porte et de la rue (additif, aucune lampe
+   de plus à calculer : une vraie lampe recompilerait toutes les matières et coûterait des images/s) */
+{
+  const tex = texteCanvas(256, 256, (g, W, Hh) => { const gr = g.createRadialGradient(W / 2, Hh * 0.46, 0, W / 2, Hh * 0.46, W / 2);
+    gr.addColorStop(0, 'rgba(255,220,170,0.85)'); gr.addColorStop(0.45, 'rgba(255,196,140,0.35)'); gr.addColorStop(1, 'rgba(255,196,140,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, Hh); });
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.8), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.6, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }));
+  halo.position.set(plan.hillary.x, 1.5, -LZ + 0.07); halo.renderOrder = -1; scene.add(halo);
+  const flaque = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.7), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }));
+  flaque.rotation.x = -Math.PI / 2; flaque.position.set(plan.comptoir.x, plan.comptoir.hauteur + 0.004, plan.comptoir.z); scene.add(flaque);
+  interieurs.push({ maj: (n) => { halo.material.opacity = melanger(0.6, 0.85, n); flaque.material.opacity = melanger(0.32, 0.5, n); } });
+}
+
 const PERSONNAGES = () => new Set([hillary.racine, ...visiteuses.map(v => v.perso.racine)]);
 const dansPersonnage = (o, exclus) => { for (let q = o; q; q = q.parent) if (exclus.has(q)) return true; return false; };
 const vraimentVisible = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };

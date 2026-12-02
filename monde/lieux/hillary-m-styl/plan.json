@@ -37,16 +37,26 @@
  },
  "podiums": [
   {
-   "id": "heros",
-   "x": 0,
-   "z": 0.4,
-   "r": 1.1,
+   "id": "heros_g",
+   "x": -2.1,
+   "z": 0.5,
+   "r": 0.85,
    "h": 0.32,
    "pieces": [
-    "h1",
+    "h1"
+   ]
+  },
+  {
+   "id": "heros_d",
+   "x": 2.25,
+   "z": 0.5,
+   "r": 1.0,
+   "h": 0.32,
+   "pieces": [
     "h15",
     "h18"
-   ]
+   ],
+   "cote": true
   },
   {
    "id": "g1",
@@ -331,6 +341,10 @@
   [
    "dehors",
    "entree"
+  ],
+  [
+   "avant",
+   "comptoir"
   ]
  ],
  "places_pnj": [
@@ -454,5 +468,6 @@
    "activite": "fenetre",
    "pres": "entree"
   }
- ]
+ ],
+ "_allee": "2026-12-02 (Mongazi : « on doit pouvoir voir Hillary depuis la rue ») : le podium central (h1, h15, h18) est coupé en deux, de part et d'autre de l'allée ; l'allée centrale (x de -1,25 à 1,25) reste VIDE, de la porte jusqu'au comptoir, et le lien avant → comptoir la traverse tout droit."
 }

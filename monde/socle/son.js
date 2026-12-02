@@ -12,10 +12,11 @@ export function creerSon({ base = '../../socle/sons/' } = {}) {
   let ctx = null, maitre = null, bruitBuf = null, rue = null, pluie = null, clim = null, coupe = false, dirEcoute = null, dehors = false;
   let machine = null;
   let musiqueEl = null, musiqueFiltre = null, musiqueGain = null, musiqueVolume = 0.3;
+  let attenue = false;   /* au comptoir, la musique se fait plus discrète : on entend Hillary (2026-12-02) */
   function reglerMusique(fondu = 0.8) {
     if (!musiqueGain) return;
     const t = ctx.currentTime;
-    musiqueGain.gain.setTargetAtTime(dehors ? musiqueVolume * 0.35 : musiqueVolume, t, fondu / 3);
+    musiqueGain.gain.setTargetAtTime(dehors ? musiqueVolume * 0.35 : musiqueVolume * (attenue ? 0.5 : 1), t, fondu / 3);
     musiqueFiltre.frequency.setTargetAtTime(dehors ? 650 : 18000, t, 0.25);
   }
   const bruts = {}, tampons = {};
@@ -99,7 +100,7 @@ export function creerSon({ base = '../../socle/sons/' } = {}) {
       return coupe;
     },
     jouer,
-    pas() { if (!jouer('pas', { vol: 0.32 })) souffle(900 + Math.random() * 300, 0.07, 0.05, 'bandpass', 2.5); },
+    pas() { if (!jouer('pas', { vol: 0.42 })) souffle(900 + Math.random() * 300, 0.07, 0.05, 'bandpass', 2.5); },
     clic() { if (!jouer('clic', { vol: 0.5 })) { bip(1850, 0.09, 'sine', 0.07); bip(2780, 0.07, 'sine', 0.03); } },
     choix() { if (!jouer('choix', { vol: 0.45 })) bip(1320, 0.1, 'triangle', 0.06); },
     ouvrir() { if (!jouer('ouvrir', { vol: 0.3 })) bip(660, 0.18, 'sine', 0.06, 1.5); },
@@ -111,6 +112,7 @@ export function creerSon({ base = '../../socle/sons/' } = {}) {
     tissu(pos) { jouer('tissu', { pos, vol: 0.55 }); },
     cintre(pos) { jouer('cintre', { pos, vol: 0.35 }); },
     sortir(v) { dehors = v; reglerMusique(); },
+    attenuer(v) { if (attenue !== !!v) { attenue = !!v; reglerMusique(1.6); } },
     /* LA MUSIQUE DU LIEU (Mongazi, 2026-11-12 : « une musique libre de droit… jouée à l'intérieur
        du salon, qui sera tamisé ») : en boucle, douce, lue en flux (rien n'est décodé en mémoire),
        ÉTOUFFÉE derrière la vitre quand on est dehors, coupée avec les autres sons. Elle ne se

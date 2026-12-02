@@ -69,7 +69,10 @@ export function creerDeplacement(moteur, graphe, { depart = 'entree', hauteur = 
   let noeud = depart, marche = null, bloque = false, dernierGlisser = -10, fovBase = null, cinema = 0, cinemaVise = 0, fovCadre = null, suivi = null;
   const surArrivee = [], surPas = [], surToucher = [], surDepart = [];
   let enFondu = false;
-  const LONG_TRAJET = 8, reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ⚠️ 2026-12-02 (Mongazi : « quand on clique sur le comptoir on ne voit pas le déplacement, on doit vivre l'immersion ») : plus de
+     fondu au noir, on MARCHE tout le trajet. `?fondu` (ou `deplacement.fonduLong = 8`) remet l'ellipse au-delà de 8 m. */
+  let LONG_TRAJET = new URLSearchParams(location.search).has('fondu') ? 8 : Infinity;
+  const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* P10 : le voile noir (0,35 s pour descendre, le saut, 0,45 s pour remonter : 0,8 s comme la référence) */
   const voile = calque ? (() => { const v = document.createElement('div'); v.className = 'fondu-noir'; v.setAttribute('aria-hidden', 'true');
     v.style.cssText = 'position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s ease-in;z-index:0';
@@ -366,6 +369,7 @@ export function creerDeplacement(moteur, graphe, { depart = 'entree', hauteur = 
       if (m && m.etiquette) { m.etiquette.querySelector('span').textContent = m.p.nom; m.etiquette.classList.remove('appel'); m.demi = 0; m.tr = null; }
     },
     get appel() { return appel && appel.id; },
+    get fonduLong() { return LONG_TRAJET; }, set fonduLong(v) { LONG_TRAJET = v; },
     allerA, tournerVers, graphe, interactifs, surArrivee, surPas, surToucher, surDepart, surSurvol: [],
     get position() { return pos; }, get noeud() { return noeud; }, get enMarche() { return !!marche || enFondu; },
     get camera() { return camera; },

@@ -34,6 +34,15 @@
 >   « On valide ? ». Menu à QUATRE choix (la croix n'en montre pas plus). **Toucher une robe : on marche jusqu'à elle, la
 >   fiche s'ouvre ensuite.** QC 77/78 (le 78e : un raté du serveur local sur une texture de plante, servie en ligne).
 
+> **2026-12-02, 23 h (6 questions, ses réponses)** : **l'allée dégagée** : le podium central (h1, h15, h18) coupé en deux
+> (`heros_g` h1 seule, `heros_d` h15 + h18 côte à côte, `cote: true`), allée vide de la porte au comptoir, lien `avant → comptoir`
+> (plan.json `_allee`) : on voit Hillary depuis la rue, dans l'axe de la porte. **Marche toujours visible** : plus de fondu
+> (`LONG_TRAJET = Infinity`, `?fondu` ou `deplacement.fonduLong = 8` pour le revoir ; le QC § 10 l'active le temps de son test),
+> entrée → comptoir en 5,4 s. **Projecteur sur Hillary** sans lampe de plus (sa vidéo plus lumineuse, halo additif dans l'arche,
+> flaque chaude sur le comptoir) ; **elle salue** une fois, vue de la rue, 2,8 s après l'ouverture du rideau. **Son** : pas un peu
+> plus présents (0,42), musique à moitié au comptoir (`son.attenuer`). Arrivée inchangée (on s'arrête à l'entrée, elle appelle).
+> ⚠️ Les podiums ont bougé : leur lumière cuite est à refaire avec le reste. QC 78/78, en ligne `cf9b072e`, 21/21 vérifiés.
+
 > **2026-12-02, 22 h (« optimise la boutique pour la vente, l'effet waouh »)** : leviers honnêtes seulement (compétence
 > marketing-psychology : AIDA, pic, jobs-to-be-done, regret, boucle ouverte ; aucune fausse urgence, aucun faux avis) :
 > **carte d'aperçu du lien** (`og.jpg` 1200 × 630, rendue d'une vraie capture + titre Bodoni, balises OG sur la page ET à la
