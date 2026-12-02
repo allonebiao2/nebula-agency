@@ -60,8 +60,8 @@ sont ses vidéos** détourées, la 3D ne sert plus qu'à marcher de loin, la mar
 
 > « deja les correctiona a faire les expositions sont ulta flou on ne voit pas tres bien les images les expos transformes les robes en 3d  lesgens pourront toucher et avoir les details et son images etc.. finalememnt il y ,aura juste hillary dans le salon et je vexu qu"lle est plus d'animation plus relle que nature et etre plus optimiser a la vente de ces  produit » (puis « vas y », « continu »). **Ce cap passe AVANT les vagues 4 à 7 de `PROMPT-FABLE.md`.** Détail de chaque chantier : `REPRENDRE-ICI.md`, sections C et D du 2026-11-16.
 
-- [ ] G1 · ⏭️ **LA PROCHAINE ACTION** · La netteté des expositions (« ultra floues, on ne voit pas très bien les images »). Suspect n° 1 à MESURER : la résolution de rendu (`moteur.js` : `dpr` 1,0 en « moyenne », donc le tiers de l'écran d'un iPhone)
-- [ ] G2 · Hillary SEULE dans le salon : plus de visiteuses (gardées dans le code, `?visiteuses` pour les revoir)
+- [x] G1 · ✅ 2026-12-02 (finesse adaptative, MSAA coupé, photos telles quelles, affiches agrandies, HD à la demande ; ⏳ 23 photos à refaire en IA) · La netteté des expositions (« ultra floues, on ne voit pas très bien les images »). Suspect n° 1 à MESURER : la résolution de rendu (`moteur.js` : `dpr` 1,0 en « moyenne », donc le tiers de l'écran d'un iPhone)
+- [x] G2 · ✅ 2026-12-02 · Hillary SEULE dans le salon : plus de visiteuses (gardées dans le code, `?visiteuses` pour les revoir)
 - [ ] G3 · Les robes en volume, touchables : détails, fiche, vraie photo. ⛔ La fiche garde la vraie photo ; un modèle 3D généré d'une pièce est validé par Hillary pièce par pièce avant d'être mis en ligne
 - [ ] G4 · Hillary plus animée (« plus réelle que nature ») : d'autres vidéos (quota gratuit : 3 à 4 par jour), plus de variété au repos
 - [ ] G5 · Hillary qui VEND : elle parle de la pièce qu'on regarde, propose, rassure, mène à la commande. ⛔ Rien d'inventé : seulement les faits du catalogue et de la maison

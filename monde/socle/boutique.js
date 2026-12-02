@@ -24,7 +24,8 @@ export const libDelai = (a, b) => (Number(a) === Number(b) ? `${a} jours` : `${a
 function dateDispo(j) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + Number(j || 0)); return d; }
 function dateFr(d) { return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}` + (d.getFullYear() !== new Date().getFullYear() ? ` ${d.getFullYear()}` : ''); }
 
-export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panier', imgBase = 'img/', marque = 'HILLARY M. STYL' }) {
+/* `imgFiche` : le dossier des photos de la FICHE, vues en grand (la haute définition) ; la photo ordinaire si elle manque */
+export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panier', imgBase = 'img/', imgFiche = imgBase, marque = 'HILLARY M. STYL' }) {
   const D = donnees;
   const pieceDe = (id) => D.pieces.find(p => p.id === id) || null;
   let panier = [];
@@ -148,8 +149,8 @@ export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panie
     fiche.innerHTML = `
       <div class="fiche-cadre">
         <div class="fiche-photo ${p.img2 ? 'a-dos' : ''}">
-          ${p.img ? `<img class="face" src="${imgBase}${esc(p.img)}" alt="${esc(p.nom)}">` : `<div class="sans-photo">${esc(marque)}</div>`}
-          ${p.img2 ? `<img class="dos" src="${imgBase}${esc(p.img2)}" alt="${esc(p.nom)}, vue de dos">` : ''}
+          ${p.img ? `<img class="face" src="${imgFiche}${esc(p.img)}" data-repli="${imgBase}${esc(p.img)}" alt="${esc(p.nom)}" decoding="async">` : `<div class="sans-photo">${esc(marque)}</div>`}
+          ${p.img2 ? `<img class="dos" src="${imgFiche}${esc(p.img2)}" data-repli="${imgBase}${esc(p.img2)}" alt="${esc(p.nom)}, vue de dos" decoding="async">` : ''}
           ${p.img2 ? '<button type="button" class="fiche-tourner">Voir le dos</button>' : ''}
           <span class="fiche-vraie">Photo de la maison</span>
         </div>
@@ -171,6 +172,8 @@ export function creerBoutique({ calque, donnees, son, cleStockage = 'monde:panie
           </div>
         </div>
       </div>`;
+    /* la photo haute définition absente : la photo ordinaire prend sa place, sans image cassée */
+    fiche.querySelectorAll('img[data-repli]').forEach(im => im.addEventListener('error', () => { if (im.src.indexOf(im.dataset.repli) < 0) im.src = im.dataset.repli; }, { once: true }));
     fiche.classList.add('ouverte'); document.body.classList.add('en-fiche');
     const tourner = fiche.querySelector('.fiche-tourner');
     if (tourner) tourner.onclick = () => { const ph = fiche.querySelector('.fiche-photo'); ph.classList.toggle('dos-visible'); tourner.textContent = ph.classList.contains('dos-visible') ? 'Voir la face' : 'Voir le dos'; son && son.clic(); };

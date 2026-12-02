@@ -19,6 +19,34 @@
 - ✅ « gardes tout le déroulement d'un côté… pour créer un skill » → `DEROULEMENT.md`
 - ✅ « donnes-moi tout ce que tu veux que je t'apporte » → `A-APPORTER.md`
 
+## LA PASSE DU 2026-12-02 · Hillary seule, des robes nettes, un accueil guidé 🔨
+
+Ses mots exacts (fautes comprises) :
+
+> « pour l'expérience Immersive 3D de Laurie que tu puisses l'améliorer […] au maximum avec la vidéo dont je t'avais dit de
+> suivre un peu l'exemple […] enlever toute toutes les clientes à l'intérieur étant donné qu'elles sont bâclée ils perdent juste
+> Ilarie 🌹 au fond au niveau du comptoir et les photos donc c'est Produits expose-les bien pour que les gens puissent les voir
+> cliquer dessus et voir Laboté il faut que l'affiche ou l'image en même visible soit en qualité maximale quatre Cas Comme ça
+> même sans cliquer on peut voir la robe de manière super belle et quand on clique on a les infos en plus les détails et
+> assure-toi que l'expérience soit en quatre cas sial minimum plutôt avec plus de 60 images par seconde et une fluidité poussée
+> à son maximum […] envoie-moi le lien et fais en sorte que ça ne rame pas »
+
+> puis : « Quand tu finiras tout ça ajoute à l'intérieur […] une ou deux secondes il faut qu'il y ait [Hillary] au contrôle
+> [comptoir] là-bas tu lui dises Monsieur avancer s'il vous plaît et qu'il y a un point qui dit venir vers le comptoir […] une
+> fois peut-être là-bas […] balader-vous et observer cliquer dessus donc elle donne déjà les directives aux gens et en plus de ça
+> les gens pourront aussi voir les points translucide directement et pour pouvoir cliquer aller voir »
+
+| Demande | Fait | Où |
+|---|---|---|
+| plus de clientes, Hillary seule au comptoir (G2) | ✅ par défaut ; `?visiteuses` les fait revenir | `lieu.js`, `AVEC_VISITEUSES` |
+| les robes bien exposées, nettes même sans cliquer (G1) | ✅ mur des créations en affiches de 1,12 × 1,6 m ; photos rendues telles quelles ; filtrage maximal ; version 2048 px chargée près du visiteur | `lieu.js` `totem`, `HD` ; `_outils/photos_hd.py` |
+| cliquer = la fiche, les détails | ✅ (existait) ; la fiche montre la photo HD | `socle/boutique.js` `imgFiche` |
+| « 4K », plus de 60 i/s, que ça ne rame pas | ✅ finesse adaptative (vise 2x l'écran, natif au téléphone, descend sous 50 i/s), MSAA coupé (+35 % mesuré) | `socle/moteur.js` |
+| Hillary appelle au comptoir, un point « Venir au comptoir » | ✅ 1,5 s après l'entrée ; le cercle bat | `lieu.js` `guide`, `deplacement.appeler` |
+| au comptoir, elle explique la visite | ✅ quatre phrases puis l'objectif « touchez une robe » | `lieu.js` `guide.expliquer` |
+| ⏳ 23 photos agrandies en Lanczos (quota IA épuisé), à refaire en Real-ESRGAN | `python monde/_outils/photos_hd.py --sans-jeton --refaire-lanczos` | |
+| ⏳ le lien en ligne : il attend la preuve écrite de l'accord d'Hillary | `_partage/immersive  store 3D/hillary/ACCORD.md` | |
+
 ## LE BUT · faire ACHETER 🔨 (Mongazi, 2026-11-12, en fin d'après-midi)
 
 > « je suis allé voir, je vois toujours des Lego, pas des personnages, c'est tout brouillon et

@@ -63,9 +63,14 @@ vec3 CustomToneMapping( vec3 color ) {
 }
 
 const PRESETS = {
-  basse:   { nom: 'basse',   dpr: 0.8,  halo: false, reflets: false, pluie: 350,  ombres: false },
-  moyenne: { nom: 'moyenne', dpr: 1.0,  halo: false, reflets: false, pluie: 800,  ombres: false },
-  haute:   { nom: 'haute',   dpr: 1.6,  halo: true,  reflets: true,  pluie: 1500, ombres: false, cinema: true },
+  /* G1 (Mongazi, 2026-11-16 « les expositions sont ultra floues », 2026-12-02 « 4K minimum, plus de 60 images/s ») :
+     `dpr` n'est plus un plafond fixe mais le point de DÉPART ; `plafond` est la finesse visée (2x l'écran au moins = le
+     « 4K » d'un écran 1080p ; la définition native d'un téléphone), `plancher` celle qu'on ne franchit pas. Entre les deux,
+     surveiller() monte tant que la cadence tient 58 i/s et redescend sous 50. (Avant : 1,0 en « moyenne », soit le TIERS
+     de la définition d'un iPhone, et 1,6 en « haute ».) */
+  basse:   { nom: 'basse',   dpr: 0.8, plafond: 1,   plancher: 0.6,  halo: false, reflets: false, pluie: 350,  ombres: false },
+  moyenne: { nom: 'moyenne', dpr: 1.5, plafond: 3,   plancher: 0.75, halo: false, reflets: false, pluie: 800,  ombres: false },
+  haute:   { nom: 'haute',   dpr: 2,   plafond: 3,   plancher: 1,    halo: true,  reflets: true,  pluie: 1500, ombres: false, cinema: true },
 };
 
 function detecterQualite(renderer) {
@@ -87,7 +92,10 @@ function detecterQualite(renderer) {
 }
 
 export function creerMoteur(conteneur) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+  /* ⚠️ PAS d'anticrénelage matériel (MSAA) par défaut (mesuré le 2026-12-02, Intel HD 5500, même vue : 30 → 41 i/s à la
+     finesse 0,85, 37 → 53 à 0,7). La finesse visée (2x l'écran) lisse déjà les bords, et en qualité haute le composeur le
+     contournait (il a son SMAA). `?msaa` le remet, pour comparer. */
+  const renderer = new THREE.WebGLRenderer({ antialias: new URLSearchParams(location.search).has('msaa'), powerPreference: 'high-performance', preserveDrawingBuffer: false });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   /* AgX : les hautes lumières se désaturent comme sur une vraie caméra (ACES « brûle » les blancs crème) */
   /* `?sans-look` : l'AgX nu d'avant (pour comparer) */
@@ -105,7 +113,7 @@ export function creerMoteur(conteneur) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.55;
 
-  let composer = null, halo = null, etalonnage = null, flouPasse = null;
+  let composer = null, halo = null, etalonnage = null, flouPasse = null, ombresContact = null;
   /* LE RENDU CINÉMA (qualité « haute » seulement : ordinateurs et appareils capables).
      Mongazi (2026-11-12) : « ressembler à GTA 6 et Call of Duty ». Trois briques de three.js (MIT) :
      - GTAO : les ombres de contact, là où un objet touche le sol ou le mur (ce qui « pose » un décor) ;
@@ -132,7 +140,7 @@ export function creerMoteur(conteneur) {
       ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = 0.9;
       ao.updateGtaoMaterial({ radius: 0.32, distanceExponent: 1.4, thickness: 1.0, scale: 1.0, samples: 12 });
       ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
-      composer.addPass(ao);
+      composer.addPass(ao); ombresContact = ao;
       /* la profondeur de champ des conversations (audit jeu vidéo, vague 3) : éteinte hors dialogue.
          ⚠️ le flou de three.js ne gère pas l'occlusion : un fond très clair (le disque d'un podium) « bave »
          sur la personne nette. À 0,009 il voilait les jambes d'Afi : flou plafonné à 0,0055. */
@@ -155,7 +163,15 @@ export function creerMoteur(conteneur) {
     conteneur.appendChild(vignette);
   }
 
-  let dpr = Math.min(window.devicePixelRatio || 1, qualite.dpr);
+  /* la finesse : départ, plafond, plancher (voir PRESETS). `?dpr=2` la fige (mesures). Le plafond suit l'écran : 2x au moins
+     sur un écran ordinaire, sa définition native au-delà (3 sur un iPhone), jamais plus de 3. */
+  const natif = window.devicePixelRatio || 1, dprForce = +new URLSearchParams(location.search).get('dpr') || 0;
+  let plafondMax, plafondDpr = qualite.nom === 'basse' ? Math.min(natif, qualite.plafond) : Math.min(3, Math.max(2, natif));
+  plafondMax = plafondDpr;
+  /* au téléphone, jamais sous 1 pixel par point : l'écran est petit (390 × 844 = 0,33 Mpx, ce que même l'Intel HD 5500 tient
+     à 57 i/s), et c'est là que Mongazi voyait les expositions « ultra floues » */
+  const plancherDpr = Math.min(matchMedia('(pointer: coarse)').matches ? Math.max(1, qualite.plancher) : qualite.plancher, natif);
+  let dpr = dprForce || Math.min(plafondDpr, Math.max(plancherDpr, Math.min(natif * 1.25, qualite.dpr)));
   function redimensionner() {
     const w = conteneur.clientWidth || innerWidth, h = conteneur.clientHeight || innerHeight;
     renderer.setPixelRatio(dpr);
@@ -179,26 +195,35 @@ export function creerMoteur(conteneur) {
   const horloge = new THREE.Clock();
   let tempsTotal = 0, enMarche = false, sansComposition = false;
   /* mesure des images, pour descendre d'un cran si l'appareil peine */
-  let fenetre = [], dernierAjustement = 0;
+  /* LA CADENCE (2026-12-02 : « plus de 60 images/s, une fluidité poussée à son maximum, que ça ne rame pas ») : on juge
+     sur 60 images la MÉDIANE (un pic de chargement ne fait pas descendre) et le 90e centile (les saccades se voient). Sous
+     50 i/s : on lâche d'abord ce qui coûte sans se voir (ombres de contact), puis la finesse par paliers de 0,25. Au-dessus
+     de 58 i/s pendant 4 s : on remonte de 0,25, jamais au-dessus d'une finesse qui a déjà fait saccader (pas de va-et-vient).
+     ⚠️ un écran à 60 Hz plafonne la mesure à 60 i/s : « tient 58 » veut dire « tient l'écran ». */
+  let fenetre = [], dernierAjustement = 0, bonnes = 0, sereines = 0;
   function surveiller(dt) {
-    if (qualite.force) return;
+    if (qualite.force || dprForce) return;
     fenetre.push(dt);
-    if (fenetre.length < 90) return;
-    const moy = fenetre.reduce((a, b) => a + b, 0) / fenetre.length;
+    if (fenetre.length < 60) return;
+    const tri = fenetre.slice().sort((a, b) => a - b);
+    const med = tri[30], p90 = tri[54];
     fenetre = [];
-    if (tempsTotal - dernierAjustement < 3) return;
-    /* … et REMONTER quand il y a de la marge (Mongazi, 2026-11-13 : « le maximum d'images/s ») : une baisse de
-       finesse décidée pendant le chargement (pic de calcul) ne doit pas durer toute la visite */
-    const plafond = Math.min(window.devicePixelRatio || 1, qualite.dpr);
-    if (moy < 1 / 55 && dpr < plafond - 0.05 && tempsTotal - dernierAjustement > 6) {
-      dernierAjustement = tempsTotal; dpr = Math.min(plafond, dpr + 0.1); redimensionner(); return;
-    }
-    if (moy > 1 / 33) {
-      dernierAjustement = tempsTotal;
-      if (dpr > 0.7) { dpr = Math.max(0.6, dpr - 0.2); redimensionner(); }
-      else if (composer) { composer = null; halo = null; etalonnage = null; flouPasse = null; qualite.halo = false; qualite.cinema = false; }
+    if (tempsTotal < 4 || tempsTotal - dernierAjustement < 2) return;
+    if (med > 1 / 50 || p90 > 1 / 38) {
+      bonnes = 0; dernierAjustement = tempsTotal;
+      if (ombresContact && ombresContact.enabled) { ombresContact.enabled = false; }
+      /* ⚠️ pendant le chargement (les 20 premières secondes), une saccade vient du chargement, pas de la finesse : on descend, mais
+         sans abaisser le plafond (sinon toute la visite restait floue à cause de 3 s de chargement) */
+      else if (dpr > plancherDpr + 0.01) { if (tempsTotal > 20) plafondDpr = Math.max(plancherDpr, dpr - 0.05); dpr = Math.max(plancherDpr, dpr - 0.25); redimensionner(); }
+      else if (composer) { composer = null; halo = null; etalonnage = null; flouPasse = null; ombresContact = null; qualite.halo = false; qualite.cinema = false; }
       moteur.surDescente.forEach(f => f(qualite));
+      return;
     }
+    if (med < 1 / 58 && p90 < 1 / 45) {
+      if (++bonnes >= 3 && dpr < plafondDpr - 0.01) { bonnes = 0; dernierAjustement = tempsTotal; dpr = Math.min(plafondDpr, dpr + 0.25); redimensionner(); }
+      /* 30 s sereines au plafond : on retente un cran au-dessus (la scène a pu s'alléger : chargement fini, on regarde ailleurs) */
+      if (++sereines >= 30 && plafondDpr < plafondMax - 0.01) { sereines = 0; plafondDpr = Math.min(plafondMax, plafondDpr + 0.25); }
+    } else { bonnes = 0; sereines = 0; }
   }
 
   function boucle() {
@@ -215,6 +240,8 @@ export function creerMoteur(conteneur) {
 
   const moteur = {
     THREE, renderer, scene, camera, qualite,
+    /* la finesse en cours, son plafond, et le filtrage maximal de la carte (16 en général) : lus par `?mesure` et par le lieu */
+    get dpr() { return dpr; }, get plafondDpr() { return plafondDpr; }, anisoMax: renderer.capabilities.getMaxAnisotropy(),
     /* flou de profondeur de champ : net à `distance` mètres, le reste se floute (qualité haute seulement) */
     flou(actif, distance = 2) { if (!flouPasse) return; flouPasse.enabled = !!actif; flouPasse.uniforms.focus.value = distance; },
     surDescente: [],

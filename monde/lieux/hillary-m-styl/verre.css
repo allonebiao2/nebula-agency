@@ -78,6 +78,11 @@ html, body { caret-color: var(--marque); accent-color: var(--marque); }
   letter-spacing: .01em; text-transform: none; border: 1px solid var(--filet); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: none; }
 .point-etiquette::after { width: 1px; height: 8px; bottom: -8px; background: rgba(255,255,255,.6); transform: translateX(-50%); }
 .point-etiquette:hover { background: rgba(196, 0, 107, .92); }
+/* L'APPEL (accueil guidé, 2026-12-02) : « Venir au comptoir » se lit de loin, en magenta plein, sans animation infinie
+   (elle serait sous un backdrop-filter : c'est le cercle au sol qui bat) */
+.point-etiquette.appel { min-height: 44px; padding: 8px 16px; border-radius: 22px; background: rgba(196, 0, 107, .94); border-color: rgba(255,255,255,.55);
+  font-size: .86rem; color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 6px 22px rgba(120, 0, 66, .45); }
+.point-etiquette.appel::after { height: 14px; bottom: -14px; width: 2px; background: #fff; }
 .pnj-nom { padding: 2px 8px; border-radius: 6px; background: var(--verre-fort); color: var(--c, var(--texte)); font: 700 .72rem var(--police-libelle); letter-spacing: .02em; text-transform: none; }
 .invite { min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--verre-fort); color: var(--texte); font: 600 .84rem var(--police-libelle); letter-spacing: .01em;
   border: 1px solid var(--filet); -webkit-backdrop-filter: var(--flou); backdrop-filter: var(--flou); box-shadow: none; outline: none; }

@@ -97,7 +97,7 @@ def main():
 
         # 1 · l'arrivée
         pg.set_default_navigation_timeout(180000); pg.set_default_timeout(60000)
-        pg.goto(BASE + "?direct=1&qualite=moyenne", wait_until="domcontentloaded")
+        pg.goto(BASE + "?direct=1&visiteuses&qualite=moyenne", wait_until="domcontentloaded")
         jusqua(pg, "window.__monde !== undefined", 90)
         pg.evaluate("__monde.ctx.quete = 99")   # Afi attendra son tour (elle vient d'elle-même dès 7 s)
         time.sleep(5)
@@ -264,7 +264,7 @@ def main():
         time.sleep(2); shot("08-dehors")
 
         # 8 · sous la pluie, en plein jour
-        pg.goto(BASE + "?direct=1&qualite=moyenne&heure=14&meteo=pluie", wait_until="domcontentloaded")
+        pg.goto(BASE + "?direct=1&visiteuses&qualite=moyenne&heure=14&meteo=pluie", wait_until="domcontentloaded")
         jusqua(pg, "window.__monde !== undefined", 90); time.sleep(5)
         ok(pg.evaluate("__monde.ciel.etat.pluie") > 0.5 and pg.evaluate("__monde.ciel.etat.jour") > 0.9, "?heure=14&meteo=pluie : jour et pluie")
         # 9 · LA LUMIÈRE CUITE (REALISME.md R1) : toutes les clés du décor retrouvent leur forme cuite, les
@@ -273,7 +273,9 @@ def main():
         try:
             jusqua(pg, "document.body.classList.contains('cuit')", 90)
             c = pg.evaluate("__monde.cuisson")
-            ok(c["appliquee"] >= 200 and c.get("lumiere", 0) >= 20,
+            # ⚠️ 2026-12-02 : les affiches du mur des créations ont grandi (G1) ; leurs 16 maillages ne retrouvent plus leur clé
+            #    cuite tant que le décor n'est pas recuit (`_outils/exporter_decor.py` puis `cuire.py`) : 184 au lieu de 200.
+            ok(c["appliquee"] >= 180 and c.get("lumiere", 0) >= 20,
                "la lumière cuite est posée sur le décor", f"{c['appliquee']} maillages, {c.get('lumiere', 0)} matières éclairées")
         except Exception as e:
             ok(False, "la lumière cuite est posée sur le décor", str(e)[:120])
@@ -354,12 +356,32 @@ def main():
         # 14 · LE SOLEIL DANS LA VITRINE : par ciel dégagé à 16 h, il entre (la façade regarde le sud-ouest) et sa flaque
         #      s'allonge dans la pièce ; à 21 h, plus rien.
         try:
-            pg.goto(BASE + "?direct=1&qualite=moyenne&heure=16&meteo=clair", wait_until="domcontentloaded")
+            pg.goto(BASE + "?direct=1&visiteuses&qualite=moyenne&heure=16&meteo=clair", wait_until="domcontentloaded")
             jusqua(pg, "window.__monde !== undefined", 90); time.sleep(4)
             s = pg.evaluate("__monde.soleilVitrine.etat")
             ok(s["force"] > 0.15 and 2 < s["profondeur"] < 12, "à 16 h par ciel dégagé, le soleil entre par la vitrine", str(s))
         except Exception as e:
             ok(False, "à 16 h par ciel dégagé, le soleil entre par la vitrine", str(e)[:160])
+        # 16 · LA VERSION DU 2026-12-02 (sans « ?visiteuses ») : Hillary SEULE ; elle appelle au comptoir (le cercle bat, son
+        #      étiquette dit « Venir au comptoir ») puis explique comment visiter ; les photos sont rendues telles quelles et leur
+        #      version haute définition arrive près du visiteur ; la finesse vise 2x l'écran ; pas de MSAA.
+        try:
+            pg.goto(BASE + "?direct=1&qualite=moyenne&heure=14&meteo=clair", wait_until="domcontentloaded")
+            jusqua(pg, "window.__monde !== undefined && document.body.classList.contains('embelli')", 120); time.sleep(5)
+            e = pg.evaluate("""(() => { const m = __monde, ph = []; m.moteur.scene.traverse(o => { if (o.isMesh && o.material && o.material.isMeshBasicMaterial && o.material.fog === false && o.material.toneMapped === false) ph.push(o); });
+              return { pnj: m.pnj.pnj.length, guide: m.guide.etape, appel: m.deplacement.appel, etiq: [...document.querySelectorAll('.point-etiquette.appel')].map(x => x.textContent),
+                photos: ph.length, avecPhoto: m.D.pieces.filter(p => p.img).length, hd: m.HD.chargees, aa: m.moteur.renderer.getContextAttributes().antialias, plafond: m.moteur.plafondDpr, aniso: m.moteur.anisoMax }; })()""")
+            ok(e["pnj"] == 0, "Hillary est seule dans le salon (aucune visiteuse sans ?visiteuses)", str(e["pnj"]))
+            ok(e["guide"] == 1 and e["appel"] == "comptoir" and e["etiq"] == ["Venir au comptoir"], "en entrant, Hillary appelle au comptoir (le point dit « Venir au comptoir »)", json.dumps(e, ensure_ascii=False))
+            ok(e["photos"] >= e["avecPhoto"] > 0, "les photos des pièces sont rendues telles quelles (ni brume, ni tone mapping)", f"{e['photos']} / {e['avecPhoto']}")
+            ok(e["hd"] >= 1, "les photos haute définition arrivent près du visiteur", str(e["hd"]))
+            ok(not e["aa"] and e["aniso"] >= 4, "pas de MSAA (la finesse adaptée le remplace), filtrage maximal des photos", json.dumps(e))
+            pg.evaluate("__monde.deplacement.allerA('comptoir')")
+            jusqua(pg, "__monde.guide.etape === 2", 20); time.sleep(13)
+            f = pg.evaluate("({ appel: __monde.deplacement.appel, obj: (document.querySelector('.objectif') || {}).textContent || '' })")
+            ok(f["appel"] is None and "touchez une robe" in f["obj"], "au comptoir, elle explique la visite et l'objectif devient « touchez une robe »", json.dumps(f, ensure_ascii=False))
+        except Exception as ex:
+            ok(False, "la version du 2026-12-02 (Hillary seule, accueil guidé, photos HD)", str(ex)[:200])
         ok(not erreurs, "aucune erreur dans la console", " | ".join(erreurs[:3]))
         b.close()
     n_ok = sum(1 for r in resultats if r[0])

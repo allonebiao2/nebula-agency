@@ -3087,3 +3087,15 @@ Un titre géant en `line-height: .8` dans un masque (`overflow: hidden`, `clip-p
 « À COTONOU »). Le masque doit déborder vers le haut (`inset(-.3em …)`, `padding-top` compensé par une marge négative),
 et cela se voit seulement en REGARDANT la capture, jamais dans le code.
 
+
+### 2026-12-02 · Une scène 3D qui rame sur une petite carte : mesurer en RETIRANT, et soupçonner le MSAA
+Le salon d'Hillary tenait 30 i/s sur l'Intel HD 5500. Retirer un à un lumières, brume, transparents, environnement,
+étalonnage et relief n'a presque rien changé ; seule la finesse comptait. Le coupable était `antialias: true` (MSAA) :
+30 → 41 i/s à la même finesse, puis 55 avec la finesse adaptative. Quand on vise 2x l'écran, le MSAA ne sert presque à
+rien, et un composeur d'effets le contourne de toute façon. ⚠️ Ne jamais mesurer avec un autre onglet qui rend la même
+scène : deux rendus sur la même carte donnent n'importe quoi (0,25 à 18 i/s, des arrêts d'une minute).
+
+### 2026-12-02 · Agrandir une image détourée : l'alpha s'agrandit À PART
+Real-ESRGAN (et tout agrandisseur) travaille en RVB : une photo détourée en ressort avec un fond NOIR. Agrandir le RVB, agrandir
+l'alpha d'origine en Lanczos à la même taille, et les recoller (`monde/_outils/photos_hd.py`). Vu seulement en regardant la
+capture.

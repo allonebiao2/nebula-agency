@@ -16,6 +16,43 @@
 
 ---
 
+## ⚡⚡⚡ ÉTAT DU 2026-12-02 · LE PLUS RÉCENT (la section du 2026-11-16 reste valable pour tout le reste)
+
+Mongazi a rouvert le salon (gelé depuis le 20/11) : ses mots exacts sont dans `VAGUES.md`, « LA PASSE DU 2026-12-02 ».
+**Fait ce jour-là** (G1 et G2 du cap, plus un accueil guidé) :
+
+- **G2 · Hillary SEULE** : `AVEC_VISITEUSES` (lieu.js). Sans `?visiteuses`, aucune visiteuse n'est créée (ni corps, ni vidéo, ni
+  accroche, ni course d'Afi). Rien n'est supprimé. Le QC passe ses anciens contrôles avec `&visiteuses`.
+- **G1 · la netteté** :
+  - `socle/moteur.js` : la finesse vise **2x l'écran** (le « 4K » d'un écran 1080p), la définition native d'un téléphone
+    (3 au plus). Elle part de `dpr` et monte de 0,25 toutes les 3 s si la médiane tient 58 i/s. Elle descend sous 50 i/s
+    (médiane) ou sous 38 (90e centile) : d'abord les ombres de contact, puis la finesse jusqu'au `plancher`. Le plafond n'est
+    pas abaissé pendant les 20 premières secondes (le chargement), et il retente un cran après 30 s sereines. `?dpr=` la fige.
+  - **MSAA coupé par défaut** (`?msaa` le remet) : mesuré sur l'Intel HD 5500, 30 → 41 i/s à 0,85 et 37 → 53 à 0,7. Les autres
+    suspects ne coûtaient rien : lumières, brume, transparents, look, relief. Seuls les pixels comptent (0,5 → 57 i/s).
+  - `lieu.js` : les photos sont rendues **telles quelles** (`toneMapped: false`, `fog: false`, couleur 0,96) avec le filtrage
+    maximal de la carte (`moteur.anisoMax`). Les plaques nom-prix passent à 1024 px. **Le mur des créations** est fait d'affiches
+    de 1,12 × 1,6 m (avant 0,9 × 1,25), en deux rangs de 0,3 à 1,9 m et de 2 à 3,6 m. `t.userData.centre` donne le centre de
+    la photo (repères, toucher).
+  - **`HD`** (lieu.js) : les 8 pièces les plus proches devant le visiteur (5 au téléphone, 2 en « basse ») reçoivent
+    `img-hd/<nom>` (2048 px de haut), décodé par `createImageBitmap` et monté une texture par image. La texture est rendue
+    quand la pièce sort du lot. `?sans-hd` pour comparer. La fiche (`boutique.js`, `imgFiche`) montre aussi la HD, avec un
+    repli sur `img/`. La carte levée par Hillary aussi.
+  - **`_outils/photos_hd.py`** fabrique `img-hd/` (ignoré par git) : Real-ESRGAN x4 (Hugging Face, `--sans-jeton` = le quota
+    anonyme), ramené à 2048 px. ⚠️ **Les pièces sont DÉTOURÉES** : l'alpha est agrandi à part (sans lui, le fond devenait
+    NOIR, vu sur capture). ⏳ **23 des 26 sont en Lanczos** (les deux quotas étaient épuisés le 02/12) : relancer
+    `python monde/_outils/photos_hd.py --sans-jeton --refaire-lanczos`.
+- **L'accueil guidé** (`guide`, lieu.js ; `deplacement.appeler(id, texte)` et `finAppel()`, socle) : 1,5 s après l'entrée,
+  Hillary salue (« Bonne arrivée chez HILLARY M. STYL ! Avancez, s'il vous plaît : venez jusqu'au comptoir. »). Le cercle du
+  comptoir bat, et son étiquette magenta « Venir au comptoir » flotte à 2,9 m, seule à l'écran. L'objectif dit « Venir au
+  comptoir ». Au comptoir, elle dit quatre phrases (les cercles pour se déplacer, les points roses sur les robes, la fiche,
+  le sac puis WhatsApp), puis l'objectif devient « Visiter : touchez une robe ». Elle dit **« vous »** ici (les mots de
+  Mongazi) ; ses dialogues d'avant tutoient encore.
+- **Mesures** (Intel HD 5500, 1440 × 900, navigateur de test avec la vraie carte) : 30 i/s avant, **55 i/s** après (finesse
+  0,75 sur ce PC). ⚠️ Un onglet Chrome ouvert sur le salon en même temps fausse TOUT (deux rendus sur la même carte) : 0,25 à
+  18 i/s, des arrêts d'une minute.
+- **Pas en ligne** : `ACCORD.md` ne porte toujours que la parole de Mongazi. Lien local et téléphone sur le même Wi-Fi.
+
 ## ⚡⚡ ÉTAT DU 2026-11-16, 7 h · LE PLUS RÉCENT : LIRE CECI D'ABORD (tout ce qui suit cette section est l'histoire)
 
 > Mongazi, 2026-11-16 : « METS TOUT EN MEMOIRE A LA LETTRE PRES. VAIS METTRE EN MEMOIRE ET FAIT CLEAR ».

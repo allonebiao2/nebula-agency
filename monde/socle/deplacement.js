@@ -93,6 +93,7 @@ export function creerDeplacement(moteur, graphe, { depart = 'entree', hauteur = 
   /* ---------- les points lumineux ---------- */
   const tex = faisceau();
   const marqueurs = {};
+  let appel = null;   /* le point vers lequel on appelle le visiteur (deplacement.appeler) */
   const geoAnneau = new THREE.RingGeometry(0.24, 0.285, 48);
   const geoDisque = new THREE.CircleGeometry(0.24, 48);
   const geoFaisceau = new THREE.CylinderGeometry(0.24, 0.24, 1.1, 32, 1, true);
@@ -315,7 +316,9 @@ export function creerDeplacement(moteur, graphe, { depart = 'entree', hauteur = 
     /* les points : ils respirent, et celui où l'on se tient s'efface.
        ⚠️ Seuls les DEUX plus proches portent leur nom : nommer tous les points visibles
        empilait six ou sept étiquettes, dont une sur la robe exposée (vu le 2026-11-12). */
-    const proches = Object.keys(marqueurs).filter(id => marqueurs[id].etiquette && !(id === noeud && !marche))
+    /* L'APPEL (accueil guidé, 2026-12-02) : le point qu'on nous demande de rejoindre porte SEUL son étiquette, la porte de
+       loin, et son cercle bat ; les autres se taisent jusqu'à ce qu'on y soit */
+    const proches = appel && marqueurs[appel.id] && appel.id !== noeud ? [appel.id] : Object.keys(marqueurs).filter(id => marqueurs[id].etiquette && !(id === noeud && !marche))
       .map(id => [id, Math.hypot(marqueurs[id].p.x - pos.x, marqueurs[id].p.z - pos.z)])
       .sort((x, y) => x[1] - y[1]).slice(0, 1).map(x => x[0]);   /* un seul nom de lieu à la fois (moins d'interface, 2026-11-13) */
     for (const id in marqueurs) {
@@ -324,11 +327,15 @@ export function creerDeplacement(moteur, graphe, { depart = 'entree', hauteur = 
       const d = Math.hypot(m.p.x - pos.x, m.p.z - pos.z);
       const a = ici || bloque ? 0 : borner((d - 0.6) / 1.5, 0, 1);
       const pulse = 0.75 + 0.25 * Math.sin(t * 2.6 + m.p.x);
-      m.mA.opacity = 0.34 * a; m.mD.opacity = 0.1 * a; m.mF.opacity = 0;   /* fixe : plus de pulsation décorative (DESIGN.md) */
+      const appele = appel && appel.id === id;
+      if (appele) { m.mA.opacity = (0.55 + 0.35 * pulse) * a; m.mD.opacity = (0.2 + 0.12 * pulse) * a; }   /* un appel n'est pas un décor : il bat */
+      else { m.mA.opacity = 0.34 * a; m.mD.opacity = 0.1 * a; }
+      m.mF.opacity = 0;   /* fixe : plus de pulsation décorative (DESIGN.md) */
       m.g.visible = a > 0.01;
       if (m.etiquette) {
-        proj.set(m.p.x, 0.55, m.p.z).project(camera);
-        const vis = proches.includes(id) && a > 0.3 && proj.z < 1 && Math.abs(proj.x) < 1.05 && Math.abs(proj.y) < 1.05 && d < 13;
+        /* l'appel flotte à 2,9 m : vu de l'entrée, à 0,55 m il tombait au milieu de la robe du podium central */
+        proj.set(m.p.x, appele ? 2.9 : 0.55, m.p.z).project(camera);
+        const vis = proches.includes(id) && a > 0.3 && proj.z < 1 && Math.abs(proj.x) < 1.05 && Math.abs(proj.y) < 1.05 && (d < 13 || appele);
         /* ⚠️ R14 : n'écrire que ce qui change, et mesurer la largeur UNE fois (son texte ne change pas) ; la taille de
            la toile est lue une fois par image, pas une fois par étiquette (lectures forcées de mise en page) */
         const op = vis ? String(Math.round(Math.min(1, a) * 50) / 50) : '0';
@@ -347,6 +354,18 @@ export function creerDeplacement(moteur, graphe, { depart = 'entree', hauteur = 
   });
 
   const deplacement = {
+    /* appeler le visiteur vers un point (« Venir au comptoir ») : son étiquette prend `texte`, se détache, et l'appel
+       s'éteint tout seul quand on y arrive */
+    appeler(id, texte) {
+      const m = marqueurs[id]; if (!m) return;
+      deplacement.finAppel(); appel = { id };
+      if (m.etiquette) { m.etiquette.querySelector('span').textContent = texte || m.p.nom; m.etiquette.classList.add('appel'); m.demi = 0; m.tr = null; }
+    },
+    finAppel() {
+      if (!appel) return; const m = marqueurs[appel.id]; appel = null;
+      if (m && m.etiquette) { m.etiquette.querySelector('span').textContent = m.p.nom; m.etiquette.classList.remove('appel'); m.demi = 0; m.tr = null; }
+    },
+    get appel() { return appel && appel.id; },
     allerA, tournerVers, graphe, interactifs, surArrivee, surPas, surToucher, surDepart, surSurvol: [],
     get position() { return pos; }, get noeud() { return noeud; }, get enMarche() { return !!marche || enFondu; },
     get camera() { return camera; },
@@ -374,5 +393,7 @@ export function creerDeplacement(moteur, graphe, { depart = 'entree', hauteur = 
       return allerA(k, { regard: point.clone(), puis });
     },
   };
+  /* l'appel s'éteint quand on arrive où l'on était appelé */
+  surArrivee.unshift((id) => { if (appel && appel.id === id) deplacement.finAppel(); });
   return deplacement;
 }

@@ -60,7 +60,7 @@ let aCharger = 0, charges = 0;
 const chargeur = new THREE.TextureLoader();
 function photo(nom, ok) {
   aCharger++;
-  return chargeur.load('img/' + nom, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; charges++; majBarre(); ok && ok(t); },
+  return chargeur.load('img/' + nom, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = moteur.anisoMax; charges++; majBarre(); ok && ok(t); },
     undefined, () => { charges++; majBarre(); });
 }
 function majBarre() { barre.style.width = (aCharger ? Math.round(charges / aCharger * 100) : 100) + '%'; if (charges >= aCharger) btEntrer.disabled = false; }
@@ -262,15 +262,17 @@ interieurs.push({ maj: (n) => { const k = melanger(1, TAMISE, n); lampes[0].inte
    2 · LES PIÈCES D'HILLARY : podiums, totems, mur des créations
    ================================================================ */
 const totems = {};   /* id de pièce -> objet 3D, pour s'y rendre et la regarder */
-function plaque(p, w = 512, h = 110) {
+/* G1 : la plaque en double définition (1024 px : le nom et le prix restent nets de près, au téléphone comme en 4K) */
+function plaque(p, w = 1024, h = 220) {
   return texteCanvas(w, h, (g, W, Hh) => {
     g.fillStyle = '#141215'; g.fillRect(0, 0, W, Hh);
-    g.fillStyle = '#f4efe6'; g.font = '500 40px "Bodoni Moda", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(p.nom, W / 2, Hh * 0.38, W - 30);
-    g.fillStyle = '#e3c27a'; g.font = '600 26px Archivo, Arial, sans-serif';
+    g.fillStyle = '#f4efe6'; g.font = '500 80px "Bodoni Moda", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(p.nom, W / 2, Hh * 0.38, W - 60);
+    g.fillStyle = '#e3c27a'; g.font = '600 52px Archivo, Arial, sans-serif';
     g.fillText(p.prix != null ? fcfa(p.prix) : 'Sur devis', W / 2, Hh * 0.76);
   });
 }
+const photosHd = [];
 function totem(p, w = 0.92, h = 1.92) {
   const g = new THREE.Group();
   const cadre = new THREE.Group(); g.add(cadre);
@@ -283,8 +285,12 @@ function totem(p, w = 0.92, h = 1.92) {
   const dos = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M.laque); dos.position.set(0, h / 2, -0.02); dos.rotation.y = Math.PI; g.add(dos);
   const pl = new THREE.Mesh(new THREE.PlaneGeometry(w - e, 0.2), new THREE.MeshBasicMaterial({ map: plaque(p) })); pl.position.set(0, 0.12, 0.004); g.add(pl);
   if (p.img) {
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.03, opacity: 0 });
+    /* G1 : la photo est rendue TELLE QU'ELLE EST (ni brume, ni tone mapping, qui la grisaient et la délavaient) : une
+       affiche rétroéclairée, comme dans les vitrines de luxe. Sa version haute définition arrive quand on s'approche (`HD`). */
+    const mat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.03, opacity: 0, toneMapped: false, fog: false, color: new THREE.Color(0.96, 0.96, 0.96) });
     const ph = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); ph.position.set(0, 0.24 + (h - 0.3) / 2, 0.006); g.add(ph);
+    g.userData.centre = 0.24 + (h - 0.34) / 2;
+    photosHd.push({ g, mat, nom: p.img, hd: null });
     photo(p.img, (t) => {
       mat.map = t; mat.opacity = 1; mat.needsUpdate = true;
       const r = t.image.width / t.image.height, hh = h - 0.34, ww = w - 0.08;
@@ -329,12 +335,69 @@ for (const pd of plan.podiums) {
   const pas = (mc.z2 - mc.z1) / mc.colonnes;
   reste.slice(0, mc.colonnes * mc.rangees).forEach((p, i) => {
     const col = i % mc.colonnes, rang = Math.floor(i / mc.colonnes);
-    const t = totem(p, 0.9, 1.25);
-    const z = mc.z1 + pas * (col + 0.5), y = rang === 0 ? 0.55 : 1.92;
+    /* G1 (2026-12-02 : « expose-les bien pour que les gens puissent les voir ») : des affiches de 1,12 × 1,6 m (avant
+       0,9 × 1,25 : la robe y tenait 0,9 m de haut, elle en tient 1,26) ; deux rangs, de 0,3 à 1,9 m et de 2 à 3,6 m */
+    const t = totem(p, Math.min(1.12, pas - 0.1), 1.6);
+    const z = mc.z1 + pas * (col + 0.5), y = rang === 0 ? 0.3 : 2.0;
     t.position.set(mc.x - 0.09, y, z); t.rotation.y = -Math.PI / 2; scene.add(t); totems[p.id] = t;
   });
   for (let c = 0; c < mc.colonnes; c++) spot(mc.x - 0.9, mc.z1 + pas * (c + 0.5), 0.6, 0.35);
 }
+
+/* G1 · LES PHOTOS EN HAUTE DÉFINITION, À LA DEMANDE (Mongazi, 2026-12-02 : « l'image visible en qualité maximale, 4K,
+   même sans cliquer on voit la robe de manière super belle », « que ça ne rame pas »).
+   Chaque affiche démarre avec la photo de la vitrine (950 px de haut). Les pièces les plus proches DEVANT le visiteur
+   reçoivent leur version 2048 px (`img-hd/`, `_outils/photos_hd.py`) : décodée HORS du fil principal (createImageBitmap),
+   montée dans la carte graphique UNE par image (jamais d'à-coup), rendue quand on s'éloigne (la mémoire d'un téléphone
+   ne porte pas 19 affiches en 2048). `?sans-hd` : la vitrine seule, pour comparer. */
+const HD = (() => {
+  const tactile = matchMedia('(pointer: coarse)').matches;
+  const maxi = params.has('sans-hd') ? 0 : q.nom === 'basse' ? 2 : tactile ? 5 : 8;
+  const aMonter = [], ici = new THREE.Vector3(), vers = new THREE.Vector3(), regard = new THREE.Vector3();
+  const bitmaps = typeof createImageBitmap === 'function' ? new THREE.ImageBitmapLoader() : null;
+  if (bitmaps) bitmaps.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none' });
+  let prochain = 0, enCours = 0;
+  function charger(e) {
+    e.hd = 'charge'; enCours++;
+    const fini = (tx) => {
+      enCours--;
+      if (!tx) { e.hd = 'absente'; return; }
+      tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = moteur.anisoMax; tx.needsUpdate = true;
+      e.attente = tx; aMonter.push(e);
+    };
+    const url = 'img-hd/' + e.nom;
+    if (bitmaps) bitmaps.load(url, (bmp) => { const tx = new THREE.Texture(bmp); tx.flipY = false; fini(tx); }, undefined, () => fini(null));
+    else chargeur.load(url, fini, undefined, () => fini(null));
+  }
+  function rendre(e) {
+    if (!(e.hd instanceof THREE.Texture)) return;
+    if (e.base) { e.mat.map = e.base; e.mat.needsUpdate = true; }
+    const img = e.hd.image; e.hd.dispose(); if (img && img.close) img.close();
+    e.hd = null;
+  }
+  moteur.chaqueImage((dt, t) => {
+    /* une seule montée par image : décoder et téléverser 19 photos de 2048 px d'un coup ferait sauter la cadence */
+    const e = aMonter.shift();
+    if (e && e.attente) {
+      moteur.renderer.initTexture(e.attente);
+      e.base = e.base || e.mat.map; e.mat.map = e.hd = e.attente; e.attente = null; e.mat.needsUpdate = true;
+    }
+    if (!maxi || t < prochain) return;
+    prochain = t + 0.35;
+    camera.getWorldDirection(regard);
+    /* le rang : la distance, doublée pour ce qui est derrière le regard (on prépare ce qu'on va voir, pas ce qu'on quitte) */
+    const rang = photosHd.map((x) => {
+      x.g.getWorldPosition(ici); ici.y += x.g.userData.centre || 1;
+      const d = ici.distanceTo(camera.position);
+      const devant = vers.subVectors(ici, camera.position).normalize().dot(regard);
+      return [x, d * (devant > 0.2 ? 1 : 2.2), d];
+    }).sort((a, b) => a[1] - b[1]);
+    const voulues = new Set(rang.filter(r => r[2] < 9).slice(0, maxi).map(r => r[0]));
+    for (const [x] of rang) if (!voulues.has(x) && x.hd instanceof THREE.Texture) rendre(x);
+    for (const [x] of rang) if (voulues.has(x) && x.hd == null && enCours < 2) charger(x);
+  });
+  return { get chargees() { return photosHd.filter(x => x.hd instanceof THREE.Texture).length; }, maxi };
+})();
 
 /* ================================================================
    3 · LE COMPTOIR, LE MUR DU FOND, LES TISSUS
@@ -856,7 +919,11 @@ scene.add(hillary.racine); hillary.geste('comptoir');
 deplacement.ajouterInteractif(hillary.hitbox, { type: 'hillary' });
 personnes.hillary.perso = hillary;
 
-const visiteuses = [
+/* G2 (Mongazi, 2026-11-16 puis 2026-12-02 : « enlever toutes les clientes à l'intérieur… il reste juste Hillary au fond au
+   niveau du comptoir ») : par défaut, Hillary est SEULE. Les visiteuses ne sont pas supprimées (leur marche, leurs vidéos et
+   leurs dialogues resserviront au 2e lieu) : `?visiteuses` les fait revenir. */
+const AVEC_VISITEUSES = new URLSearchParams(location.search).has('visiteuses');
+const visiteuses = (AVEC_VISITEUSES ? [
   { id: 'afi', perso: creerPersonnage({ nom: 'Afi', age: 29, peau: 0x7a4e33, haut: { couleur: 0x1a1a1c }, bas: { type: 'manteau', couleur: 0xe6d8bf }, jambes: { couleur: 0x1a1a1c }, coiffe: 'court', boucles: true, sac: 0x6b4a32, manchesLongues: true, taille: 1.71 }),
     gouts: { regarder: 2, photo: 0.6, toucher: 1, telephone: 1.2, assis: 0.5, comptoir: 1.4, fenetre: 1.5 }, goutsPlaces: { voir_heros: 2, mur_1: 1.5, mur_2: 1.5, affiches: 1.2 } },
   { id: 'senami', perso: creerPersonnage({ nom: 'Sènami', age: 21, peau: 0x9a6a48, haut: { wax: 3, palette: PALETTES_WAX[6] }, manches: false, jambes: { couleur: 0x35567f }, chaussures: 0xf2f2f2, coiffe: 'tresses', telephone: 0xe6007e, taille: 1.64 }),
@@ -864,10 +931,10 @@ const visiteuses = [
   { id: 'maman', perso: creerPersonnage({ nom: 'Maman Sènami', age: 47, peau: 0x4a2f22, haut: { wax: 11, palette: PALETTES_WAX[2] }, bas: { type: 'boubou', wax: 11, palette: PALETTES_WAX[2] }, amples: true, manchesLongues: true, coiffe: 'gele', boucles: true, sac: 0x7a1f2b, taille: 1.62 }),
     /* pour l'accroche : à 1,1 m de Sènami, côte à côte VUES DE L'ENTRÉE (l'une derrière l'autre, on ne voyait qu'un dos) */
     placeDepart: { id: 'accroche', x: -1.45, z: 1.75, cap: 140, activite: 'regarder' }, gouts: { toucher: 2.2, regarder: 1.6, assis: 1.2, comptoir: 1, telephone: 0.4, photo: 0.2, fenetre: 0.8 }, goutsPlaces: { tissus_g: 2.5, voir_heros: 1.5, affiches: 1.3 } },
-].map(v => ({ ...v, nom: PERSONNES[v.id].nom, couleur: PERSONNES[v.id].couleur, texte: PERSONNES[v.id].texte }));
+] : []).map(v => ({ ...v, nom: PERSONNES[v.id].nom, couleur: PERSONNES[v.id].couleur, texte: PERSONNES[v.id].texte }));
 for (const v of visiteuses) personnes[v.id].perso = v.perso;
 
-const boutique = creerBoutique({ calque, donnees: D, son, cleStockage: 'monde:hms:panier', imgBase: 'img/' });
+const boutique = creerBoutique({ calque, donnees: D, son, cleStockage: 'monde:hms:panier', imgBase: 'img/', imgFiche: params.has('sans-hd') ? 'img/' : 'img-hd/' });
 const dialogue = creerDialogue({ calque, son, deplacement, personnes, ctx });
 const options = creerOptions({ moteur, calque, son });
 /* le carnet : tout ce qu'on apprend de vrai sur la maison, en explorant les réponses */
@@ -899,7 +966,7 @@ const monde = {
     const url = !abonner && F.tiktok.derniere_video && F.tiktok.derniere_video.lien ? F.tiktok.derniere_video.lien : `https://www.tiktok.com/@${nom}`;
     window.open(url, '_blank', 'noopener');
   },
-  afiAuComptoir() { const n = pnj.parId.afi; n.goutsPlaces = { comptoir_g: 400, comptoir_d: 400 }; n.fin = 0; },
+  afiAuComptoir() { const n = pnj.parId.afi; if (!n) return; n.goutsPlaces = { comptoir_g: 400, comptoir_d: 400 }; n.fin = 0; },
 };
 Object.assign(dialogue.registre, dialoguesHillary({ D, F, boutique, ctx, monde }), dialoguesVisiteuses({ D, F, ctx, monde }));
 const presenterCarte = (() => {
@@ -909,7 +976,9 @@ const presenterCarte = (() => {
   pivot.add(a(boite(0.45, 0.63, 0.014, M.creme), 0, 0, 0));
   const mats = [0, 1].map(() => new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, color: new THREE.Color(0.97, 0.97, 0.97) }));
   const faces = mats.map((m, k) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); p.position.z = k ? -0.008 : 0.008; if (k) p.rotation.y = Math.PI; pivot.add(p); return p; });
-  const cache = {}, charger = (nom) => (cache[nom] ??= new Promise((ok) => chargeur.load('img/' + nom, (tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; ok(tx); }, undefined, () => ok(null))));
+  /* la carte qu'elle lève est vue de près : sa version haute définition d'abord, la photo de la vitrine si elle manque */
+  const un = (url) => new Promise((ok) => chargeur.load(url, (tx) => { tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = moteur.anisoMax; ok(tx); }, undefined, () => ok(null)));
+  const cache = {}, charger = (nom) => (cache[nom] ??= un('img-hd/' + nom).then(tx => tx || un('img/' + nom)));
   const garnir = (k, tx) => { mats[k].map = tx; mats[k].needsUpdate = true; const r = tx ? tx.image.width / tx.image.height : 0.7, H = 0.6, W = 0.42; const h = Math.min(H, W / r); faces[k].scale.set(h * r, h, 1); faces[k].visible = !!tx; };
   const ici = new THREE.Vector3(), vers = new THREE.Vector3();
   return async (id) => {
@@ -960,10 +1029,10 @@ deplacement.surDepart.push((id) => { if (id === 'dehors' || deplacement.noeud ==
 const reperes = creerReperes({ moteur, calque, maxNoms: 1, distanceMax: 6 });
 const AUTRE = new THREE.Vector3();
 for (const id in totems) {
-  const t = totems[id], p = pieceDe(id), haut = t.position.y > 1 ? 0.7 : 1.15;
+  const t = totems[id], p = pieceDe(id), haut = t.userData.centre != null ? t.userData.centre + 0.25 : (t.position.y > 1 ? 0.7 : 1.15);
   /* la plaque d'une pièce porte son nom ET son prix, lus au catalogue (revue Impeccable : « une plaque au-dessus de chaque pièce dit son nom et son prix ») */
   const nomPrix = p.prix == null ? p.nom : `${p.nom} · ${Number(p.prix).toLocaleString('fr-FR').replace(/[  ]/g, ' ')} F`;
-  reperes.ajouter({ id: 'piece-' + id, nom: nomPrix, ou: (v) => t.getWorldPosition(v).add(AUTRE.set(0, haut + (t.position.y > 1 ? 0 : 0.05), 0)), faire: () => toucherPiece(id) });
+  reperes.ajouter({ id: 'piece-' + id, nom: nomPrix, ou: (v) => t.getWorldPosition(v).add(AUTRE.set(0, haut, 0)), faire: () => toucherPiece(id) });
 }
 for (const n of pnj.pnj) {
   reperes.ajouter({ id: 'pnj-' + n.id, genre: 'personne', nom: () => (n.connue ? n.nom : 'Une visiteuse'),
@@ -1026,7 +1095,7 @@ function panneau(titre, lignes) {
   boutique.toast(`<b>${titre}</b>${lignes.length ? '<br>' + lignes.join('<br>') : ''}`, { duree: 7000 });
 }
 function toucherPiece(id) {
-  const t = totems[id], p = new THREE.Vector3(); t.getWorldPosition(p); p.y += t.position.y > 1 ? 0.6 : 1.0;
+  const t = totems[id], p = new THREE.Vector3(); t.getWorldPosition(p); p.y += t.userData.centre != null ? t.userData.centre : (t.position.y > 1 ? 0.6 : 1.0);
   const d = Math.hypot(p.x - camera.position.x, p.z - camera.position.z);
   if (d < 3.6) { deplacement.tournerVers(p); boutique.ouvrirFiche(id); }
   else deplacement.allerVoir(p, { puis: () => boutique.ouvrirFiche(id) });
@@ -1138,6 +1207,52 @@ deplacement.surArrivee.push((id) => {
   if (id === 'comptoir' && !hillaryAccueil && !dialogue.actif) { hillaryAccueil = true; hillary.geste('saluer'); setTimeout(() => hillary.geste('repos'), 1800); }
 });
 
+/* ---------- L'ACCUEIL GUIDÉ (Mongazi, 2026-12-02) ----------
+   « une fois à l'intérieur, une ou deux secondes, Hillary au comptoir lui dit : avancez s'il vous plaît, et un point qui dit
+   venir vers le comptoir, pour que les gens comprennent ce qu'il faut faire ; une fois là-bas, elle donne les directives :
+   baladez-vous, observez, cliquez dessus ; et les gens voient les points translucides pour aller voir ».
+   1. on entre : 1,5 s plus tard, elle salue et appelle ; le cercle du comptoir bat, son étiquette dit « Venir au comptoir » ;
+   2. on arrive au comptoir : elle explique en quatre phrases comment visiter, puis l'objectif dit quoi faire.
+   ⚠️ Elle dit « vous » ici (les mots de Mongazi : « avancez, s'il vous plaît ») ; rien d'inventé : seulement le mode d'emploi
+   du salon et ce que fait la boutique (la fiche, le sac, la commande sur WhatsApp). */
+const guide = (() => {
+  const g = { etape: 0 };
+  let attente = null;
+  /* elle dit des phrases à la suite, la bouche animée le temps qu'elles durent */
+  function dire(lignes, puis) {
+    let t = 0;
+    hillary.parler(true, 'affirmation');
+    lignes.forEach((l, i) => { const d = (1.6 + l.length * 0.055) * 1000; setTimeout(() => dialogue.sousTitre('hillary', l, d + 400), t); t += d * 0.82; });
+    setTimeout(() => { hillary.parler(false); puis && puis(); }, t + 600);
+  }
+  g.appeler = () => {
+    if (g.etape !== 0) return;
+    if (dialogue.actif) { setTimeout(g.appeler, 2000); return; }
+    g.etape = 1;
+    hillary.geste('saluer'); setTimeout(() => hillary.geste('comptoir'), 1800);
+    dire([ctx.visites > 1 ? 'Re-bonjour, bonne arrivée !' : 'Bonne arrivée chez HILLARY M. STYL !', 'Avancez, s’il vous plaît : venez jusqu’au comptoir.']);
+    deplacement.appeler('comptoir', 'Venir au comptoir');
+    monde.objectif('Venir au comptoir : Hillary vous attend au fond du salon.', 'Touchez le cercle lumineux au sol.');
+  };
+  g.expliquer = () => {
+    if (g.etape >= 2) return;
+    if (dialogue.actif) { if (!attente) { attente = () => { attente = null; setTimeout(g.expliquer, 600); }; dialogue.surFermeture.push(() => attente && attente()); } return; }
+    g.etape = 2; deplacement.finAppel();
+    /* l'objectif change TOUT DE SUITE (les quatre phrases durent 19 s : il disait encore « Venir au comptoir » pendant tout ce temps) */
+    monde.objectif('Visiter : touchez une robe pour la voir en grand.', 'Mes créations sont sur le mur de droite et sur les podiums.');
+    dire(['Bienvenue, je suis Hillary.',
+      'Baladez-vous : les cercles lumineux au sol vous emmènent partout dans le salon.',
+      'Les points roses sont sur mes créations : touchez une robe pour la voir en grand, avec son prix et ses détails.',
+      'Une pièce vous plaît ? Mettez-la dans le sac : je reçois votre commande sur WhatsApp.']);
+  };
+  deplacement.surArrivee.push((id) => {
+    if (id === 'dehors') return;
+    if (id === 'comptoir') { if (g.etape === 1 || g.etape === 0) setTimeout(g.expliquer, 900); return; }
+    if (g.etape === 0) setTimeout(g.appeler, 1500);
+  });
+  return g;
+})();
+
 /* ---------- la course d'Afi : elle vient d'elle-même ---------- */
 let afiPrete = false, afiPreteA = 0;
 /* l'accroche : Afi vient dans les premières secondes, dès qu'on est entré (référence : la course
@@ -1150,6 +1265,7 @@ let accrocheFaite = false;
 if (!params.has('direct')) pnj.reglages.conversations = false;
 const accroche = () => {
   pnj.reglages.conversations = true;
+  if (!AVEC_VISITEUSES) return;
   if (accrocheFaite || dialogue.actif) return;
   accrocheFaite = !!pnj.lancer('accroche');
   if (!accrocheFaite) { pnj.liberer('senami'); pnj.liberer('maman'); return; }
@@ -1238,7 +1354,7 @@ boutique.surChange.push(() => { const n = boutique.panier().length; if (n > tail
 moteur.chaqueImage((dt, t) => {
   /* elle n'aborde pas quelqu'un qui commande au comptoir, ni quelqu'un sur le trottoir */
   /* elle laisse d'abord la lumière s'allumer : 5 s après l'arrivée dans le salon (l'ouverture cinéma) */
-  if (ctx.quete === 0 && afiPrete && t > 7 && t > afiPreteA + 9 && !dialogue.actif && !['comptoir', 'dehors'].includes(deplacement.noeud) && !document.body.classList.contains('en-fiche') && !document.body.classList.contains('en-cadran')) {
+  if (AVEC_VISITEUSES && ctx.quete === 0 && afiPrete && t > 7 && t > afiPreteA + 9 && !dialogue.actif && !['comptoir', 'dehors'].includes(deplacement.noeud) && !document.body.classList.contains('en-fiche') && !document.body.classList.contains('en-cadran')) {
     if (pnj.aborder('afi', 'afi_course')) ctx.quete = -1;   /* -1 : en route vers le joueur */
   }
 });
@@ -1332,7 +1448,8 @@ function entrer() {
   const avancer = () => { ouvrirPortes(); setTimeout(() => deplacement.allerA('entree'), 450); };
   if (deplacement.noeud === 'dehors') { if (intro && !intro.fini) { intro.vite = true; intro.surFin = avancer; } else setTimeout(avancer, 300); }
   else allumerFaisceaux();
-  setTimeout(() => dialogue.sousTitre('hillary', ctx.visites > 1 ? 'Re-bonjour ! Entre, entre.' : 'Bienvenue ! Viens, approche-toi.'), 2600);
+  /* l'accueil guidé : Hillary appelle le visiteur au comptoir (`guide`), même quand on entre sans passer la porte */
+  setTimeout(() => { if (guide.etape === 0 && deplacement.noeud !== 'dehors') guide.appeler(); }, 2600);
 }
 btEntrer.onclick = entrer;
 if (params.has('direct')) entrer();
@@ -1468,11 +1585,11 @@ setTimeout(() => embellir().catch(e => console.warn('embellissement incomplet', 
    gestes viennent des fichiers d'Afi (`gestes`) : un seul fichier par personnage. Repli : l'ancienne Afi. */
 const GESTES_AFI = { dossier: 'personnages/afi/', prefixe: 'afi' };
 const pasAssise = (id) => () => { const v = visiteuses.find(x => x.id === id); if (v) v.gouts.assis = 0; };   /* pas encore d'animation assise */
-setTimeout(() => habiller(personnes.afi.perso, { dossier: 'personnages/afi/', prefixe: 'afi29', taille: 1.71, gestes: GESTES_AFI, texture: 'personnages/afi/afi29-peau.jpg' })
+if (AVEC_VISITEUSES) setTimeout(() => habiller(personnes.afi.perso, { dossier: 'personnages/afi/', prefixe: 'afi29', taille: 1.71, gestes: GESTES_AFI, texture: 'personnages/afi/afi29-peau.jpg' })
   .catch(() => habiller(personnes.afi.perso, { dossier: 'personnages/afi/', prefixe: 'afi', taille: 1.71 }))
   .then(pasAssise('afi'))
   .catch(e => console.warn('Afi reste en silhouette', e)), params.has('direct') ? 600 : 3200);
-setTimeout(() => habiller(personnes.senami.perso, { dossier: 'personnages/senami/', prefixe: 'senami', taille: 1.64, gestes: GESTES_AFI, texture: 'personnages/senami/senami-peau.jpg' })
+if (AVEC_VISITEUSES) setTimeout(() => habiller(personnes.senami.perso, { dossier: 'personnages/senami/', prefixe: 'senami', taille: 1.64, gestes: GESTES_AFI, texture: 'personnages/senami/senami-peau.jpg' })
   .then(pasAssise('senami'))
   .catch(e => console.warn('Sènami reste en silhouette', e)), params.has('direct') ? 900 : 3600);
 
@@ -1844,4 +1961,4 @@ if (mondePhoto) {
 }
 
 /* pour les contrôles automatiques */
-window.__monde = { etatWax, soleilVitrine, faisceauxVus, persoVideos, mondePhoto, son, monde, exporterDecor, clesCuisson, cuisson, refletSol, fusionDecor, sol, moteur, deplacement, dialogue, boutique, pnj, ciel, ctx, totems, hillary, plan, F, D, carnet, options, toucherPnj, toucherHillary };
+window.__monde = { HD, guide, etatWax, soleilVitrine, faisceauxVus, persoVideos, mondePhoto, son, monde, exporterDecor, clesCuisson, cuisson, refletSol, fusionDecor, sol, moteur, deplacement, dialogue, boutique, pnj, ciel, ctx, totems, hillary, plan, F, D, carnet, options, toucherPnj, toucherHillary };
