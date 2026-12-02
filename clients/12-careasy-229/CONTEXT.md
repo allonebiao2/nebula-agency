@@ -11,7 +11,17 @@
   `?v=20261130a`) : 33 vues détourées par BiRefNet, plaques floutées partout (vues, galerie, image de partage), prix
   et règles de Kanel. Vague B (l'espace de Kanel) à faire. Rien n'est bloqué : on construit avec ce qu'on a.
 
-## 🔴 REPRENDRE ICI (état du 30/11, après publication)
+## 🔴 REPRENDRE ICI (état du 02/12)
+
+**Fait le 02/12** (Mongazi : « corrige les erreurs de vitesse et de découpage, les colonnes qui rentrent dans
+quelques voitures, corrige mieux les voitures et ajoute plus de profondeur, au maximum ») : passe entière sur le
+moteur 3D (`monde.js`) et les pages qui l'utilisent, version **`20261202a`** partout, `distribuer.py` fait,
+**PAS ENCORE EN LIGNE** : le déploiement est refusé au garde-fou de Claude Code, Mongazi le lance lui-même :
+`! cd /c/Users/USER/nebula-agency/clients/12-careasy-229 && set -a && . ../../secrets/cloudflare.env && set +a && wrangler pages deploy _dist --project-name careasy229 --branch main --commit-dirty=true`
+puis vérifier par le contenu (`curl … /assets/js/monde.js?v=20261202a | grep -c vueEntiere` doit répondre 2 ou plus).
+Le détail et la raison de chaque correction : section « La passe du 02/12 » plus bas.
+
+### État du 30/11 (avant la passe du 02/12)
 
 **Fait le 30/11** (Mongazi : « on reprend où nous en étions ») : les 7 dernières vues détourées **une par appel, au
 premier plan** (aucune coupure), planche REGARDÉE, deux vues refaites avec le **garde-fou isnet** (Classe C profil :
@@ -358,6 +368,50 @@ Pleine définition pour le PC, **`-t` en 1 200 px pour le téléphone ET la 3D**
   disponibles » avec leur prix et un message WhatsApp « Voir des photos ». **Jamais de 3D ni d'image inventée**
   pour eux. La Corolla Cross est `visible: false` dans la flotte (sa seule photo est un intérieur avec une personne
   dehors) et figure dans `autres`.
+
+## La passe du 02/12 : vitesse, découpage, colonnes, profondeur
+
+Mesuré dans le Chrome de Mongazi (Intel HD 5500, 1366 × 768), même défilement automatique de 12 s sur l'accueil :
+**45 → 54 i/s**, pire image **417-533 → 133-200 ms**, images longues **22 (2,8 s) → 8 (0,75 s)**, et le second passage
+ne se dégrade plus.
+
+1. **La boucle de rendu se dédoublait** (le vrai coupable de la lenteur) : `pause(false)` relançait
+   `requestAnimationFrame(image)` alors que l'ancienne boucle n'avait pas encore vu `actif = false`. Après les chapitres
+   (qui mettent la 3D en pause quand ils couvrent l'écran), la scène était dessinée **trois fois par image** (trois
+   `image` dans la même Long Animation Frame). Remède : une seule demande d'image vit à la fois (`raf`, `lancer()`,
+   `arreter()`).
+2. **Échelle réelle par vue** (`taille()` dans `monde.js`) : chaque vue était posée à la LONGUEUR de la catégorie, même
+   une vue de face. Velar de face 2,5 fois trop large, bus de face de 10,7 m de haut (plus haut que le plafond), voiture
+   qui grossit en tournant. Désormais chaque vue est calée sur la **hauteur réelle** du modèle (table `DIM` par voiture),
+   ×1,2 en trois-quarts (photo prise d'en haut), ×1,08 de face ou de dos, ×1 de profil, et la salle est à l'échelle 1,5.
+   Vérifié sur une planche des 33 vues côte à côte : chaque voiture garde sa taille d'une vue à l'autre.
+3. **Plus de voiture en double** : entre deux vues, deux photos à moitié transparentes s'affichaient (fantôme). La vue
+   la plus proche s'affiche seule, la suivante la remplace en 0,2 s au passage du milieu, et la voiture pivote un peu
+   entre deux photos (`balance`). Une couche éteinte n'est plus dessinée du tout.
+4. **Les colonnes** : deux rangées fixes de lames à x = ±15 traversaient le GMC du rang de l'accueil, les voitures de
+   côté de la plaque (rayon 16) et la caméra elle-même. L'architecture se construit désormais **par page**
+   (`monde.salle()`) : l'accueil a une **galerie** pour le rang (joues à x = −22 et au-delà du dernier véhicule, fond à
+   z = −72 percé au centre pour la route), la flotte une **rotonde** derrière la plaque, les fiches le hall simple.
+5. **Les vues amputées par le cadre** (`BORDS`, `COUPEES`) : le côté coupé se dissout sur 14 à 20 % de la largeur au
+   lieu de finir sur un trait, et on ne pose jamais une voiture seule sur une vue amputée (`vueEntiere()` : Mercedes C
+   de face dans le trio et le rang, au lieu du trois-quarts dont l'avant manque).
+6. **La plaque de la flotte** : chaque voiture a un arc à sa mesure, le rayon suit la longueur du cortège, toutes sont
+   pleines (fini les fantômes à 25 %), chargées **en parallèle** (avant : l'une après l'autre, 8 s sur le compte-tours),
+   la caméra recule devant le bus et, au téléphone, cadre aussi en largeur.
+7. **La profondeur**, sept indices bon marché : mise au point (neuf lectures sur un cercle, zone nette ±22 % ; un biais
+   de mipmap seul faisait des pavés), air de la salle qui bleuit et désature le lointain, poussière en bokeh calculée
+   dans la carte graphique, poutres au plafond tous les 6,8 m, route peinte au sol (filets + tirets) sur l'accueil,
+   ombre de contact sous les roues, caméra qui respire, s'incline dans le rang et élargit son champ quand on défile vite.
+8. **Le reste de la vitesse** : le nom de l'accueil s'étire par crans de 3 % (14 largeurs de police au lieu de 77, chacune
+   coûtait ~20 ms la première fois), préparées derrière l'écran du contact ; photos du manifeste en 720 px téléversées
+   avant d'être vues ; `renderer.compile()` une fois tout posé ; définition de départ 1,25x l'écran (au lieu de 2x) avec
+   des mesures courtes les 6 premières secondes.
+9. Pages fiche et réservation : la caméra recule selon `o.recul` (1 pour une voiture, ~2,1 pour le bus). À la fin de
+   l'accueil, la X5 se présente de face (elle finissait de dos).
+
+Outils de cette passe (dans le scratchpad, à refaire au besoin) : planche des vues SERVIES étiquetées, planche des
+tailles réelles, captures 3D par Playwright qui attendent la fin du chargement et capturent par le protocole Chrome
+(une capture ordinaire attend les polices et expire pendant que le nom s'étire).
 
 ## Vague B (à faire) : l'espace de Kanel
 Supabase (schéma `careasy`) : véhicules (ajouter, modifier, retirer, photos, prix avec et sans chauffeur,

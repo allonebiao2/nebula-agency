@@ -1,10 +1,10 @@
 // RÉSERVER : un formulaire court, un récapitulatif qui se calcule en direct, et la voiture choisie qui s'allume sur sa
 // plaque derrière. Le message part sur WhatsApp, entièrement rédigé. Le prix ne vient jamais du navigateur : si Kanel
 // n'a pas encore posé de tarif, la page dit « prix envoyé sur WhatsApp ».
-import { creerMonde } from "./monde.js?v=20261130a";
-import { contact } from "./contact.js?v=20261130a";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261130a";
-import { donnees, cadre, pied, wa, esc, prix, tarif, chauffeurSeul } from "./commun.js?v=20261130a";
+import { creerMonde } from "./monde.js?v=20261202a";
+import { contact } from "./contact.js?v=20261202a";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261202a";
+import { donnees, cadre, pied, wa, esc, prix, tarif, chauffeurSeul } from "./commun.js?v=20261202a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });
@@ -101,9 +101,15 @@ async function scene(v) {
   let o = poses.get(v.slug);
   if (!o) { o = await monde.poser(v, { vue: v.hero }); poses.set(v.slug, o); }
   monde.opacite(o, 1); actuelle = o; monde.tournante = o;
+  cadrer();
+}
+// la caméra recule devant un grand véhicule (le bus), sinon il dépassait du cadre
+function cadrer() {
+  const k = actuelle ? actuelle.recul : 1;
+  monde.pose({ pos: [mobile ? 0 : -3.2 * k, 2 * k, (mobile ? 11 : 10) * k], regard: [mobile ? 0 : -3.2 * k, (mobile ? 1 : 1.5) * k, 0] });
 }
 await scene(V());   // la plaque reste vide pour un véhicule sans photo
 recap();
 ch.progres(1);
-monde.pose({ pos: [mobile ? 0 : -3.2, 2, mobile ? 11 : 10], regard: [mobile ? 0 : -3.2, mobile ? 1 : 1.5, 0] });
+cadrer();
 monde.sauter(); monde.demarrer();

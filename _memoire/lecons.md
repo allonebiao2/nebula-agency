@@ -3059,3 +3059,19 @@ relisant : `python clients/04-luxury-skin-clinic/_outils/_syntaxe.py` (node --ch
 page). Même famille : Chrome refuse les modules JavaScript en `file://`, et un QC qui ouvre la page en `file://`
 accuse à tort une page faite de modules. Il faut la servir en HTTP.
 
+## 2026-12-02 · Une boucle de rendu relancée à chaque reprise se dédouble (CarEasy 229)
+`pause(false)` faisait `requestAnimationFrame(image)` pendant que l'ancienne boucle n'avait pas encore vu
+`actif = false` : après chaque pause courte (une section opaque qui couvre l'écran), une boucle de plus. Mesuré dans le
+Chrome de Mongazi : **trois** appels à `image` dans la même Long Animation Frame, la scène dessinée trois fois par image.
+Remède : une seule demande d'image vivante (`raf`), `lancer()` ne fait rien si elle existe, `arreter()` l'annule. Même
+piège avec un IntersectionObserver : son PREMIER rappel arrive toujours après `observe()`, donc « lancer la boucle + la
+relancer quand c'est visible » en fait deux dès le départ (Luxury Club 229, `moteur.js`, noté en instance).
+Comment le voir : `PerformanceObserver` sur `long-animation-frame`, et regarder si la même fonction apparaît plusieurs
+fois dans `scripts` d'une seule image.
+
+## 2026-12-02 · Une photo de face montre la LARGEUR d'une voiture, pas sa longueur
+Poser chaque vue détourée à la longueur du véhicule affichait une Velar de face 2,5 fois trop large et un bus de 10,7 m
+de haut. Ce que toutes les photos d'un même objet partagent, c'est la **hauteur** : caler chaque vue sur la hauteur
+réelle (un peu plus en trois-quarts, prise d'en haut) garde la même taille quand l'objet tourne. Se vérifie sur une
+planche de toutes les vues côte à côte, à l'échelle calculée, pas au jugé dans la 3D.
+

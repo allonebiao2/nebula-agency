@@ -14,7 +14,8 @@
 ---
 
 ## 1. À reprendre bientôt
-- 🤖 **CarEasy 229** : passe du 29/11 **publiée le 30/11** ; reste la mesure de fluidité dans le vrai Chrome (`_outils/mesure-fluidite.js`, extension non connectée le 30/11), puis la vague B (espace de Kanel). Renvoi : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».
+- 🙋 **CarEasy 229** : passe du 02/12 (vitesse, échelle réelle, colonnes, profondeur ; fluidité mesurée 45 → 54 i/s) **prête, à publier par Mongazi** (commande `!` dans le `CONTEXT.md`, le garde-fou refuse le déploiement), puis vérifier par le contenu. Ensuite la vague B (espace de Kanel). Renvoi : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».
+- 🤖 **Luxury Club 229, même défaut que CarEasy (vu le 02/12, rien touché)** : `assets/js/salon3d/moteur.js` lance sa boucle deux fois au démarrage (ligne 426 ET le premier rappel de l'IntersectionObserver, ligne 248). Deux boucles qui se partagent l'horloge : la mesure d'images par seconde voit des écarts quasi nuls et peut croire l'appareil rapide. Remède en 3 lignes (une seule demande d'image vivante, comme `lancer()` dans `clients/12-careasy-229/site/assets/js/monde.js`), à faire avec la prochaine publication de Luxury. Leçon : `_memoire/lecons.md` (02/12).
 - 🙋 **CarEasy 229** : message à Kanel parti ? (8 prix, caution, 24 h, photos) · réécrire ou non l'historique git public (photos de la vague A aux plaques lisibles, commit `15431b5`) · Hugging Face PRO (9 $/mois) pour le vrai 2x.
 - ❓ **À trancher par Mongazi (25/11)** :
   - ✅ tranché le 25/11 : le domaine de Max (OVRSZ) est à **20 000 F** (exception pour un ami) ;

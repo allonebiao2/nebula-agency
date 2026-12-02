@@ -1,9 +1,9 @@
 // LA FICHE D'UNE VOITURE : elle est seule sur sa plaque, au centre de la salle. On la fait tourner au doigt ou en
 // défilant (ses vraies vues, l'une après l'autre), puis ses photos, ce qu'il y a à bord, et le devis.
-import { creerMonde } from "./monde.js?v=20261130a";
-import { contact } from "./contact.js?v=20261130a";
-import { ecouterPremierGeste } from "./son.js?v=20261130a";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, wa, esc, prix, tarif, chauffeurSeul, pucePrix } from "./commun.js?v=20261130a";
+import { creerMonde } from "./monde.js?v=20261202a";
+import { contact } from "./contact.js?v=20261202a";
+import { ecouterPremierGeste } from "./son.js?v=20261202a";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, wa, esc, prix, tarif, chauffeurSeul, pucePrix } from "./commun.js?v=20261202a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });
@@ -80,14 +80,15 @@ const o = await monde.poser(v, { vue: v.vues[0].nom });
 monde.tournante = o;
 monde.surTour = () => compris("tourner-fiche");
 ch.progres(1);
-monde.pose({ pos: [0, 2.2, mobile ? 14 : 9.5], regard: [0, mobile ? 1.1 : 1.3, 0] });
+const k = o.recul;                                                   // le bus : la caméra recule pour le voir en entier
+monde.pose({ pos: [0, 2.2 * k, (mobile ? 14 : 9.5) * k], regard: [0, (mobile ? 1.1 : 1.3) * k, 0] });
 monde.sauter(); monde.demarrer();
 const scene = document.querySelector(".scene-fiche");
 function defile() {
   const r = { top: geoScene.haut - yCache, height: geoScene.h, bottom: geoScene.haut - yCache + geoScene.h };
   const innerHeight = hCache, p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
   if (!monde.tournante || !o.glisse) monde.tourner(o, p * (o.vues.length - 1));
-  monde.pose({ pos: [Math.sin(p * Math.PI) * 1.6, 2.1 - p * .4, (mobile ? 14 : 9.5) - p * 1.5], regard: [0, mobile ? 1.1 : 1.2, 0] });
+  monde.pose({ pos: [Math.sin(p * Math.PI) * 1.6 * k, (2.1 - p * .4) * k, ((mobile ? 14 : 9.5) - p * 1.5) * k], regard: [0, (mobile ? 1.1 : 1.2) * k, 0] });
   if (r.bottom < innerHeight * .6) cacher("tourner-fiche");
 }
 // la géométrie lue une fois, puis tenue à jour : la relire à chaque cran forçait une mise en page (même règle que l'accueil)

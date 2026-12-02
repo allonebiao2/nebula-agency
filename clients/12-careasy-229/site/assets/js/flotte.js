@@ -1,10 +1,10 @@
 // LA FLOTTE : une plaque tournante. Les voitures sont posées en cercle ; on fait tourner la plaque au doigt, aux
 // flèches, au clavier ou en défilant, et la voiture qui arrive devant s'allume. Les filtres (catégorie, places, boîte)
 // changent les voitures posées sur la plaque, et la grille du dessous suit.
-import { creerMonde } from "./monde.js?v=20261130a";
-import { contact } from "./contact.js?v=20261130a";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261130a";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix, tarif, chauffeurSeul, pucePrix, wa } from "./commun.js?v=20261130a";
+import { creerMonde, taille, vueEntiere } from "./monde.js?v=20261202a";
+import { contact } from "./contact.js?v=20261202a";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261202a";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, esc, prix, tarif, chauffeurSeul, pucePrix, wa } from "./commun.js?v=20261202a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const ch = contact({ court: true });
@@ -15,9 +15,33 @@ cadre({ page: "flotte.html" });
 pied();
 const monde = creerMonde(document.getElementById("monde"), { surVoiture: (s) => (location.href = `vehicule.html?v=${s}`) });
 
-const objets = new Map();
-let liste = [], tour = 0, cibleTour = 0;
-const R = mobile ? 13 : 16;
+// Les voitures sur la plaque : chacune occupe un arc à sa mesure (le bus en prend plus qu'une citadine) et le rayon
+// suit la longueur du cortège. Avant le 02/12, rayon fixe de 16 et pas égal : les lames de la salle (x = ±15) passaient
+// dans les voitures de côté, le bus balayait l'écran au premier plan, et celles du fond étaient des fantômes à 25 %.
+// Désormais toutes sont pleines : c'est la mise au point et l'air de la salle qui disent qu'elles sont loin.
+const promesses = new Map(), objets = new Map();
+let liste = [], tour = 0, cibleTour = 0, angles = [], R = 14, rSalle = 0;
+const ECART = mobile ? 2.6 : 3.4;
+const largeur = (v) => taille(v, v.vues.find((q) => q.nom === vueEntiere(v))).W;
+function disposer() {
+  const L = liste.map(largeur), total = L.reduce((a, w) => a + w + ECART, 0) || 1;
+  R = Math.max(mobile ? 11 : 13, total / (Math.PI * 2));
+  let c = 0;
+  angles = L.map((w) => { const a = (c + (w + ECART) / 2) / total * Math.PI * 2; c += w + ECART; return a; });
+  // la salle : un arc de lames DERRIÈRE la plaque, jamais entre l'œil et les voitures, refait si le rayon change
+  if (Math.abs(R - rSalle) > .5) { rSalle = R; monde.salle({ murs: [], rotonde: { cz: -R, r: R + 7.5, ouverture: 1.4 }, route: false }); }
+}
+// position continue sur la plaque (3,4 = entre la 4e et la 5e voiture), en bouclant
+function angleDe(t) {
+  const n = angles.length; if (!n) return 0;
+  const i = Math.floor(t), f = t - i, tour2 = Math.PI * 2;
+  const a = (k) => angles[((k % n) + n) % n] + Math.floor(k / n) * tour2;
+  return a(i) + (a(i + 1) - a(i)) * f;
+}
+const charger = (v) => {
+  if (!promesses.has(v.slug)) promesses.set(v.slug, monde.poser(v, { vue: vueEntiere(v) }).then((o) => (objets.set(v.slug, o), o)));
+  return promesses.get(v.slug);
+};
 const f = { cat: "tout", places: 0, boite: "" };
 
 function puces(v, court = false) {
@@ -29,10 +53,13 @@ function puces(v, court = false) {
 }
 const garde = (v) => (f.cat === "tout" || v.cat === f.cat) && (!f.places || (v.places || 0) >= f.places) && (!f.boite || v.boite === f.boite);
 
-async function poserTout() {
+async function poserTout(progres) {
   liste = D.vehicules.filter(garde);
-  for (const v of liste) if (!objets.has(v.slug)) objets.set(v.slug, await monde.poser(v, { vue: v.hero }));
+  // toutes en même temps (avant le 02/12 : l'une après l'autre, la page restait sur le compte-tours)
+  let faits = 0;
+  await Promise.all(liste.map((v) => charger(v).then(() => progres && progres(++faits / liste.length))));
   for (const [s, o] of objets) monde.opacite(o, liste.some((v) => v.slug === s) ? 1 : 0);
+  disposer();
   cibleTour = Math.round(cibleTour); if (cibleTour >= liste.length) cibleTour = 0;
   grille(); majCarte(true);
 }
@@ -59,12 +86,14 @@ let zone = null;
 function cadrer(v) {
   if (!mobile) {
     // grand écran : la voiture se centre dans l'espace à droite de la carte (champ vertical 38°, voiture à 10 de la caméra)
+    // la distance suit la voiture de devant : le bus recule la caméra, la Yaris la rapproche
+    const o = v && objets.get(v.slug), dist = Math.max(8.5, Math.min(14, (o ? o.W : 5) * 2.1));
     let x = 0;
     if (innerWidth >= 980) {
       const droite = document.getElementById("carte-rail").getBoundingClientRect().right;  // la carte, pas son conteneur (pleine largeur)
-      x = -((droite + innerWidth) / innerWidth - 1) * 10 * Math.tan(19 * Math.PI / 180) * innerWidth / innerHeight;
+      x = -((droite + innerWidth) / innerWidth - 1) * dist * Math.tan(19 * Math.PI / 180) * innerWidth / innerHeight;
     }
-    monde.pose({ pos: [x, 2.4, 10], regard: [x, 1.4, -2], nuit: 0 }); return;
+    monde.pose({ pos: [x, 2.4, dist], regard: [x, 1.4, -2], nuit: 0 }); return;
   }
   const o = v && objets.get(v.slug);
   const H = innerHeight, haut = document.getElementById("boite").getBoundingClientRect().bottom;
@@ -73,6 +102,8 @@ function cadrer(v) {
   const h = o ? o.couches[0].m.scale.y : 2.2, libre = Math.max(90, bas - haut - 12), voulu = (haut + bas) / 2;
   let cz = 9.5;
   if (h / (cz * T) * H / 2 > libre * .88) cz = Math.min(20, h * H / 2 / (libre * .88 * T));
+  const tient = (o ? o.W : 4.5) / (2 * T * (innerWidth / H) * .9);   // et en largeur : la voiture ne déborde pas de l'écran
+  if (tient > cz) cz = Math.min(20, tient);
   const tz = -2, af = Math.atan2(.4, cz - tz);                           // la caméra regarde un peu vers le bas
   const rel = Math.atan(-(1 - 2 * voulu / H) * T);                       // angle voulu sous l'axe de visée
   const cy = Math.max(.7, h / 2 + cz * Math.tan(af + rel));
@@ -119,17 +150,16 @@ toile.addEventListener("pointerdown", (e) => (glisse = { x: e.clientX, t: cibleT
 addEventListener("pointermove", (e) => { if (glisse) cibleTour = glisse.t - (e.clientX - glisse.x) / (mobile ? 140 : 260); });
 addEventListener("pointerup", () => { if (glisse) { cibleTour = Math.round(cibleTour); glisse = null; compris("plaque"); } });
 
-await poserTout();
+await poserTout((k) => ch.progres(.3 + k * .7));
+monde.prechauffer();
 ch.progres(1);
 monde.demarrer();
 (function boucle() {
   tour += (cibleTour - tour) * .09;
-  const n = liste.length || 1;
+  const at = angleDe(tour);
   liste.forEach((v, i) => {
-    const o = objets.get(v.slug), a = ((i - tour) / n) * Math.PI * 2;
-    o.g.position.set(Math.sin(a) * R, 0, -R + Math.cos(a) * R);
-    const devant = Math.max(0, Math.cos(a));
-    monde.opacite(o, .25 + devant * .75);
+    const o = objets.get(v.slug), a = angles[i] - at;
+    if (o) o.g.position.set(Math.sin(a) * R, 0, -R + Math.cos(a) * R);
   });
   majCarte();
   requestAnimationFrame(boucle);

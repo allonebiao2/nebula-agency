@@ -2,10 +2,10 @@
 // Le contact (chargement) -> la porte se lève sur trois voitures -> l'une tourne sous le doigt -> Confort, Sécurité,
 // Liberté dans le grand hall -> les services en chapitres -> on longe toute la flotte -> les bornes de la réservation ->
 // les voyants au vert -> la nuit tombe, les phares s'allument, on réserve.
-import { creerMonde } from "./monde.js?v=20261130a";
-import { contact, suivre } from "./contact.js?v=20261130a";
-import { ecouterPremierGeste, jouer } from "./son.js?v=20261130a";
-import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, tarif, chauffeurSeul, pucePrix, ICONES } from "./commun.js?v=20261130a";
+import { creerMonde, taille, vueEntiere } from "./monde.js?v=20261202a";
+import { contact, suivre } from "./contact.js?v=20261202a";
+import { ecouterPremierGeste, jouer } from "./son.js?v=20261202a";
+import { donnees, cadre, pied, indice, compris, cacher, modeEmploi, odometre, wa, esc, prix, tarif, chauffeurSeul, pucePrix, ICONES } from "./commun.js?v=20261202a";
 
 const mobile = matchMedia("(max-width: 760px)").matches;
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,6 +23,13 @@ pied();
 document.querySelectorAll("[data-wa]").forEach((a) => (a.href = wa(a.dataset.wa)));
 
 let yRail;
+const badge = document.querySelector(".badge-entree");
+// Chaque largeur NEUVE d'une police variable coûte ~20 ms la première fois (mesuré le 02/12 sur le PC de Mongazi) : le nom
+// s'étire désormais par crans de 3 % (14 largeurs, contre 77 au demi-pour-cent), toutes préparées derrière l'écran du contact.
+if (badge && !calme) (async () => {
+  for (let e = 111; e <= 150; e += 3) { badge.style.setProperty("--etire", `${e}%`); badge.offsetWidth; await new Promise((r) => setTimeout(r, 16)); }
+  badge.style.removeProperty("--etire");
+})();
 const monde = creerMonde(document.getElementById("monde"), { surVoiture: (slug) => (location.href = `vehicule.html?v=${slug}`) });
 
 // ---------- le trio de l'entrée, et la voiture qui tourne ----------
@@ -31,7 +38,7 @@ const TRIO = [
   ["range-rover-velar", mobile ? -2.9 : -6.6, mobile ? -8 : -3, "face"],
   ["mercedes-classe-c", mobile ? 3.1 : 6.6, mobile ? -8 : -3, "avant-34-droit"],
 ].filter(([s]) => V(s));
-const chargements = TRIO.map(([s, x, z, vue]) => ({ p: monde.poser(V(s), { x, z, vue }), poids: 3 }));
+const chargements = TRIO.map(([s, x, z, vue]) => ({ p: monde.poser(V(s), { x, z, vue: vueEntiere(V(s), vue) }), poids: 3 }));
 chargements.push({ p: import("./vendor/three.module.min.js"), poids: 2 });
 chargements.push({ p: document.fonts.ready, poids: 1 });
 const [centre, gauche, droite] = await suivre(chargements, (p) => ch.progres(.08 + p * .92));
@@ -62,7 +69,7 @@ monde.surTour = () => compris("tourner");
 const INTERIEURS = [["range-rover-velar", "sieges-avant", -4.2, 3.2, -16], ["changan-x5-plus", "interieur", 4.6, 2.6, -21],
   ["changan-uni-z-max", "toit-panoramique", -4.8, 3.6, -27], ["bestune-t90", "interieur", 4.2, 3.4, -33], ["gmc-yukon-xl", "banquette", -3.8, 2.8, -38]];
 const flottantes = INTERIEURS.filter(([s, p]) => V(s) && V(s).photos.some((q) => q.nom === p))
-  .map(([s, p, x, y, z]) => monde.photo(`assets/images/photos/${s}/${p}${mobile ? "-m" : ""}.webp`, { x: mobile ? x * .55 : x, y, z, w: mobile ? 2.2 : 3.2 }));
+  .map(([s, p, x, y, z]) => monde.photo(`assets/images/photos/${s}/${p}-m.webp`, { x: mobile ? x * .55 : x, y, z, w: mobile ? 2.2 : 3.2 }));
 
 // ---------- les services en chapitres (photos réelles de la flotte, écran coupé en deux) ----------
 const CHAPITRES = [
@@ -94,20 +101,29 @@ const ioCouvre = new IntersectionObserver((es) => {
 zoneChap.querySelectorAll("[data-opaque]").forEach((c) => ioCouvre.observe(c));
 
 // ---------- la flotte, en rang, qu'on longe de côté ----------
-const Z_RAIL = -50;
+const Z_RAIL = -50, ECART = 3;
 let rang = [], filtre = "tout";
 const objetsRail = new Map();
+const vueRail = (v) => vueEntiere(v);
+const largeurRail = (v) => taille(v, v.vues.find((q) => q.nom === vueRail(v))).W;
+function positions(liste) {
+  let x = 0;
+  return liste.map((v, i) => { if (i) x += (largeurRail(liste[i - 1]) + largeurRail(v)) / 2 + ECART; return x; });
+}
+// La galerie du rang : une salle plus large que le hall, sans aucune lame dans le passage des voitures (avant le 02/12,
+// la rangée de lames x = 15 coupait le GMC en deux et la caméra la traversait). Son fond, percé au centre pour que la
+// route continue, donne un deuxième plan qui glisse moins vite que les voitures : la parallaxe.
+const xs0 = positions(D.vehicules), xFin = xs0[xs0.length - 1] + largeurRail(D.vehicules[D.vehicules.length - 1]) / 2;
+monde.salle({ murs: [[22, -28], [-74, -168]], galeries: [{ z0: -28, z1: -72, x0: -22, x1: Math.ceil(xFin + 18), fond: -72, passage: 9 }] });
 async function placerRang() {
   const liste = D.vehicules.filter((v) => filtre === "tout" || v.cat === filtre);
-  let x = 0; rang = [];
-  for (const v of liste) {
-    let o = objetsRail.get(v.slug);
-    if (!o) { o = await monde.poser(v, { x: 0, z: Z_RAIL, vue: v.hero }); objetsRail.set(v.slug, o); }
-    const w = o.W;
-    if (rang.length) x += (rang[rang.length - 1].o.W + w) / 2 + 2.6;
-    o.g.position.x = x; rang.push({ v, o, x });
-  }
-  for (const [s, o] of objetsRail) monde.opacite(o, liste.some((v) => v.slug === s) ? 1 : 0);
+  const xs = positions(liste);
+  await Promise.all(liste.map(async (v) => {
+    if (!objetsRail.has(v.slug)) objetsRail.set(v.slug, monde.poser(v, { x: 0, z: Z_RAIL, vue: vueRail(v) }));
+    return objetsRail.get(v.slug);
+  }));
+  rang = await Promise.all(liste.map(async (v, i) => { const o = await objetsRail.get(v.slug); o.g.position.x = xs[i]; return { v, o, x: xs[i] }; }));
+  for (const [s, p] of objetsRail) monde.opacite(await p, liste.some((v) => v.slug === s) ? 1 : 0);
   majCarte(0, true);
 }
 const filtres = document.querySelector(".filtres");
@@ -170,15 +186,14 @@ const POSES = {
     if (p > .03) indice("rail", { titre: "Continuez : on longe toute la flotte", detail: "Touchez une voiture pour ouvrir sa fiche", geste: "toucher",
       y: (yRail ??= `${Math.round(document.querySelector(".rail .filtres").getBoundingClientRect().bottom + 10)}px`) });
     if (p > .28) compris("rail");
-    const d = mobile ? 0 : -3.4;
-    return { pos: [x + d, mobile ? 2.6 : 1.8, Z_RAIL + (mobile ? 12 : 12.5)], regard: [x + d, mobile ? -.8 : 1.3, Z_RAIL], nuit: soir };
+    const d = mobile ? 0 : -3.4, recul = Math.max(mobile ? 11 : 10.5, Math.min(15, rang[i].o.W * 2.4));
+    return { pos: [x + d, mobile ? 2.6 : 1.8, Z_RAIL + recul], regard: [x + d, mobile ? -.8 : 1.3, Z_RAIL], nuit: soir };
   },
   route: (p) => ({ pos: [0, 2.6, -74 - p * 26], regard: [mobile ? 1.2 : 2, .9, -110], nuit: Math.max(soir, p * .3) }),
   voyants: (p) => ({ pos: [0, 2.4, -104 - p * 8], regard: [0, 2.2, -160], nuit: .3 + p * .3 }),
-  final: (p) => { feux.forEach((f) => (f.material.opacity = clamp(p * 2.2) * .95)); return { pos: [0, 1.9, mobile ? 12 : 13.5], regard: [0, mobile ? 2 : 1.5, 0], nuit: .65 + p * .35 }; },
+  final: (p) => { feux.forEach((f) => (f.material.opacity = clamp(p * 2.2) * .95)); monde.tourner(centre, 0); /* elle se présente de face, pas de dos */ return { pos: [0, 1.9, mobile ? 12 : 13.5], regard: [0, mobile ? 2 : 1.5, 0], nuit: .65 + p * .35 }; },
 };
 let dernierY = scrollY, vitesse = 0;
-const badge = document.querySelector(".badge-entree");
 // La géométrie des sections est mesurée une fois, puis tenue à jour par un observateur (tailles, polices, images) :
 // la relire à chaque cran de défilement forçait la mise en page juste après nos propres écritures (mesuré le 29/11 :
 // 1,6 s d'images longues sur un défilement de 14 s). Et un seul calcul par image, même si le défilement en envoie plus.
@@ -214,14 +229,16 @@ addEventListener("resize", () => { yCache = scrollY; hCache = innerHeight; mesur
 let etireEcrit = -1;
 (function etirer() {
   vitesse += (Math.abs(yCache - dernierY) - vitesse) * .12; dernierY = yCache;
+  if (vitesse > 2) monde.elan(vitesse / 80);                       // défiler vite élargit le champ de la caméra
   if (badge && !calme && yCache < hCache * 1.2) {
-    const e = Math.round(Math.min(150, 112 + vitesse * 1.6) * 2) / 2;
+    const e = Math.round(Math.min(150, 112 + vitesse * 1.6) / 3) * 3;
     if (e !== etireEcrit) { badge.style.setProperty("--etire", `${e}%`); etireEcrit = e; }
   }
   requestAnimationFrame(etirer);
 })();
 
 await placerRang();
+monde.prechauffer();                                               // tout est posé : on compile maintenant, pas au premier passage
 surDefilement();
 modeEmploi([["haut", "Avancer", mobile ? "Glissez vers le haut, comme sur une route." : "Faites défiler avec la molette ou le pavé."],
   ["cote", "Faire tourner une voiture", "Glissez sur elle de gauche à droite."],
