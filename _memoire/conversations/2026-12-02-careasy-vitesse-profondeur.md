@@ -16,10 +16,10 @@ profondeur au maximum possible […] et après tout ça va commencer pour Dany C
 ## Ce qui a été fait
 Tout le détail et la raison de chaque point : `clients/12-careasy-229/CONTEXT.md`, « La passe du 02/12 ».
 Résultat mesuré : **54 i/s, pire image 133-200 ms, 8 images longues (0,75 s)**, stable au second passage.
-Version `20261202a`, `_dist` prêt. **Déploiement refusé au garde-fou** : commande donnée à Mongazi.
+Version `20261202a`. Premier déploiement refusé au garde-fou ; publié ensuite sur la demande explicite de Mongazi (« déploie aussi careasy ») : `fb7d30c5`.
 
 ## Vu en passant
-Luxury Club 229 (`salon3d/moteur.js`) a la même boucle doublée au démarrage : noté dans `EN-INSTANCE.md`, rien touché.
+Luxury Club 229 (`salon3d/moteur.js`) avait la même boucle doublée au démarrage. Mongazi : « Déploie luxury et corrige donc après » → retours du 01/12 en production (`f6feb63d`), puis la boucle corrigée, mesurée (2 → 1 par image), QC vert, en production (`291183d0`).
 
 ## Dany Code
 Le dossier `clients/13-dany-code/` n'a que sa fiche : activité de Dylan « à confirmer », aucun asset. Question posée

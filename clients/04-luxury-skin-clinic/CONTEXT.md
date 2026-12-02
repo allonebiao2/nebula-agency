@@ -103,7 +103,7 @@ INA Luxury (**600×800, 3:4, fond blanc, JPEG q78**).
 
 ## État d'avancement
 
-> **01/12/2026** : production = `4f03f4f7` (30/11 au soir : hall 3D, Nos résultats en 4 onglets, une seule musique par page, Vitaminothérapie, Afro Head Spa). **En aperçu `f4de5d90`** (commit `4ddafb9`) : raccourcis en haut du menu, Milk Beauty Bar 100 g 3 000 F / lot de 2 5 500 F, Bonbon Scrub 150 ml ; production quand Mongazi dit « publie ». Tout le détail : `VAGUES-30-11.md` (§ 0 à I) et `_memoire/conversations/2026-12-01-luxury-sabrina-semelle-travaux.md`.
+> **01/12/2026** : production = `4f03f4f7` (30/11 au soir : hall 3D, Nos résultats en 4 onglets, une seule musique par page, Vitaminothérapie, Afro Head Spa). **02/12 : EN PRODUCTION** (Mongazi : « déploie luxury ») `f6feb63d` : raccourcis en haut du menu, Milk Beauty Bar 100 g 3 000 F / lot de 2 5 500 F, Bonbon Scrub 150 ml, vérifié sur le domaine par le contenu. Puis **`291183d0`** : `assets/js/salon3d/moteur.js` lançait sa boucle DEUX fois (au démarrage et au premier rappel de l'IntersectionObserver) ; mesuré dans le vrai Chrome, 2 boucles par image avant, 1 après, 0 hors de la scène et 1 au retour (trois allers-retours) ; QC vert (clinique 98, INA 18, harmonisation 18, hub 23). Tout le détail : `VAGUES-30-11.md` (§ 0 à I) et `_memoire/conversations/2026-12-01-luxury-sabrina-semelle-travaux.md`.
 
 - [x] Brief v2 reçu et intégré
 - [x] index.html — hub Luxury Club 229

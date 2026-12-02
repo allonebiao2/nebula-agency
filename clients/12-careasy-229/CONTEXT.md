@@ -15,10 +15,10 @@
 
 **Fait le 02/12** (Mongazi : « corrige les erreurs de vitesse et de découpage, les colonnes qui rentrent dans
 quelques voitures, corrige mieux les voitures et ajoute plus de profondeur, au maximum ») : passe entière sur le
-moteur 3D (`monde.js`) et les pages qui l'utilisent, version **`20261202a`** partout, `distribuer.py` fait,
-**PAS ENCORE EN LIGNE** : le déploiement est refusé au garde-fou de Claude Code, Mongazi le lance lui-même :
-`! cd /c/Users/USER/nebula-agency/clients/12-careasy-229 && set -a && . ../../secrets/cloudflare.env && set +a && wrangler pages deploy _dist --project-name careasy229 --branch main --commit-dirty=true`
-puis vérifier par le contenu (`curl … /assets/js/monde.js?v=20261202a | grep -c vueEntiere` doit répondre 2 ou plus).
+moteur 3D (`monde.js`) et les pages qui l'utilisent, version **`20261202a`** partout, **PUBLIÉE le 02/12
+(`fb7d30c5`)** à la demande de Mongazi, vérifiée par le contenu : les 5 scripts servis sont identiques au livrable,
+les 6 pages en 200 et en `20261202a`. ⚠️ Juste après un déploiement, `careasy229.pages.dev` a servi l'ANCIENNE
+version pendant quelques secondes : revérifier avant de conclure.
 Le détail et la raison de chaque correction : section « La passe du 02/12 » plus bas.
 
 ### État du 30/11 (avant la passe du 02/12)

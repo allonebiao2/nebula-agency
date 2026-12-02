@@ -3065,7 +3065,7 @@ accuse à tort une page faite de modules. Il faut la servir en HTTP.
 Chrome de Mongazi : **trois** appels à `image` dans la même Long Animation Frame, la scène dessinée trois fois par image.
 Remède : une seule demande d'image vivante (`raf`), `lancer()` ne fait rien si elle existe, `arreter()` l'annule. Même
 piège avec un IntersectionObserver : son PREMIER rappel arrive toujours après `observe()`, donc « lancer la boucle + la
-relancer quand c'est visible » en fait deux dès le départ (Luxury Club 229, `moteur.js`, noté en instance).
+relancer quand c'est visible » en fait deux dès le départ (Luxury Club 229, `moteur.js` : corrigé et publié le 02/12).
 Comment le voir : `PerformanceObserver` sur `long-animation-frame`, et regarder si la même fonction apparaît plusieurs
 fois dans `scripts` d'une seule image.
 

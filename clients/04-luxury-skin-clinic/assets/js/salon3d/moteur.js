@@ -242,10 +242,15 @@ export async function lancer({ racine, monde, surStation = null, surMouvement = 
   addEventListener("scroll", () => { sale = true; }, { passive: true });
 
   // ---------- la boucle ----------
-  let visible = true, horloge = performance.now(), t0 = horloge;
+  // UNE seule demande d'image vivante à la fois (02/12). Avant, la boucle partait au démarrage ET au premier rappel de
+  // l'observateur (il arrive toujours après observe()) : deux boucles pour toute la visite, qui se partageaient
+  // l'horloge, si bien que la mesure des images par seconde voyait un écart sur deux presque nul et croyait l'appareil
+  // rapide. Même défaut trouvé et mesuré sur CarEasy 229 (scène dessinée trois fois par image).
+  let visible = true, horloge = performance.now(), t0 = horloge, raf = 0;
+  const lancerBoucle = () => { if (raf || !visible) return; horloge = performance.now(); raf = requestAnimationFrame(boucle); };
   new IntersectionObserver((es) => {
     visible = es[0].isIntersecting;
-    if (visible) { horloge = performance.now(); requestAnimationFrame(boucle); }
+    if (visible) lancerBoucle(); else if (raf) { cancelAnimationFrame(raf); raf = 0; }
   }, { rootMargin: "120px" }).observe(racine);
 
   // LA COMPILATION SANS GEL : la carte graphique compile les matières en parallèle (KHR_parallel_shader_compile) ;
@@ -311,8 +316,9 @@ export async function lancer({ racine, monde, surStation = null, surMouvement = 
   }
 
   function boucle(maintenant) {
+    raf = 0;
     if (!visible) return;
-    requestAnimationFrame(boucle);
+    raf = requestAnimationFrame(boucle);
     // le menu recouvre la page : on ne dessine rien (menu.js pose la classe)
     if (document.documentElement.classList.contains("lm-ouvert")) { horloge = maintenant; sale = true; return; }
     const dt = Math.min(0.05, (maintenant - horloge) / 1000);
@@ -423,7 +429,7 @@ export async function lancer({ racine, monde, surStation = null, surMouvement = 
     if (avantPremiere) await avantPremiere;
     compilation = null; sale = true;
   })();
-  requestAnimationFrame(boucle);
+  lancerBoucle();
   racine.classList.add("s3d-pret");
 
   return {
