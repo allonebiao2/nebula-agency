@@ -1,9 +1,9 @@
 // DANY CODE STUDIO · ce qui sert à toutes les pages : les textes FR et EN, la langue, WhatsApp, le parcours choisi,
 // la barre du haut, le moniteur (coins de visée, REC, timecode) et le son.
-import { ambiance } from "./son.js?v=20261202a";
-import { bruitages } from "./bruitages.js?v=20261202a";
+import { ambiance } from "./son.js?v=20261202b";
+import { bruitages } from "./bruitages.js?v=20261202b";
 
-export const V = "20261202a";
+export const V = "20261202b";
 export const NUMERO = "2290196743461";             // +229 01 96 74 34 61 (fiche du 02/12) : on ne retire jamais le 01
 export const EMAIL = "danycode2000@gmail.com";
 export const TIKTOK = "https://www.tiktok.com/@danycode1";
@@ -164,8 +164,8 @@ export function pied() {
 // le son : la musique du site (module du socle, à -12 LUFS) et les bruitages de plateau
 let sonActif = null;
 export function brancherSon() {
-  const son = ambiance({ musique: "assets/son/musique.mp3?v=20261202a", ton: "bois", volume: mobile ? 0.66 : 0.57, couleur: "#cdbdff",
-    fond: "rgba(12,7,24,.82)", place: "left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))" });
+  const son = ambiance({ musique: "assets/son/musique.mp3?v=20261202b", ton: "bois", volume: mobile ? 0.66 : 0.57, couleur: "#cdbdff",
+    fond: "rgba(12,7,24,.82)", sonsAuToucher: false, place: "left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))" });
   sonActif = son;
   return { son, plateau: bruitages(() => son.actif) };
 }

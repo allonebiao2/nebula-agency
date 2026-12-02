@@ -1,12 +1,12 @@
 # 13 · DANY CODE STUDIO (Dylan NGOMBE)
 
 ## 🔴 REPRENDRE ICI (état du 02/12)
-**EN LIGNE : https://danycode.pages.dev** (Cloudflare Pages `danycode`, déploiement `efa172c4`, `noindex` tant que
-Dylan n'a pas validé), vérifié par le contenu servi. Version `20261202a` partout. QC **154 verts**.
+**EN LIGNE : https://danycode.pages.dev** (Cloudflare Pages `danycode`, déploiement `88b72551`, `noindex` tant que
+Dylan n'a pas validé), vérifié par le contenu servi. Version `20261202b` partout. QC **154 verts**.
 - **Publier** (depuis `clients/13-dany-code/`, en bash) :
   `python _outils/servir.py 8795 &` puis `python _outils/qc.py` (vert obligatoire) puis `python _outils/distribuer.py`
   puis `set -a; . ../../secrets/cloudflare.env; set +a; wrangler pages deploy _dist --project-name danycode --branch main --commit-dirty=true`
-  ⚠️ bumper `20261202a` dans TOUS les fichiers de `site/` (pages, imports entre modules, `musique:` de `commun.js`) à
+  ⚠️ bumper `20261202b` dans TOUS les fichiers de `site/` (pages, imports entre modules, `musique:` de `commun.js`) à
   chaque modification d'un JS ou du CSS ; `_headers` = une heure de cache sur `/assets/*`.
 - **Refaire les médias** depuis ses originaux (`_sources/`, ignoré par git) : `python _outils/preparer.py logo|videos|photos|planche`,
   `python _outils/musique.py`, `python _outils/image_partage.py`, `python _outils/affiche.py` (QR décodé, affiche A4
@@ -33,9 +33,15 @@ Dylan n'a pas validé), vérifié par le contenu servi. Version `20261202a` part
   vidéos jouées quand on les voit, visionneuse en pleine définition.
 - **Votre demande** (`devis?pour=artistes|marques|particuliers`) : on coche, le message WhatsApp s'écrit en direct dans la
   langue choisie ; le parcours choisi à l'accueil est pré-coché ; le bouton flottant envoie le même message.
-- **Son** : musique ORIGINALE calculée (`_outils/musique.py`, nappe en ré mineur, boucle de 48 s sans couture, -12 LUFS,
-  aucun droit), module `son.js` du socle au caractère près ; bruitages de plateau synthétisés (`bruitages.js` : bip REC,
-  déclencheur à chaque anneau, clap à « Coupez ! », crans de bague).
+- **Son (Mongazi, 02/12 : « une musique de studio, télécharge sur Pixabay, et des bruitages quand on glisse, touche,
+  clique »)** : « Trap - Vintage Trap Beat » de vaitsez (Pixabay 619561, claviers nostalgiques sur batterie trap),
+  bouclée sans couture, -12,7 LUFS, MP3 128 kb/s (`_outils/sons_pixabay.py`, originaux dans `_sources/son/`, hors git).
+  ⚠️ Morceau « Content ID Registered » : sans effet sur le site, mais une vidéo YouTube qui le reprendrait serait réclamée.
+  Bruitages Pixabay (`bruitages.js`) : GLISSER = la bobine d'un projecteur (« Small Film Projector », 26188) qui tourne
+  au rythme du défilement ; TOUCHER = le déclic d'un déclencheur (« Camera Shutter Click », ZenoSounds 625311) ; CLIQUER
+  un bouton = le bip REC (synthétisé) ; « Coupez ! » = un vrai clap (« JM_MOVIE_Clapperboard », 98185). Le son au toucher
+  du socle est coupé (`sonsAuToucher: false`) pour ne pas doubler. Module `son.js` du socle au caractère près.
+  L'ancienne nappe calculée (`_outils/musique.py`) n'écrit plus que dans `_sources/_travail/`.
 - **FR + EN** : langue du téléphone, bouton FR/EN, toutes les clés dans `TEXTES` de `commun.js` (le QC vérifie la parité).
 - **Médias** : 9 photos agrandies 2x par Real-ESRGAN (Hugging Face) sauf `evenement-ong` (quota ZeroGPU épuisé : Lanczos,
   à refaire), planche des visages REGARDÉE (aucun détail inventé visible) ; 6 vidéos en H.264 (PC 1080p 60 i/s, téléphone

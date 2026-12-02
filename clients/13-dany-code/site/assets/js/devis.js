@@ -1,6 +1,6 @@
 // LA DEMANDE COMPOSÉE (décision de Mongazi, 02/12 : sur devis, aucun prix inventé). Le visiteur coche, le message
 // WhatsApp s'écrit à côté, dans sa langue, et part en un geste. Le parcours choisi à l'accueil est déjà coché.
-import { haut, pied, appliquerLangue, surLangue, t, parcours, wa, brancherSon } from "./commun.js?v=20261202a";
+import { haut, pied, appliquerLangue, surLangue, t, parcours, wa, brancherSon } from "./commun.js?v=20261202b";
 
 haut("devis");
 pied();

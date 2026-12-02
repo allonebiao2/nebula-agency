@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""La musique de DANY CODE STUDIO : une nappe cinématique ORIGINALE (aucun droit à payer, aucune licence à vérifier),
+"""⚠️ REMPLACÉE le 02/12 par la musique de studio de Pixabay (_outils/sons_pixabay.py) : ce script écrit désormais
+dans _sources/_travail/, il ne touche plus au site.
+
+La musique de DANY CODE STUDIO : une nappe cinématique ORIGINALE (aucun droit à payer, aucune licence à vérifier),
 calculée ici, qui boucle sans couture (tout est posé sur un temps circulaire, réverbération comprise).
 
     python _outils/musique.py          → site/assets/son/musique.mp3 (-12 LUFS, crête -1,5 dBFS, comme le socle l'exige)
@@ -133,7 +136,7 @@ def main():
     r = subprocess.run([ff, "-hide_banner", "-i", wav, "-af", "loudnorm=I=-12:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
     m = json.loads(r[r.rindex("{"): r.rindex("}") + 1])
-    out = os.path.join(ICI, "site", "assets", "son"); os.makedirs(out, exist_ok=True)
+    out = os.path.join(ICI, "_sources", "_travail"); os.makedirs(out, exist_ok=True)
     mp3 = os.path.join(out, "musique.mp3")
     filtre = (f"loudnorm=I=-12:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
               f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")

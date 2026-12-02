@@ -1,8 +1,8 @@
 // L'ACCUEIL de DANY CODE STUDIO : la mise au point (chargement), puis le voyage dans l'objectif. Chaque section donne
 // sa pose à la caméra ; la géométrie des sections est mesurée une fois et tenue à jour par un observateur, le
 // défilement ne fait que noter scrollY et demander UN calcul par image (leçons CarEasy, 29/11).
-import { creerObjectif, Z_ANNEAUX } from "./objectif.js?v=20261202a";
-import { MEDIAS, mobile, calme, haut, pied, appliquerLangue, surLangue, t, parcours, wa, brancherSon, V } from "./commun.js?v=20261202a";
+import { creerObjectif, Z_ANNEAUX } from "./objectif.js?v=20261202b";
+import { MEDIAS, mobile, calme, haut, pied, appliquerLangue, surLangue, t, parcours, wa, brancherSon, V } from "./commun.js?v=20261202b";
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lisse = (x) => x * x * (3 - 2 * x);
@@ -165,7 +165,6 @@ function majParcours() {
 }
 document.querySelectorAll(".porte-btn").forEach((b) => b.addEventListener("click", () => {
   parcours(b.dataset.parcours); majParcours();
-  if (sonSite) sonSite.plateau.jouer("declencheur");
   const cadrer = document.querySelector("[data-geste='cadrer']");
   scrollTo({ top: cadrer.offsetTop + innerHeight * .2, behavior: calme ? "auto" : "smooth" });
 }));
