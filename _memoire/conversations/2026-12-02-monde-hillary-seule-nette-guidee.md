@@ -56,3 +56,12 @@ recommandation en premier, puis construire, vérifier en REGARDANT, publier.
 
 Ce qui attend : les 4 vidéos d'Hillary (consignes dans `monde/lieux/hillary-m-styl/personnages/CONSIGNES.md`), la recuisson
 de la lumière du décor (mur, podiums), les vrais avis de ses clientes, sa preuve écrite d'accord.
+
+## Après minuit (03/12) : Hillary fluide, Semelle rouvert, la passerelle notée
+- « Hillary se fige » : la vraie cause était la cadence de ses vidéos (16 i/s, celle de Wan 2.2), plus les retours à la
+  première image à chaque changement et, en ligne, la lecture qui attendait le réseau. Corrigé (32 i/s, vidéos entières,
+  chien de garde) : 0 gel mesuré en ligne. « L'ossature bizarre » = son mannequin 3D de secours, plus jamais montré.
+  ⚠️ Leçon : toute vidéo Wan passe par `fluidifier_videos.py` avant d'être branchée ; une vidéo qu'on voit en permanence
+  se télécharge en entier avant le rideau.
+- Semelle d'Afrik rouvert (rollback `3469a22a`).
+- Pour plus tard : la passerelle vitrine ↔ salon 3D (`monde/A-FAIRE.md` § H).

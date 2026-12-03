@@ -56,6 +56,20 @@ sont ses vidéos** détourées, la 3D ne sert plus qu'à marcher de loin, la mar
 
 - [x] D11 · **Treg, analysé** (Mongazi, 2026-11-15 : « utilise un agent qui va analyser Treg… qu'on l'intègre à nos travaux ») : rapport complet `_knowledge/treg-decortique.md`. **Verdict : ne pas intégrer maintenant** (rien en image vers 3D ni en monde en splats ; carte bancaire dès le 2e dollar, 10 $ minimum ; service compromis le 23 octobre 2026). Essai borné au dollar offert si Mongazi le décide
 
+### H · ⏳ PLUS TARD (demandé le 2026-12-03) : la passerelle vitrine ↔ salon 3D
+
+> « garde en mémoire, ce sera fait plus tard : que pour Hillary on puisse interchanger, soit sur la vitrine, soit sur la boutique en 3D ; ces options doivent être visibles sur les deux et accessibles » (Mongazi, 2026-12-03)
+
+- [ ] Dans le salon (https://salon-hillary.pages.dev) : une option visible en permanence (le haut de l'écran, et la carte
+  « Entrer ») « Voir la vitrine » vers https://hillary-m-styl.pages.dev, et la même dans la fiche d'une pièce (« Voir sur la
+  vitrine », la même pièce).
+- [ ] Sur la vitrine (`clients/10-hillary-m-styl/_v4/`, ⚠️ on édite `_v4/*`, jamais `vitrine.html`) : « Visiter le salon en 3D »
+  visible (en-tête, héros, et sur chaque pièce : « La voir dans le salon »), qui ouvre le salon.
+- [ ] Le même sac des deux côtés si possible (clés `localStorage` différentes aujourd'hui : `monde:hms:panier` contre celle de
+  la vitrine), sinon le dire. Accessible : vrais liens, libellés clairs, cibles ≥ 44 px côté vitrine.
+- ⚠️ Le salon est sur `salon-hillary.pages.dev` avec `noindex` ; la vitrine est indexée : décider ensemble si le lien de la
+  vitrine vers le salon attend l'accord écrit d'Hillary.
+
 ### G · LE NOUVEAU CAP (Mongazi, 2026-11-16) : Hillary seule, des robes en volume, un salon qui vend
 
 > « deja les correctiona a faire les expositions sont ulta flou on ne voit pas tres bien les images les expos transformes les robes en 3d  lesgens pourront toucher et avoir les details et son images etc.. finalememnt il y ,aura juste hillary dans le salon et je vexu qu"lle est plus d'animation plus relle que nature et etre plus optimiser a la vente de ces  produit » (puis « vas y », « continu »). **Ce cap passe AVANT les vagues 4 à 7 de `PROMPT-FABLE.md`.** Détail de chaque chantier : `REPRENDRE-ICI.md`, sections C et D du 2026-11-16.

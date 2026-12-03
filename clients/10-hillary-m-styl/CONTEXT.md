@@ -1538,3 +1538,10 @@ le libellé « Robe de ville ».
 - **QC 150 → 192**
 - **nouveau `_vues_commande.py`** : 10 écrans en 390 et 1440 ⚠️ **ni `full_page` ni `.sheet`** — la barre et le pied sont `sticky` et se repeignent au bord de la fenêtre, **les deux promesses et le récapitulatif étaient absents des images** sans que rien ne le signale
 - ✅ **déployé et vérifié** (page servie identique au disque en MD5, 404 sur un fichier absent)
+
+
+## ⏳ PLUS TARD : la passerelle vitrine ↔ salon 3D (demandé le 2026-12-03)
+
+> « garde en mémoire, ce sera fait plus tard : que pour Hillary on puisse interchanger, soit sur la vitrine, soit sur la boutique en 3D ; ces options doivent être visibles sur les deux et accessibles » (Mongazi, 2026-12-03)
+
+Le salon 3D vit dans `monde/` (https://salon-hillary.pages.dev). Le détail de ce qu'il faut faire, des deux côtés : `monde/A-FAIRE.md` § H.

@@ -35,6 +35,12 @@
    "travail": "Remplacer les pièces d'exemple de la vitrine par ses vraies pièces",
    "besoin": "ses pièces sur cintre, noms, prix, tailles ; en attendant, améliorer ce qu'on peut",
    "echeance": ""
+  },
+  {
+   "client": "Hillary M. Styl",
+   "travail": "Passerelle vitrine ↔ boutique 3D : sur la vitrine ET dans le salon 3D, une option visible et accessible pour passer de l'un à l'autre",
+   "besoin": "plus tard, à la demande de Mongazi (2026-12-03)",
+   "echeance": ""
   }
  ],
  "livres": [

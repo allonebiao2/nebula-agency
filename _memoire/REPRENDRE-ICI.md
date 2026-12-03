@@ -1,11 +1,23 @@
 # REPRENDRE ICI
-## Point de reprise pour une session terminal · dernière mise à jour 2026-11-17
+## Point de reprise pour une session terminal · dernière mise à jour 2026-12-03
 
 > **À lire en premier** quand on ouvre une session sur ce dépôt.
 > Ce fichier dit où on en est, ce qui bloque, et par quoi commencer.
 > Il est mis à jour à chaque fin de session importante.
 
 ---
+
+> 🟢 **LA SESSION DU 02 AU 03/12 (avant le clear de Mongazi)** :
+> - **Salon 3D d'Hillary EN LIGNE et VALIDÉ** (« J'adore ») : https://salon-hillary.pages.dev · référence commit `cd7de58`,
+>   déploiement `ac01880b` · tout dans `monde/REPRENDRE-ICI.md` (sections du 2026-12-02 en tête). ⏳ **Plus tard** : la
+>   passerelle vitrine ↔ salon 3D (`monde/A-FAIRE.md` § H), ses 4 nouvelles vidéos (consignes dans
+>   `monde/lieux/hillary-m-styl/personnages/CONSIGNES.md`, toujours passer par `monde/_outils/fluidifier_videos.py`), la
+>   recuisson de la lumière, les vrais avis, sa preuve écrite d'accord.
+> - **Dany Code** en ligne (https://danycode.pages.dev, `noindex`), cartes de visite Dany + CarEasy faites : on attend l'avis de Dylan.
+> - **CarEasy 229** passe du 02/12 publiée ; **Luxury Club 229** 01/12 publié + boucle 3D unique.
+> - **Semelle d'Afrik ROUVERT** le 02/12 (« débloque ») : rollback vers `3469a22a` ; 40 000 F toujours attendus.
+> - **Omani** : paiement reporté au mercredi 09/12 (chéquier) ; le numéro de sa fille n'a pas encore été donné.
+> - Encaissé depuis le 01/12 : rien. Attendu : CarEasy 150 000, Omani 80 000, Dany Code 50 000, Semelle 40 000, Au Braisé d'Or 10 000.
 
 > 🚗 **CAREASY 229 (30/11)** : passe « net, plaques floutées, prix, fluidité » **PUBLIÉE** (https://careasy229.pages.dev). Suite : mesure de fluidité, réponses de Kanel, vague B. Tout : `clients/12-careasy-229/CONTEXT.md`, section « 🔴 REPRENDRE ICI ».
 

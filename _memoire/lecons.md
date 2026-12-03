@@ -3099,3 +3099,10 @@ scène : deux rendus sur la même carte donnent n'importe quoi (0,25 à 18 i/s, 
 Real-ESRGAN (et tout agrandisseur) travaille en RVB : une photo détourée en ressort avec un fond NOIR. Agrandir le RVB, agrandir
 l'alpha d'origine en Lanczos à la même taille, et les recoller (`monde/_outils/photos_hd.py`). Vu seulement en regardant la
 capture.
+
+### 2026-12-03 · Un personnage en vidéo qui « se fige » : mesurer la cadence d'abord
+Les vidéos de Wan 2.2 sortent à 16 images/s : un visage à 16 i/s paraît figé par instants. Les passer à 32 i/s par
+interpolation de mouvement (`monde/_outils/fluidifier_videos.py`). Puis trois pièges de lecture : ne pas ramener une vidéo
+en boucle à sa première image en la reprenant (le décodeur cherche l'image clé), relancer une vidéo que le navigateur met en
+pause, et télécharger EN ENTIER (blob) une vidéo qu'on voit en permanence : en ligne, la lecture en continu attendait le
+réseau (6 gels jusqu'à 1,2 s, aucun en local). Mesurer en suivant `currentTime` toutes les 100 ms, en ligne ET en local.

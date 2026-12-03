@@ -38,6 +38,12 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | 5 | Aperçu 3D, ensembles montre | BIMF Store | ses photos si elles arrivent ; sinon ensembles d'EXEMPLE marqués comme tels, remplacés ensuite | sous 48 h après son oui |
 | 6 | Remplacer les pièces d'exemple de la vitrine par ses vraies pièces | Max · OVRSZ | ses pièces sur cintre, noms, prix, tailles ; en attendant, améliorer ce qu'on peut |  |
 
+## 🔜 Vague 3
+
+| Rang | Travail | Client | Ce qu'il faut | Échéance |
+|---|---|---|---|---|
+| 7 | Passerelle vitrine ↔ boutique 3D : sur la vitrine ET dans le salon 3D, une option visible et accessible pour passer de l'un à l'autre | Hillary M. Styl | plus tard, à la demande de Mongazi (2026-12-03) |  |
+
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
 |---|---|---|---|
