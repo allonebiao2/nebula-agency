@@ -9,7 +9,7 @@
 >
 > 🙋 attend une réponse ou un geste de Mongazi · 🤖 Claude peut le faire · 🕰️ plus tard, exprès
 >
-> Dernière mise à jour : **2026-11-30**.
+> Dernière mise à jour : **2026-12-03**.
 
 ---
 
@@ -25,8 +25,8 @@
 - 📞 **CICA FOOD** : appel jeudi 26/11 à 10 h (rendez-vous n° 2 dans CAP), c'est Mongazi qui appelle.
 - 🔨 **Ce qu'on fabrique pour un client** (aperçus, étiquettes, affiches) vit désormais dans **`_memoire/TRAVAUX.md`**, en vagues (25/11).
 - ⏳ **Aperçus promis pour ven. 27/11 après-midi au plus tard** : Dayday's Fancy Accessories (ses produits sont chez Mongazi, à me transmettre) et ABD SHOP CHIC (5 modèles pris sur sa page), puis Yaz computer (5 PC pris sur sa page, fin de journée). Nouva Meubles attend toujours le sien (promis le 24/11). File : `nebula-apercus/PLAN-APERCUS-25-11.md`. Renvoi : `_memoire/conversations/2026-11-25-envois-carnet-chiffres.md`.
-- 🔨 **Semelle d'Afrik EN TRAVAUX depuis le 01/12** (paiement attendu ; Omani laissé ouvert, paiement attendu aussi) : rouvrir le jour du paiement = Cloudflare Pages > semelle-dafrik > Deployments > « Rollback » vers `3469a22a`. Renvoi : `nebula-cap/REPRENDRE-ICI.md` (01/12).
-- ⏳ **Promos qui finissent** : Quesiah, ARIO, Highgameshop vendredi 27/11 au soir ; Semelle Dafrik samedi 28/11 au soir.
+- 🙋 **Semelle d'Afrik : 40 000 F attendus** (site ROUVERT le 02/12). Relances DOUCES dans Suivi : jeu. 03/12 15 h, mar. 08/12 note vocale, lun. 14/12, puis dormant ; prix qui bloque = repli 25 000 F en une fois. Recouper seulement sur ordre (rollback `386e0c77`). Renvoi : `_memoire/conversations/2026-12-03-semelle-relance-douce.md`.
+- ⏳ **Promos qui finissent** : Quesiah, ARIO, Highgameshop vendredi 27/11 au soir.
 - ⚡ **File des aperçus (24/11)** : `nebula-apercus/PLAN-APERCUS-25-11.md`. Prochain : Semelle Dafrik (5 captures de son
   catalogue WhatsApp), puis BIMF Store (attend ses photos), Max · OVRSZ (vitrine offerte, attend ses pièces sur cintre).
   Quesiah a répondu « mais ce prix » : paiement étalé proposé. Promos -20 % jusqu'au vendredi 27/11 au soir.
