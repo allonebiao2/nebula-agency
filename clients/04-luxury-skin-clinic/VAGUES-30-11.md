@@ -177,4 +177,4 @@ de bol à chaque étape), étapes du hall lisibles au téléphone, Afro Head Spa
   `_resultats.py` : catégorie `enfant`, le souci « Peau des enfants » y passe (les 4 fiches AYÓ) ; Corps garde le
   pityriasis seul. Onglets : Visage 18 · Corps 1 · Cheveux 8 · Rajeunissement 1 · Enfant 4. Au téléphone, deux
   colonnes et le dernier sur toute la largeur (`resultats.css`). QC : « cinq onglets ». `resultats.css/js?v=20261207a`.
-- QC vert : accueil 23, INA 18 (390). Photographié en 390 et 1440. `_dist` prêt (32 résultats dedans).
+- QC vert : accueil 23, INA 18 (390). Photographié en 390 et 1440. **EN PRODUCTION le 07/12 : `71560393`** (lancé par Mongazi), vérifié par le corps sur luxuryclub229.com.
