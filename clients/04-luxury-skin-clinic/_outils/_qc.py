@@ -642,7 +642,7 @@ def controles_resultats(chemin):
     att(all(c["cat"] in d["cats"] and c["souci"] in d["soucis"] for c in cas), "chaque cas a sa catégorie et son souci")
     texte = m.group(1)
     att(not re.search(r"\d[\d .]*\s*(F|Fr|FCFA)\b", texte), "aucun prix dans les résultats")
-    att(len(d.get("cats", {})) == 4, "quatre onglets (%s)" % ", ".join(d.get("cats", {}).values()))
+    att(len(d.get("cats", {})) == 5, "cinq onglets (%s)" % ", ".join(d.get("cats", {}).values()))
     att("_sources/" not in src, "la page ne pointe vers aucun original de la cliente")
 
 

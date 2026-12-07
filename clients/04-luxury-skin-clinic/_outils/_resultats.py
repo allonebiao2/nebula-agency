@@ -37,10 +37,11 @@ except Exception:
 # (30/11, vocal de Sabrina) quatre catégories : « visage, corps, cheveux, rajeunissement. […] Dans rajeunissement, c'est le
 # truc où il y a les seringues, c'est tout un autre protocole, donc c'est pas dans visage. Visage c'est les produits
 # cosmétiques. »
-CATS = {"visage": "Visage", "corps": "Corps", "cheveux": "Cheveux", "rajeunissement": "Rajeunissement"}
+# (07/12, Sabrina : « Corps / Enfant, tu as mis aussi des témoignages d'enfant là ») les enfants sortent de Corps : 5e onglet.
+CATS = {"visage": "Visage", "corps": "Corps", "cheveux": "Cheveux", "rajeunissement": "Rajeunissement", "enfant": "Enfant"}
 SOUCIS = {  # ce qui gêne, dit simplement (on choisit ce qui nous ressemble)
     "acne": ("visage", "Acné, boutons"), "taches": ("visage", "Taches, mélasma"), "cernes": ("rajeunissement", "Cernes, zone infraorbitaire"),
-    "barriere": ("visage", "Peau fragilisée"), "corps": ("corps", "Taches sur le corps"), "enfants": ("corps", "Peau des enfants"),
+    "barriere": ("visage", "Peau fragilisée"), "corps": ("corps", "Taches sur le corps"), "enfants": ("enfant", "Peau des enfants"),
     "chute": ("cheveux", "Chute, zones clairsemées"), "edges": ("cheveux", "Edges, baby hair"),
 }
 ACNE = "Traitement médical de l'acné"

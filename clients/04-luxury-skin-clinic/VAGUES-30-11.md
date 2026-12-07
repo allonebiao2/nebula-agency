@@ -166,3 +166,15 @@ de bol à chaque étape), étapes du hall lisibles au téléphone, Afro Head Spa
   vérifiés sur magenta), entrées du manifeste en `?v=20261201a`. Corrigé en route : la planche magenta plantait sur
   les `?v=` du manifeste.
 - QC vert sur les quatre pages. Aperçu publié ; production à la demande de Mongazi.
+
+## J. 07/12 : « tu as oublié de modifier les photos » (Mme Sabrina, messages du 02/12)
+- **Kojic Beauty Bar : nouvelle image** (sa photo du 02/12, 1086 px) → `corps/beauty-bar/kojic-beauty-bar-2.jpg`
+  (nouveau nom : `/assets/*` est en cache une heure). Détourée (`_detourer_ina.py` puis `_detours_affiner.py "Kojic
+  Beauty Bar"`), regardée sur magenta et sur noir : net, sans halo, le reflet du bas est parti. Manifeste en
+  `?v=20261207a`, et ses trois lecteurs aussi (`menu.js`, `boot-ina.js`, `monde-clinique.js`) ; `menu.js?v=` monté
+  sur les quatre pages.
+- **« Corps / Enfant, tu as mis aussi des témoignages d'enfant là »** → Mongazi : un 5e onglet **« Enfant »** à part.
+  `_resultats.py` : catégorie `enfant`, le souci « Peau des enfants » y passe (les 4 fiches AYÓ) ; Corps garde le
+  pityriasis seul. Onglets : Visage 18 · Corps 1 · Cheveux 8 · Rajeunissement 1 · Enfant 4. Au téléphone, deux
+  colonnes et le dernier sur toute la largeur (`resultats.css`). QC : « cinq onglets ». `resultats.css/js?v=20261207a`.
+- QC vert : accueil 23, INA 18 (390). Photographié en 390 et 1440. `_dist` prêt (32 résultats dedans).
