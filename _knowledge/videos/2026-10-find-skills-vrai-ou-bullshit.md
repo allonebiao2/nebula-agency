@@ -1,0 +1,5 @@
+# « find-skills » : vrai ou bullshit ?
+Source : TikTok @maximemaillier, « Download (7) ». 100 s, FR.
+- Skill créé par un ingénieur de Vercel (Andrew Qu) qui **cherche les skills utiles** à une tâche (internes, faits par soi, et externes) et propose de les mobiliser. Installé par `npx`, globalement.
+- Essai : « améliore ma landing page, mobilise les skills pertinents, fais une v2 à comparer ». Résultat : **meilleur sur le texte et l'entonnoir** (preuves pour les utilisateurs, **logos clients**, objections levées, un bloc « combien d'heures votre équipe perd à faire à la main ce qui pourrait se faire seul ? »), **faible sur le design** parce qu'il n'avait choisi aucun skill de design. Verdict : « vrai mais un peu bullshit ».
+- NEBULA : avant un gros travail, **faire l'inventaire des skills disponibles et y mettre exprès les skills de design** (impeccable, high-end-visual-design, frontend-design). Pour nos pages de vente : preuves, logos des clients, objections, et un petit calcul interactif « ce que vous perdez aujourd'hui ».

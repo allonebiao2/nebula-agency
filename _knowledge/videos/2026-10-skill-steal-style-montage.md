@@ -1,0 +1,5 @@
+# Le skill « /steal » : copier le style de montage d'un reel
+Source : TikTok @melvynx.dev, « Download (5) ». 39 s, FR.
+- Skill Claude (github.com/melvynx/steal) : `/steal <lien du reel>` → analyse **les coupes, les sous-titres, les stickers, la musique (ex. « boom bap · 90 BPM »), les bruitages** → refait ses vidéos dans ce style ; on peut **mélanger deux styles** (« style melvyn-nico ») ; démo dans un studio où l'on fait ses retours (« zooms plus doux ») avant « Prêt ».
+- Format de la vidéo : sous-titres mot par mot en pastilles bleues, demi-écran visage + démo, étapes numérotées 1-2-3, appel « commente STEAL » pour recevoir le lien en privé.
+- NEBULA : c'est exactement notre règle « une référence décortiquée par travail » ([[feedback_reference-neuve-chaque-travail]]), en outil. Rigel peut sortir une **fiche de style** mesurée (durée moyenne des plans, style des sous-titres, BPM, bruitages) avant chaque montage Remotion. ⛔ On copie un rythme et une grammaire, jamais les images, la musique ou les personnages de quelqu'un. ⚠️ Lire le code d'un skill tiers avant de l'installer.
