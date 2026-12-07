@@ -1,0 +1,80 @@
+# Boutiques 3D, sites au défilement, portfolios immersifs : ce qu'il faut maîtriser
+Recherche du 07-08/12/2026 (objectif de Mongazi : « devenir un pro, des résultats qui valent plus de 100 000 $ »).
+Complète `_knowledge/vitrines-3d-decortiquees.md` (la grammaire et notre recette « le voyage », 19/11) et
+`_knowledge/videos/` (ce que ses vidéos ont appris). Sources en bas.
+
+## 1. Trois techniques, et quand choisir laquelle
+| Technique | Ce que c'est | Pour quoi | Limite |
+|---|---|---|---|
+| **Séquence d'images au défilement** (« l'effet Apple ») | une vidéo découpée en 150 à 256 images, dessinées sur un `<canvas>` selon la position du défilement | le voyage cinématographique, le produit qui tourne ou s'ouvre, les traversées | on ne peut pas se promener librement : c'est un rail |
+| **Vraie 3D temps réel** (Three.js) | une scène, une caméra sur une courbe, des objets touchables | la boutique où l'on marche, toucher une pièce, configurer | photoréalisme difficile, coûte en performance sur les vieux téléphones |
+| **Gaussian splats** (Spark + Three.js) | un vrai lieu filmé puis reconstruit en nuage de « taches » | un lieu RÉEL photoréaliste où l'on se déplace | fichiers lourds ; rester sous ~1 million de taches au téléphone ; il faut filmer le lieu |
+Règle : **le viral « site 3D au défilement » n'est presque jamais de la vraie 3D, c'est une séquence d'images**. Les meilleurs combinent : séquence pour le spectacle, vraie 3D ou CSS 3D pour ce qu'on touche (les vrais produits).
+
+## 2. Le moteur de la séquence, fait comme les pros (mesuré par scroll-canvas)
+- **Canvas, pas vidéo** : afficher une image = 0,1 ms sur canvas contre 5 à 13 ms pour un saut dans une vidéo ; c'est le saut vidéo qui saccade sur iPhone. Même poids total (7,2 Mo pour 256 images en 2176 px ; **1,2 Mo au téléphone** avec moitié de largeur et une image sur deux).
+- **Deux jeux d'images** : « large » pour l'ordinateur, « téléphone » (moitié de largeur, moitié des images). Mieux : un jeu **vertical** refait pour le téléphone.
+- **Tenu par CSS `position: sticky`, pas par `pin`** : la section fait sa vraie hauteur dès le HTML (ex. `600svh` pour cinq écrans de défilement), la scène est collée dedans. Avec `pin`, un rechargement au milieu fait sauter la page.
+- **Un seul moteur de défilement** sur la page (GSAP ScrollTrigger), Lenis branché dessus pour l'amorti ; avec Lenis `scrub: true`, sans Lenis `scrub: 1`. Jamais de gros `scrub` (20 = saccades).
+- `snap: "index"` pour tomber sur des images entières ; **dessiner l'image la plus proche déjà chargée** quand on défile vite ; charger dans un ordre malin (une image sur 4, puis les trous).
+- Titres, boutons et fondus **sur la même ligne de temps** que les images (un titre à 30 %, un bouton à 80 %).
+- `prefers-reduced-motion` : une image fixe.
+- Si on garde une vidéo : H.264 avec **une image clé à chaque image** (`-g 1`) et `faststart`, sinon remonter saccade.
+- Images : WebP ou AVIF ; ~1600 px qualité 88 suffit en grand (réglage du skill scroll-cinematic).
+
+## 3. La chaîne « Claude + Higgsfield » (scroll-cinematic, open source)
+1. Image héros par `nano_banana_pro` ; 2. clips 3D par `seedance_2_0` en 1080p (tour à 360°, survol, explosion, révélation) ;
+3. ffmpeg découpe ~180 images par clip ; 4. canvas + Lenis ; 5. sections de marque qui se révèlent.
+~10-15 min et 1-2 $ de crédits par site. Les modèles qui acceptent **image de début ET de fin** (pour enchaîner les plans sans coupure) : Veo 3.1, Kling 3.0 (pas Turbo), Seedance 2.0 (à vérifier) ; **boucle parfaite = même image au début et à la fin**, mouvement écrit « qui revient ».
+⚠️ Chez nous : le compte Higgsfield est **à 0 crédit** (08/12). Flow (Mongazi génère à la main) reste la voie gratuite.
+⛔ Le produit du client n'est JAMAIS généré : il est posé par-dessus, en vraie photo détourée.
+
+## 4. Le photoréalisme sans moteur lourd (vidéo du 04/12)
+Géométrie et caméra dans Blender (Claude par MCP) → rendu brut → **Nano Banana** rend chaque vue photoréaliste avec la même description du lieu et la vue précédente en référence → agrandissement (Magnific) → plans vidéo entre les vues → séquence au défilement. Verrouiller ce qui est fini.
+
+## 5. Raconter : le scrollytelling
+- **Le récit d'abord, la technique ensuite** : « la plus grande erreur est de commencer par la technologie ».
+- **Linéaire, par battements** : chaque scène s'appuie sur la précédente ; une idée par battement.
+- **Le chiffre qui compte : la hauteur de défilement par battement (vh par battement)**. Trop court, on n'a pas le temps de lire ; trop long, on croit que la page est cassée. Repère de départ : 100 à 150 vh par idée simple, 200 à 300 vh pour une transformation qu'on doit regarder.
+- **Scène collée** : l'image reste, le texte défile à côté, puis la scène se décolle quand le chapitre finit.
+- Jamais remplacer le défilement par un glissé imposé au téléphone.
+- Bruno Simon (le portfolio le plus cité) : **la navigation EST le contenu** (on conduit une petite voiture pour trouver ses travaux). Les portfolios mémorables mettent la personnalité avant la structure, et laissent le travail facile à trouver.
+
+## 6. Ce qui sépare l'amateur du pro (à se répéter avant chaque livraison)
+1. **Un budget de performance chiffré, tenu** : 16 ms par image (60 i/s), nombre d'appels de dessin, mémoire des textures, LCP et INP mesurés ; savoir **quel effet on coupe** pour tenir le téléphone moyen. « Un senior gère un budget, pas une impression. »
+2. **Une matrice d'appareils** : vieux Android, iPhone, ordinateur ; tester sur le vrai réseau (3G de Cotonou).
+3. **Les détails que personne ne nomme** : courbes d'accélération, décalages en cascade, le rythme.
+4. **Le chargement est une scène** : premier écran léger (< 320 Ko chez nous), le reste arrive pendant qu'on regarde.
+5. **Le son** : musique et bruitages calés sur le récit, au premier toucher.
+6. **Accessibilité** : clavier, mouvement réduit, contraste mesuré.
+7. Grille Awwwards (ce que les jurys notent) : **Design 40 %, Utilisabilité 30 %, Créativité 20 %, Contenu 10 %**. La plupart échouent sur l'**utilisabilité**, où la performance compte.
+
+## 7. Le portfolio immersif (offre de Mongazi, 04/12)
+- Un voyage en 4 à 6 battements : qui je suis → ce que je sais faire (une scène par compétence, le geste du métier) → mes preuves → me contacter.
+- **Sa voix qui suit le défilement** : Web Audio, une `GainNode` (ou un `PannerNode` avec `distanceModel` et `refDistance`) dont le volume et la position suivent la progression : la voix est proche au début du battement, s'éloigne quand on avance, la suivante arrive. Toujours **sous-titrée** (beaucoup regardent sans le son) et lancée au premier toucher.
+- La carte de visite avec QR mène au portfolio ; le CV en PDF téléchargeable.
+- ⛔ Voix clonée = accord écrit de la personne.
+
+## 8. Le marché (pour savoir ce que vaut ce qu'on fait)
+- Un site WebGL entièrement sur mesure par un studio de premier plan (type Lusion) : **80 000 à 200 000 $ et plus, 3 à 6 mois** (estimation d'un tiers, pas un prix publié).
+- Les sites « cinématiques » faits avec Claude + Higgsfield se vendent « 10 000 $ » dans les vidéos américaines : c'est l'**effet** qui se vend, la technique coûte 1-2 $.
+- Ce qui vaut 100 000 $, ce n'est pas l'effet (copiable en une commande), c'est : une **direction artistique propre au client**, un **récit**, des **interactions qui servent la vente**, une **performance tenue sur tous les appareils**, le **son**, et le **service autour** (vidéo REA de laforet.dev : « ce que tu vends ne doit pas être uniquement du code »).
+
+## 9. Ce qu'on change chez NEBULA, dès le prochain travail
+- Le socle de séquence (`_socle/sequence.js` des aperçus) : passer au **sticky + un seul ScrollTrigger + deux jeux d'images + snap index + ordre de chargement**, comme ci-dessus.
+- Chaque voyage s'écrit d'abord en **battements, avec leur hauteur en vh**, avant toute image.
+- Pour les boutiques : séquence pour le voyage d'entrée, **vraie 3D ou CSS 3D pour les vrais produits** qu'on touche ; mini-plan « vous êtes ici » et vue d'ensemble (vidéo du 04/12).
+- Un **budget écrit** par projet (images/s visées, poids du premier écran, appareils de test) et vérifié avant livraison.
+
+## Sources
+- scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
+- GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
+- scroll-cinematic (Claude + Higgsfield) : https://github.com/zubair-trabzada/scroll-cinematic-claude
+- Splats, Spark 2.0 : https://worldlabs.ai/blog/spark-2.0 · guide : https://www.utsubo.com/blog/gaussian-splatting-guide
+- Grille Awwwards : https://awwwards.com/about-evaluation · https://www.hontran.dev/blog/awwwards-judging-criteria
+- Senior contre junior : https://www.hontran.dev/blog/how-to-hire-a-creative-developer · https://prodreadyrecruitment.com/blog/article/how-to-find-an-experienced-webgl-developer
+- Scrollytelling : https://pudding.cool/process/scrollytelling-sticky/ · https://pudding.cool/process/responsive-scrollytelling/ · https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling
+- Caméra sur une courbe Blender : https://tympanus.net/codrops/2026/07/07/building-a-scroll-driven-3d-gallery-using-a-blender-camera-path-with-three-js-and-gsap/
+- Image de début et de fin : https://fuser.studio/articles/first-last-frame-video-guide
+- Lusion, budget : https://dappasol.com/guides/immersive-website-examples/ · https://tympanus.net/codrops/2026/04/13/lusion-where-digital-craft-meets-ambitious-experimentation/
+- Son spatial : https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Web_audio_spatialization_basics
