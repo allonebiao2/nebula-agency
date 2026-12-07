@@ -8,6 +8,7 @@ Règle (Mongazi, 07/12) : chaque vidéo qu'il envoie ou enregistre est regardée
 | oct. | Blender + Claude Code | Préférences → add-on « MCP for Blender » → panneau N → connecter | `2026-10-blender-mcp-claude-code.md` |
 | oct. | Pub animée | connecteur Motion (`mcp.motion.so/mcp`) : pub de typographie en une phrase | `2026-10-motion-so-connecteur-pub.md` |
 | oct. | Style de montage | `/steal` : coupes, sous-titres, stickers, BPM, bruitages mesurés puis reproduits | `2026-10-skill-steal-style-montage.md` |
+| 08/12 | Collection « A envoyer a claude » (8) | Apple Design (anti « style Claude »), REA (vendre le service), logo anti-cliché, Wan2GP (GPU requis), Kling Motion Control (nos personnages, jamais une célébrité) | `2026-12-08-tiktok-a-envoyer-a-claude.md` |
 | oct. | Skills | find-skills aide au texte, pas au design : ajouter exprès les skills de design | `2026-10-find-skills-vrai-ou-bullshit.md` |
 
 ## Ce qui revient dans toutes ces vidéos TikTok (à appliquer au TikTok de Mongazi)
