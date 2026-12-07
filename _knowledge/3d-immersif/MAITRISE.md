@@ -61,7 +61,7 @@ Géométrie et caméra dans Blender (Claude par MCP) → rendu brut → **Nano B
 - Ce qui vaut 100 000 $, ce n'est pas l'effet (copiable en une commande), c'est : une **direction artistique propre au client**, un **récit**, des **interactions qui servent la vente**, une **performance tenue sur tous les appareils**, le **son**, et le **service autour** (vidéo REA de laforet.dev : « ce que tu vends ne doit pas être uniquement du code »).
 
 ## 9. Ce qu'on change chez NEBULA, dès le prochain travail
-- Le socle de séquence (`_socle/sequence.js` des aperçus) : passer au **sticky + un seul ScrollTrigger + deux jeux d'images + snap index + ordre de chargement**, comme ci-dessus.
+- ✅ **08/12 : le socle de séquence est passé en V2** (`nebula-apercus/_socle/sequence.js`) : chargement en passes 1/8 → 1/4 → 1/2 → tout, position par `getBoundingClientRect`, une seule boucle, finesse plafonnée aux images, mouvement réduit ; testé (positions justes dans un parent positionné, 61 boucles/s, 0 hors écran). Les sites déjà livrés gardent leur copie.
 - Chaque voyage s'écrit d'abord en **battements, avec leur hauteur en vh**, avant toute image.
 - Pour les boutiques : séquence pour le voyage d'entrée, **vraie 3D ou CSS 3D pour les vrais produits** qu'on touche ; mini-plan « vous êtes ici » et vue d'ensemble (vidéo du 04/12).
 - Un **budget écrit** par projet (images/s visées, poids du premier écran, appareils de test) et vérifié avant livraison.
