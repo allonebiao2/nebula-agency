@@ -51,6 +51,7 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
 | 10 | Boutique 3D INA : murs d'exposition, un écran 4K qui fait défiler les avant/après (« Nos résultats ») et des cadres pour ses affiches, vus par les visiteurs comme une publicité | Luxury Club 229 | Les avant/après viennent de « Nos résultats » du site (déjà publiés, avec son accord) et ne vont JAMAIS dans git : l'écran les lit sur son site au déploiement ; en attendant, il fait défiler les vrais produits INA. Affiches : celles de Sabrina quand elle les a, ou les affiches sans visage du PDF ChatGPT |  |
+| 11 | Boutique 3D INA : la conseillère interpelle le visiteur (« approchez-vous si vous voulez un conseil »), pose des questions définies et trouve le besoin de chaque cliente dans toutes les situations, ultra optimisée pour la vente | Luxury Club 229 | Tout ce que Sabrina a écrit sur ses produits (fiches, soucis, types de peau, routines) lu dans la page INA, jamais recopié ; un arbre de questions (peau, souci, budget, pour qui) qui mène toujours à une routine ; les 5 vidéos Flow de la conseillère ; aucune promesse de résultat sur la peau |  |
 
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
