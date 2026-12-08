@@ -94,9 +94,47 @@ def main():
     if fuites:
         sys.exit("⛔ des fichiers exclus ont suivi : " + ", ".join(fuites))
 
+    if "--boutique-3d" in sys.argv:
+        boutique_3d()
+        for base, _, noms in os.walk(os.path.join(DIST, "boutique-3d")):
+            for n in noms:
+                fichiers += 1
+                poids += os.path.getsize(os.path.join(base, n))
     print("  _dist pret : %d fichiers, %.1f Mo" % (fichiers, poids / 1048576.0))
     print("  exclus : " + ", ".join(sorted(EXCLUS_RACINE | {"assets/" + e for e in EXCLUS_ASSETS})))
     print("  wrangler pages deploy _dist --project-name luxury-club-229")
+
+
+# LA BOUTIQUE 3D INA (2026-12-08) : sa source vit dans le dépôt PRIVÉ `nebula-apercus` (les modèles 3D des produits ne
+# vont pas sur le GitHub public avant la validation de Sabrina). `--boutique-3d` la copie dans `_dist/boutique-3d/` et
+# ajoute le bouton « Visiter la boutique en 3D » sur la page INA DU LIVRABLE (la source de la page ne change pas).
+# ⚠️ Un déploiement est un instantané complet : un livrable SANS `--boutique-3d` retire la boutique du site.
+BOUTIQUE = os.path.normpath(os.path.join(RACINE, "..", "..", "..", "nebula-apercus", "_socle", "essais", "boutique-ina"))
+B_FICHIERS = ["index.html", "catalogue.js"]
+B_DOSSIERS = {"three": None, "produits": None, "vignettes": None, "ph": None, "son": (".mp3",), "perso": ("conseillere-fixe.webp",)}
+
+
+def boutique_3d():
+    if not os.path.isdir(BOUTIQUE):
+        sys.exit("⛔ --boutique-3d : la boutique n'est pas sur ce disque (" + BOUTIQUE + ")")
+    dst = os.path.join(DIST, "boutique-3d")
+    os.makedirs(dst)
+    for f in B_FICHIERS:
+        shutil.copyfile(os.path.join(BOUTIQUE, f), os.path.join(dst, f))
+    for d, garder in B_DOSSIERS.items():
+        def ignore(dossier, noms, garder=garder):
+            inutiles = {"photo_studio_loft_hall", "oak_veneer_01"}                   # plus téléchargés par la boutique (08/12)
+            return [n for n in noms if n in inutiles or (os.path.isfile(os.path.join(dossier, n)) and (n.endswith(".md") or (garder and not n.endswith(garder))))]
+        shutil.copytree(os.path.join(BOUTIQUE, d), os.path.join(dst, d), ignore=ignore)
+    page = os.path.join(DIST, "ina-luxury.html")
+    s = io.open(page, encoding="utf-8").read()
+    ancre = '<button class="guide-cta" type="button" id="consultBtn">Faire ma consultation</button>'
+    if ancre not in s:
+        sys.exit("⛔ --boutique-3d : le bouton de consultation a changé dans ina-luxury.html, le lien n'a pas été posé")
+    lien = '<a class="guide-cta" href="boutique-3d/" style="margin-left:8px">Visiter la boutique en 3D</a>'
+    s = s.replace(ancre, ancre + "\n      " + lien)
+    io.open(page, "w", encoding="utf-8").write(s)
+    print("  boutique 3D : copiée dans _dist/boutique-3d/ (+ bouton sur la page INA)")
 
 
 if __name__ == "__main__":
