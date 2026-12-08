@@ -204,6 +204,23 @@ faire acheter, publier en modules [la page en ligne bloque fetch et data URI], c
 (https://claude.ai/artifact/DyocqWDSU1Ya4c1Euf3NEK). La règle d'or : **la forme par l'IA, la vérité par la photo**
 (l'IA brouille tout texte d'étiquette ; on projette la vraie photo).
 
+## 19. La grille de maîtrise, tenue honnêtement (08/12) : ce que je PRODUIS déjà, ce qui manque
+
+| Domaine | Produit et vérifié | Manque (et ce qui le débloque) |
+|---|---|---|
+| Produits en 3D | rond : « le tour », forme exacte + étiquette déroulée ; autre : TRELLIS + photo projetée ; or, verre (coque de reflets), taille réelle, 0,31 Mo | photos en grande taille (le client) ; produits souples (tissu) |
+| Pièce | matières CC0, arche, ombres de contact, cadrage téléphone/PC | **lumière cuite** (Blender, `cuire.py`) ; **vraie pièce filmée** en splat (protocole écrit, licence Scaniverse à vérifier) |
+| Personnes | méthode LE MONDE (vraie personne filmée, détourée, accord écrit) | **la personne et son accord** (questions 1 et 2 à Mongazi) |
+| Achat | prise en main, fiche, panier, WhatsApp, vérifiés EN LIGNE | paiement Mobile Money dans la page ; « Voir chez moi » (réalité augmentée) |
+| Son | vraie musique au premier toucher, bruitages | voix d'accueil (selon la question 4) |
+| Défilement, récit | Le voyage NEBULA (séquence pré-rendue, rythme, 58 i/s) ; coffre de 7 composants | un récit filmé (plans Flow/Higgsfield) quand il y aura des crédits |
+| Publication | modules (la page en ligne bloque fetch), banc à la même règle, vérif en Chrome | — |
+| Preuve de valeur | — | **un client qui paie** une boutique 3D (250 000 à 300 000 F) : c'est la seule preuve qui compte |
+
+La différence entre un amateur et un pro, vue sur ce chantier : **le pro vérifie là où le client regardera** (en ligne,
+au téléphone, sur 3G), **compare plusieurs essais côte à côte** avant de choisir (le verre : 3 essais), **sait ce que
+l'IA rate** (le texte) et le contourne par le vrai (la photo), et **pèse chaque octet**.
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
