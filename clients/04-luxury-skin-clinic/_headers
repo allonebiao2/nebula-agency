@@ -20,3 +20,17 @@
 /assets/js/salon3d/*
   ! Cache-Control
   Cache-Control: no-cache
+
+# LA BOUTIQUE 3D INA (08/12) : produits, matières et sons (lourds, rarement changés) en cache UNE HEURE, comme /assets ;
+# la page et le catalogue redemandés à chaque visite (un prix ou un réglage changé doit se voir tout de suite).
+/boutique-3d/*
+  Cache-Control: public, max-age=3600
+/boutique-3d/
+  ! Cache-Control
+  Cache-Control: no-cache
+/boutique-3d/index.html
+  ! Cache-Control
+  Cache-Control: no-cache
+/boutique-3d/catalogue.js
+  ! Cache-Control
+  Cache-Control: no-cache
