@@ -866,3 +866,14 @@ Recopiée telle quelle avant d'être remplacée par un résumé (règle « CLAUD
   `python _outils/_dist.py` puis `wrangler pages deploy _dist --project-name luxury-club-229 --branch main`
   (essais : `--branch apercu`). Remettre la maintenance : `wrangler pages deploy _maintenance --project-name luxury-club-229 --branch main`.
 - Attend encore : ses photos avant / après, nouveaux soins visage, routines INA ; le prix Mobile Money (Mongazi).
+
+
+## 🟡 08/12 : LA BOUTIQUE 3D INA (visite à la première personne, en plus de la vitrine)
+- En essai privé : https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG (v5). Source dans le dépôt PRIVÉ `nebula-apercus`
+  (`_socle/essais/boutique-ina/`). Dehors et porte, balade libre, 34 produits en 3D, sac, conseillère par questions,
+  arches par sous-catégorie, comptoir arrondi, arche au logo, écran d'exposition et affiches, sons Pixabay.
+- ⛔ Les modèles 3D des produits restent privés jusqu'à la validation de Sabrina, modèle par modèle.
+- ⛔ Les avant/après ne passent jamais par git : l'écran les lira sur le site au déploiement (`window.INA_RESULTATS`).
+- Logo INA LUXURY : `assets/images/logos/ina-luxury-{plaque,or-clair,or-sombre}.{svg,png}` (transcription du logo CSS ;
+  le PNG est la version sûre hors navigateur).
+- Récit : `_memoire/conversations/2026-12-08-boutique-ina-3d.md`.
