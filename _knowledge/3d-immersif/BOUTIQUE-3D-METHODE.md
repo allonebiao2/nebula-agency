@@ -198,3 +198,24 @@ https://scaniverse.com/news/spz-gaussian-splat-open-source-file-format · https:
 - Boutiques virtuelles du commerce (Emperia, Obsess ; chiffres déclarés par eux) :
   https://www.ecommercetimes.com/story/vr-platforms-deliver-metaverse-style-experiences-to-online-shopping-176865.html
 - Profit Studio, Claude Code + Higgsfield (production en étapes, coûts) : https://www.youtube.com/watch?v=4doKHpXFcqs
+
+## Leçons du 08/12 (boutique INA, direction de Mongazi)
+
+- **Mesurer le VRAI coût d'une image** : chronométrer `requestAnimationFrame` ne mesure que l'écran (16,7 ms sur un
+  60 Hz), la marge de la carte graphique reste invisible et la finesse ne monte jamais à la définition native. On
+  rend, on lit UN pixel (`gl.readPixels`, ce qui oblige la carte à finir), on chronomètre. Le coût suit le nombre de
+  pixels : finesse visée = finesse × √(10 ms / coût mesuré), plafonnée à la densité de l'écran (3 au plus).
+- **MSAA seulement sur les écrans peu denses** (densité < 2, les ordinateurs) : c'est là que l'escalier se voit. Un
+  téléphone est rendu à sa définition native, l'escalier y disparaît pour une fraction du coût.
+- **`?mesure`** affiche à l'écran définition réelle, images/s, coût, appels de dessin : la 4K/60 se PROUVE sur le
+  téléphone du client, pas sur ce PC.
+- **Une lumière de plus coûte sur TOUT l'écran** (rendu avant) : la lueur d'un socle ou d'une tablette éclairée est un
+  dégradé en mélange additif (`AdditiveBlending`, `depthWrite: false`), pas une lampe.
+- **Une planche ChatGPT donne une FORME, jamais un catalogue** : des arches pleines de flacons inventés → on garde la
+  niche voûtée, le liseré, le pied de laiton, et on y range les vrais produits. Une arche par sous-catégorie : la
+  façade est UNE forme extrudée percée de trous (`Shape.holes`), le liseré un tube par arche, fusionnés (un dessin).
+- **Les meubles venus de ChatGPT passent `monde/_outils/verifier_glb.py`** : le premier comptoir avait un filet caché
+  dans le corps et aucune normale.
+- ⚠️ **Piège de retouche** : insérer un `// commentaire` au milieu d'une ligne de plusieurs instructions AVALE la
+  suite. Le plafond a disparu ainsi (on voyait la nuit à travers). Commentaire toujours en FIN de ligne, et
+  `node --check` du module avant chaque essai.
