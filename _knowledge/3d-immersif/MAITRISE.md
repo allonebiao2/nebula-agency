@@ -143,6 +143,25 @@ bandeau à sens du défilement, transition par pixels, curseur-texte, révélati
 client ; et relier les sites à ce que le client utilise déjà (carte, stock, rendez-vous) pour qu'il n'ait rien à mettre
 à jour.
 
+## 15. Le photoréalisme SANS crédits vidéo : la « photo 3D » (essai du 08/12, réussi)
+Fichiers : `nebula-apercus/_socle/essais/photo3d/` (`photo3d.html`, `rendre3d.py`). Vidéo d'essai envoyée à Mongazi.
+1. **Une image photoréaliste** : FLUX.1-schnell sur Hugging Face (`black-forest-labs/FLUX.1-schnell`, jeton
+   `secrets/huggingface.env`, gratuit, ~10 s). ⚠️ **Les négations ne marchent pas** (« no products » a rempli les
+   étagères de flacons inventés) : écrire en POSITIF (« empty shelves »). ⛔ Jamais un produit inventé chez un client.
+2. **Sa profondeur** : Depth Anything V2 sur Hugging Face (`depth-anything/Depth-Anything-V2`, point `/on_submit`, la
+   sortie en niveaux de gris : blanc = près). Résultat net : chaque étagère, l'arche, la cour.
+3. **Le relief** : un maillage de 384 × 256 carrés, chaque sommet reculé selon la profondeur
+   (`z = −3,2 × (1 − d)^1,35`), **agrandi selon sa distance** pour garder sa place vu de la caméra de départ ; la photo
+   posée dessus.
+4. **La caméra avance** (de 1,8 à 1,02, léger balancement) : 120 images, rendues en quelques secondes, puis jouées au
+   défilement comme le voyage NEBULA.
+- **La règle** : un mouvement MODÉRÉ. Plus loin, les bords des objets s'étirent (l'image ne sait pas ce qu'il y a
+  derrière un meuble). Pour un grand déplacement : plusieurs images clés reliées par une vidéo (Flow, image de début et
+  de fin), ou des splats (Marble).
+- **Pour NEBULA** : la photo du VRAI magasin du client (prise au téléphone) peut devenir l'entrée en relief de sa
+  boutique, sans rien inventer ; ses vrais produits posés par-dessus.
+- ⚠️ La clé Cloudflare Workers AI (`scripts/image_cf.py`) répond **401** le 08/12 : à renouveler (Mongazi).
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
