@@ -2,7 +2,11 @@
 
     python monde/_outils/en_3d.py image.png --sortie modele.glb [--resolution 512|1024] [--faces 120000]
 
-Passe par la démo publique de TRELLIS.2 (Microsoft) sur Hugging Face :
+⚠️ 2026-12-08 : par défaut, la démo COMMUNAUTAIRE `trellis-community/TRELLIS` (TRELLIS v1, MIT, gratuite, accepte
+plusieurs photos du même objet avec `--vues`). La démo officielle TRELLIS.2 (`--demo officielle`) demande désormais
+360 s de carte graphique, réservées aux abonnés PRO. Puis `finir_produit.py` (or, normales, taille réelle).
+
+Passait par la démo publique de TRELLIS.2 (Microsoft) sur Hugging Face :
 code ET poids sous licence MIT (vérifié le 2026-11-12 sur l'API de Hugging Face).
 Choisie par Mongazi le 2026-11-12 (« voie gratuite »).
 
@@ -103,6 +107,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("image", type=Path)
     ap.add_argument("--sortie", type=Path, required=True)
+    ap.add_argument("--demo", default="communaute", choices=["communaute", "officielle"],
+                    help="communaute = trellis-community/TRELLIS (MIT, gratuit, plusieurs photos permises) ; "
+                         "officielle = microsoft/TRELLIS.2 (⛔ depuis le 2026-12-08 elle demande 360 s de carte graphique : abonnement PRO)")
+    ap.add_argument("--vues", nargs="*", type=Path, default=[],
+                    help="d'autres photos DU MÊME OBJET (dos, côté), détourées : la démo communautaire les fusionne")
     ap.add_argument("--resolution", default="512", choices=["512", "1024", "1536"])
     ap.add_argument("--faces", type=int, default=100000, help="nombre de faces visé (léger pour la 3G)")
     ap.add_argument("--texture", type=int, default=1024)
@@ -114,6 +123,8 @@ def main():
     a = ap.parse_args()
     if a.sans_jeton:
         os.environ["NEBULA_SANS_JETON"] = "1"
+    if a.demo == "communaute":
+        return communaute(a)
     session = "".join(random.choices(string.ascii_lowercase + string.digits, k=11))
     print(f"→ TRELLIS.2 · {a.image.name} · session {session} · {'avec' if jeton() else 'sans'} jeton Hugging Face")
     if a.deja_detoure:
@@ -134,11 +145,41 @@ def main():
         appeler(2, [], session)                                     # start_session
         print("1/3 · détourage")
         pre = appeler(4, [img], session)[0]                          # preprocess_image
-    print("2/3 · image vers 3D")
-    appeler(7, [pre, a.graine, a.resolution, 7.5, 0.7, 12, 5.0, 7.5, 0.5, 12, 3.0, 1.0, 0.0, 12, 3.0], session)
-    print("3/3 · export .glb")
-    sortie = appeler(9, [None, a.faces, a.texture], session)        # extract_glb (l'état reste côté serveur)
-    fichier = sortie[1] if isinstance(sortie[1], dict) else sortie[0]
+    # ⚠️ 2026-12-08 : la démo a changé. « generate_glb » (fn 6) fait l'image vers 3D ET l'export en un seul appel ;
+    # les deux derniers réglages : la décimation (100 000 à 500 000 faces) et la taille de texture (1024 à 4096).
+    # Si elle rechange : `curl …/config` et lire `dependencies` (api_name, entrées), c'est 30 secondes.
+    print("2/2 · image vers 3D, export .glb compris")
+    sortie = appeler(6, [pre, a.graine, a.resolution, 7.5, 0.7, 12, 5.0, 7.5, 0.5, 12, 3.0, 1.0, 0.0, 12, 3.0, a.faces, a.texture], session)
+    fichier = next(x for x in sortie if isinstance(x, dict))
+    url = fichier.get("url") or (API + "/file=" + fichier["path"])
+    a.sortie.parent.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(urllib.request.Request(url, headers=entetes()), timeout=300) as r:
+        a.sortie.write_bytes(r.read())
+    print(f"✅ {a.sortie} · {a.sortie.stat().st_size / 1e6:.1f} Mo")
+
+
+def communaute(a):
+    """trellis-community/TRELLIS (TRELLIS v1, code et poids MIT), protocole Gradio 5 « sse_v3 ».
+    fn 4 start_session · fn 8 preprocess_image (détourage + cadrage, à faire MÊME si l'image est détourée :
+    la démo attend son propre cadrage) · fn 9 preprocess_images (plusieurs vues) · fn 11 generate_and_extract_glb."""
+    global ESPACE, API
+    ESPACE = "https://trellis-community-trellis.hf.space"; API = ESPACE + "/gradio_api"
+    session = "".join(random.choices(string.ascii_lowercase + string.digits, k=11))
+    print(f"→ TRELLIS (communauté, MIT) · {a.image.name} + {len(a.vues)} vue(s) · session {session}")
+    appeler(4, [], session)
+    img = envoyer_fichier(a.image)
+    if a.vues:
+        galerie = [{"image": envoyer_fichier(v), "caption": None} for v in [a.image, *a.vues]]
+        galerie = appeler(9, [galerie], session)[0]
+        image = None
+    else:
+        image = appeler(8, [img], session)[0]
+        galerie = []
+    print("image(s) vers 3D, export .glb compris")
+    simplifier = max(0.5, min(0.98, 1 - a.faces / 1_000_000))     # 0,95 par défaut de la démo ; plus bas = plus de faces
+    sortie = appeler(11, [image, galerie, None, a.graine, 7.5, 12, 3.0, 12, "stochastic", simplifier, a.texture], session)
+    fichier = [x for x in sortie if isinstance(x, dict) and str(x.get("path", "")).endswith(".glb")]
+    fichier = fichier[-1] if fichier else next(x for x in sortie[::-1] if isinstance(x, dict))
     url = fichier.get("url") or (API + "/file=" + fichier["path"])
     a.sortie.parent.mkdir(parents=True, exist_ok=True)
     with urllib.request.urlopen(urllib.request.Request(url, headers=entetes()), timeout=300) as r:

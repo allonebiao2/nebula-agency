@@ -198,6 +198,12 @@ remonter rejoue à l'envers). Le déroulé à reprendre tel quel quand Higgsfiel
 4. **Affiner** par tours (« plus premium, garder le flacon et l'animation principale »), sans tout refaire.
 5. **Publier** (chez lui Hostinger par connecteur ; chez nous Cloudflare Pages) puis **vérifier le site en ligne**.
 
+## 18. La boutique 3D réaliste, faite de bout en bout (08/12) → `BOUTIQUE-3D-METHODE.md`
+Les huit étapes (recevoir, détourer, modéliser, finir, projeter l'étiquette, construire la pièce, faire acheter,
+contrôler), les outils (`monde/_outils/en_3d.py`, `monde/_outils/finir_produit.py`) et l'exemple « Le présentoir INA »
+(https://claude.ai/artifact/DyocqWDSU1Ya4c1Euf3NEK). La règle d'or : **la forme par l'IA, la vérité par la photo**
+(l'IA brouille tout texte d'étiquette ; on projette la vraie photo).
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/

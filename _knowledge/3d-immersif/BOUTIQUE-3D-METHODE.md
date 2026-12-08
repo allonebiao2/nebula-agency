@@ -1,0 +1,119 @@
+# LA BOUTIQUE 3D RÉALISTE · la méthode NEBULA (2026-12-08)
+
+Demande de Mongazi (08/12) : « la boutique 3D d'Hillary plaît, on doit apprendre à en faire d'autres ultra
+réalistes, avec la modélisation 3D des pièces et des produits, interagir, pouvoir acheter directement ;
+avoir une méthodologie claire ».
+
+**L'exemple fait de bout en bout, en un après-midi, pour 0 F** : « Le présentoir INA »,
+https://claude.ai/artifact/DyocqWDSU1Ya4c1Euf3NEK (privé). Trois vrais produits d'INA Luxury modélisés en 3D
+depuis leurs photos, posés sur des podiums laqués dans une niche en velours cerclée d'or ; on touche un produit,
+il vient en main, on le tourne au doigt, on lit SA vraie étiquette, on l'ajoute au panier, la commande part
+sur WhatsApp. Sources : scratchpad de la session (`boutique3d/`), outils dans `monde/_outils/`.
+
+## La règle d'or : la forme par l'IA, la vérité par la photo
+
+L'IA (TRELLIS) rend une **forme** et des **matières** très crédibles (couvercle doré, pot givré, compte-gouttes),
+mais elle **brouille tout texte** : « CREME ICE » devient « IOXHIIDOI ». Donc :
+- la forme et le volume viennent de l'IA ;
+- **l'étiquette, le logo, le texte viennent toujours de la vraie photo, projetée sur le modèle** ;
+- les prix, les noms, les descriptions sont **lus sur la page du client**, jamais recopiés ni inventés.
+
+## Les quatre voies du réalisme sur le web (Utsubo, guide 2026) et notre choix
+
+| Voie | Ce que c'est | Chez NEBULA |
+|---|---|---|
+| Temps réel PBR | le modèle est dessiné en direct, on le tourne | **les produits qu'on touche** |
+| Séquence pré-rendue | des images calculées d'avance, jouées au défilement | le héros parfait, le **verre et les liquides** (trop chers en direct) |
+| Lumière cuite | la lumière calculée une fois (Blender), collée dans les textures | **la pièce** d'un lieu entier (`monde/_outils/cuire.py`) |
+| Splats | une vraie boutique scannée, photographique | un **lieu réel filmé** (Spark, déjà dans LE MONDE) |
+
+« Si le client doit changer le produit, il faut du temps réel. S'il doit être ébloui, le pré-rendu ou les splats
+gagnent. Les grandes pages font les deux. » Le présentoir INA = temps réel pour les produits, matières CC0 + HDR
+pour la pièce.
+
+## Les huit étapes
+
+1. **Recevoir** : les photos du client (face, et si possible dos et côté), sur fond uni, dans la plus grande
+   définition ; la page qui porte les prix et les textes. ⚠️ Les photos INA font 200 à 800 px : l'étiquette
+   projetée est juste lisible. **Une vraie photo en 2000 px, c'est une étiquette parfaite.**
+2. **Détourer** : BiRefNet (démo Hugging Face `BrianCassidy`), voir `reference_detourage-transparence`.
+3. **Modéliser** (≈ 90 s par produit, gratuit, licence MIT) :
+   `python monde/_outils/en_3d.py photo.png --sortie brut.glb --texture 2048 --faces 100000`
+   Avec plusieurs photos du même objet : `--vues dos.png cote.png` (la démo les fusionne).
+   ⚠️ La démo officielle TRELLIS.2 exige un abonnement depuis le 08/12 (« 360 s de carte graphique ») :
+   l'outil passe par défaut par `trellis-community/TRELLIS` (TRELLIS v1, MIT). Si une démo change, lire son
+   `…/config` (champ `dependencies`) : 30 secondes.
+4. **Finir** (`python monde/_outils/finir_produit.py brut.glb fini.glb --hauteur-cm 5`) :
+   - retire la « jupe » et les débris sous le fond (sinon le produit flotte) ;
+   - calcule des normales lisses (sinon des stries sur l'or) ;
+   - reconnaît l'or à sa teinte et en fait du **vrai métal** à couleur unie : les reflets peints par l'IA sont
+     effacés, c'est la lumière de la scène qui les refait, et ils bougent quand on tourne ;
+   - règle la brillance du reste (0,4 brillant, 0,55 pot givré, 0,7 papier) ;
+   - met le produit à sa **taille réelle** ; textures en JPEG 1024 : **5 Mo → 1,3 Mo**.
+5. **Projeter l'étiquette** : la fonction `projeter()` de la page mélange la vraie photo sur les faces tournées
+   vers l'avant, jamais sur le métal (masque par la carte de métal). Réglages par produit : `dy`, `sy`, `force`.
+6. **Construire la pièce** :
+   - matières photographiées **Poly Haven, CC0**, déjà sur le PC (`monde/socle/ressources/polyhaven/`,
+     `polyhaven.py` pour en ajouter) ; ⚠️ le plâtre est peint en rouge : garder son relief, pas sa couleur ;
+   - **arêtes arrondies** (aucun meuble n'a d'arête vive, c'est le reflet sur l'arrondi qui dit « objet ») ;
+   - **une ombre de contact sous TOUT objet posé** (produits, podiums, vase, plante) : c'est elle qui pose ;
+   - lumière : HDR de studio pour les reflets (faible), **un spot chaud qui sculpte** avec ombres, une lueur
+     au fond de la niche, très peu d'ambiance ; tonemapping **Neutral** (Khronos PBR Neutral, fait pour le
+     commerce : les couleurs des produits restent vraies) ;
+   - le cadrage se calcule pour que les produits tiennent **du téléphone à l'écran large**.
+7. **Faire acheter** :
+   - une **étiquette de prix** flottante par produit (le prix seul au téléphone, jamais coupée au bord) ;
+   - **toucher = le produit vient en main** (la pièce s'assombrit, une lumière d'examen s'allume) ;
+   - **glisser = tourner** (inertie, puis il tourne doucement seul) ;
+   - fiche : gamme, nom, description, prix, **« Ajouter · 18 000 F »**, « Reposer » ;
+   - panier (quantités, total), **commande WhatsApp au message déjà écrit**, ou Mobile Money (SasPay) ;
+   - le son : un fond très doux au premier toucher, un verre qui tinte à l'ajout, un souffle à la prise en main.
+8. **Contrôler** : le banc (`boutique3d-banc/banc.py`) photographie en 390 et 1440, au repos, chaque produit en
+   main, relève les erreurs ; **regarder les captures**. Confort : 20 images/s au repos, finesse qui baisse seule
+   si l'appareil peine.
+
+## Ce que l'IA ne sait pas faire, et la parade
+
+| Limite | Parade |
+|---|---|
+| le texte, les logos | projection de la vraie photo |
+| le dos jamais photographié | une 2e photo (`--vues`) ; sinon le dos reste celui de l'IA, plausible |
+| le verre transparent, les liquides | pré-rendu, ou matière « transmission » dessinée à la main |
+| les vêtements (le tissu) | TRELLIS est faible : photos face/dos en relief, et **validation de la cliente pièce par pièce** |
+| une pièce entière | matières CC0 + lumière cuite (Blender, `cuire.py`) ; ou un monde en splats |
+
+## Les mesures du présentoir INA
+
+- 3 produits modélisés, 86 s chacun, 0 F ; tous les contrôles verts, 0 erreur ;
+- 22 appels de dessin, 118 000 triangles ; prêt en 3 s sur PC, 7 s en téléphone simulé ;
+- poids ≈ 9 Mo en ligne : à réduire (les images restent en double dans les JSON, et l'éclairage HDR pèse 2,2 Mo) ;
+- ⚠️ ce PC (8 Go, Intel HD 5500) sature avec la scène ouverte dans Chrome **et** un banc d'essai : **un seul à la fois**.
+
+## Les règles NEBULA qui ne bougent pas
+
+- ⛔ Un modèle 3D généré d'un produit du client est **validé par le client** avant toute mise en ligne.
+- ⛔ Jamais un produit inventé ; une ambiance générée reste permise.
+- Les prix et les textes sont **lus** sur la page du client.
+- La page publiée d'une démonstration le dit en tête (« Démonstration NEBULA »).
+- Prix de vente d'une boutique 3D : **250 000 à 300 000 F** (`feedback_prix-minimum-50000`).
+
+## Ce qui vient ensuite (par ordre d'effet)
+
+1. **Le tour** : pour un pot, un tube, un flacon rond, une forme exacte depuis la silhouette (plus juste que l'IA).
+2. **La lumière cuite** de la pièce dans Blender (`cuire.py`, déjà éprouvé sur le salon d'Hillary).
+3. **« Voir chez moi »** en réalité augmentée (`model-viewer` : Android direct, iPhone par USDZ, à éprouver).
+4. Alléger : compression des maillages (meshopt) et des textures (KTX2). ⚠️ `npx` a été refusé par le garde-fou
+   le 08/12 : demander à Mongazi avant de l'installer.
+5. Le paiement Mobile Money **dans** la boutique.
+
+## Sources
+
+- Utsubo, « Photorealistic 3D for the Web: 4 Production Routes & Costs (2026) » :
+  https://www.utsubo.com/blog/photorealistic-3d-web-product-visualization-guide
+- Three.js Journey, « Realistic render » : https://threejs-journey.com/lessons/realistic-render
+- Lumière cuite dans le navigateur (cuisine rendue sous Corona) : https://maverickframe.com/blog/baked-lighting-three-js/
+- Comparatifs image vers 3D 2026 (Rodin meilleur réalisme payant, TRELLIS.2 meilleur libre) :
+  https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/best-image-to-3d-tools-2026
+- Boutiques virtuelles du commerce (Emperia, Obsess ; chiffres déclarés par eux) :
+  https://www.ecommercetimes.com/story/vr-platforms-deliver-metaverse-style-experiences-to-online-shopping-176865.html
+- Profit Studio, Claude Code + Higgsfield (production en étapes, coûts) : https://www.youtube.com/watch?v=4doKHpXFcqs
