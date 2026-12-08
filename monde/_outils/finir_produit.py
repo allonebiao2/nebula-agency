@@ -83,6 +83,7 @@ def main():
     ap.add_argument("brut", type=Path)
     ap.add_argument("fini", type=Path)
     ap.add_argument("--texture", type=int, default=1024)
+    ap.add_argument("--texture-mr", type=int, default=0, help="taille de la carte métal/rugosité (presque unie : 256 suffit ; 0 = comme --texture)")
     ap.add_argument("--rugosite", type=float, default=0.5, help="matière non métallique (0,35 brillant, 0,7 papier)")
     ap.add_argument("--or-rugosite", type=float, default=0.22)
     ap.add_argument("--sans-or", action="store_true", help="aucune partie métallique (flacon tout plastique)")
@@ -163,7 +164,10 @@ def main():
         f = io.BytesIO()
         Image.fromarray(np.clip(arr * 255 + .5, 0, 255).astype(np.uint8)).save(f, "JPEG", quality=q, optimize=True)
         return f.getvalue()
-    img_couleur, img_mr = jpeg(c, 88), jpeg(mr, 92)
+    img_couleur = jpeg(c, 88)
+    if a.texture_mr and a.texture_mr != T:                  # en mémoire graphique, une carte 1024 pèse 5 Mo : 256 suffit ici
+        mr = np.asarray(Image.fromarray(np.clip(mr * 255 + .5, 0, 255).astype(np.uint8)).resize((a.texture_mr, a.texture_mr), Image.LANCZOS)).astype(np.float32) / 255
+    img_mr = jpeg(mr, 92)
 
     # 5. un glb neuf : positions, normales, uv, indices, deux images
     morceaux, vues = [], []
