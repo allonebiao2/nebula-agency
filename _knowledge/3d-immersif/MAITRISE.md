@@ -99,6 +99,26 @@ Fichiers : `nebula-apercus/_socle/essais/galerie-marche/` (page, mesure Playwrig
 - ⏳ Pour aller au bout : le **son** (bruitage à chaque arrêt), un **décor photoréaliste** derrière (splats ou séquence), le **prix et le bouton WhatsApp** dans l'arrêt, et un essai sur un vrai téléphone.
 - ⚠️ Effet de bord utile : l'essai a révélé que la fiche « Baume Pailleté » de Luxury montre un pot « Body Butter · Nuit étoilé » (question notée pour Sabrina). **Voir un catalogue en grand, produit par produit, est aussi un contrôle qualité.**
 
+## 13. L'exemple complet du 08/12 : « Le voyage NEBULA » (de la bible à la page publiée)
+Page : https://claude.ai/artifact/6nNbbw3HcKizxfzWHofgKZ · fichiers : `nebula-apercus/_socle/essais/portfolio-nebula/`
+(`BIBLE.md`, `rendu/scene.html` + `rendu/rendre.py`, `site/index.html`, `mesurer.py`).
+- **L'ordre suivi** : bible d'une page (sujet + objet, monde, lumière, ce qu'on refuse) → récit en battements (vh)
+  → preuves réelles (3 sites photographiés en ligne) → **scène 3D pré-rendue image par image** (Three.js, hors temps
+  réel, 144 images en 1920×1080 et 144 en 864×1536 portrait, **1 min 24 et 54 s** sur ce PC) → page qui joue la
+  séquence au défilement avec **arrêts** devant chaque étoile → textes et cartes en HTML net par-dessus → son
+  synthétisé (nappe au premier toucher, souffle à chaque étoile) → mesure.
+- **Mesuré** : 58 images/s en 390, 50 en 1440, 0 erreur ; 5,4 Mo (large) et 4,4 Mo (téléphone), chargés par passes.
+- **Ce que les images de test ont appris (3 passes)** : 1. **le mélange additif sature** : 520 nappes de gaz à 0,2-0,5
+  d'opacité = un écran blanc ; il faut **0,03-0,08** par nappe ; 2. **les ombres font la nébuleuse** : des nappes de
+  poussière sombre (mélange normal), jamais devant une étoile ; 3. **le contraste de couleur** : du gaz DORÉ autour des
+  étoiles d'or sur un fond bleu-violet, sinon tout vire au rose ; 4. **doser l'étoile** : un halo trop grand remplit
+  l'écran à l'arrêt ; 2 aigrettes fines valent mieux que 8 (le flash « bon marché ») ; 5. **le cadrage par format** :
+  l'étoile d'un côté sur grand écran (la carte de l'autre), dans le tiers haut au téléphone (la carte dessous).
+- ⚠️ **Banc d'essai** : une page d'artefact n'a ni `<meta charset>` ni `viewport` (l'enveloppe les ajoute) : servie
+  telle quelle, accents cassés et téléphone en 980 px. Le banc (`mesurer.py`) les ajoute.
+- ⚠️ Publier un artefact : les sources doivent être dans le dossier de travail ou le scratchpad ; 255 fichiers par envoi
+  (ici deux envois : page + grand écran, puis téléphone).
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
