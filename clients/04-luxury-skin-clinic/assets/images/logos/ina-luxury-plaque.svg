@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 70" width="460" height="70" role="img" aria-label="INA LUXURY">
+<title>INA LUXURY</title>
+<style>@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap');
+.t{font-family:'Cormorant Garamond','Cormorant',Garamond,Georgia,serif;font-weight:600;font-size:36.8px;letter-spacing:16.9px}</style>
+<rect x="1" y="1" width="458" height="68" rx="4" fill="#0a0a0a" stroke="rgba(201,168,76,.5)" stroke-width="2"/>
+<text class="t" x="238.45" y="47" text-anchor="middle" fill="#ecd9a4">INA LUXURY</text>
+</svg>
