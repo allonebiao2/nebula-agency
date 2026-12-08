@@ -138,7 +138,10 @@ Contraintes techniques :
   PBR (trimesh.visual.material.PBRMaterial : baseColorFactor, metallicFactor, roughnessFactor).
 - Aucune arête vive : coins arrondis de 0,5 à 1 cm (au moins 8 segments par quart de cercle) ; cylindres d'au
   moins 64 segments.
-- Normales tournées vers l'extérieur ; maillages fermés quand c'est possible ; aucune face en double.
+- Normales tournées vers l'extérieur ET EXPORTÉES dans le .glb (sommets séparés entre le dessus et les côtés,
+  sinon les arrondis sortent en facettes) ; maillages fermés quand c'est possible ; aucune face en double.
+- Tout décor (filet, baguette, jonc, plaque) DÉPASSE d'au moins 5 mm de la surface qui le porte : vérifie
+  qu'aucune partie n'est entièrement cachée dans une autre.
 - 20 000 triangles au plus pour tout le meuble.
 - Toutes les mesures en tête du script, dans un dictionnaire PARAMS, pour qu'on change un chiffre et qu'on relance.
 - Export : un seul fichier [nom-du-meuble].glb, les parties nommées dedans.
@@ -153,6 +156,13 @@ Vérification avant de livrer : recharge le .glb exporté, mesure sa boîte engl
 demandées (2 mm d'écart au plus) ; vérifie que le bas est à y = 0 et l'avant vers +Z ; compte les triangles.
 Corrige et recommence si un point échoue.
 ```
+
+**Ce que je vérifie en le recevant** (`python monde/_outils/verifier_glb.py meuble.glb --largeur … --hauteur …
+--profondeur …`, lecture pure, sans bibliothèque lourde) : normales présentes, aucune partie cachée dans une autre,
+bas à y = 0, mesures hors tout à 2 mm près. Le premier comptoir (08/12) avait les deux premiers défauts : je l'ai
+reconstruit dans la boutique à partir de ses PARAMS (ses mesures et matières font foi), avec des cannelures en plus.
+⚠️ Ce que ChatGPT ne fait pas bien : le **détail** (cannelures, moulures, poignées). Le demander explicitement,
+ou le laisser à la boutique.
 
 ## C · Un objet de décor en 4 vues (images pour la reconstruction 3D)
 
