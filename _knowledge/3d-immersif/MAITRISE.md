@@ -162,6 +162,22 @@ Fichiers : `nebula-apercus/_socle/essais/photo3d/` (`photo3d.html`, `rendre3d.py
   boutique, sans rien inventer ; ses vrais produits posés par-dessus.
 - ⚠️ La clé Cloudflare Workers AI (`scripts/image_cf.py`) répond **401** le 08/12 : à renouveler (Mongazi).
 
+## 16. Le coffre NEBULA, construit le 08/12 (`nebula-apercus/_socle/coffre/`)
+Réponse à la leçon du lauréat Awwwards (§ 14) : une bibliothèque à nous, réglable par attributs, à poser sur chaque site
+au lieu de réécrire. `coffre.js` (aucune dépendance, une seule boucle, un seul observateur, rien hors écran, mouvement
+réduit respecté), `demo.html`, `tester.py` (**tout vert en 390 et 1440**, 9 contrôles par largeur).
+| Attribut | Ce qu'il fait |
+|---|---|
+| `data-parallaxe="y:-18%; echelle:1.08; debut:0; fin:100"` | la couche bouge pendant que son parent traverse l'écran |
+| `data-odometre="2026"` (+ `Coffre.odometre(el, n)`) | compteur à rouleaux quand il arrive à l'écran, `aria-label` pour les lecteurs d'écran |
+| `data-bandeau="vitesse:60"` | bandeau qui défile et **change de sens avec le défilement** |
+| `data-revele="mots|lignes"` | le texte se révèle en arrivant |
+| `data-pixels="colonnes:12; lignes:7"` | la section se découvre en carrés |
+| `data-curseur-texte="Voir"` | étiquette qui suit la souris et **ne se laisse jamais couper au bord** (souris seulement) |
+| `data-indice` | classe `joue` une seule fois en arrivant (montrer qu'on peut toucher) |
++ le moteur de séquence d'images (`_socle/sequence.js`, V2) déjà là. À ajouter au fil des projets : transition entre
+pages, galerie qu'on lance, curseur aimanté sur les boutons.
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
