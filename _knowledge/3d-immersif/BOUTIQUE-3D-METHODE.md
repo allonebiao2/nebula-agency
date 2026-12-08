@@ -124,6 +124,36 @@ pour la pièce.
    le 08/12 : demander à Mongazi avant de l'installer.
 5. Le paiement Mobile Money **dans** la boutique.
 
+## La pièce RÉELLE en 3D photographique : filmer le lieu au téléphone (splat), le protocole (08/12)
+
+Pour un client qui a un vrai lieu (l'institut de Luxury, le salon d'Hillary), le plus réaliste n'est pas de
+reconstruire chaque meuble : c'est de **capturer la pièce** en Gaussian splat (une « photo 3D » où l'on se déplace)
+et d'y poser nos produits modélisés. Notre moteur le lit déjà (Spark 2.4 dans LE MONDE, `?monde=<.spz>`).
+
+**Le protocole de prise de vue** (PlayCanvas et SketchUp, les deux sources sérieuses) :
+- tourner autour de la pièce en **3 ou 4 « anneaux » à des hauteurs différentes** (genoux, poitrine, tête, bras levé),
+  une prise tous les **15 à 20 degrés** (18 à 24 par anneau), **70 à 80 % de recouvrement** d'une image à l'autre ;
+- soigner les **coins**, et les jonctions avec le sol et le plafond ;
+- une lumière **constante** : stores fermés (pas de taches de soleil), toutes les lampes allumées, pas de nuage qui passe ;
+- **personne qui bouge** dans le champ ; ⚠️ **miroirs et vitres** se reconstruisent mal : les couvrir ou les éviter ;
+- méthode plutôt que quantité : 80 photos méthodiques battent 300 photos prises au hasard (test informel) ;
+- le téléphone compte peu (iPhone 15, Pixel 8, Galaxy S24 comparables) ; il retouche chaque photo (netteté,
+  exposition) : bloquer l'exposition si l'appli le permet.
+
+**Les outils, et le piège des licences** :
+- **Scaniverse** (Niantic) : capture et calcul **sur le téléphone, gratuits, sans limite** ; exporte en `.spz`
+  (format ouvert MIT, 10 fois plus léger que `.ply`). ⚠️ Les sources se contredisent : la formule gratuite serait
+  **non commerciale et sans export des splats**. **Vérifier la page des prix avant de le vendre à un client.**
+- Polycam : pas de splats en gratuit. Postshot : gratuit non commercial, sans export, et il faut une carte NVIDIA
+  (ce PC n'en a pas). World Labs Marble : payant (≈ 35 $/mois pour l'usage commercial), depuis des images.
+- ⛔ Un lieu capturé montre souvent des **personnes et des visages** : rien n'est publié sans l'accord écrit de
+  chacun, et le lieu du client avec son accord.
+
+Sources : https://developer.playcanvas.com/user-manual/gaussian-splatting/creating/taking-photos/ ·
+https://help.sketchup.com/en/gaussian-splats-best-practices ·
+https://developer.playcanvas.com/user-manual/gaussian-splatting/creating/recommended-tools/ ·
+https://scaniverse.com/news/spz-gaussian-splat-open-source-file-format · https://radiancefields.com/platforms/scaniverse
+
 ## Sources
 
 - Utsubo, « Photorealistic 3D for the Web: 4 Production Routes & Costs (2026) » :
