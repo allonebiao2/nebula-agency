@@ -119,6 +119,30 @@ Page : https://claude.ai/artifact/6nNbbw3HcKizxfzWHofgKZ · fichiers : `nebula-a
 - ⚠️ Publier un artefact : les sources doivent être dans le dossier de travail ou le scratchpad ; 255 fichiers par envoi
   (ici deux envois : page + grand écran, puis téléphone).
 
+## 14. Comment travaille un lauréat Awwwards (Ilja van Eck, « Site of the Day » + prix du développeur, 20 min lues en entier)
+Site d'un DJ (Paul Kalkbrenner) pour l'agence Holographic. Ce qu'il montre, et qui sépare le pro de l'amateur :
+1. **Une bibliothèque à soi de composants éprouvés, réglables** (son « coffre » Osmo : il en a placé **24** dans ce seul
+   site), adaptés à une maquette entièrement sur mesure : « nulle part on ne sent les composants tout faits ». Exemples :
+   **une seule fonction de parallaxe** pilotée par des attributs HTML (début, fin, sens, scrub, par taille d'écran) au
+   lieu d'écrire une animation par élément ; une transition « pixelisée » au défilement (colonnes et lignes réglables) ;
+   un **compteur à rouleau** (odomètre) réutilisé à trois endroits par la même fonction ; un bandeau défilant qui
+   **change de sens avec le sens du défilement** ; une pile de cartes qu'on peut lancer.
+2. **La transition tirée du sujet** : passer d'une page à l'autre comme on **feuillette des disques** (deux pages dans
+   le DOM en même temps, Barba.js). Même règle que notre « animation tirée du métier ».
+3. **Les détails que personne ne nomme** : le survol des liens en lettres décalées avec un dégradé qui les traverse ;
+   le **curseur-texte qui ne se laisse jamais couper au bord** (il bascule de l'autre côté) ; un disque qu'on peut faire
+   tourner (le petit cadeau caché) ; un accordéon animé en CSS pur (grille) qui grandit quelle que soit la longueur.
+4. **Signaler qu'on peut toucher** : la galerie **se joue une fois toute seule** quand elle arrive à l'écran, pour
+   montrer qu'elle est interactive.
+5. **Pas de faux chargement** : une entrée (diaporama plein écran qui se réduit, le titre qui se pose), pas une attente.
+6. **Le client n'a jamais rien à mettre à jour** : les dates de tournée tirées de son outil (Bandsintown) par API vers
+   le CMS, les concerts passés archivés tout seuls. **Le service fait partie du produit.**
+7. Les pages les plus réussies sont celles faites **en aller-retour avec les designers**.
+**Pour NEBULA** : construire NOTRE coffre de composants réglables par attributs (parallaxe, séquence d'images, odomètre,
+bandeau à sens du défilement, transition par pixels, curseur-texte, révélation de texte), au lieu de tout réécrire par
+client ; et relier les sites à ce que le client utilise déjà (carte, stock, rendez-vous) pour qu'il n'ait rien à mettre
+à jour.
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
@@ -132,4 +156,7 @@ Page : https://claude.ai/artifact/6nNbbw3HcKizxfzWHofgKZ · fichiers : `nebula-a
 - Lusion, budget : https://dappasol.com/guides/immersive-website-examples/ · https://tympanus.net/codrops/2026/04/13/lusion-where-digital-craft-meets-ambitious-experimentation/
 - Caméra sur courbe (lu en entier) : https://tympanus.net/codrops/2026/07/07/building-a-scroll-driven-3d-gallery-using-a-blender-camera-path-with-three-js-and-gsap/
 - Spark 2.0 et Marble (lu en entier) : https://worldlabs.ai/blog/spark-2.0
+- Ilja van Eck, « Breaking down my Awwwards winning project » (transcription lue) : https://www.youtube.com/watch?v=Mc2QP_mJQ2Y
+- DesignCourse, « How to Win Site of the Day » : https://www.youtube.com/watch?v=DOlIfC8cvj4
+- Viktor Oddy, Antigravity + Google Flow : https://www.youtube.com/watch?v=lfziS2qL7tg
 - Son spatial : https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Web_audio_spatialization_basics
