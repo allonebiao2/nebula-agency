@@ -1,0 +1,677 @@
+{
+ "version": 1,
+ "piece": {
+  "nom": "INA LUXURY",
+  "largeur_m": 6,
+  "profondeur_m": 4.5,
+  "hauteur_m": 3,
+  "estime": true,
+  "sol": {
+   "matiere": "Grand carrelage effet pierre naturelle beige mat",
+   "couleur": "#D8C9B5",
+   "rugosite": 0.28
+  },
+  "murs": {
+   "matiere": "Enduit décoratif effet chaux beige crème",
+   "couleur": "#E9DFD0",
+   "rugosite": 0.82
+  },
+  "plafond": {
+   "matiere": "Plafond lisse avec corniche lumineuse indirecte",
+   "couleur": "#F4EFE6"
+  }
+ },
+ "ouvertures": [
+  {
+   "id": "entree_principale",
+   "type": "passage",
+   "mur": "avant",
+   "centre_m": 0,
+   "largeur_m": 1.6,
+   "hauteur_m": 2.4,
+   "allege_m": 0
+  }
+ ],
+ "objets": [
+  {
+   "id": "comptoir_accueil",
+   "nom": "Comptoir d'accueil arrondi en pierre beige et détails dorés",
+   "categorie": "mobilier",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 1.8,
+    "hauteur": 1.08,
+    "profondeur": 0.65
+   },
+   "position_m": {
+    "x": 0,
+    "y": 0,
+    "z": 0.65
+   },
+   "rotation_y_deg": 0,
+   "parties": [
+    {
+     "nom": "Corps principal",
+     "matiere": "Pierre beige veinée",
+     "couleur": "#D8C5A9",
+     "rugosite": 0.3,
+     "metal": 0
+    },
+    {
+     "nom": "Bande décorative",
+     "matiere": "Métal brossé champagne",
+     "couleur": "#C6A46A",
+     "rugosite": 0.25,
+     "metal": 0.85
+    },
+    {
+     "nom": "Plateau",
+     "matiere": "Pierre naturelle beige",
+     "couleur": "#E7D8C2",
+     "rugosite": 0.22,
+     "metal": 0
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "hotesse",
+   "estime": true,
+   "note": "Comptoir central visible dès l'entrée. Hauteur réelle de 1,08 m. Préserver 1,20 m de dégagement devant."
+  },
+  {
+   "id": "presentoir_gauche",
+   "nom": "Présentoir mural INA gauche avec 12 emplacements",
+   "categorie": "presentoir",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 2,
+    "hauteur": 1.75,
+    "profondeur": 0.25
+   },
+   "position_m": {
+    "x": -2.82,
+    "y": 0.05,
+    "z": -0.4
+   },
+   "rotation_y_deg": 90,
+   "parties": [
+    {
+     "nom": "Structure",
+     "matiere": "Bois clair haut de gamme",
+     "couleur": "#B99B77",
+     "rugosite": 0.55,
+     "metal": 0
+    },
+    {
+     "nom": "Étagères",
+     "matiere": "Verre transparent",
+     "couleur": "#E9E4DA",
+     "rugosite": 0.12,
+     "metal": 0
+    },
+    {
+     "nom": "Contours",
+     "matiere": "Métal champagne",
+     "couleur": "#C6A46A",
+     "rugosite": 0.22,
+     "metal": 0.85
+    }
+   ],
+   "emplacements_produits": 12,
+   "interaction": "produits",
+   "estime": true,
+   "note": "Présentoir fixé au mur gauche. Six niveaux de deux emplacements. Tablette supérieure à 1,80 m maximum. Les produits réels seront ajoutés ultérieurement à partir des références fournies par INA."
+  },
+  {
+   "id": "presentoir_droit",
+   "nom": "Présentoir mural INA droit avec 12 emplacements",
+   "categorie": "presentoir",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 2,
+    "hauteur": 1.75,
+    "profondeur": 0.25
+   },
+   "position_m": {
+    "x": 2.82,
+    "y": 0.05,
+    "z": -0.4
+   },
+   "rotation_y_deg": -90,
+   "parties": [
+    {
+     "nom": "Structure",
+     "matiere": "Bois clair haut de gamme",
+     "couleur": "#B99B77",
+     "rugosite": 0.55,
+     "metal": 0
+    },
+    {
+     "nom": "Étagères",
+     "matiere": "Verre transparent",
+     "couleur": "#E9E4DA",
+     "rugosite": 0.12,
+     "metal": 0
+    },
+    {
+     "nom": "Contours",
+     "matiere": "Métal champagne",
+     "couleur": "#C6A46A",
+     "rugosite": 0.22,
+     "metal": 0.85
+    }
+   ],
+   "emplacements_produits": 12,
+   "interaction": "produits",
+   "estime": true,
+   "note": "Présentoir fixé au mur droit. Six niveaux de deux emplacements. Tablette supérieure à 1,80 m maximum. Les produits réels seront ajoutés ultérieurement à partir des références fournies par INA."
+  },
+  {
+   "id": "canape_attente",
+   "nom": "Canapé deux places beige",
+   "categorie": "mobilier",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 1.4,
+    "hauteur": 0.8,
+    "profondeur": 0.75
+   },
+   "position_m": {
+    "x": -1.9,
+    "y": 0,
+    "z": 1.45
+   },
+   "rotation_y_deg": 0,
+   "parties": [
+    {
+     "nom": "Revêtement",
+     "matiere": "Velours beige",
+     "couleur": "#DCCBB7",
+     "rugosite": 0.88,
+     "metal": 0
+    },
+    {
+     "nom": "Pieds",
+     "matiere": "Métal champagne",
+     "couleur": "#C6A46A",
+     "rugosite": 0.25,
+     "metal": 0.85
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "aucune",
+   "estime": true,
+   "note": "Canapé confortable pour deux personnes, installé dans le coin attente à gauche."
+  },
+  {
+   "id": "fauteuil_attente",
+   "nom": "Fauteuil individuel beige",
+   "categorie": "mobilier",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 0.7,
+    "hauteur": 0.8,
+    "profondeur": 0.75
+   },
+   "position_m": {
+    "x": -0.75,
+    "y": 0,
+    "z": 1.45
+   },
+   "rotation_y_deg": 0,
+   "parties": [
+    {
+     "nom": "Revêtement",
+     "matiere": "Velours beige",
+     "couleur": "#DCCBB7",
+     "rugosite": 0.88,
+     "metal": 0
+    },
+    {
+     "nom": "Pieds",
+     "matiere": "Métal champagne",
+     "couleur": "#C6A46A",
+     "rugosite": 0.25,
+     "metal": 0.85
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "aucune",
+   "estime": true,
+   "note": "Fauteuil d'attente complémentaire, légèrement orienté vers le centre de la pièce."
+  },
+  {
+   "id": "arche_signature",
+   "nom": "Grande arche décorative lumineuse",
+   "categorie": "decor",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 2.1,
+    "hauteur": 2.5,
+    "profondeur": 0.15
+   },
+   "position_m": {
+    "x": 0,
+    "y": 0,
+    "z": -2.15
+   },
+   "rotation_y_deg": 0,
+   "parties": [
+    {
+     "nom": "Structure",
+     "matiere": "Enduit décoratif effet pierre",
+     "couleur": "#E5D4BC",
+     "rugosite": 0.75,
+     "metal": 0
+    },
+    {
+     "nom": "Contour",
+     "matiere": "Métal champagne brossé",
+     "couleur": "#C6A46A",
+     "rugosite": 0.25,
+     "metal": 0.85
+    },
+    {
+     "nom": "Fond lumineux",
+     "matiere": "Enduit texturé",
+     "couleur": "#F1E4D0",
+     "rugosite": 0.8,
+     "metal": 0
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "information",
+   "estime": true,
+   "note": "Élément signature au fond de la pièce. Arche monumentale avec éclairage indirect intégré. Elle constitue le point focal visuel depuis l'entrée."
+  },
+  {
+   "id": "plante_gauche",
+   "nom": "Grande plante tropicale décorative",
+   "categorie": "plante",
+   "fabrication": "bibliotheque",
+   "dimensions_m": {
+    "largeur": 0.45,
+    "hauteur": 1.5,
+    "profondeur": 0.45
+   },
+   "position_m": {
+    "x": -2.35,
+    "y": 0,
+    "z": -1.75
+   },
+   "rotation_y_deg": 0,
+   "parties": [
+    {
+     "nom": "Feuillage",
+     "matiere": "Feuilles tropicales naturelles",
+     "couleur": "#47734D",
+     "rugosite": 0.85,
+     "metal": 0
+    },
+    {
+     "nom": "Pot",
+     "matiere": "Céramique mate",
+     "couleur": "#CBBBA5",
+     "rugosite": 0.7,
+     "metal": 0
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "aucune",
+   "estime": true,
+   "note": "Plante décorative placée dans l'angle arrière gauche sans masquer le présentoir."
+  },
+  {
+   "id": "plante_droite",
+   "nom": "Plante tropicale décorative",
+   "categorie": "plante",
+   "fabrication": "bibliotheque",
+   "dimensions_m": {
+    "largeur": 0.45,
+    "hauteur": 1.25,
+    "profondeur": 0.45
+   },
+   "position_m": {
+    "x": 2.35,
+    "y": 0,
+    "z": 1.75
+   },
+   "rotation_y_deg": 0,
+   "parties": [
+    {
+     "nom": "Feuillage",
+     "matiere": "Feuilles tropicales naturelles",
+     "couleur": "#47734D",
+     "rugosite": 0.85,
+     "metal": 0
+    },
+    {
+     "nom": "Pot",
+     "matiere": "Céramique mate",
+     "couleur": "#CBBBA5",
+     "rugosite": 0.7,
+     "metal": 0
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "aucune",
+   "estime": true,
+   "note": "Plante décorative dans l'angle avant droit, sans empiéter sur le passage central."
+  },
+  {
+   "id": "miroir_droit",
+   "nom": "Miroir vertical décoratif à contour doré",
+   "categorie": "miroir",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 0.65,
+    "hauteur": 1.65,
+    "profondeur": 0.08
+   },
+   "position_m": {
+    "x": 2.85,
+    "y": 0.3,
+    "z": 0.95
+   },
+   "rotation_y_deg": -90,
+   "parties": [
+    {
+     "nom": "Surface réfléchissante",
+     "matiere": "Verre miroir",
+     "couleur": "#DCE1E0",
+     "rugosite": 0.05,
+     "metal": 0
+    },
+    {
+     "nom": "Cadre",
+     "matiere": "Métal champagne",
+     "couleur": "#C6A46A",
+     "rugosite": 0.2,
+     "metal": 0.9
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "aucune",
+   "estime": true,
+   "note": "Miroir vertical fixé au mur droit, à proximité de l'espace d'accueil."
+  },
+  {
+   "id": "suspension_centrale",
+   "nom": "Suspension décorative en verre opalin",
+   "categorie": "eclairage",
+   "fabrication": "script",
+   "dimensions_m": {
+    "largeur": 0.55,
+    "hauteur": 0.4,
+    "profondeur": 0.55
+   },
+   "position_m": {
+    "x": 0,
+    "y": 2.5,
+    "z": 0.1
+   },
+   "rotation_y_deg": 0,
+   "parties": [
+    {
+     "nom": "Diffuseur",
+     "matiere": "Verre opalin",
+     "couleur": "#F5EBDD",
+     "rugosite": 0.25,
+     "metal": 0
+    },
+    {
+     "nom": "Support",
+     "matiere": "Métal champagne",
+     "couleur": "#C6A46A",
+     "rugosite": 0.2,
+     "metal": 0.85
+    }
+   ],
+   "emplacements_produits": 0,
+   "interaction": "aucune",
+   "estime": true,
+   "note": "Suspension centrale élégante, positionnée au-dessus de la zone d'accueil."
+  }
+ ],
+ "lumieres": [
+  {
+   "id": "led_arche",
+   "type": "ruban_led",
+   "position_m": {
+    "x": 0,
+    "y": 2.2,
+    "z": -2.05
+   },
+   "vise_m": {
+    "x": 0,
+    "y": 1.2,
+    "z": -2.05
+   },
+   "temperature_k": 2800,
+   "intensite": "moyenne"
+  },
+  {
+   "id": "led_presentoir_gauche",
+   "type": "ruban_led",
+   "position_m": {
+    "x": -2.65,
+    "y": 1.65,
+    "z": -0.4
+   },
+   "vise_m": {
+    "x": -2.65,
+    "y": 0.8,
+    "z": -0.4
+   },
+   "temperature_k": 2900,
+   "intensite": "moyenne"
+  },
+  {
+   "id": "led_presentoir_droit",
+   "type": "ruban_led",
+   "position_m": {
+    "x": 2.65,
+    "y": 1.65,
+    "z": -0.4
+   },
+   "vise_m": {
+    "x": 2.65,
+    "y": 0.8,
+    "z": -0.4
+   },
+   "temperature_k": 2900,
+   "intensite": "moyenne"
+  },
+  {
+   "id": "spots_plafond",
+   "type": "spot",
+   "position_m": {
+    "x": 0,
+    "y": 2.85,
+    "z": 0.8
+   },
+   "vise_m": {
+    "x": 0,
+    "y": 1,
+    "z": 0.8
+   },
+   "temperature_k": 2800,
+   "intensite": "douce"
+  },
+  {
+   "id": "eclairage_attente",
+   "type": "spot",
+   "position_m": {
+    "x": -1.8,
+    "y": 2.85,
+    "z": 1.4
+   },
+   "vise_m": {
+    "x": -1.8,
+    "y": 0.5,
+    "z": 1.4
+   },
+   "temperature_k": 2800,
+   "intensite": "douce"
+  },
+  {
+   "id": "eclairage_droit",
+   "type": "spot",
+   "position_m": {
+    "x": 2.2,
+    "y": 2.85,
+    "z": 1.1
+   },
+   "vise_m": {
+    "x": 2.2,
+    "y": 0.5,
+    "z": 1.1
+   },
+   "temperature_k": 2800,
+   "intensite": "douce"
+  }
+ ],
+ "hotesse": {
+  "position_m": {
+   "x": 0,
+   "y": 0,
+   "z": 0.05
+  },
+  "regarde_vers_m": {
+   "x": 0,
+   "y": 1.5,
+   "z": 2.2
+  }
+ },
+ "visite": [
+  {
+   "ordre": 1,
+   "nom": "Découverte de l'espace INA LUXURY",
+   "camera_m": {
+    "x": 0,
+    "y": 1.6,
+    "z": 2.1
+   },
+   "objet_vise": "arche_signature",
+   "duree_s": 6,
+   "phrase_hotesse": "Bienvenue chez INA LUXURY. Découvrez notre univers de beauté et de bien-être.",
+   "action": "aucune",
+   "regarde_m": {
+    "x": 0,
+    "y": 1.3,
+    "z": -0.7
+   }
+  },
+  {
+   "ordre": 2,
+   "nom": "Accueil personnalisé",
+   "camera_m": {
+    "x": 0,
+    "y": 1.6,
+    "z": 1.65
+   },
+   "objet_vise": "comptoir_accueil",
+   "duree_s": 7,
+   "phrase_hotesse": "Je suis à votre disposition pour vous renseigner et vous accompagner.",
+   "action": "aucune",
+   "regarde_m": {
+    "x": 0,
+    "y": 1.1,
+    "z": 0.55
+   }
+  },
+  {
+   "ordre": 3,
+   "nom": "Présentation des produits INA",
+   "camera_m": {
+    "x": -1.55,
+    "y": 1.6,
+    "z": -0.2
+   },
+   "objet_vise": "presentoir_gauche",
+   "duree_s": 8,
+   "phrase_hotesse": "Découvrez notre sélection de produits INA présentés sur ces étagères.",
+   "action": "voir_produits",
+   "regarde_m": {
+    "x": -2.65,
+    "y": 1.1,
+    "z": -0.4
+   }
+  },
+  {
+   "ordre": 4,
+   "nom": "Découverte du second présentoir",
+   "camera_m": {
+    "x": 1.55,
+    "y": 1.6,
+    "z": -0.2
+   },
+   "objet_vise": "presentoir_droit",
+   "duree_s": 8,
+   "phrase_hotesse": "Vous pouvez consulter les produits disponibles et leurs informations.",
+   "action": "voir_produits",
+   "regarde_m": {
+    "x": 2.65,
+    "y": 1.1,
+    "z": -0.4
+   }
+  },
+  {
+   "ordre": 5,
+   "nom": "Espace d'attente",
+   "camera_m": {
+    "x": -0.3,
+    "y": 1.6,
+    "z": 1.9
+   },
+   "objet_vise": "canape_attente",
+   "duree_s": 6,
+   "phrase_hotesse": "Installez-vous confortablement pendant que nous préparons votre accueil.",
+   "action": "aucune",
+   "regarde_m": {
+    "x": -1.65,
+    "y": 0.6,
+    "z": 1.45
+   }
+  },
+  {
+   "ordre": 6,
+   "nom": "Commande et prise de contact",
+   "camera_m": {
+    "x": 0,
+    "y": 1.6,
+    "z": 1.5
+   },
+   "objet_vise": "comptoir_accueil",
+   "duree_s": 8,
+   "phrase_hotesse": "Souhaitez-vous commander un produit ou prendre rendez-vous avec notre équipe ?",
+   "action": "commander",
+   "regarde_m": {
+    "x": 0,
+    "y": 1.1,
+    "z": 0.65
+   }
+  }
+ ],
+ "ambiance": {
+  "musique": "Musique instrumentale douce, élégante et relaxante, ambiance spa haut de gamme.",
+  "bruitages": [
+   "Ambiance intérieure feutrée",
+   "Son discret de pas sur carrelage",
+   "Son léger de notification lors de la sélection d'un produit"
+  ],
+  "mots_cles_style": [
+   "institut de beauté haut de gamme",
+   "luxe discret",
+   "beige crème",
+   "pierre naturelle",
+   "bois clair",
+   "métal champagne",
+   "velours",
+   "éclairage chaud",
+   "ambiance spa",
+   "architecture contemporaine",
+   "accueil élégant",
+   "expérience mobile immersive"
+  ]
+ }
+}

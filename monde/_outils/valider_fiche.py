@@ -1,6 +1,6 @@
 """LE MONDE · vérifier une FICHE DE PIÈCE (le JSON du prompt A, `_knowledge/3d-immersif/PROMPTS-CHATGPT-3D.md`).
 
-    python monde/_outils/valider_fiche.py fiche.json
+    python monde/_outils/valider_fiche.py fiche.json [--corriger]     (--corriger écrit <fiche>-corrigee.json)
 
 Ce que ChatGPT promet de vérifier, on le revérifie ici : une IA qui « se vérifie » se trompe encore sur la
 géométrie. Sortie 0 si la fiche est bonne, 1 sinon (chaque défaut est nommé, avec l'objet en cause).
@@ -51,10 +51,39 @@ def se_chevauchent(a, b, marge=0.0):
     return True
 
 
+def corriger(f):
+    """Ce que ChatGPT fait de travers, vu sur la première vraie fiche (INA, 08/12) ; réparé ici plutôt que renvoyé."""
+    notes = []
+    for s in f.get("visite", []):                                      # il écrit « regarde_vers_m » au lieu de « regarde_m »
+        if "regarde_m" not in s and "regarde_vers_m" in s:
+            s["regarde_m"] = s.pop("regarde_vers_m"); notes.append(f"visite {s.get('ordre')} : regarde_vers_m → regarde_m")
+    gardes = []
+    for o in f.get("objets", []):                                      # une PERSONNE n'est pas un meuble : on la retire
+        texte = (o.get("id", "") + " " + o.get("nom", "") + " " + o.get("note", "")).lower()
+        if re.search(r"h[oô]tesse|personnage|personne humaine|conseill[eè]re", texte) and o.get("categorie") != "enseigne":
+            notes.append(f"{o['id']} : retiré (une personne n'est pas un objet ; l'emplacement de l'hôtesse est gardé)"); continue
+        gardes.append(o)
+    f["objets"] = gardes
+    W = f["piece"]["largeur_m"] / 2
+    for o in f["objets"]:                                              # un meuble mural décrit « de profil » : on le tourne
+        d, p = o["dimensions_m"], o["position_m"]
+        if o.get("categorie") in ("presentoir", "miroir", "mobilier") and d["profondeur"] > 2 * d["largeur"]                 and abs(p["x"]) + d["largeur"] / 2 >= W - 0.35 and not o.get("rotation_y_deg"):
+            d["largeur"], d["profondeur"] = d["profondeur"], d["largeur"]
+            o["rotation_y_deg"] = 90 if p["x"] < 0 else -90
+            notes.append(f"{o['id']} : tourné face à la pièce ({o['rotation_y_deg']}°), largeur et profondeur échangées")
+    return f, notes
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     f = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    if "--corriger" in sys.argv:
+        f, notes = corriger(f)
+        sortie = Path(sys.argv[1]).with_name(Path(sys.argv[1]).stem + "-corrigee.json")
+        sortie.write_text(json.dumps(f, ensure_ascii=False, indent=1), encoding="utf-8")
+        for n in notes: print("🔧", n)
+        print(f"→ fiche corrigée : {sortie.name}")
     erreurs, alertes = [], []
     P = f.get("piece", {})
     for k in ("largeur_m", "profondeur_m", "hauteur_m"):
