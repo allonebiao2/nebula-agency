@@ -34,12 +34,13 @@ import bmesh  # noqa: F401  (gardé pour les retouches d'UV)
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 MONDE = os.path.dirname(ICI)
-ENTREE = os.path.join(MONDE, "_cuisson", "salon-decor.glb")
-SORTIE = os.path.join(MONDE, "lieux", "hillary-m-styl", "cuisson")
-
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def option(nom, defaut):
     return type(defaut)(args[args.index(nom) + 1]) if nom in args else defaut
+# (09/12) --entree / --sortie / --nom : la même cuisson sert la boutique INA ; sans elles, rien ne change pour le salon d'Hillary
+ENTREE = os.path.abspath(option("--entree", os.path.join(MONDE, "_cuisson", "salon-decor.glb")))
+SORTIE = os.path.abspath(option("--sortie", os.path.join(MONDE, "lieux", "hillary-m-styl", "cuisson")))
+NOM_GLB = option("--nom", "salon-cuit.glb")
 TAILLE = option("--taille", 2048)
 ECHANTILLONS = option("--echantillons", 128)
 DISTANCE_AO = option("--distance", 1.2)       # en mètres : jusqu'où un objet assombrit son voisin
@@ -242,7 +243,7 @@ def ecrire(im, px, nom):
     im.save()
     dire(f"carte écrite : {chemin}")
 
-resultat = {"geometrie": "salon-cuit.glb", "version": int(time.time()), "taille": TAILLE}
+resultat = {"geometrie": NOM_GLB, "version": int(time.time()), "taille": TAILLE}
 
 if "ao" in QUOI:
     im = image("occlusion", False)
@@ -289,7 +290,7 @@ for o in recepteurs:
 bpy.ops.object.select_all(action="DESELECT")
 for o in recepteurs:
     o.select_set(True)
-chemin_glb = os.path.join(SORTIE, "salon-cuit.glb")
+chemin_glb = os.path.join(SORTIE, NOM_GLB)
 bpy.ops.export_scene.gltf(filepath=chemin_glb, export_format="GLB", use_selection=True,
                           export_materials="NONE", export_texcoords=True, export_normals=True,
                           export_extras=True, export_yup=True)
