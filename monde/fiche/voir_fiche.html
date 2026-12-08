@@ -52,11 +52,26 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x120e0b);
 scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35;
 const cam = new THREE.PerspectiveCamera(50, 1, 0.05, 50);
 const mat = (c, rug = 0.6, met = 0) => new THREE.MeshStandardMaterial({ color: new THREE.Color(c), roughness: rug, metalness: met });
+// Les matières PHOTOGRAPHIÉES (Poly Haven, CC0, déjà sur le PC) : reconnues au nom écrit dans la fiche. La couleur de la
+// fiche teinte la photo, le relief (normal) et la rugosité viennent de la vraie matière. ⚠️ Le plâtre de Poly Haven est
+// peint en rouge : on ne garde que son relief. Le marbre de la bibliothèque est un carrelage : jamais pour un plateau.
+const tex = new THREE.TextureLoader(), BIB = '../socle/ressources/polyhaven/';
+const MATIERES = [
+  { mots: /ch[eê]ne|bois|parquet|placage/i, dossier: 'oak_veneer_01', rep: 1.2, couleur: true },
+  { mots: /velours|tissu|velvet/i, dossier: 'velour_velvet', rep: 2, couleur: true },
+  { mots: /pl[aâ]tre|enduit|tadelakt|cir[ée]/i, dossier: 'painted_plaster_wall', rep: 1.5, couleur: false },
+];
+function habiller(m, nom, l = 1, h = 1) {
+  const M = MATIERES.find((x) => x.mots.test(nom || '')); if (!M) return m;
+  const t = (f, srgb) => { const x = tex.load(`${BIB}${M.dossier}/${f}.webp`); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(Math.max(1, l * M.rep), Math.max(1, h * M.rep)); if (srgb) x.colorSpace = THREE.SRGBColorSpace; return x; };
+  if (M.couleur) m.map = t('diffuse', true);
+  m.normalMap = t('nor_gl'); m.roughnessMap = t('rough'); m.roughness = 1; m.needsUpdate = true; return m;
+}
 
 // la pièce : sol, plafond, trois murs (le mur avant reste ouvert : c'est par là qu'on regarde)
-const sol = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat(P.sol.couleur, P.sol.rugosite)); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(W, D), habiller(mat(P.sol.couleur, P.sol.rugosite), P.sol.matiere, W, D)); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
 const plafond = new THREE.Mesh(new THREE.PlaneGeometry(W, D), mat(P.plafond.couleur, 0.9)); plafond.rotation.x = Math.PI / 2; plafond.position.y = H; scene.add(plafond);
-const mur = (l, x, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(l, H), mat(P.murs.couleur, P.murs.rugosite)); m.position.set(x, H / 2, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); return m; };
+const mur = (l, x, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(l, H), habiller(mat(P.murs.couleur, P.murs.rugosite), P.murs.matiere, l, H)); m.position.set(x, H / 2, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m); return m; };
 mur(W, 0, -D / 2, 0); mur(D, -W / 2, 0, Math.PI / 2); mur(D, W / 2, 0, -Math.PI / 2);
 const murs = { arriere: [0, -D / 2, 0], gauche: [-W / 2, 0, Math.PI / 2], droite: [W / 2, 0, -Math.PI / 2], avant: [0, D / 2, Math.PI] };
 for (const o of F.ouvertures || []) {                          // les ouvertures : un panneau sombre (porte) ou clair (fenêtre)
@@ -74,7 +89,8 @@ for (const o of F.objets) {
   const d = o.dimensions_m, p = o.position_m, grp = new THREE.Group();
   grp.position.set(p.x, p.y, p.z); grp.rotation.y = THREE.MathUtils.degToRad(o.rotation_y_deg || 0); scene.add(grp); parId[o.id] = grp;
   const vrai = await modele(o.id);
-  if (vrai) { vrai.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); grp.add(vrai); }
+  if (vrai) { let k = 0; vrai.traverse((m) => { if (!m.isMesh) return; m.castShadow = m.receiveShadow = true;
+      const pt = o.parties?.[Math.min(k++, (o.parties?.length || 1) - 1)]; if (pt) habiller(m.material, pt.matiere, d.largeur, d.hauteur); }); grp.add(vrai); }
   else if (o.categorie === 'plante') {
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(d.largeur * .3, d.largeur * .25, d.hauteur * .3, 32), mat('#d9cbb5', .7));
     pot.position.y = d.hauteur * .15; const feuilles = new THREE.Mesh(new THREE.SphereGeometry(d.largeur * .5, 24, 16), mat(o.parties[0]?.couleur || '#4f6b3a', .85));
@@ -85,7 +101,7 @@ for (const o of F.objets) {
     parts.forEach((pt, i) => {
       const h = i === n - 1 && n > 1 ? Math.min(0.04, d.hauteur * .1) : (n > 1 ? d.hauteur - Math.min(0.04, d.hauteur * .1) : d.hauteur);
       const y = i === n - 1 && n > 1 ? d.hauteur - h : 0;
-      const b = new THREE.Mesh(new THREE.BoxGeometry(d.largeur, h, d.profondeur), mat(pt.couleur, pt.rugosite ?? .6, pt.metal ?? 0));
+      const b = new THREE.Mesh(new THREE.BoxGeometry(d.largeur, h, d.profondeur), habiller(mat(pt.couleur, pt.rugosite ?? .6, pt.metal ?? 0), pt.matiere, d.largeur, h));
       b.position.y = y + h / 2; b.castShadow = b.receiveShadow = true; grp.add(b);
     });
   }
