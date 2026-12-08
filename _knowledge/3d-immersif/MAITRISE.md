@@ -91,7 +91,13 @@ Fichiers : `nebula-apercus/_socle/essais/galerie-marche/` (page, mesure Playwrig
   3. la scène était **vide** : → une **flaque de lumière** sous chaque socle et une aura derrière (un seul dégradé dessiné une fois, mélange additif : aucune lumière de plus à calculer) ;
   4. l'étiquette se perdait sur un socle clair : → **bande de bord en dégradé** sous tout texte posé sur la 3D.
 - **Techniques de budget** qui tiennent : arches en **InstancedMesh** (un appel de dessin pour 14), **une géométrie et un matériau partagés**, **rendu seulement quand la caméra bouge** (+ 40 images pour laisser finir les douceurs), **finesse baissée d'un cran si la cadence mesurée passe sous 45 i/s**, brouillard pour la profondeur, boucle arrêtée hors écran.
-- ⏳ **Reste à faire pour un niveau « studio »** : un **arrêt du défilement devant chaque produit** (le produit cadré entier pendant ~40 vh), une vraie matière au sol et des murs (ou un décor photoréaliste en splats ou en séquence derrière), le **son** (pas au premier toucher, bruitage à chaque produit), et un test sur un vrai téléphone.
+- **Deuxième passe, le niveau « studio » (même jour)**, chaque défaut trouvé sur une capture :
+  5. le produit restait coupé au moment où on le frôle → **un ARRÊT devant chaque produit** : une **table du rythme** (défilement → position sur le chemin) par morceaux, « marche » puis « arrêt » (poids 1 et 0,55), adoucie entre deux points. C'est le « vh par battement » appliqué à la marche ; et la caméra s'arrête **un peu avant** le produit (de trois quarts, entier), jamais en face ;
+  6. l'étiquette nommait le produit **déjà dépassé**, puis, dans un virage, un produit **hors de l'écran** → **c'est le récit qui nomme, pas la géométrie** : le produit courant est lu dans la table du rythme (battement en cours), la distance ne sert qu'au regard ;
+  7. une arche passait **devant** le produit regardé → **le décor se pose ENTRE les arrêts**, jamais sur la ligne de regard d'un arrêt.
+- **Mesure finale** : **57 rendus/s en 390, 56 en 1440** (la finesse remonte seule à 2 au téléphone quand la cadence le permet), 0 rendu à l'arrêt, aucune erreur, le même produit nommé au même endroit dans les deux formats. Captures : `arret_1440_3.jpg`, `arret_390_6.jpg`.
+- ⏳ Pour aller au bout : le **son** (bruitage à chaque arrêt), un **décor photoréaliste** derrière (splats ou séquence), le **prix et le bouton WhatsApp** dans l'arrêt, et un essai sur un vrai téléphone.
+- ⚠️ Effet de bord utile : l'essai a révélé que la fiche « Baume Pailleté » de Luxury montre un pot « Body Butter · Nuit étoilé » (question notée pour Sabrina). **Voir un catalogue en grand, produit par produit, est aussi un contrôle qualité.**
 
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
