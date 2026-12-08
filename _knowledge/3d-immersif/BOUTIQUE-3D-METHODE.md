@@ -40,7 +40,8 @@ pour la pièce.
 3. **Modéliser**. ⚡ D'abord la question : **le produit est-il ROND** (pot, flacon, tube, bougie, bouteille) ?
    - **OUI → « le tour »**, la meilleure voie (08/12) : forme EXACTE tirée de la silhouette, étiquette DÉROULÉE
      depuis la photo (nette sur tout le tour, sans l'étirement d'une projection), quelques secondes, sur le PC :
-     `python monde/_outils/tourner_produit.py photo-detouree.png brut.glb` puis l'étape 4.
+     `python monde/_outils/tourner_produit.py photo-detouree.png brut.glb --anneaux 90 --cotes 96` puis l'étape 4
+     (90 × 96 suffit pour un objet de 5 à 12 cm, vu de près : 17 600 triangles, 0,31 Mo publié, lisse à l'œil).
      Il mesure la perspective (la photo prise d'un peu au-dessus montre le fond en ellipse), retire les reflets
      figés sur les bandes d'or, et donne au dos la couleur dominante de chaque ligne (les filets font le tour).
    - **NON → TRELLIS** (≈ 90 s par produit, gratuit, licence MIT) :
@@ -73,7 +74,9 @@ pour la pièce.
    - **glisser = tourner** (inertie, puis il tourne doucement seul) ;
    - fiche : gamme, nom, description, prix, **« Ajouter · 18 000 F »**, « Reposer » ;
    - panier (quantités, total), **commande WhatsApp au message déjà écrit**, ou Mobile Money (SasPay) ;
-   - le son : un fond très doux au premier toucher, un verre qui tinte à l'ajout, un souffle à la prise en main.
+   - le son : **la vraie musique de la boutique** au premier toucher (une seule piste `<audio>` en boucle, `preload="none"`,
+     montée en 2,5 s, coupée quand l'onglet est caché ; jamais un repli synthétique qui la doublerait), un verre qui tinte
+     à l'ajout, un souffle à la prise en main. Le banc vérifie que la musique part après le premier toucher.
 8. **Publier sans se faire piéger** (leçon du 08/12, vue EN LIGNE seulement) : une page Artifact **bloque les
    téléchargements internes** (`fetch`, data URI) ; seuls passent les **modules JavaScript** et les **images**. En
    local tout marchait, en ligne les produits manquaient. Donc : `python monde/_outils/glb_en_module.py modele.glb
