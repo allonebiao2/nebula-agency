@@ -46,6 +46,12 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | 8 | Boutique 3D INA ultra réaliste, rendu digne d'Unreal, ultra fluide (60 i/s et plus au téléphone) | Luxury Club 229 | Lumière cuite (Blender, illumination globale) quand le PC a de la mémoire ; panorama 360 de la pièce pour les reflets ; matières photographiées (marbre, velours, laiton) ; objets du décor en 4 vues (planches ChatGPT) puis TRELLIS ; mesure ?mesure sur le téléphone de Mongazi |  |
 | 9 | Boutique 3D INA : lumière posée comme un éclairagiste, tamisée par endroits (coin attente, cabinet intime), mise en valeur des produits, rendu ultra réaliste | Luxury Club 229 | Plan d'éclairage par zone (accent sur les produits, lumière douce et basse au coin attente et chez Cozy, contre-jour de l'arche au logo) ; lumière cuite dans Blender quand le PC a de la mémoire ; mesure au téléphone pour garder 60 i/s |  |
 
+## 🔜 Vague 4
+
+| Rang | Travail | Client | Ce qu'il faut | Échéance |
+|---|---|---|---|---|
+| 10 | Boutique 3D INA : murs d'exposition, un écran 4K qui fait défiler les avant/après (« Nos résultats ») et des cadres pour ses affiches, vus par les visiteurs comme une publicité | Luxury Club 229 | Les avant/après viennent de « Nos résultats » du site (déjà publiés, avec son accord) et ne vont JAMAIS dans git : l'écran les lit sur son site au déploiement ; en attendant, il fait défiler les vrais produits INA. Affiches : celles de Sabrina quand elle les a, ou les affiches sans visage du PDF ChatGPT |  |
+
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
 |---|---|---|---|
