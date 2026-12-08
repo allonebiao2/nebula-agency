@@ -82,6 +82,17 @@ Géométrie et caméra dans Blender (Claude par MCP) → rendu brut → **Nano B
 - **Marble** (World Labs) **crée un monde en splats à partir d'une phrase ou d'une image**, et Marble Studio en assemble plusieurs. **Prix (sources tierces, à vérifier sur marble.worldlabs.ai/pricing)** : gratuit (~7 000 crédits/mois, ~4 mondes, export à vérifier), Standard ~20 $/mois, **Pro ~35 $/mois = droits d'usage commercial** + export maillage GLB ; API à 1 $ les 1 250 crédits (minimum 5 $). ⏳ à évaluer : et surtout **la photo du vrai magasin du client comme point de départ** (c'est son lieu, pas une invention) ; les produits restent les vraies photos posées dedans.
 - Chez nous, LE MONDE a déjà un « splat prêt » (Spark, `?monde=`) : c'est la voie la plus courte vers une boutique **photoréaliste ET où l'on se déplace**.
 
+## 12. L'essai du 08/12 : « la galerie où l'on marche » (ce que la mesure a appris)
+Fichiers : `nebula-apercus/_socle/essais/galerie-marche/` (page, mesure Playwright, captures). 12 vrais produits INA détourés, caméra sur une courbe en S, arches d'or, socles, mini-plan « vous êtes ici », la sélection en grille à la fin.
+- **Mesuré** sur ce PC (Intel HD 5500, Chrome avec GPU) : **56 rendus/s en 1440, 42 en 390** (finesse descendue seule à 1,5), **0 rendu à l'arrêt**, aucune erreur, le bon nom de produit au bon moment.
+- **Ce qui a fait la différence, dans l'ordre où les défauts sont apparus sur les captures** :
+  1. au téléphone le produit annoncé n'était **pas à l'écran** : une allée pensée pour un écran large ne marche pas en vertical → **écart latéral propre au format** (1,6 contre 2,1) ;
+  2. le produit proche était **coupé** : → **le regard se tourne vers le produit qui approche** (poids lissé, plus fort au téléphone), puis repart vers l'allée ;
+  3. la scène était **vide** : → une **flaque de lumière** sous chaque socle et une aura derrière (un seul dégradé dessiné une fois, mélange additif : aucune lumière de plus à calculer) ;
+  4. l'étiquette se perdait sur un socle clair : → **bande de bord en dégradé** sous tout texte posé sur la 3D.
+- **Techniques de budget** qui tiennent : arches en **InstancedMesh** (un appel de dessin pour 14), **une géométrie et un matériau partagés**, **rendu seulement quand la caméra bouge** (+ 40 images pour laisser finir les douceurs), **finesse baissée d'un cran si la cadence mesurée passe sous 45 i/s**, brouillard pour la profondeur, boucle arrêtée hors écran.
+- ⏳ **Reste à faire pour un niveau « studio »** : un **arrêt du défilement devant chaque produit** (le produit cadré entier pendant ~40 vh), une vraie matière au sol et des murs (ou un décor photoréaliste en splats ou en séquence derrière), le **son** (pas au premier toucher, bruitage à chaque produit), et un test sur un vrai téléphone.
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
