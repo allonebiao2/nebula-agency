@@ -136,6 +136,27 @@ sont les **reflets qui glissent** quand on le tourne. Trois essais comparés cô
    que la lumière réfléchie. Étiquette aussi nette qu'avant, bords lumineux et reflets verticaux de vrai verre,
    **un seul appel de dessin de plus**. Réglage par produit : `verre: { haut: 0.56 }`.
 
+## La voie payante : Higgsfield en 3D (lu le 08/12, sans dépenser : 0 crédit sur le compte)
+
+Sa méthode officielle « photo vers modèle 3D » (`get_preset_instructions /photo-to-3d-model`) et son catalogue 3D :
+| Besoin | Modèle | Ce qui compte |
+|---|---|---|
+| un produit, une photo | `meshy_v7_image_to_3d` (défaut) | `should_texture: true`, `enable_pbr: true`, `target_polycount` |
+| 2 à 4 photos du même objet | `hunyuan3d_v3_image_to_3d` | toutes les photos dans `medias` ; fichiers lourds (≈ 40 Mo) |
+| l'éclairage figé sur la photo | `tripo_p2_image_to_3d` | **`delight: true`** : retire la lumière peinte AVANT de texturer (ce que `finir_produit.py` fait à la main sur l'or) |
+| coller à la photo, à la vraie taille | `tripo_h3_1_image_to_3d` | `texture_alignment: "original_image"`, `auto_size: true` |
+| un personnage qui bouge | Meshy + `enable_rigging`, `enable_animation` | 678 gestes (`animation_actions`) : attendre = 0, saluer = 28 |
+- ⚠️ **Le piège** : chaque fournisseur a SES noms de champs (`face_limit` chez Tripo, `target_polycount` chez Meshy,
+  `face_count` chez Hunyuan). Un mauvais nom est **ignoré sans erreur** : le modèle sort à plus d'un million de
+  triangles. Plus de 3 fois le budget = un mauvais champ, on régénère, on ne « remaille » pas.
+- **Budgets** : web et réalité augmentée 30 000 à 50 000 triangles avec PBR ; mobile 2 000 à 8 000 ; impression 200 000 et plus.
+- Tripo a échoué deux fois dans leurs propres essais (10 minutes puis « failed ») : seulement si on le demande.
+- ⛔ Même payants, ces modèles **brouillent le texte d'une étiquette** comme TRELLIS : pour un produit rond, le tour
+  reste meilleur et gratuit ; l'étiquette vient toujours de la vraie photo.
+- ⛔ Un personnage généré et animé reste un personnage de synthèse : Mongazi a refusé les silhouettes 3D stylisées
+  (30/11). Pour une vraie hôtesse au comptoir : une vraie personne filmée sur fond uni, avec son accord écrit (méthode
+  de LE MONDE, `perso_video.py`).
+
 ## La pièce RÉELLE en 3D photographique : filmer le lieu au téléphone (splat), le protocole (08/12)
 
 Pour un client qui a un vrai lieu (l'institut de Luxury, le salon d'Hillary), le plus réaliste n'est pas de
