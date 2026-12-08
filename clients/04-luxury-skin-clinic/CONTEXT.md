@@ -877,3 +877,11 @@ Recopiée telle quelle avant d'être remplacée par un résumé (règle « CLAUD
 - Logo INA LUXURY : `assets/images/logos/ina-luxury-{plaque,or-clair,or-sombre}.{svg,png}` (transcription du logo CSS ;
   le PNG est la version sûre hors navigateur).
 - Récit : `_memoire/conversations/2026-12-08-boutique-ina-3d.md`.
+
+- **09/12 : EN LIGNE EN APERÇU** : https://apercu.luxury-club-229.pages.dev/boutique-3d/ (bouton « Visiter la boutique en 3D »
+  sur la page INA de l'aperçu). Publier = `python _outils/_dist.py --boutique-3d` puis `wrangler pages deploy _dist
+  --project-name luxury-club-229 --branch apercu`. ⚠️ **Sans `--boutique-3d`, le déploiement efface la boutique** (instantané
+  complet). ⏳ Production (luxuryclub229.com) : sur décision de Mongazi, après validation des modèles par Sabrina et le passage
+  des commandes sur SON WhatsApp (aujourd'hui NEBULA, mention « démonstration »). Cache : `/boutique-3d/*` une heure, page et
+  catalogue en `no-cache` (`_headers`). Vente : bulle de la conseillère, routine numérotée « Ajouter toute la routine »,
+  étiquette par zone, produit qui se lève.
