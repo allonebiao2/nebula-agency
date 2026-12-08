@@ -179,3 +179,21 @@ de bol à chaque étape), étapes du hall lisibles au téléphone, Afro Head Spa
   colonnes et le dernier sur toute la largeur (`resultats.css`). QC : « cinq onglets ». `resultats.css/js?v=20261207a`.
 - QC vert : accueil 23, INA 18 (390). Photographié en 390 et 1440. **EN PRODUCTION le 07/12 : `71560393`** (lancé par Mongazi), vérifié par le corps sur luxuryclub229.com.
 - ⏳ **Question pour Mme Sabrina (vue le 08/12 en essayant une galerie 3D)** : la fiche INA **« Baume Pailleté · Nuit Scintillante » (9 000 F)** porte la photo `assets/images/cozy/corps/baume-paillete.jpg`, qui montre un pot **« Body Butter · Nuit étoilé »**. Même produit sous deux noms, ou photo échangée ? Rien n'a été changé.
+
+## K. 08/12 : INA plus rapide à acheter, et les produits de la 3D refaits (Mongazi)
+- **Grille au téléphone : 2 produits par ligne** même sous 400 px (avant : 1), et **carte compacte** (description en
+  2 lignes qui s'ouvre au toucher, une seule étiquette, avis et menus resserrés) : un produit tient en un écran.
+  Rien n'est retiré de l'achat (« INA doit rester comme avant pour faciliter les ventes »). EN LIGNE `35b1cd4f`.
+- **Bouton « + » doré sur la photo** de chaque produit : ajoute 1 exemplaire au format choisi (33/34 : pas sur la
+  rupture ni le prix sur demande). Testé : compteur et panier justes, le bouton Panier marche toujours.
+- **Les 34 produits détourés refaits** (`_outils/_detourer_4k.py`) : BiRefNet **en ligne** (espace HF
+  `BrianCassidy/birefnet-background-removal`, ~25 s ; en local 15 min par photo, mesuré), bord affiné au filtre guidé
+  sur l'image ×2, bord resserré (plus de halo), décontamination + **débord de couleur sous la transparence** (sinon
+  le blanc du studio revient en liseré avec les mipmaps), **enveloppe convexe pour les pains** (le bas du Kojic et du
+  Milk était grignoté). Sorties : `_detoures/<nom>.webp` (1024 px) et `_detoures/2x/` (2048 px, grands écrans,
+  `2x/liste.json`). Avant : 180 × 255 px pour le Baby Beauty Bar, maintenant 472 × 680.
+- **Rendu des bords dans la 3D** (`monde-ina.js`) : fondu (`transparent`) au lieu d'`alphaTest 0.45 + alphaToCoverage`,
+  qui ne lisse qu'avec l'anticrénelage, coupé sur les écrans fins → les marches d'escalier. + **ombre de contact
+  étroite** sous chaque base. Manifeste et lecteurs en `?v=20261208a`.
+- ⚠️ La vraie 4K (Real-ESRGAN ×4) : 10 s par carré de 128 px sur ce PC, ~6 min par produit : option `--ia`, pas lancée.
+- QC vert : INA 18 (390 et 1440), accueil 23.

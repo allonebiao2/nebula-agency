@@ -62,6 +62,8 @@ export function boutique({ ina, lien, quand }) {
     // l'ombre de contact d'un produit : sans elle, une découpe posée sur le marbre flotte
     const mOmbre = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false,
       map: degrade(anis, [[0, "rgba(0,0,0,.62)"], [0.55, "rgba(0,0,0,.22)"], [1, "rgba(0,0,0,0)"]], { w: 64, h: 64, radial: true }) });
+    const mContact = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false,
+      map: degrade(anis, [[0, "rgba(0,0,0,.78)"], [0.5, "rgba(0,0,0,.35)"], [1, "rgba(0,0,0,0)"]], { w: 64, h: 64, radial: true }) });
     const vitrines = [];
     const cliquables = [];
     familles.forEach((f, k) => {
@@ -119,10 +121,13 @@ export function boutique({ ina, lien, quand }) {
       const boite = /(bar|kit)/i.test(it.p.n);
       if (boite) {
         const g = new THREE.Group();
+        // (08/12) le bord est FONDU, plus découpé en tout-ou-rien (alphaTest) : sans anticrénelage (coupé au-delà de
+        // 2x), une découpe faisait des marches d'escalier sur le savon ; le détourage porte un vrai bord doux
         const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: it.t, color: 0xeee5d6,
-          toneMapped: false, transparent: true, alphaTest: 0.04 }));
+          toneMapped: false, transparent: true, alphaTest: 0.01, depthWrite: false }));
         const plaque = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: it.t, color: 0x2a2219,
-          toneMapped: false, transparent: true, alphaTest: 0.3 }));
+          toneMapped: false, transparent: true, alphaTest: 0.01, depthWrite: false }));
+        plaque.renderOrder = 2; face.renderOrder = 3;
         plaque.position.set(w * 0.035, -h * 0.012, -Math.min(0.05, w * 0.14));
         g.add(plaque, face);
         return g;
@@ -141,8 +146,12 @@ export function boutique({ ina, lien, quand }) {
         col[i * 3] = 0.94 * b; col[i * 3 + 1] = 0.9 * b; col[i * 3 + 2] = 0.84 * b;
       }
       geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-      return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: it.t, vertexColors: true, toneMapped: false,
-        alphaTest: 0.45, alphaToCoverage: true }));
+      // (08/12) bord fondu (transparent) au lieu d'alphaTest 0.45 + alphaToCoverage : ce dernier ne lisse qu'avec
+      // l'anticrénelage, coupé sur les écrans très fins (les téléphones) → des bords en escalier
+      const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: it.t, vertexColors: true, toneMapped: false,
+        transparent: true, alphaTest: 0.01, depthWrite: false }));
+      m.renderOrder = 3;
+      return m;
     }
 
     // L'ÉTALAGE (26/11, Mongazi : « relève le niveau ») : fini le cercle de douze produits qui tournaient, se
@@ -187,6 +196,12 @@ export function boutique({ ina, lien, quand }) {
           v.ronde.add(carte);
           cliquables.push(carte);
           const ombre = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.25, Math.min(0.22, w * 0.55)), mOmbre);
+          ombre.renderOrder = 1;                       // l'ombre d'abord, le produit (fondu) par-dessus
+          // (08/12) l'occlusion de contact : une ombre ÉTROITE et sombre juste sous la base, en plus de la large et douce.
+          // C'est elle qui « pose » l'objet sur le marbre (sans elle, il paraît flotter au-dessus)
+          const contact = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.92, Math.min(0.07, w * 0.2)), mContact);
+          contact.rotation.x = -Math.PI / 2; contact.position.set(x + w / 2, y + 0.0035, z + 0.004); contact.renderOrder = 1;
+          v.ronde.add(contact);
           ombre.rotation.x = -Math.PI / 2; ombre.position.set(x + w / 2, y + 0.003, z);
           v.ronde.add(ombre);
           x += w + gap * e;

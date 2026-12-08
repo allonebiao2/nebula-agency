@@ -23,7 +23,7 @@
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ICONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   var FLECHE = '<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg>';
-  var DETOURES = 'assets/images/ina-luxury/_detoures/detoures.json?v=20261207a';
+  var DETOURES = 'assets/images/ina-luxury/_detoures/detoures.json?v=20261208a';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   // un prix ne se coupe jamais en deux lignes (« dès 7 / 500 F » au téléphone, 27/11) : espaces insécables
   var fcfa = function (n) { return Number(n || 0).toLocaleString('fr-FR').replace(/ | | /g, ' ') + ' F'; };
