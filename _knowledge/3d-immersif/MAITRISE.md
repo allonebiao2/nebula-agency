@@ -209,7 +209,7 @@ faire acheter, publier en modules [la page en ligne bloque fetch et data URI], c
 | Domaine | Produit et vérifié | Manque (et ce qui le débloque) |
 |---|---|---|
 | Produits en 3D | rond : « le tour », forme exacte + étiquette déroulée ; autre : TRELLIS + photo projetée ; or, verre (coque de reflets), taille réelle, 0,31 Mo | photos en grande taille (le client) ; produits souples (tissu) |
-| Pièce | matières CC0, arche, ombres de contact, cadrage téléphone/PC | **lumière cuite** (Blender, `cuire.py`) ; **vraie pièce filmée** en splat (protocole écrit, licence Scaniverse à vérifier) |
+| Pièce | matières CC0 + chaux et marbres CUITS en images, arches, gorge lumineuse, occlusion peinte, panorama en reflets, cadrage téléphone/PC | **beauté cuite** de toute la pièce (Cycles sur carte graphique gratuite, § 20) ; **vraie pièce filmée** en splat |
 | Personnes | méthode LE MONDE (vraie personne filmée, détourée, accord écrit) | **la personne et son accord** (questions 1 et 2 à Mongazi) |
 | Achat | prise en main, fiche, panier, WhatsApp, vérifiés EN LIGNE | paiement Mobile Money dans la page ; « Voir chez moi » (réalité augmentée) |
 | Son | vraie musique au premier toucher, bruitages | voix d'accueil (selon la question 4) |
@@ -221,7 +221,38 @@ La différence entre un amateur et un pro, vue sur ce chantier : **le pro vérif
 au téléphone, sur 3G), **compare plusieurs essais côte à côte** avant de choisir (le verre : 3 essais), **sait ce que
 l'IA rate** (le texte) et le contourne par le vrai (la photo), et **pèse chaque octet**.
 
+## 20. Ce que font les meilleurs (lu en entier le 09/12) et ce que ça change chez nous
+
+**1. Le réalisme d'une pièce = la lumière CUITE, pas la lumière en direct** (Maverickframe, « Baked lighting three.js »,
+une cuisine Corona passée dans le navigateur). Toute la pièce est rendue une fois dans un vrai moteur (Corona), et chaque
+surface reçoit UNE image « beauté complète » (couleur + lumière + ombres) sur un second jeu d'UV, affichée par un matériau
+SANS calcul de lumière. Tailles : 4096 px les grandes surfaces, 2048 les meubles, 1024 les petits objets. 1,14 Go réduits à
+41 Mo (WebP « companded » HDR + Meshopt + gzip). Pièges notés par eux : l'export GLB de 3ds Max perdait les UV2 (passer par
+FBX → Blender → glTF) ; un objet qui bouge ne recalcule pas son ombre cuite ; une porte ou une lampe qu'on allume demande UNE
+cuisson par état ; vérifier les coutures sur fond magenta ; **un contrôle technique vert n'a pas valu l'accord du client**.
+→ **Chez nous** : la boutique INA garde ses produits et sa conseillère en direct, et la PIÈCE (murs, sol, meubles, arches)
+doit passer en beauté cuite. Ce PC (8 Go, Intel HD) ne cuit pas : **cuire sur une carte graphique gratuite (Colab ou Kaggle,
+Blender sans écran, Cycles)**, comme VIDÉO HD. C'est LA marche qui reste vers « comme Unreal ».
+
+**2. Une seule ligne de temps pilote tout** (Immersive Garden, Audemars Piguet « The Extraordinary Lab », Awwwards, juin
+2026 ; 3,5 mois, ~10 personnes ; three.js + Theater.js + GSAP + Blender). Défiler ou glisser fait avancer UNE ligne de
+temps qui commande caméra, dialogues, interface, ambiance ET son. Theater.js laisse régler le rythme en direct dans
+l'expérience au lieu de l'écrire en dur. Objectif tenu : **60 i/s sur iPhone 11 et 12**, le téléphone pensé dès le départ
+(composition, textures, shaders, chargement). **Le son ne s'accélère jamais** quand on fait défiler vite (fondus, pauses,
+continuité). Leur leçon : **le soin invisible** (synchronisation, transitions, stabilité, son continu) est ce que les gens
+ressentent le plus. Leurs essais d'IA pour les silhouettes étaient trop inégaux : retour à la 3D et au compositing.
+→ **Chez nous** : nos voyages au défilement (Dany Code, CarEasy, Luxury) doivent piloter le SON par la même ligne de temps
+(jamais de son accéléré), et le rythme se règle À L'ŒIL dans la page (un panneau de réglage caché, `?regler`), pas en
+relançant le code.
+
+**3. Ce qui est déjà juste chez nous, confirmé par eux** : réflexions et matières par textures cuites plutôt que calculées,
+la vraie personne en vidéo plutôt qu'un humain 3D, des effets coupés sur les appareils faibles (Active Theory, Halo 5), le
+brouillard et les silhouettes pour alléger (Active Theory, Hogwarts).
+
 ## Sources
+- Baked lighting dans three.js, cuisine Corona : https://maverickframe.com/blog/baked-lighting-three-js/
+- Immersive Garden × GQ × Audemars Piguet (Awwwards) : https://www.awwwards.com/gq-audemars-piguet-the-extraordinary-lab.html
+- Active Theory (Neve, Halo 5, Hogwarts) : https://medium.com/active-theory
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
 - scroll-cinematic (Claude + Higgsfield) : https://github.com/zubair-trabzada/scroll-cinematic-claude
