@@ -31,7 +31,7 @@ mais elle **brouille tout texte** : « CREME ICE » devient « IOXHIIDOI ». Don
 gagnent. Les grandes pages font les deux. » Le présentoir INA = temps réel pour les produits, matières CC0 + HDR
 pour la pièce.
 
-## Les huit étapes
+## Les neuf étapes
 
 1. **Recevoir** : les photos du client (face, et si possible dos et côté), sur fond uni, dans la plus grande
    définition ; la page qui porte les prix et les textes. ⚠️ Les photos INA font 200 à 800 px : l'étiquette
@@ -74,7 +74,14 @@ pour la pièce.
    - fiche : gamme, nom, description, prix, **« Ajouter · 18 000 F »**, « Reposer » ;
    - panier (quantités, total), **commande WhatsApp au message déjà écrit**, ou Mobile Money (SasPay) ;
    - le son : un fond très doux au premier toucher, un verre qui tinte à l'ajout, un souffle à la prise en main.
-8. **Contrôler** : le banc (`boutique3d-banc/banc.py`) photographie en 390 et 1440, au repos, chaque produit en
+8. **Publier sans se faire piéger** (leçon du 08/12, vue EN LIGNE seulement) : une page Artifact **bloque les
+   téléchargements internes** (`fetch`, data URI) ; seuls passent les **modules JavaScript** et les **images**. En
+   local tout marchait, en ligne les produits manquaient. Donc : `python monde/_outils/glb_en_module.py modele.glb
+   modele.js --prefixe produits/` (géométrie en base64 dans un module, textures en images), la page décode et appelle
+   `GLTFLoader.parse` ; l'éclairage HDR passe de même (`HDRLoader().parse`). ⚠️ **Le banc d'essai porte la même règle
+   de sécurité** (`connect-src 'none'`), sinon il ment. ⚠️ En ligne, le premier affichage a pris 25 à 40 s sur la
+   connexion de Cotonou : l'écran reste gris avant même notre écran de chargement.
+9. **Contrôler** : le banc (`boutique3d-banc/banc.py`) photographie en 390 et 1440, au repos, chaque produit en
    main, relève les erreurs ; **regarder les captures**. Confort : 20 images/s au repos, finesse qui baisse seule
    si l'appareil peine.
 
