@@ -251,3 +251,83 @@ n'inventes jamais une porte, une fenêtre ou un poteau que tu ne vois pas.
 Vérification : les murs forment un contour fermé ; chaque ouverture tient dans son mur ; les cotes du SVG sont
 exactement les nombres du JSON.
 ```
+
+## G · La conseillère du comptoir (image ChatGPT, puis vidéos animées dans Flow)
+
+⚠️ Le 30/11, Mongazi a posé : « réaliste = vraie personne filmée avec son accord, jamais générée ». Une conseillère
+GÉNÉRÉE est donc **son choix explicite à confirmer** ; elle doit être une personne **inventée** (ne ressembler à
+personne), et la page dit « conseillère virtuelle ». Le même cahier sert à filmer une vraie employée.
+
+**G1 · L'image de référence (ChatGPT, une seule conversation pour toutes les vues)**
+```
+Rôle : tu es photographe de mode et directeur de casting pour une marque de soins de luxe.
+Crée la conseillère beauté d'un institut de soins de la peau haut de gamme à Cotonou. C'est une personne INVENTÉE :
+elle ne doit ressembler à aucune personne réelle ni célèbre.
+Elle : femme béninoise de 30 à 35 ans, peau noire au grain naturel (pores visibles, aucun lissage), maquillage léger
+et lumineux, cheveux tressés et attachés avec soin, sourire chaleureux et posé, regard franc. Tenue : tunique
+d'esthéticienne crème à col rond, sans logo ni texte, petites boucles d'oreilles dorées.
+Produis UNE planche 3 × 2 en 2048 × 1365 : en haut, le visage de face, de trois quarts, de profil ; en bas, le corps
+entier de face debout mains jointes, de trois quarts, de dos.
+Règles : fond gris neutre uni (#BFBFBF), lumière de studio douce venant d'en haut à gauche, objectif 85 mm,
+photographie réaliste de magazine (pas d'illustration, pas de peau plastique), même personne et mêmes vêtements dans
+les 6 cases, aucun texte, aucun logo, aucun bijou de marque.
+Vérification : compare les 6 cases (visage, coiffure, tenue, proportions). Si une case diverge, refais-la.
+```
+
+**G2 · Derrière le comptoir (ChatGPT, même conversation)**
+```
+Avec EXACTEMENT la même conseillère (même visage, coiffure, tenue), produis une image 1080 × 1920 (verticale) :
+elle est debout, cadrée de la tête aux hanches, derrière un comptoir hors champ (le bas de l'image s'arrête à la
+hauteur du comptoir), elle regarde l'objectif et sourit. Fond vert uni pour l'incrustation (#00B140), lumière
+douce et égale, aucune ombre sur le fond, aucune lumière verte sur sa peau ni sa tenue (garde 1 m entre elle et le
+fond). Réaliste, objectif 50 mm, caméra à hauteur des yeux. Aucun texte, aucun logo.
+```
+
+**G3 · Les 5 vidéos animées (Flow / Veo, à partir de l'image G2, une par geste)**
+Règles communes à coller à chaque fois :
+```
+Caméra parfaitement fixe (trépied), même cadrage que l'image de départ, fond vert uni (#00B140) qui ne bouge pas,
+lumière constante. Durée 6 s. La pose de la dernière image est la même que celle de la première (la vidéo doit
+tourner en boucle sans saut). Aucun son, aucun texte, aucun mouvement de caméra.
+```
+Les 5 gestes :
+1. **L'attente** : elle respire calmement, cligne des yeux, sourit légèrement, regarde la porte.
+2. **L'accueil** : elle lève les yeux vers la caméra, sourit et fait un petit signe de bienvenue de la main droite.
+3. **Montrer les produits** : elle tourne la tête et indique de la main gauche un mur à sa droite, puis revient face caméra.
+4. **Écouter** : elle écoute avec attention, hoche doucement la tête deux fois.
+5. **Parler** : elle parle avec naturel, de petits gestes des mains, comme pour expliquer un soin.
+(Je les détoure, je les fais tourner en boucle et je les pose derrière le comptoir, comme Hillary dans son salon.)
+
+## H · L'espace en photoréaliste (ChatGPT ; puis, pour y MARCHER, Marble ou une vraie capture)
+
+Ces images servent à **valider la direction** (avec Sabrina), à fournir des **matières**, et, passées dans **Marble
+(World Labs, ≈ 35 $/mois pour l'usage commercial)**, à devenir un **monde 3D photoréaliste où l'on marche** (que notre
+moteur sait déjà afficher, Spark). ⛔ Étagères VIDES : les produits sont posés par moi, les vrais. ⛔ Si l'espace est
+imaginé, la page ne le présente jamais comme le vrai institut.
+
+**H1 · Les 5 vues de l'espace (une conversation, la première image sert de référence aux autres)**
+```
+Rôle : tu es architecte d'intérieur et photographe d'architecture pour des marques de soins de luxe.
+Crée l'intérieur de Luxury Skin Clinic, un institut de soins de la peau haut de gamme à Cotonou : une pièce de
+6 × 4,5 m, 3 m sous plafond. Direction : spa chaleureux et lumineux, crème, or vieilli, velours [couleur], chêne
+clair, plâtre ciré sable, plantes tropicales, lumière de fin d'après-midi par une grande baie + spots chauds 2 700 K.
+Éléments : un comptoir d'accueil au plateau de marbre crème face à l'entrée ; un mur de présentation en chêne à
+24 niches éclairées, VIDES ; une arche en velours derrière le comptoir avec un ruban lumineux ; un coin d'attente
+(banquette en velours, table basse ronde) ; une porte vers les cabines de soin.
+Produis 5 images 16:9 en 2048 px, photographie d'architecture réaliste (objectif 24 mm, appareil de niveau,
+verticales droites, hauteur des yeux 1,60 m) :
+1. la vue depuis l'entrée ; 2. le comptoir de face ; 3. le mur de niches de face ; 4. le coin d'attente ; 5. vue en
+plongée douce de toute la pièce.
+Règles : même pièce, mêmes matières et même lumière dans les 5 vues ; niches VIDES ; aucune personne ; aucun texte,
+logo ni marque ; aucun produit cosmétique ; détails vrais (joints du parquet, grain du plâtre, plis du velours).
+Vérification : compare les 5 vues ; si un meuble ou une matière change d'une vue à l'autre, refais la vue.
+```
+
+**H2 · Le panorama à 360° (pour le fond, ou pour Marble)**
+```
+Même pièce, mêmes matières, même lumière. Produis une image panoramique ÉQUIRECTANGULAIRE à 360° × 180°, au format
+2:1 (4096 × 2048), prise depuis le centre de la pièce à 1,60 m de hauteur : l'horizon exactement au milieu de
+l'image, les bords gauche et droit qui se raccordent sans couture, les murs verticaux restent droits au centre de
+l'image. Niches vides, aucune personne, aucun texte.
+Vérification : colle le bord droit contre le bord gauche ; la jonction doit être invisible.
+```
