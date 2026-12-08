@@ -107,6 +107,12 @@ Vérification avant de livrer (corrige et recommence si un point échoue) :
    « Plan » (vue de dessus). Chaque objet est une boîte tant que `monde/fiche/modeles/<id>.glb` n'existe pas ; dès
    que le meuble de la consigne B y est posé, il prend sa place. Une étiquette entourée d'orange = valeur estimée.
    Exemple fourni : `monde/fiche/exemple-accueil.json` (6 × 4,5 m, 10 objets, 5 arrêts, vérifié).
+3. Sans attendre ChatGPT : `python monde/_outils/meubles.py fiche.json` fabrique les meubles « script » aux mesures
+   exactes (comptoir à plateau débordant, mur à niches calculées depuis "emplacements_produits", podiums, arche à
+   liseré, table ronde) dans `monde/fiche/modeles/`. Les meubles de ChatGPT (consigne B) les remplacent s'ils sont
+   meilleurs : même nom de fichier.
+4. Les vrais produits dans les niches : `voir_fiche.html?f=…&produits=a.glb,b.glb` (modèles faits par « le tour »,
+   à leur vraie taille, trois par niche). ⛔ Ils restent dans un dossier ignoré (`monde/_vues/`), jamais dans git.
 
 ## B · Un meuble aux mesures exactes (script Python → fichier .glb)
 

@@ -92,6 +92,29 @@ for (const o of F.objets) {
   const e = document.createElement('div'); e.className = 'etiq' + (o.estime ? ' estime' : ''); e.textContent = o.nom + (vrai ? '' : ' (boîte)');
   $('#etiquettes').appendChild(e); etiquettes.push({ e, grp, h: d.hauteur });
 }
+// les VRAIS produits dans les niches : ?produits=a.glb,b.glb,… (des modèles faits par « le tour » depuis les vraies
+// photos du client, à leur VRAIE taille). La grille des niches reprend le calcul de `meubles.py`. ⛔ Ces modèles ne vont
+// jamais dans le dépôt public ni en ligne sans l'accord du client : on les lit depuis un dossier ignoré (`_vues/`).
+const listeProduits = (q.get('produits') || '').split(',').filter(Boolean);
+if (listeProduits.length) {
+  const modeles = (await Promise.all(listeProduits.map((u) => gltf.loadAsync(u).then((g) => g.scene).catch(() => null)))).filter(Boolean);
+  for (const o of F.objets) {
+    const n = o.emplacements_produits || 0, grp = parId[o.id];
+    if (n < 4 || !modeles.length || !grp) continue;
+    const { largeur: L, hauteur: H, profondeur: Pp } = o.dimensions_m, e = 0.025;
+    const rang = Math.max(1, Math.round(Math.sqrt(n * H / L))), col = Math.ceil(n / rang), lc = (L - e) / col, hr = (H - e) / rang;
+    let k = 0;
+    for (let ri = 0; ri < rang; ri++) for (let ci = 0; ci < col; ci++) {
+      const cx = -L / 2 + e + (ci + 0.5) * lc - e / 2, y = e + ri * hr;
+      [-0.3, 0, 0.3].forEach((dx, j) => {                        // trois produits par niche, comme sur une vraie étagère
+        const m = modeles[(k + j) % modeles.length].clone(); m.position.set(cx + dx * lc, y, Pp * 0.05); m.rotation.y = (j - 1) * 0.12;
+        m.traverse((x) => { if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; } }); grp.add(m);
+      });
+      k++;
+    }
+  }
+}
+
 // l'hôtesse : une silhouette provisoire (elle sera une vraie personne filmée, avec son accord)
 if (F.hotesse) { const h = new THREE.Mesh(new THREE.CapsuleGeometry(.2, 1.2, 6, 16), mat('#8a6f5a', .8)); h.position.set(F.hotesse.position_m.x, .8, F.hotesse.position_m.z); h.castShadow = true; scene.add(h);
   const e = document.createElement('div'); e.className = 'etiq estime'; e.textContent = 'Hôtesse (vraie personne à filmer)'; $('#etiquettes').appendChild(e);
