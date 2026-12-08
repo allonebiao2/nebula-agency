@@ -44,6 +44,12 @@ def profil(alpha: np.ndarray):
     r = (droite - gauche) / 2; c = (droite + gauche) / 2
     from scipy.ndimage import median_filter  # noqa: E402  (scipy est là avec numpy sur ce PC)
     r[y0:y1 + 1] = median_filter(r[y0:y1 + 1], 5); c[y0:y1 + 1] = median_filter(c[y0:y1 + 1], 9)
+    # L'AXE du corps : un bec de pompe, une anse, une étiquette qui dépasse d'un côté décalent le centre de leur ligne
+    # et gonflent son rayon (le tour en ferait un disque). On prend l'axe médian du corps (les lignes larges) et, sur
+    # chaque ligne, le rayon que la silhouette tient DES DEUX CÔTÉS : r - |c - c0|.
+    corps = (np.arange(H) >= y0) & (np.arange(H) <= y1) & (r > 0.6 * r[y0:y1 + 1].max())
+    c0 = float(np.median(c[corps]))
+    r[y0:y1 + 1] = np.maximum(0, r[y0:y1 + 1] - np.abs(c[y0:y1 + 1] - c0)); c[y0:y1 + 1] = c0
     return y0, y1, r, c
 
 
