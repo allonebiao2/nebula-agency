@@ -66,6 +66,22 @@ Géométrie et caméra dans Blender (Claude par MCP) → rendu brut → **Nano B
 - Pour les boutiques : séquence pour le voyage d'entrée, **vraie 3D ou CSS 3D pour les vrais produits** qu'on touche ; mini-plan « vous êtes ici » et vue d'ensemble (vidéo du 04/12).
 - Un **budget écrit** par projet (images/s visées, poids du premier écran, appareils de test) et vérifié avant livraison.
 
+## 10. Marcher dans la boutique : la caméra sur une courbe (Codrops, juillet 2026, lu en entier)
+- **Dessiner le trajet dans Blender** (courbe de Bézier) : « le vrai choix créatif, c'est la courbe ». L'exporter en JSON par un script Python qui **convertit les axes** : `[x, z, -y]` (Blender a Z vers le haut, Three.js a Y).
+- Dans Three.js : `new THREE.CatmullRomCurve3(points, fermée, 'catmullrom', 0.5)` ; `curve.getPoint(t)` donne la position, `curve.getTangent(t)` la direction (et la normale pour poser des objets de part et d'autre du trajet).
+- **Deux valeurs** : `cible` change tout de suite au défilement, `t` la rejoint en douceur (`gsap.quickTo(proxy,'t',{duration:1, ease:'power3.out'})`) ; la caméra lit `t` à chaque image. `quickTo` réutilise une seule animation au lieu d'en créer une par image (500 objets = 500 animations par image sinon).
+- Sensibilité rapportée à la hauteur d'écran (`1 / (innerHeight * 4)`) pour le même ressenti sur tout appareil ; GSAP `Observer` unifie molette, doigt et souris.
+- **Mise au point** : un objet grossit quand il approche (`1 + f³ × (max − 1)`, le cube rend l'effet local) ; filtrer d'abord par distance pour ne rien calculer de loin ; sur une courbe fermée, mesurer la plus courte distance (`dt > 0.5 ? 1 − dt : dt`).
+- Le brouillard (`scene.fog`) fond le lointain : profondeur gratuite.
+- Pour NEBULA : la boutique où l'on marche = **le trajet dessiné dans le plan réel du magasin**, les vrais produits posés le long, chacun qui « vient au point » quand on passe devant.
+
+## 11. Le lieu réel photoréaliste : Spark 2.0 et Marble (World Labs, lu en entier)
+- **Spark** (open source, Three.js, WebGL2 : ordinateur, iPhone, Android, casque) rend des « splats » ; la **2.0** ajoute un niveau de détail continu : un **budget fixe de 500 000 à 2,5 millions de taches selon l'appareil**, donc une cadence stable quelle que soit la taille du monde.
+- **Format `.RAD`** (outil `build-lod`) : en morceaux de 64 000 taches ; **le premier morceau donne tout de suite une version grossière** de toute la scène, puis le détail arrive là où l'on regarde (3 workers en parallèle). Plus de détail au centre du regard (« fovéation »).
+- Mémoire GPU fixe (16 M de taches en pages échangées) : de très grands mondes passent sur téléphone (démo de 40 M de taches fluide sur smartphone, selon World Labs).
+- **Marble** (World Labs) **crée un monde en splats à partir d'une phrase ou d'une image**, et Marble Studio en assemble plusieurs. ⏳ à évaluer : prix, licence d'usage commercial, et surtout **la photo du vrai magasin du client comme point de départ** (c'est son lieu, pas une invention) ; les produits restent les vraies photos posées dedans.
+- Chez nous, LE MONDE a déjà un « splat prêt » (Spark, `?monde=`) : c'est la voie la plus courte vers une boutique **photoréaliste ET où l'on se déplace**.
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
@@ -77,4 +93,6 @@ Géométrie et caméra dans Blender (Claude par MCP) → rendu brut → **Nano B
 - Caméra sur une courbe Blender : https://tympanus.net/codrops/2026/07/07/building-a-scroll-driven-3d-gallery-using-a-blender-camera-path-with-three-js-and-gsap/
 - Image de début et de fin : https://fuser.studio/articles/first-last-frame-video-guide
 - Lusion, budget : https://dappasol.com/guides/immersive-website-examples/ · https://tympanus.net/codrops/2026/04/13/lusion-where-digital-craft-meets-ambitious-experimentation/
+- Caméra sur courbe (lu en entier) : https://tympanus.net/codrops/2026/07/07/building-a-scroll-driven-3d-gallery-using-a-blender-camera-path-with-three-js-and-gsap/
+- Spark 2.0 et Marble (lu en entier) : https://worldlabs.ai/blog/spark-2.0
 - Son spatial : https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Web_audio_spatialization_basics
