@@ -43,18 +43,15 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
 | 7 | Passerelle vitrine ↔ boutique 3D : sur la vitrine ET dans le salon 3D, une option visible et accessible pour passer de l'un à l'autre | Hillary M. Styl | plus tard, à la demande de Mongazi (2026-12-03) |  |
-| 8 | Boutique 3D INA : boutons et zone de discussion (conseillère) en verre dépoli avec de la profondeur | Luxury Club 229 | Rien de bloquant : la boutique 3D existe (démo privée), on refait l'interface en glassmorphisme profond, testée au téléphone |  |
-| 9 | Boutique 3D INA : un son pour chaque toucher et chaque geste, et l'ambiance de la pièce (porte, pas, prise du produit, sac, boutons) | Luxury Club 229 | Sons libres de droits (Pixabay) ou générés (WaveSpeed, quelques centimes) ; licence notée pour chaque fichier |  |
-
-## 🔜 Vague 4
-
-| Rang | Travail | Client | Ce qu'il faut | Échéance |
-|---|---|---|---|---|
-| 10 | Boutique 3D INA : l'entrée par la rue et la porte qui s'ouvre, le sac qui reçoit le produit ajouté, la balade libre, sans bords en escalier | Luxury Club 229 | Rien de bloquant ; 4K et 60 i/s à vérifier sur un vrai téléphone (ce PC est trop lent pour le prouver) |  |
+| 8 | Boutique 3D INA ultra réaliste, rendu digne d'Unreal, ultra fluide (60 i/s et plus au téléphone) | Luxury Club 229 | Lumière cuite (Blender, illumination globale) quand le PC a de la mémoire ; panorama 360 de la pièce pour les reflets ; matières photographiées (marbre, velours, laiton) ; objets du décor en 4 vues (planches ChatGPT) puis TRELLIS ; mesure ?mesure sur le téléphone de Mongazi |  |
+| 9 | Boutique 3D INA : lumière posée comme un éclairagiste, tamisée par endroits (coin attente, cabinet intime), mise en valeur des produits, rendu ultra réaliste | Luxury Club 229 | Plan d'éclairage par zone (accent sur les produits, lumière douce et basse au coin attente et chez Cozy, contre-jour de l'arche au logo) ; lumière cuite dans Blender quand le PC a de la mémoire ; mesure au téléphone pour garder 60 i/s |  |
 
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
 |---|---|---|---|
+| 08/12 | Luxury Club 229 | Boutique 3D INA : l'entrée par la rue et la porte qui s'ouvre, le sac qui reçoit le produit ajouté, la balade libre, sans bords en escalier | https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG |
+| 08/12 | Luxury Club 229 | Boutique 3D INA : un son pour chaque toucher et chaque geste, et l'ambiance de la pièce (porte, pas, prise du produit, sac, boutons) | https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG |
+| 08/12 | Luxury Club 229 | Boutique 3D INA : boutons et zone de discussion (conseillère) en verre dépoli avec de la profondeur | https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG |
 | 02/12 | Dany Code (Dylan) | Vitrine 3D au défilement, vague 2 après CarEasy | https://danycode.pages.dev |
 | 30/11 | Luxury Skin Clinic (Mme Sabrina, Luxury Club 229) | Refonte de sa vitrine ENTIÈREMENT en 3D au défilement : un salon de beauté beau et lumineux, tout son contenu intégré à l'intérieur (soins, tarifs, rendez-vous) | https://luxuryclub229.com |
 | 26/11 | Au Braisé d'Or (Maman Djibom) | Étiquettes de jus en format RECTANGULAIRE | clients/09-au-braise-dor/imprimer/tour-50cl/ |

@@ -44,20 +44,14 @@
   },
   {
    "client": "Luxury Club 229",
-   "travail": "Boutique 3D INA : boutons et zone de discussion (conseillère) en verre dépoli avec de la profondeur",
-   "besoin": "Rien de bloquant : la boutique 3D existe (démo privée), on refait l'interface en glassmorphisme profond, testée au téléphone",
+   "travail": "Boutique 3D INA ultra réaliste, rendu digne d'Unreal, ultra fluide (60 i/s et plus au téléphone)",
+   "besoin": "Lumière cuite (Blender, illumination globale) quand le PC a de la mémoire ; panorama 360 de la pièce pour les reflets ; matières photographiées (marbre, velours, laiton) ; objets du décor en 4 vues (planches ChatGPT) puis TRELLIS ; mesure ?mesure sur le téléphone de Mongazi",
    "echeance": ""
   },
   {
    "client": "Luxury Club 229",
-   "travail": "Boutique 3D INA : un son pour chaque toucher et chaque geste, et l'ambiance de la pièce (porte, pas, prise du produit, sac, boutons)",
-   "besoin": "Sons libres de droits (Pixabay) ou générés (WaveSpeed, quelques centimes) ; licence notée pour chaque fichier",
-   "echeance": ""
-  },
-  {
-   "client": "Luxury Club 229",
-   "travail": "Boutique 3D INA : l'entrée par la rue et la porte qui s'ouvre, le sac qui reçoit le produit ajouté, la balade libre, sans bords en escalier",
-   "besoin": "Rien de bloquant ; 4K et 60 i/s à vérifier sur un vrai téléphone (ce PC est trop lent pour le prouver)",
+   "travail": "Boutique 3D INA : lumière posée comme un éclairagiste, tamisée par endroits (coin attente, cabinet intime), mise en valeur des produits, rendu ultra réaliste",
+   "besoin": "Plan d'éclairage par zone (accent sur les produits, lumière douce et basse au coin attente et chez Cozy, contre-jour de l'arche au logo) ; lumière cuite dans Blender quand le PC a de la mémoire ; mesure au téléphone pour garder 60 i/s",
    "echeance": ""
   }
  ],
@@ -127,6 +121,24 @@
    "client": "Dany Code (Dylan)",
    "travail": "Vitrine 3D au défilement, vague 2 après CarEasy",
    "lien": "https://danycode.pages.dev"
+  },
+  {
+   "date": "08/12",
+   "client": "Luxury Club 229",
+   "travail": "Boutique 3D INA : boutons et zone de discussion (conseillère) en verre dépoli avec de la profondeur",
+   "lien": "https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG"
+  },
+  {
+   "date": "08/12",
+   "client": "Luxury Club 229",
+   "travail": "Boutique 3D INA : un son pour chaque toucher et chaque geste, et l'ambiance de la pièce (porte, pas, prise du produit, sac, boutons)",
+   "lien": "https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG"
+  },
+  {
+   "date": "08/12",
+   "client": "Luxury Club 229",
+   "travail": "Boutique 3D INA : l'entrée par la rue et la porte qui s'ouvre, le sac qui reçoit le produit ajouté, la balade libre, sans bords en escalier",
+   "lien": "https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG"
   }
  ]
 }
