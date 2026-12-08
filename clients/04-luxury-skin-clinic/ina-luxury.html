@@ -735,6 +735,18 @@ footer{position:relative;z-index:5;border-top:1px solid rgba(201,168,76,.14);
   .card-reviews{gap:7px;}
 }
 .sr-titre{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
+/* (08/12) le « + » d'ajout rapide, posé sur la photo (cible de 44 px, or plein, texte foncé : contraste d'un aplat d'or) */
+.plus-rapide{position:absolute;right:10px;bottom:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;padding:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:#0a0a0a;
+  background:linear-gradient(135deg,#ecd9a4,#c9a84c 65%,#a8862f);box-shadow:0 8px 20px -6px rgba(0,0,0,.55),0 0 0 3px rgba(10,10,10,.25);
+  transition:transform .25s var(--ease);}
+.plus-rapide svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;}
+.plus-rapide:hover{transform:scale(1.08);}
+.plus-rapide:active{transform:scale(.92);}
+.plus-rapide:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px;}
+.plus-rapide.ok{animation:plusOk .6s var(--ease);}
+@keyframes plusOk{0%{transform:scale(1);}35%{transform:scale(1.25);box-shadow:0 0 0 10px rgba(201,168,76,.35);}100%{transform:scale(1);}}
+@media(prefers-reduced-motion:reduce){.plus-rapide.ok{animation:none;}}
 /* (08/12) LA CARTE COMPACTE AU TÉLÉPHONE : deux produits par ligne et des cartes courtes, pour voir plus de produits
    d'un coup d'œil. Rien n'est retiré de la page ni de l'achat : la description se lit en entier dans « En savoir plus »
    ou en touchant le texte, le prix et le panier restent visibles. */
@@ -1988,6 +2000,7 @@ function productCard(p,i){
         ?`<img class="card-img" src="${IMG[p.n]}" alt="${p.n}" loading="lazy">`
         :`<div class="ph" style="background:${fam.tint}"><span class="ph-mono">${p.n[0]}</span></div>`}
       <div class="shine"></div>
+      ${(p.stock!==0&&_curPrice!=null)?`<button type="button" class="plus-rapide" data-add="${p.n}" aria-label="Ajouter ${p.n} au panier"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`:''}
       ${flags.length?`<div class="flags">${flags.join('')}</div>`:''}
       ${stock}
     </div>
@@ -2066,11 +2079,19 @@ function productCard(p,i){
       });
     });
   }
-  const addBtn=el.querySelector('[data-add]');
+  const addBtn=el.querySelector('.btn-add[data-add]');
   if(addBtn)addBtn.addEventListener('click',()=>{
     const qty=qVal?parseInt(qVal.textContent,10):1;
     addToCart(p,qty,{size:chosenSize,price:chosenPrice});
     if(qVal)setQ(1); // reset apres ajout
+  });
+  // (08/12, Mongazi : « un bouton + au niveau des produits, pour les ajouter au panier plus rapidement »)
+  // le « + » posé sur la photo ajoute UN exemplaire, au format choisi, sans descendre jusqu'au bouton Panier
+  const plus=el.querySelector('.plus-rapide');
+  if(plus)plus.addEventListener('click',(e)=>{
+    e.stopPropagation();
+    addToCart(p,1,{size:chosenSize,price:chosenPrice});
+    plus.classList.remove('ok');void plus.offsetWidth;plus.classList.add('ok');
   });
   return el;
 }
