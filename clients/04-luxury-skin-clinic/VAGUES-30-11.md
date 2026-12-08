@@ -178,3 +178,4 @@ de bol à chaque étape), étapes du hall lisibles au téléphone, Afro Head Spa
   pityriasis seul. Onglets : Visage 18 · Corps 1 · Cheveux 8 · Rajeunissement 1 · Enfant 4. Au téléphone, deux
   colonnes et le dernier sur toute la largeur (`resultats.css`). QC : « cinq onglets ». `resultats.css/js?v=20261207a`.
 - QC vert : accueil 23, INA 18 (390). Photographié en 390 et 1440. **EN PRODUCTION le 07/12 : `71560393`** (lancé par Mongazi), vérifié par le corps sur luxuryclub229.com.
+- ⏳ **Question pour Mme Sabrina (vue le 08/12 en essayant une galerie 3D)** : la fiche INA **« Baume Pailleté · Nuit Scintillante » (9 000 F)** porte la photo `assets/images/cozy/corps/baume-paillete.jpg`, qui montre un pot **« Body Butter · Nuit étoilé »**. Même produit sous deux noms, ou photo échangée ? Rien n'a été changé.
