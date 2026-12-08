@@ -43,6 +43,14 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
 | 7 | Passerelle vitrine ↔ boutique 3D : sur la vitrine ET dans le salon 3D, une option visible et accessible pour passer de l'un à l'autre | Hillary M. Styl | plus tard, à la demande de Mongazi (2026-12-03) |  |
+| 8 | Boutique 3D INA : boutons et zone de discussion (conseillère) en verre dépoli avec de la profondeur | Luxury Club 229 | Rien de bloquant : la boutique 3D existe (démo privée), on refait l'interface en glassmorphisme profond, testée au téléphone |  |
+| 9 | Boutique 3D INA : un son pour chaque toucher et chaque geste, et l'ambiance de la pièce (porte, pas, prise du produit, sac, boutons) | Luxury Club 229 | Sons libres de droits (Pixabay) ou générés (WaveSpeed, quelques centimes) ; licence notée pour chaque fichier |  |
+
+## 🔜 Vague 4
+
+| Rang | Travail | Client | Ce qu'il faut | Échéance |
+|---|---|---|---|---|
+| 10 | Boutique 3D INA : l'entrée par la rue et la porte qui s'ouvre, le sac qui reçoit le produit ajouté, la balade libre, sans bords en escalier | Luxury Club 229 | Rien de bloquant ; 4K et 60 i/s à vérifier sur un vrai téléphone (ce PC est trop lent pour le prouver) |  |
 
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
