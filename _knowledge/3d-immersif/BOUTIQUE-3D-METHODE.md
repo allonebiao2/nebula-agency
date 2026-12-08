@@ -94,7 +94,7 @@ pour la pièce.
 |---|---|
 | le texte, les logos | projection de la vraie photo |
 | le dos jamais photographié | une 2e photo (`--vues`) ; sinon le dos reste celui de l'IA, plausible |
-| le verre transparent, les liquides | pré-rendu, ou matière « transmission » dessinée à la main |
+| le verre transparent, les liquides | ✅ 08/12 : **la coque de reflets** (ci-dessous) ; pour un verre vide ou un liquide qui bouge : pré-rendu |
 | les vêtements (le tissu) | TRELLIS est faible : photos face/dos en relief, et **validation de la cliente pièce par pièce** |
 | une pièce entière | matières CC0 + lumière cuite (Blender, `cuire.py`) ; ou un monde en splats |
 
@@ -123,6 +123,18 @@ pour la pièce.
 4. Alléger : compression des maillages (meshopt) et des textures (KTX2). ⚠️ `npx` a été refusé par le garde-fou
    le 08/12 : demander à Mongazi avant de l'installer.
 5. Le paiement Mobile Money **dans** la boutique.
+
+## Le verre sans perdre l'étiquette : la coque de reflets (08/12, testé sur le Rose Hydra Sérum)
+
+La photo d'un flacon montre déjà ce qu'on voit À TRAVERS le verre (l'huile, l'étiquette). Ce qui manque en 3D, ce
+sont les **reflets qui glissent** quand on le tourne. Trois essais comparés côte à côte :
+1. sans verre : net, mais « plastique » ;
+2. verre physique `transmission` (indice 1,5) : vrai verre, mais **l'étiquette floute** (la réfraction lisse ce qu'il y
+   a derrière) et chaque image coûte une passe de rendu en plus (**22 → 37 appels de dessin**) ;
+3. ✅ **la coque de reflets** : une copie du flacon un peu plus large (2,5 %), **jusqu'à l'épaule seulement** (la poire
+   en caoutchouc reste mate), en `MeshPhysicalMaterial` **noir + vernis (clearcoat) + mélange ADDITIF** : elle n'ajoute
+   que la lumière réfléchie. Étiquette aussi nette qu'avant, bords lumineux et reflets verticaux de vrai verre,
+   **un seul appel de dessin de plus**. Réglage par produit : `verre: { haut: 0.56 }`.
 
 ## La pièce RÉELLE en 3D photographique : filmer le lieu au téléphone (splat), le protocole (08/12)
 
