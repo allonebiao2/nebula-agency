@@ -83,6 +83,16 @@
 ---
 - **Royaltech** (26 tablettes, 25 000 F pour lancer) : il a dit « laissez-moi vous relancer » le 21/11. Mongazi, 23/11 : plus de message pour l'instant, peut-être d'ici quelques jours, en douceur et sans prix. Message adouci prêt : `nebula-agency/_memoire/prospection/VENDEUR.md` § « Le ton et le prix ».
 
+- **Boutique 3D de Luxury (08/12)** : Mongazi veut une visite 3D en plus de la vitrine, une personne au comptoir, de la
+  musique, et des éléments 3D faits avec ChatGPT. ⏳ Ses réponses aux **10 questions** (qui au comptoir, voix, musique,
+  vraie pièce filmée ou imaginée, éléments ChatGPT, visite libre ou guidée, remplace ou s'ajoute, achat, payé ou démo).
+  Prêt : les prompts (`_knowledge/3d-immersif/PROMPTS-CHATGPT-3D.md`), le vérificateur `valider_fiche.py`, `meubles.py`,
+  la visionneuse `monde/fiche/voir_fiche.html` (fiche → pièce avec meubles, vrais produits, matières, visite, plan).
+- **Présentoir INA** (https://claude.ai/artifact/DyocqWDSU1Ya4c1Euf3NEK, v9) : ⏳ Mongazi n'arrive pas à le voir (il doit
+  dire ce qu'il voit) ; ⏳ **validation de Sabrina** modèle par modèle avant tout usage en ligne ; vidéo envoyée.
+- **Lumière cuite des pièces 3D** (Blender, `cuire.py` à adapter aux fiches) : pas lancée le 08/12, **1,3 Go de mémoire
+  libre** seulement. À faire quand le PC est léger (Chrome fermé), un seul travail lourd à la fois.
+
 ## 2. Améliorations possibles
 - 📵 **NEBULA Suivi · statut « pas sur WhatsApp »** (Mongazi, 2026-12-03, « plus tard, rappelle-moi ») : certains numéros de prospects n'ont pas WhatsApp, et aucune catégorie ne leur va, alors Mongazi les laisse où ils sont. Ajouter un statut (ou une option) « numéro pas sur WhatsApp » dans Suivi, avec l'appel ou le SMS comme suite possible, et le compter à part dans les statistiques du carnet. Renvoi : `suivi/`.
 - 📊 **Le carnet** : étiqueter chaque premier message par son accroche (pour comparer les accroches), et relancer `carnet.py publier` tout seul avant le bilan de 20 h (tâche planifiée). Renvoi : `suivi/carnet.py`.
