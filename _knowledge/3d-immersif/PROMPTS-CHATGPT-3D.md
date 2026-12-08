@@ -98,6 +98,16 @@ Vérification avant de livrer (corrige et recommence si un point échoue) :
 5. Toutes les couleurs en #RRGGBB, toutes les mesures en mètres.
 ```
 
+### Ce qu'on fait de la fiche que ChatGPT rend (outils prêts le 08/12)
+1. `python monde/_outils/valider_fiche.py fiche.json` : objets hors de la pièce, chevauchements (hauteurs comprises),
+   passages de moins de 0,90 m entre grands meubles, arrêts de visite qui visent un objet absent, phrases trop longues,
+   **promesses de résultat interdites**. Sortie 1 = renvoyer les erreurs à ChatGPT, mot pour mot.
+2. Poser la fiche dans `monde/fiche/` et ouvrir `monde/fiche/voir_fiche.html?f=<fiche>.json` (servi par
+   `python -m http.server` depuis `monde/`) : la pièce en 3D aux vraies mesures, la visite arrêt par arrêt, le bouton
+   « Plan » (vue de dessus). Chaque objet est une boîte tant que `monde/fiche/modeles/<id>.glb` n'existe pas ; dès
+   que le meuble de la consigne B y est posé, il prend sa place. Une étiquette entourée d'orange = valeur estimée.
+   Exemple fourni : `monde/fiche/exemple-accueil.json` (6 × 4,5 m, 10 objets, 5 arrêts, vérifié).
+
 ## B · Un meuble aux mesures exactes (script Python → fichier .glb)
 
 Meubles utiles chez Luxury : comptoir d'accueil (1,60 × 1,05 × 0,60) · mur-présentoir INA à niches
