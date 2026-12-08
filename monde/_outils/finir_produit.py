@@ -179,19 +179,29 @@ def main():
             v["target"] = cible
         vues.append(v)
         return len(vues) - 1
-    idx = tri.astype(np.uint32).reshape(-1)
-    bv = [ajouter(pos.tobytes(), 34962), ajouter(nor.tobytes(), 34962), ajouter(uv.tobytes(), 34962),
+    # Quantification (KHR_mesh_quantization, lue par Three.js) : positions en entiers 16 bits, normales en 8 bits,
+    # coordonnées de texture en 16 bits, indices en 16 bits : la géométrie pèse deux fois moins, sans perte visible.
+    # Le nœud porte l'échelle et le centre qui rendent les vraies dimensions (en mètres).
+    mn, mx = pos.min(0), pos.max(0); centre = (mn + mx) / 2; demi = float(max((mx - mn).max() / 2, 1e-6))
+    qpos = np.round((pos - centre) / demi * 32767).astype(np.int16)
+    qnor = np.zeros((len(nor), 4), np.int8); qnor[:, :3] = np.round(np.clip(nor, -1, 1) * 127).astype(np.int8)
+    quv = np.round(np.clip(uv, 0, 1) * 65535).astype(np.uint16)
+    idx = tri.reshape(-1).astype(np.uint16 if len(pos) < 65536 else np.uint32)
+    bv = [ajouter(qpos.tobytes() + b"\0" * ((-qpos.nbytes) % 4), 34962), ajouter(qnor.tobytes(), 34962), ajouter(quv.tobytes(), 34962),
           ajouter(idx.tobytes(), 34963), ajouter(img_couleur), ajouter(img_mr)]
+    vues[bv[1]]["byteStride"] = 4
     acc = [
-        {"bufferView": bv[0], "componentType": 5126, "count": len(pos), "type": "VEC3",
-         "min": pos.min(0).tolist(), "max": pos.max(0).tolist()},
-        {"bufferView": bv[1], "componentType": 5126, "count": len(nor), "type": "VEC3"},
-        {"bufferView": bv[2], "componentType": 5126, "count": len(uv), "type": "VEC2"},
-        {"bufferView": bv[3], "componentType": 5125, "count": len(idx), "type": "SCALAR"},
+        {"bufferView": bv[0], "componentType": 5122, "normalized": True, "count": len(qpos), "type": "VEC3",
+         "min": qpos.min(0).astype(int).tolist(), "max": qpos.max(0).astype(int).tolist()},
+        {"bufferView": bv[1], "componentType": 5120, "normalized": True, "count": len(qnor), "type": "VEC3"},
+        {"bufferView": bv[2], "componentType": 5123, "normalized": True, "count": len(quv), "type": "VEC2"},
+        {"bufferView": bv[3], "componentType": 5123 if idx.dtype == np.uint16 else 5125, "count": len(idx), "type": "SCALAR"},
     ]
     sortie = {
         "asset": {"version": "2.0", "generator": "NEBULA finir_produit.py (forme TRELLIS, MIT)"},
-        "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"mesh": 0, "name": a.fini.stem}],
+        "extensionsUsed": ["KHR_mesh_quantization"], "extensionsRequired": ["KHR_mesh_quantization"],
+        "scene": 0, "scenes": [{"nodes": [0]}],
+        "nodes": [{"mesh": 0, "name": a.fini.stem, "translation": centre.tolist(), "scale": [demi, demi, demi]}],
         "meshes": [{"primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2}, "indices": 3, "material": 0}]}],
         "materials": [{"name": "produit", "pbrMetallicRoughness": {
             "baseColorTexture": {"index": 0}, "metallicRoughnessTexture": {"index": 1},

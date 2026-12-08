@@ -37,7 +37,13 @@ pour la pièce.
    définition ; la page qui porte les prix et les textes. ⚠️ Les photos INA font 200 à 800 px : l'étiquette
    projetée est juste lisible. **Une vraie photo en 2000 px, c'est une étiquette parfaite.**
 2. **Détourer** : BiRefNet (démo Hugging Face `BrianCassidy`), voir `reference_detourage-transparence`.
-3. **Modéliser** (≈ 90 s par produit, gratuit, licence MIT) :
+3. **Modéliser**. ⚡ D'abord la question : **le produit est-il ROND** (pot, flacon, tube, bougie, bouteille) ?
+   - **OUI → « le tour »**, la meilleure voie (08/12) : forme EXACTE tirée de la silhouette, étiquette DÉROULÉE
+     depuis la photo (nette sur tout le tour, sans l'étirement d'une projection), quelques secondes, sur le PC :
+     `python monde/_outils/tourner_produit.py photo-detouree.png brut.glb` puis l'étape 4.
+     Il mesure la perspective (la photo prise d'un peu au-dessus montre le fond en ellipse), retire les reflets
+     figés sur les bandes d'or, et donne au dos la couleur dominante de chaque ligne (les filets font le tour).
+   - **NON → TRELLIS** (≈ 90 s par produit, gratuit, licence MIT) :
    `python monde/_outils/en_3d.py photo.png --sortie brut.glb --texture 2048 --faces 100000`
    Avec plusieurs photos du même objet : `--vues dos.png cote.png` (la démo les fusionne).
    ⚠️ La démo officielle TRELLIS.2 exige un abonnement depuis le 08/12 (« 360 s de carte graphique ») :
@@ -50,7 +56,7 @@ pour la pièce.
      effacés, c'est la lumière de la scène qui les refait, et ils bougent quand on tourne ;
    - règle la brillance du reste (0,4 brillant, 0,55 pot givré, 0,7 papier) ;
    - met le produit à sa **taille réelle** ; textures en JPEG 1024 : **5 Mo → 1,3 Mo**.
-5. **Projeter l'étiquette** : la fonction `projeter()` de la page mélange la vraie photo sur les faces tournées
+5. **Projeter l'étiquette** (produits NON ronds seulement ; le tour a déjà la sienne) : la fonction `projeter()` de la page mélange la vraie photo sur les faces tournées
    vers l'avant, jamais sur le métal (masque par la carte de métal). Réglages par produit : `dy`, `sy`, `force`.
 6. **Construire la pièce** :
    - matières photographiées **Poly Haven, CC0**, déjà sur le PC (`monde/socle/ressources/polyhaven/`,
@@ -86,7 +92,9 @@ pour la pièce.
 
 - 3 produits modélisés, 86 s chacun, 0 F ; tous les contrôles verts, 0 erreur ;
 - 22 appels de dessin, 118 000 triangles ; prêt en 3 s sur PC, 7 s en téléphone simulé ;
-- poids ≈ 9 Mo en ligne : à réduire (les images restent en double dans les JSON, et l'éclairage HDR pèse 2,2 Mo) ;
+- poids en ligne : 9,7 Mo, puis **6,1 Mo** après la **quantification** (`KHR_mesh_quantization` dans `finir_produit.py` :
+  positions 16 bits, normales 8 bits, géométrie deux fois plus légère) et un éclairage HDR réduit à 512 × 256 ;
+- l'examen : le produit arrive **de face** (c'est l'étiquette qu'on veut voir), puis se balance doucement de ±25° ;
 - ⚠️ ce PC (8 Go, Intel HD 5500) sature avec la scène ouverte dans Chrome **et** un banc d'essai : **un seul à la fois**.
 
 ## Les règles NEBULA qui ne bougent pas
@@ -99,7 +107,7 @@ pour la pièce.
 
 ## Ce qui vient ensuite (par ordre d'effet)
 
-1. **Le tour** : pour un pot, un tube, un flacon rond, une forme exacte depuis la silhouette (plus juste que l'IA).
+1. ✅ **Le tour** : fait le 08/12 (`tourner_produit.py`), les trois produits du présentoir en sont issus.
 2. **La lumière cuite** de la pièce dans Blender (`cuire.py`, déjà éprouvé sur le salon d'Hillary).
 3. **« Voir chez moi »** en réalité augmentée (`model-viewer` : Android direct, iPhone par USDZ, à éprouver).
 4. Alléger : compression des maillages (meshopt) et des textures (KTX2). ⚠️ `npx` a été refusé par le garde-fou
