@@ -178,6 +178,26 @@ réduit respecté), `demo.html`, `tester.py` (**tout vert en 390 et 1440**, 9 co
 + le moteur de séquence d'images (`_socle/sequence.js`, V2) déjà là. À ajouter au fil des projets : transition entre
 pages, galerie qu'on lance, curseur aimanté sur les boutons.
 
+## 17. La production Claude + Higgsfield, étape par étape (Profit Studio, 27 min lues dans Chrome)
+Exemple : « Noctaire », un parfum de luxe ; on fait défiler, des pétales de rose passent, le flacon se révèle (et
+remonter rejoue à l'envers). Le déroulé à reprendre tel quel quand Higgsfield aura des crédits :
+1. **Le plan créatif d'abord** (rien n'est généré) : le produit et sa description · **le moment signature** (l'animation
+   principale : pour un parfum « des pétales au produit » ou « transformation liquide ») · la direction visuelle (sombre
+   cinéma, minimal éditorial, futuriste…) · **les images du produit : générées, À PARTIR DE NOS VRAIES PHOTOS, ou les
+   deux** (⛔ chez NEBULA : toujours « vraies photos du produit, décor généré autour ») · le but (montrer, vendre, prendre
+   des contacts) et le bouton · **le niveau de production** : essentiel (une animation signature), équilibré, vitrine
+   (plus de scènes = plus de crédits).
+2. **Coût vérifié et APPROUVÉ avant chaque génération payante** (le prompt l'exige de Claude). Ordre : **l'image
+   d'ancrage** (le produit, référence de cohérence) → **l'image d'ouverture** (qui colle à l'ancrage) → **le film**.
+   Claude **relit chaque résultat** contre le plan (cadrage, cohérence du produit) et propose de refaire ou non.
+   Coût mesuré pour le niveau « essentiel » : **~80 crédits** (ancrage + ouverture + film de 48 crédits, + 2 crédits
+   d'un essai de recadrage raté qu'il a fallu jeter : « ne pas continuer à dépenser sur ce qui marche déjà »).
+3. **Construire** (Opus, effort élevé) : la page, le film relié au défilement ; **Claude ouvre lui-même un navigateur,
+   fait défiler, teste téléphone et ordinateur, corrige**. Les défauts de timing du film se corrigent dans le code, sans
+   regénérer.
+4. **Affiner** par tours (« plus premium, garder le flacon et l'animation principale »), sans tout refaire.
+5. **Publier** (chez lui Hostinger par connecteur ; chez nous Cloudflare Pages) puis **vérifier le site en ligne**.
+
 ## Sources
 - scroll-canvas (mesures canvas contre vidéo, sticky contre pin) : https://github.com/omisilli/scroll-canvas
 - GSAP, séquence d'images : https://gsap.com/docs/v3/HelperFunctions/helpers/imageSequenceScrub/
@@ -194,4 +214,5 @@ pages, galerie qu'on lance, curseur aimanté sur les boutons.
 - Ilja van Eck, « Breaking down my Awwwards winning project » (transcription lue) : https://www.youtube.com/watch?v=Mc2QP_mJQ2Y
 - DesignCourse, « How to Win Site of the Day » : https://www.youtube.com/watch?v=DOlIfC8cvj4
 - Viktor Oddy, Antigravity + Google Flow : https://www.youtube.com/watch?v=lfziS2qL7tg
+- Profit Studio, « Claude Code + Higgsfield AI = INSANE Cinematic Websites » (transcription lue) : https://www.youtube.com/watch?v=4doKHpXFcqs
 - Son spatial : https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Web_audio_spatialization_basics
