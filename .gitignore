@@ -188,3 +188,6 @@ _partage/pub-l-autre/
 
 # étiquettes et affiches à imprimer (refaites par _outils/_etiquettes_jus.py)
 clients/09-au-braise-dor/imprimer/
+
+# modèles d IA téléchargés (lourds, refaits par leur outil) : jamais dans git
+monde/_outils/modeles/
