@@ -20,7 +20,7 @@ Ce qu'il fait, sans fenêtre :
      `occlusion.png`, `lumiere.png` (8 bits sRGB, avec son échelle dans le JSON), `salon-cuit.glb`
      (les récepteurs avec leurs deux coordonnées de texture, sans matière) et `cuisson.json`.
 ⚠️ Ce PC : processeur seul (Intel HD 5500 inutilisable par Cycles). Compter quelques minutes à 128
-   échantillons en 2048.
+   échantillons en 2048 (la boutique INA, 1536 px : 57 min). `--gpu` : sur une carte graphique (Colab).
 """
 import json
 import math
@@ -117,6 +117,25 @@ import numpy as np  # noqa: E402  (numpy est livré avec Blender)
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
+# (09/12) --gpu : la cuisson sur une CARTE GRAPHIQUE (Colab, Kaggle : `monde/_outils/cuisson_colab.ipynb`). CUDA d'abord
+# (la cuisson de Cycles y est la plus sûre), puis OptiX, HIP. Sans carte trouvée, on reste au processeur, et on le dit.
+if "--gpu" in args:
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    for genre in ("CUDA", "OPTIX", "HIP", "ONEAPI", "METAL"):
+        try:
+            prefs.compute_device_type = genre
+        except TypeError:
+            continue
+        prefs.get_devices()
+        cartes = [d for d in prefs.devices if d.type == genre]
+        if cartes:
+            for d in prefs.devices:
+                d.use = d.type == genre
+            sc.cycles.device = "GPU"
+            dire(f"carte graphique : {genre} · " + ", ".join(d.name for d in cartes))
+            break
+    else:
+        dire("⚠️ --gpu demandé mais aucune carte graphique trouvée : processeur")
 if sc.world is None:
     sc.world = bpy.data.worlds.new("monde")
 sc.world.light_settings.distance = DISTANCE_AO
