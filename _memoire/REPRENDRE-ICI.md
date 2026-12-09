@@ -1,11 +1,19 @@
 # REPRENDRE ICI
-## Point de reprise pour une session terminal · dernière mise à jour 2026-12-03
+## Point de reprise pour une session terminal · dernière mise à jour 2026-12-09
 
 > **À lire en premier** quand on ouvre une session sur ce dépôt.
 > Ce fichier dit où on en est, ce qui bloque, et par quoi commencer.
 > Il est mis à jour à chaque fin de session importante.
 
 ---
+
+> 🔴 **LA SESSION DU 09/12 (avant le clear de Mongazi) : REPRENDRE À LA LETTRE PRÈS** →
+> `_memoire/conversations/2026-12-09-boutique-ina-production.md`, section « REPRENDRE ICI ».
+> - **Sa consigne** : « finis, fais tout, et gère la VOIX À LA TOUTE FIN, après l'animation et la modélisation de la
+>   conseillère ». Prochaine action : regarder `perso/essai-attente.mp4` (boutique INA), le passer en production avec le
+>   relief, puis la vie, puis les lèvres synchronisées sur les 7 voix déjà faites.
+> - **Boutique 3D INA EN PRODUCTION** : https://luxuryclub229.com/boutique-3d/ (déploiement `d38661f2`).
+> - ⏳ Mongazi : cuisson 4096 sur Colab (lien dans le récit) ; TRELLIS du reste du décor le 10/12.
 
 > 🟢 **LA SESSION DU 02 AU 03/12 (avant le clear de Mongazi)** :
 > - **Salon 3D d'Hillary EN LIGNE et VALIDÉ** (« J'adore ») : https://salon-hillary.pages.dev · référence commit `cd7de58`,

@@ -268,6 +268,39 @@ Ce qui manquait après le § 20 (« une seule ligne de temps pilote tout ») est
 → **Chez nous** : le prochain voyage au défilement (client ou démonstration NEBULA) part de ce composant, avec son
 panneau `?regler` pour caler le rythme avec Mongazi devant l'écran.
 
+## 22. Deux portfolios immersifs lus en entier (Codrops, 09/12) et ce qu'on en garde
+
+**6G Studio** (Evan Fasquelle, déc. 2026) : un avatar en verre en chute libre, les projets en HÉLICE autour, un mode
+« gravité zéro » qui inverse la page et ralentit la musique. **Construit en entier par Claude Code**, l'auteur n'étant
+pas développeur : Vite + TypeScript, `three` et `gsap` seulement, Sanity, Cloudflare Pages (une page prérendue par
+route), Figma MCP, Blender en ligne de commande pour le rig. Chiffres de méthode : **1 284 messages, 185 images,
+630 déploiements, 63 règles en mémoire** (chaque correction devenait une règle), ~40 dispositions de galerie essayées
+pour en garder une. Variantes comparées par touches, paramètres d'URL ou curseurs, puis le code d'essai SUPPRIMÉ.
+Règles de transition écrites : apparitions décalées et ordonnées, **sortie plus rapide que l'entrée**, l'ancienne page
+sort avant que la nouvelle entre, mêmes délais pour un même type d'élément partout. Détails d'orfèvre : reflet de
+l'avatar à 0,04 (« on le remarque quand une carte passe »), loader mesuré image par image à 60 i/s, passe-bas de 420 à
+1 900 Hz sur la musique (constante 2,2 s) pour un easter egg. Échec avoué : l'avatar en T-pose (rig difficile),
+remplacé par une génération directe en pose de chute.
+
+**« More Than a Portfolio »** (Joseph Santamaria, avr. 2026) : un LIEU qu'on traverse, chaque section cadrée comme un
+plan de film. Three.js + GSAP (ScrollTrigger, **Observer** pour unifier souris, tactile et pavé), Blender (cuisson),
+**KTX2/Basis** (textures décompressées par la carte : « la différence » entre une scène qui rampe et une fluide),
+**instancing** (30 → 144 i/s selon lui), Draco, **culling** décidé par la caméra scriptée au lieu de LOD, effets
+d'atmosphère rendus sur une cible plus petite. **Les aimants** : chaque section se pose sur son point de repos, avec un
+mode « bloc » où quatre moments se verrouillent un à un ; « personne ne le remarque quand ça marche, tout le monde le
+sent quand ça manque ». Le personnage a 4 états fondus avec leur courbe (jamais de saut). Ouvrir un projet ÉTOUFFE la
+musique (passe-bas), la fermer la rend. Une transition PROPRE à chaque projet, pas un fondu par défaut. 3 mois + 3
+semaines de finitions, 3 versions jamais publiées. Ce qui sépare : un effet qui a l'air généré d'un effet qui a l'air
+fait main.
+
+**Ce qui manque aux deux et qu'on garde comme avance** : ni « mouvement réduit », ni version sans 3D, ni chiffres
+mesurés de façon reproductible (sauf le loader). Nous : `prefers-reduced-motion`, banc et tests chiffrés.
+
+→ **Chez nous, fait le 09/12** : les **aimants** et la **musique étouffée** sont dans `coffre/ligne.js` (test 18/18).
+→ **À faire au prochain portfolio** : une règle de transition écrite et tenue partout (sortie plus rapide que
+l'entrée) ; une transition propre par projet ; KTX2 pour les grandes textures ; tout le code d'essai retiré avant
+livraison ; chaque correction de Mongazi devient une règle écrite (on le fait déjà en mémoire).
+
 ## Sources
 - Baked lighting dans three.js, cuisine Corona : https://maverickframe.com/blog/baked-lighting-three-js/
 - Immersive Garden × GQ × Audemars Piguet (Awwwards) : https://www.awwwards.com/gq-audemars-piguet-the-extraordinary-lab.html
