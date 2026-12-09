@@ -83,11 +83,13 @@
 ---
 - **Royaltech** (26 tablettes, 25 000 F pour lancer) : il a dit « laissez-moi vous relancer » le 21/11. Mongazi, 23/11 : plus de message pour l'instant, peut-être d'ici quelques jours, en douceur et sans prix. Message adouci prêt : `nebula-agency/_memoire/prospection/VENDEUR.md` § « Le ton et le prix ».
 
-- **Boutique 3D INA (08/12, v5 en essai privé : https://claude.ai/artifact/QG69oURyDyyy8cCD7jxiLG)** : ⏳ la capture
+- **Boutique 3D INA (🟢 EN PRODUCTION le 09/12 : https://luxuryclub229.com/boutique-3d/)** : ⏳ **Mongazi lance la cuisson
+  4096 sur Colab** (carte graphique gratuite, 8 cellules : https://colab.research.google.com/github/allonebiao2/nebula-agency/blob/main/monde/_outils/cuisson_colab.ipynb ,
+  fichier `nebula-apercus/_socle/essais/boutique-ina/_cuisson/boutique-decor-tous.glb`), puis je calibre et compare ; ⏳ la capture
   `?mesure` de son téléphone (preuve 60 i/s) ; ⏳ ses créations ChatGPT du PDF « ce qu'il reste à créer » (D1 marbre
   d'abord) ; ⏳ oui/non pour télécharger la police du logo (tracés SVG propres) ; ⏳ la vraie conseillère filmée avec
   son accord ; ✅ Sabrina a validé les 34 modèles (09/12) ; ⏳ Sabrina : photos HD, dimensions, affiches, accord pour les avant/après à
-  l'écran ; ⏳ TRELLIS des objets du décor quand le quota revient. Récit : `_memoire/conversations/2026-12-08-boutique-ina-3d.md`.
+  l'écran ; ✅ canapé et palmier reconstruits (09/12) ; ⏳ TRELLIS de la table basse, des hortensias, de la suspension et du pouf quand le quota revient (10/12). Récit : `_memoire/conversations/2026-12-08-boutique-ina-3d.md`.
 - **Boutique 3D de Luxury (08/12), cadrage d'origine** : Mongazi veut une visite 3D en plus de la vitrine, une personne au comptoir, de la
   musique, et des éléments 3D faits avec ChatGPT. ⏳ Ses réponses aux **10 questions** (qui au comptoir, voix, musique,
   vraie pièce filmée ou imaginée, éléments ChatGPT, visite libre ou guidée, remplace ou s'ajoute, achat, payé ou démo).
