@@ -16,6 +16,12 @@
 
 ---
 
+## 🌐 2026-12-09 · L'UNIVERS NEBULA (après la validation)
+Demande de Mongazi : en ressortant sur le trottoir, on peut aller dans les autres espaces 3D faits par NEBULA (boutique INA,
+hall, clinique, cabinet de Luxury Club 229). `socle/univers.js` (la liste, la question, le voile d'or) + 6 lignes dans
+`lieu.js` (ouverture au retour sur `dehors`, repère « Autres boutiques NEBULA »). ⚠️ La même liste vit dans la boutique INA
+(dépôt privé `nebula-apercus`). QC 78/78, déploiement `41315cf7`. Rien d'autre n'a changé.
+
 ## ✅✅ L'ÉTAT VALIDÉ PAR MONGAZI (2026-12-02, 23 h) : LA RÉFÉRENCE À NE PAS CASSER
 
 > « J'adore, j'aime bien le résultat actuel, garde en mémoire. »

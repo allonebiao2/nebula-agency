@@ -17,6 +17,7 @@ import { creerDialogue } from '../../socle/dialogue.js';
 import { creerBoutique, fcfa, libDelai } from '../../socle/boutique.js';
 import { creerSon } from '../../socle/son.js';
 import { creerReperes } from '../../socle/reperes.js';
+import { creerUnivers } from '../../socle/univers.js';
 import { creerCarnet } from '../../socle/carnet.js';
 import { creerOptions } from '../../socle/options.js';
 import { creerRessources } from '../../socle/ressources.js';
@@ -1197,6 +1198,14 @@ reperes.ajouter({ id: 'porte', genre: 'porte', nom: () => (deplacement.noeud ===
   faire: () => deplacement.allerA(deplacement.noeud === 'dehors' ? 'entree' : 'dehors'),
   /* pas de point « Entrer » ni « Sortir » au-dessus de la tête quand on franchit la porte */
   si: () => Math.hypot(camera.position.x, camera.position.z - fz) > 2.6 });
+/* L'UNIVERS NEBULA (2026-12-09, Mongazi : « quand on sort, on doit pouvoir aller dans toutes les boutiques et salons faits par
+   NEBULA en 3D immersif ; il s'agit là de l'univers virtuel ») : revenu sur le trottoir APRÈS être entré, on propose les autres
+   lieux (aujourd'hui la boutique INA de Sabrina) ; un repère sur le trottoir y mène aussi. « Revenir à l'intérieur » rentre. */
+const univers = creerUnivers({ ici: 'hillary', rester: () => deplacement.allerA('entree') });
+let dejaEntre = deplacement.noeud !== 'dehors';   // parti de l'intérieur (?direct) : déjà entré
+deplacement.surArrivee.push((id) => { if (id !== 'dehors') dejaEntre = true; else if (dejaEntre) setTimeout(() => { if (deplacement.noeud === 'dehors' && !dialogue.actif) univers.ouvrir(); }, 700); });
+reperes.ajouter({ id: 'univers', nom: 'Autres boutiques NEBULA', ou: (v) => v.set(2.7, 2.35, fz + 0.35), faire: () => univers.ouvrir(),
+  si: () => deplacement.noeud === 'dehors' && univers.lieux.length > 0 });
 
 /* ---------- les invites posées sur place (« PAYER » de la référence) ---------- */
 const invite = document.createElement('button'); invite.type = 'button'; invite.className = 'invite'; calque.appendChild(invite);

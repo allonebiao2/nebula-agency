@@ -945,3 +945,11 @@ local (Playwright, GPU) et dans la page servie ; plusieurs dans le Chrome de Mon
 agrandi, Nettoyant Ice 246, Sérum Ice 315…) : une étiquette 4K sur le modèle exige de NOUVELLES photos (face, dos, bien
 éclairées). Étape intermédiaire possible : redétourer depuis les photos du catalogue (700 px). ⏳ Le Lip Jelly (verre) se
 « tourne » mal (bandes). ⏳ Lien vers le salon d'Hillary : son accord écrit est toujours à déposer.
+
+### 2026-12-09 (nuit, suite) · L'UNIVERS NEBULA
+Mongazi : à la sortie, seuls des espaces 3D faits par NEBULA (« il s'agit là de l'univers virtuel »), puis « les trois univers
+[hall, clinique, cabinet], garde-les ». Liste commune : salon d'Hillary, boutique INA, hall Luxury Club 229, Luxury Skin Clinic,
+cabinet d'harmonisation ; chaque lieu ne se propose pas lui-même. ⚠️ **DEUX copies de la liste** : `monde/socle/univers.js`
+(salon d'Hillary) et `UNIVERS` dans la boutique INA (dépôt privé) : un lieu de plus = les deux à mettre à jour. Le salon
+d'Hillary propose désormais l'univers quand on ressort sur son trottoir (+ repère « Autres boutiques NEBULA ») : QC 78/78,
+déploiement salon `41315cf7`, boutique `a731356e`.
