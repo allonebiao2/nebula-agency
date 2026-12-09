@@ -6,7 +6,8 @@ Même grammaire que `_etiquettes_folk.py` : panneau crème au bord festonné, do
 marque en arc, médaillon, rameaux fleuris, ruban plié, Fraunces + Montserrat. Le pictogramme d'interdiction
 vient de `_etiquettes_jus.py`. A4, vectoriel.
 
-    python clients/09-au-braise-dor/_outils/_affiche_folk.py
+    python clients/09-au-braise-dor/_outils/_affiche_folk.py          # PDF + PNG
+    python clients/09-au-braise-dor/_outils/_affiche_folk.py --svg    # SVG, polices dans le fichier
 """
 import sys
 from pathlib import Path
@@ -90,7 +91,30 @@ def affiche():
     return f'<!doctype html><html lang="fr"><meta charset="utf-8"><style>{css}</style><body>{"".join(s)}</body></html>'
 
 
-if __name__ == "__main__":
+def en_svg(nav):
+    """Mongazi, 09/12 : l'affiche aussi en SVG, comme les étiquettes. Prise DANS la page après les ajustements,
+    polices embarquées (même recette que `_etiquettes_tour.polices_embarquees`)."""
+    import re
+    import _etiquettes_tour as T
+    pg = nav.new_page(viewport={"width": 794, "height": 1123})
+    pg.set_content(affiche(), wait_until="networkidle"); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
+    pg.evaluate(F.AJUSTE); pg.evaluate(F.CENTRE)
+    svg = pg.locator("svg.a4").evaluate("s => s.outerHTML"); pg.close()
+    css = affiche().split("<style>", 1)[1].split("</style>", 1)[0]
+    css = re.sub(r"@import url\([^)]+\);", "", css)
+    css = re.sub(r"@page\{[^}]*\}\s*svg\.a4\{[^}]*\}", "", css)
+    style = "<style>" + T.polices_embarquees("AU BRAISÉD'O") + css + "</style>"
+    svg = svg.replace(' class="a4"', "", 1).replace("<svg ", f'<svg width="210mm" height="297mm" ', 1)
+    svg = svg.replace(">", ">" + style, 1)
+    (OUT / "affiche-casse-A4.svg").write_text(svg, encoding="utf-8")
+    print("affiche-casse-A4.svg", (OUT / "affiche-casse-A4.svg").stat().st_size // 1024, "Ko")
+
+
+if __name__ == "__main__" and "--svg" in sys.argv:
+    OUT = B.OUT
+    with sync_playwright() as pw:
+        nav = pw.chromium.launch(); en_svg(nav); nav.close()
+elif __name__ == "__main__":
     OUT = B.OUT
     with sync_playwright() as pw:
         nav = pw.chromium.launch()
