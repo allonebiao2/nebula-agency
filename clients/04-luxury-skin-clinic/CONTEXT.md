@@ -885,3 +885,5 @@ Recopiée telle quelle avant d'être remplacée par un résumé (règle « CLAUD
   des commandes sur SON WhatsApp (aujourd'hui NEBULA, mention « démonstration »). Cache : `/boutique-3d/*` une heure, page et
   catalogue en `no-cache` (`_headers`). Vente : bulle de la conseillère, routine numérotée « Ajouter toute la routine »,
   étiquette par zone, produit qui se lève.
+- ✅ **09/12 : ACCORD DE SABRINA** (transmis par Mongazi) : ses 34 produits modélisés en 3D peuvent aller en ligne.
+  Restent : le passage des commandes sur SON WhatsApp, et la décision de production de Mongazi.
