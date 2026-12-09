@@ -119,8 +119,8 @@ def socle(y, fruit, acc):
             f'<path d="M325 {y-9} L333 {y} L325 {y+9} L317 {y} Z" fill="{acc}"/>')
 
 
-def ruban(y, texte, fruit, ink):
-    h = 50; x0, x1 = 206, 444
+def ruban(y, texte, fruit, ink, x0=206, x1=444):
+    h = 50
     return (f'<path d="M{x0-28} {y+10} L{x0} {y+10} L{x0} {y+h+10} L{x0-28} {y+h+10} L{x0-15} {y+h/2+10} Z" fill="{ink}"/>'
             f'<path d="M{x1+28} {y+10} L{x1} {y+10} L{x1} {y+h+10} L{x1+28} {y+h+10} L{x1+15} {y+h/2+10} Z" fill="{ink}"/>'
             f'<path d="M{x0} {y+h} L{x0+14} {y+h+10} L{x0+14} {y+h} Z M{x1} {y+h} L{x1-14} {y+h+10} L{x1-14} {y+h} Z" fill="#000" opacity=".35"/>'

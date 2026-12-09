@@ -86,10 +86,10 @@ def etiquette(j):
           f'<circle cx="{mx}" cy="{my}" r="{mr-14}" fill="none" stroke="{acc}" stroke-width="2.4" stroke-dasharray="0.1 9" stroke-linecap="round"/>',
           f'<svg x="{mx-mr*0.8:.1f}" y="{my-mr*0.8:.1f}" width="{mr*1.6:.1f}" height="{mr*1.6:.1f}" viewBox="0 0 200 200">{dessin()}</svg>',
           fronton(tx, 150, fruit, acc),
-          f'<text x="{tx}" y="238" text-anchor="middle" class="petit" fill="{fruit}">{petit.strip()}</text>',
+          f'<text x="{tx}" y="238" text-anchor="middle" class="petit" fill="{ink}">{petit.strip()}</text>',
           f'<text x="{tx}" y="352" text-anchor="middle" class="nom" data-max="440" fill="{ink}">{nom}</text>',
-          f'<g transform="translate({tx - 325} 0)">{F.ruban(376, mention.upper(), fruit, ink)}</g>',
-          f'<text x="{tx}" y="{492 if f in COMPOSITION else 512}" text-anchor="middle" class="gout" data-max="420" fill="{ink}">{gout}</text>']
+          f'<g transform="translate({tx - 325} 0)">{F.ruban(376, mention.upper(), ink, fruit, 150, 500)}</g>',
+          f'<text x="{tx}" y="{482 if f in COMPOSITION else 512}" text-anchor="middle" class="gout" data-max="420" fill="{ink}">{gout}</text>']
     if f in COMPOSITION:
         # « INGRÉDIENTS » sur sa ligne, puis la liste ; une liste longue (le bissap) passe sur deux lignes, coupée à la
         # virgule la plus proche du milieu : sur une seule, l'ajustement la rendrait illisible (1,5 mm)
@@ -99,10 +99,10 @@ def etiquette(j):
             coupes = [i for i, c in enumerate(liste) if c == ","]
             k = min(coupes, key=lambda i: abs(i - len(liste) / 2))
             lignes = [liste[:k + 1], liste[k + 2:]]
-        y0 = 534 if len(lignes) == 1 else 528
-        s.append(f'<text x="{tx}" y="{y0}" text-anchor="middle" class="compoT" fill="{fruit}">INGRÉDIENTS</text>')
+        y0 = 540 if len(lignes) == 1 else 534
+        s.append(f'<text x="{tx}" y="{y0}" text-anchor="middle" class="compoT" fill="{ink}">INGRÉDIENTS</text>')
         for n, l in enumerate(lignes):
-            s.append(f'<text x="{tx}" y="{y0 + 32 + n * 28}" text-anchor="middle" class="compo" data-max="440" fill="{ink}">{l}</text>')
+            s.append(f'<text x="{tx}" y="{y0 + 36 + n * 33}" text-anchor="middle" class="compo" data-max="440" fill="{ink}">{l}</text>')
 
     # CÔTÉ GAUCHE : la maison
     s += [fronton(LC, 150, fruit, acc),
@@ -110,31 +110,36 @@ def etiquette(j):
           f'<rect x="{-21:.1f}" y="{262-42:.1f}" width="6" height="43" fill="{F.BRAISE_MARQUE}"/>'
           f'<text x="0" y="262" class="motS" style="font-size:58px" fill="{F.ENCRE_MARQUE}">AU BRAISÉ</text>'
           f'<text x="0" y="323" class="motS" style="font-size:58px" fill="{F.BRAISE_MARQUE}">D\'OR</text></g>',
-          f'<text x="{LC}" y="372" text-anchor="middle" class="devise" data-max="{PW}" fill="{fruit}">DE PARIS À COTONOU</text>',
+          f'<text x="{LC}" y="372" text-anchor="middle" class="devise" data-max="{PW}" fill="{ink}">DE PARIS À COTONOU</text>',
           f'<rect x="{LC-92}" y="412" width="184" height="74" rx="37" fill="none" stroke="{fruit}" stroke-width="5"/>',
           f'<text x="{LC}" y="466" text-anchor="middle" class="cl" fill="{ink}">50 cl</text>',
           f'<text x="{LC}" y="556" text-anchor="middle" class="agite" data-max="{PW}" fill="{ink}">Bien agiter avant de servir</text>']
 
     # CÔTÉ DROIT : pour commander
-    s += [f'<text x="{RC}" y="168" text-anchor="middle" class="tit" fill="{fruit}">COMMANDES</text>',
+    s += [f'<text x="{RC}" y="168" text-anchor="middle" class="tit" fill="{ink}">COMMANDES</text>',
           f'<text x="{RC}" y="250" text-anchor="middle" class="num" data-max="{PW}" fill="{ink}">01 56 05 71 57</text>',
           f'<text x="{RC}" y="322" text-anchor="middle" class="num" data-max="{PW}" fill="{ink}">01 43 99 29 29</text>',
           f'<line x1="{RC-120}" y1="368" x2="{RC+120}" y2="368" stroke="{fruit}" stroke-width="3" stroke-dasharray="0.1 10" stroke-linecap="round"/>',
           f'<text x="{RC}" y="428" text-anchor="middle" class="srv" data-max="{PW}" fill="{ink}">Grillades au feu de bois</text>',
           f'<text x="{RC}" y="470" text-anchor="middle" class="srv" data-max="{PW}" fill="{ink}">Traiteur · Place des fêtes</text>',
-          f'<text x="{RC}" y="552" text-anchor="middle" class="site" data-max="{PW}" fill="{fruit}">aubraisedor.com</text>',
+          f'<text x="{RC}" y="552" text-anchor="middle" class="site" data-max="{PW}" fill="{ink}">aubraisedor.com</text>',
           "</svg>"]
     return "".join(s)
 
 
-EXTRA = (f"svg.lab{{width:{L_MM}mm;height:{H_MM}mm}} .nom{{font-size:118px}} .petit{{font-size:24px}} .gout{{font-size:31px}}"
-         ".devise{font-size:17px;letter-spacing:6px} .tit{font-size:24px;letter-spacing:7px}"
+# Djibom, 09/12 : « la qualité était mauvaise, on n'arrivait pas à bien lire les textes ». Le PDF était vectoriel : ce
+# sont les petits textes (4,5 à 7 pt, en couleur claire sur crème) qu'une imprimante maison ne rend pas. Désormais
+# AUCUN texte sous 8 pt (1 unité = 0,1 mm, donc 8 pt = 28 unités), les petits textes à l'encre foncée, et le ruban
+# foncé avec son texte crème (crème sur jaune ananas ou orange ne se lisait pas).
+EXTRA = (f"svg.lab{{width:{L_MM}mm;height:{H_MM}mm}} .nom{{font-size:118px}} .petit{{font-size:30px;letter-spacing:7px}} .gout{{font-size:32px}}"
+         ".devise{font-size:28px;letter-spacing:2px} .tit{font-size:31px;letter-spacing:5px}"
          ".cl{font:900 44px Fraunces,serif;font-variation-settings:'opsz' 144}"
-         ".agite{font:italic 500 25px Fraunces,serif}"
+         ".agite{font:italic 500 30px Fraunces,serif}"
          ".num{font:800 44px Montserrat,sans-serif;letter-spacing:1px}"
-         ".srv{font:600 23px Montserrat,sans-serif}"
-         ".site{font:800 25px Montserrat,sans-serif;letter-spacing:1.5px}"
-         ".compo{font:600 23px Montserrat,sans-serif} .compoT{font:800 16px Montserrat,sans-serif;letter-spacing:4px}")
+         ".srv{font:700 29px Montserrat,sans-serif}"
+         ".site{font:800 30px Montserrat,sans-serif;letter-spacing:1px}"
+         ".rub{font-size:28px;letter-spacing:1.5px}"
+         ".compo{font:700 30px Montserrat,sans-serif} .compoT{font:800 28px Montserrat,sans-serif;letter-spacing:3px}")
 
 CENTRE = """() => { for (const g of document.querySelectorAll('g.marqueC')) {
   const b = g.getBBox(); g.setAttribute('transform', `translate(${+g.dataset.cx - (b.x + b.width / 2)} 0)`); } }"""

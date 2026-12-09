@@ -1128,3 +1128,6 @@ Maman Djibom veut des étiquettes RECTANGULAIRES, posées autour de bouteilles d
   `imprimer/tour-50cl/etiquettes-tour-50cl-SVG.zip` n'est PAS refaite par l'outil** : ses fichiers sont rangés sous
   `Au-Braise-dOr-etiquettes-21x7cm/` (le contenu de `svg/`), à refaire à la main après chaque changement.
 - Les autres formats (ovale, carré 6,5 cm, rectangle 9 × 5,5 cm) n'ont PAS les compositions : elle utilise le 21 × 7 cm.
+
+## 2026-12-09 · Étiquettes 21 × 7 rendues lisibles
+Djibom : « la qualité était mauvaise, on n'arrivait pas à lire les textes ». Les PDF étaient déjà vectoriels (aucune image) : la faute venait des petits textes (4,5 à 7 pt, couleur claire sur crème) et du ruban crème sur jaune. Désormais aucun texte sous 8 pt, petits textes à l'encre foncée, ruban foncé (`_etiquettes_tour.py`, `F.ruban` accepte `x0, x1`). Affiche « Vous cassez » aussi en SVG (`_affiche_folk.py --svg`). Envoyés à Mongazi : PDF A4 maison, A3 imprimeur, affiche, zip SVG. Conseil d'impression : « Taille réelle / 100 % », qualité haute, fichier envoyé en Document (jamais en photo WhatsApp).
