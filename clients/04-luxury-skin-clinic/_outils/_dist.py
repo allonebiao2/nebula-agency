@@ -111,7 +111,7 @@ def main():
 # ⚠️ Un déploiement est un instantané complet : un livrable SANS `--boutique-3d` retire la boutique du site.
 BOUTIQUE = os.path.normpath(os.path.join(RACINE, "..", "..", "..", "nebula-apercus", "_socle", "essais", "boutique-ina"))
 B_FICHIERS = ["index.html", "catalogue.js"]
-B_DOSSIERS = {"three": None, "produits": None, "vignettes": None, "ph": None, "son": (".mp3",), "perso": ("conseillere-fixe.webp",)}
+B_DOSSIERS = {"three": None, "produits": None, "produits-hd": None, "meubles": (".glb",), "cuisson": (".webp", ".glb", ".json"), "vignettes": None, "ph": None, "son": (".mp3",), "perso": ("conseillere-fixe.webp",)}
 
 
 def boutique_3d():
@@ -125,6 +125,8 @@ def boutique_3d():
         def ignore(dossier, noms, garder=garder):
             inutiles = {"photo_studio_loft_hall", "oak_veneer_01"}                   # plus téléchargés par la boutique (08/12)
             return [n for n in noms if n in inutiles or (os.path.isfile(os.path.join(dossier, n)) and (n.endswith(".md") or (garder and not n.endswith(garder))))]
+        if not os.path.isdir(os.path.join(BOUTIQUE, d)):
+            print("  boutique 3D : pas de dossier " + d + " (passé)"); continue
         shutil.copytree(os.path.join(BOUTIQUE, d), os.path.join(dst, d), ignore=ignore)
     page = os.path.join(DIST, "ina-luxury.html")
     s = io.open(page, encoding="utf-8").read()

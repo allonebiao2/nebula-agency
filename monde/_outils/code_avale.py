@@ -14,6 +14,8 @@ MOTIFS = [
     r";\s*(const|let|var|function|if|for)\b",
     r"\bnew THREE\.",
     r"\)\s*;\s*[a-zA-Z_$][\w$.]*\s*(=|\()",
+    r"\b(if|for|while)\s*\(",                       # 09/12 : « ... seul if (mat.map) ... }); » avalé
+    r"\}\s*\)\s*;\s*$",                               # une fin de bloc JS au bout du commentaire
 ]
 
 

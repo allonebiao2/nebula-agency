@@ -219,3 +219,26 @@ https://scaniverse.com/news/spz-gaussian-splat-open-source-file-format · https:
 - ⚠️ **Piège de retouche** : insérer un `// commentaire` au milieu d'une ligne de plusieurs instructions AVALE la
   suite. Le plafond a disparu ainsi (on voyait la nuit à travers). Commentaire toujours en FIN de ligne, et
   `node --check` du module avant chaque essai.
+
+## Leçons du 09/12 (boutique INA : meubles réels, vrai marbre, voix)
+- **Un meuble de décor se RECONSTRUIT depuis une planche, il ne se dessine pas en code.** Canapé et palmier passés par
+  TRELLIS (`monde/_outils/en_3d.py`) : forme fidèle à la planche, rien à voir avec un canapé en extrusions. ⚠️ Le mode
+  **5 vues** a échoué (« ZeroGPU worker error ») ; **une vue de trois quarts** passe en 53 s. Quota gratuit : 2 objets
+  par jour environ, puis 24 h d'attente (⛔ ne jamais contourner le quota).
+- **Puis `finir_produit.py` sur chaque meuble**. Le .glb de TRELLIS n'a pas de `metallicFactor` : le format vaut alors
+  **1**, et tout sort **brun foncé** (vu le 09/12, canapé caramel rendu chocolat). ⚠️ Son détecteur d'or a pris le
+  **velours caramel pour de l'or (84 %)** : `--sans-or` pour un tissu. Le palmier, lui : 43 débris retirés, or du pot
+  trouvé (2 %).
+- **Chargés SANS le gestionnaire du chargement** : la version dessinée reste en place pendant le téléchargement, puis
+  s'efface. Cacher l'ancien **avant** de poser le neuf quand le neuf est son enfant (sinon on cache les deux).
+- **Un marbre se PHOTOGRAPHIE.** Les veines dessinées en Python ressemblaient à des gribouillis dès qu'on les voyait de
+  près. ambientCG (CC0, usage commercial permis) a de vrais marbres de luxe : **Marble014** (crème à veines dorées,
+  type Crema Marfil) pour le sol, **Marble018** (blanc à veines chaudes) pour le comptoir. Poly Haven n'en a pas de
+  clair et veiné (ses « marble » sont des dalles de pierre beige). Le dallage : chaque dalle de 1,20 m est un morceau
+  différent de la photo, tourné d'un quart de tour, joint fin à l'endroit exact du creux de la carte de relief, carte
+  de brillance tirée de la photo (poli mais pas miroir, joint mat). `cuire_matieres.py`.
+- **La voix** : ElevenLabs, voix « Alimata » (français, accent d'Afrique de l'Ouest), modèle v4, une phrase par
+  fichier, puis **loudnorm à -18 LUFS** pour que les sept phrases aient le même volume. La musique baisse pendant
+  qu'elle parle. ⚠️ Chrome se fige à chaque action quand Blender cuit : passer Blender en priorité basse.
+- **Un détecteur se renforce à chaque cas qu'il rate** : `code_avale.py` ne voyait pas « // … seul if (mat.map) … });
+  ». Deux motifs ajoutés (`if/for/while (`, fin de bloc `});`), et il a aussitôt attrapé une autre ligne avalée.
