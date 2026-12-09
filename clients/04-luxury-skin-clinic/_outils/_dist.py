@@ -111,7 +111,7 @@ def main():
 # ⚠️ Un déploiement est un instantané complet : un livrable SANS `--boutique-3d` retire la boutique du site.
 BOUTIQUE = os.path.normpath(os.path.join(RACINE, "..", "..", "..", "nebula-apercus", "_socle", "essais", "boutique-ina"))
 B_FICHIERS = ["index.html", "catalogue.js"]
-B_DOSSIERS = {"three": None, "produits": None, "produits-hd": None, "meubles": (".glb",), "cuisson": (".webp", ".glb", ".json"), "vignettes": None, "ph": None, "son": (".mp3",), "perso": ("conseillere-fixe.webp",)}
+B_DOSSIERS = {"three": None, "produits": None, "produits-hd": None, "meubles": (".glb",), "cuisson": (".webp", ".glb", ".json"), "vignettes": None, "ph": None, "son": (".mp3",), "perso": ("conseillere-fixe.webp", "conseillere-profondeur.webp")}
 
 
 def boutique_3d():
