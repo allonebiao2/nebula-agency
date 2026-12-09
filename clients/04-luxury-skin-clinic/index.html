@@ -317,8 +317,11 @@ button,select,input[type=text],a[class*="-btn"],a[class*="-wa"],a[class*="chip"]
 
 @media(prefers-reduced-motion:reduce){.fab-avis::before{animation:none;}}
 @media(max-width:540px){
-  .fab-avis{padding:9px 14px 9px 11px;font-size:.78rem;gap:7px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));}
-  .fab-avis svg{width:17px;height:17px;}
+  /* (09/12, Mongazi : « le bouton prend trop de place ») 34 px à l'œil, 44 sous le doigt (bord transparent) */
+  .fab-avis{padding:3px 11px 3px 8px;font-size:.74rem;gap:6px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));
+    border:5px solid transparent;background-clip:padding-box;box-shadow:0 8px 18px -8px rgba(201,168,76,.6);}
+  .fab-avis::before{inset:1px;}
+  .fab-avis svg{width:15px;height:15px;}
 }
 @media(max-width:380px){
   .fab-avis-label{display:none;}

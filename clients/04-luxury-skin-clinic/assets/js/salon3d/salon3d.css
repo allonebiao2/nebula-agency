@@ -310,3 +310,45 @@
   .s3d.ent .s3d-pastilles button.on{background:var(--s3d-accent); border-color:var(--s3d-accent);}
   .s3d.ent .s3d-pastilles button.on span,.s3d.ent .s3d-pastilles button.on b{color:#1a140a;}
 }
+
+/* ---------- au téléphone : PLUS COMPACT (09/12, Mongazi : « le bouton et les cadrans prennent trop de place : réduire la
+   taille pour que les choses puissent être visibles, tout en gardant ça utile et efficace, l'accès sans encombre ») ----------
+   La scène doit se voir. Tout rétrécit À L'ŒIL, rien sous le doigt : chaque cible garde ses 44 px de toucher, un bord
+   TRANSPARENT entoure la partie visible (`background-clip:padding-box`), et le liseré passe en ombre intérieure. Les deux
+   boutons d'une fiche tiennent sur UNE ligne ; titre, texte et prix descendent d'un cran. Mesuré au 390 px avant : fiche de
+   263 px à l'accueil et de 405 px au cabinet, boutons empilés. Posé en fin de feuille, APRÈS les règles qu'il corrige. */
+@media (max-width:760px){
+  /* le bandeau des étapes : des pastilles de 34 px à l'œil */
+  .s3d .s3d-pastilles{top:6px; gap:5px; padding:0 10px;}
+  .s3d .s3d-pastilles button{height:44px; padding:0 11px 0 5px; gap:6px; border-style:solid !important; border-width:5px 0 !important;
+    border-color:transparent !important; background-clip:padding-box; box-shadow:inset 0 0 0 1px rgba(31,30,26,.14);}
+  .s3d.ina .s3d-pastilles button,.s3d.hz .s3d-pastilles button,.s3d.ent .s3d-pastilles button{box-shadow:inset 0 0 0 1px rgba(201,168,76,.4);}
+  .s3d .s3d-pastilles button.on{box-shadow:none;}
+  .s3d .s3d-pastilles b{min-width:24px; height:24px; font-size:10.5px;}
+  .s3d .s3d-pastilles span,.s3d .s3d-pastilles button:not(:hover):not(.on) span,.s3d .s3d-pastilles button.on span{font-size:12.5px;}
+  /* la fiche */
+  .s3d .s3d-panneau{padding:12px 14px 10px; border-radius:16px;}
+  .s3d .s3d-etiq{font-size:10px; margin-bottom:6px; gap:6px;}
+  .s3d .s3d-etiq b{padding:4px 7px;}
+  .s3d .s3d-calque h2{font-size:clamp(23px,6.8vw,28px); margin:0 0 4px;}
+  .s3d .s3d-calque h3{font-size:clamp(21px,6vw,25px); margin:0 0 4px;}
+  .s3d .s3d-calque p{font-size:13.5px; line-height:1.45; margin:0 0 8px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .s3d.sc .s3d-calque p{-webkit-line-clamp:3;}
+  .s3d .s3d-prix{padding:6px 0; margin:0 0 8px; gap:4px 14px; font-size:10.5px;}
+  .s3d .s3d-prix b,.s3d.ina .s3d-prix b,.s3d.hz .s3d-prix:has(.hz-forfait) b{font-size:16px; margin-top:2px;}
+  /* les boutons : une ligne, 36 px à l'œil */
+  .s3d .s3d-actions{flex-wrap:nowrap; gap:8px;}
+  .s3d .s3d-actions .s3d-btn{flex:0 1 auto; min-width:0;}
+  .s3d .s3d-btn{min-height:44px; padding:0 14px; font-size:13.5px; white-space:nowrap; border-style:solid !important; border-width:4px 0 !important;
+    border-color:transparent !important; background-clip:padding-box;}
+  .s3d .s3d-btn:not(.plein){box-shadow:inset 0 0 0 1.5px var(--s3d-verre-bord);}
+  .s3d .s3d-btn.plein{box-shadow:inset 0 1px 0 rgba(255,255,255,.45);}
+  .s3d .s3d-soins li .s3d-btn{min-height:44px; padding:0 13px; font-size:13px;}
+  /* les puces de zone (cabinet), 34 px à l'œil */
+  .s3d .hz-zones{margin:0 -14px 6px 0; gap:5px;}
+  .s3d .hz-zones button{min-height:44px; padding:0 11px; font-size:12.5px; border-style:solid !important; border-width:5px 0 !important;
+    border-color:transparent !important; background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--s3d-trait);}
+  .s3d .hz-zones button:hover,.s3d .hz-zones button[aria-selected="true"]{box-shadow:none;}
+  /* le son du cabinet : 34 px à l'œil */
+  .s3d.hz .s3d-son{border:5px solid transparent !important; background-clip:padding-box; box-shadow:inset 0 0 0 1px rgba(201,168,76,.32);}
+}

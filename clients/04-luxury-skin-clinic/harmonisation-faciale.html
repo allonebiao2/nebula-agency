@@ -139,7 +139,9 @@ a{color:inherit;}
 @media (max-width:760px){
   .tete{height:58px;}
   .marque span{display:none;}
-  .rdv-haut{padding:0 14px;font-size:13px;}
+  /* (09/12) 36 px à l'œil, 44 sous le doigt ; le nom tient sur deux lignes (il en prenait trois) */
+  .rdv-haut{padding:0 12px;font-size:12.5px;border:4px solid transparent;background-clip:padding-box;}
+  .marque b{font-size:12.5px;letter-spacing:.2em;line-height:1.15;}
   .retour span{display:none;}
   .hz-fiche{width:auto;}
   .tech{grid-template-columns:1fr;}
