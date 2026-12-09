@@ -253,3 +253,23 @@ https://scaniverse.com/news/spz-gaussian-splat-open-source-file-format · https:
 - **Un meuble TRELLIS s'allège avant de partir** : le palmier faisait 80 800 triangles (×3 dans la pièce). Blender sans
   écran, modificateur « Decimate » à 0,33 sur le .glb BRUT, puis `finir_produit.py` : 22 900 triangles, identique à
   l'œil à 1,5 m, 174 000 triangles de moins dans la scène. `monde/_outils/decimer_blender.py`.
+
+## Leçons de la nuit du 09/12 (13 retours de Mongazi sur la boutique INA)
+- **Toujours `<meta name="viewport">`** : sans elle, l'iPhone rend 980 px réduits, tout paraît minuscule et « pas 4K ».
+- **Une classe d'animation ne se partage pas** : `.rond` (cercle du chargement, animé en boucle) faisait clignoter les boutons.
+- **Le MSAA coûte 15 ms sur une carte Intel** : là, FXAA dans une image intermédiaire. ⚠️ En linéaire, les lueurs ajoutées
+  changent d'aspect : marquer la cible `isXRRenderTarget` (8 bits, `colorSpace` sRGB) fait appliquer tons et sRGB DANS les
+  matières, comme à l'écran. Compiler pour CETTE cible (`setRenderTarget` puis `compileAsync`).
+- **Ce qui coûte, c'est le pixel** : 13 lumières évaluées par pixel sur le sol, les murs et le plafond. Les lampes déjà cuites
+  n'apportent plus que des reflets (−12 ms). Mesurer en cachant les éléments un par un, pas en devinant.
+- **Ne jamais descendre sous la définition de l'écran à l'arrêt** (« la qualité chute ») : baisser seulement en mouvement.
+- **Chaque cran de qualité qui recompile coûte des secondes** sur une carte faible : un seul saut, avant la compilation.
+- **La lecture d'un pixel (`readPixels`) exagère le coût sur les cartes à tuiles** (téléphones) : n'en tirer aucun allègement
+  des matières, seulement la finesse.
+- **Deux surfaces au même endroit = rayures** (montant de porte et bord du mur) : décaler de quelques millimètres.
+- **Une plaque de texte doit tenir en hauteur ET en largeur**, à 2 048 px/m.
+- **Une boîte photographiée de trois quarts se redresse** (4 coins, transformation projective) ; ses autres faces prennent son
+  motif à la même échelle (chaque face, la part qui correspond à sa taille).
+- **Une étiquette 4K ne s'invente pas** : la limite, c'est la photo source (100 à 500 px ici). L'IA qui agrandit invente des
+  lettres : interdit pour une étiquette. Demander les photos ; en attendant, montrer la vraie photo dans la fiche.
+- **Un onglet Chrome en arrière-plan tourne à 1 image/s** : toute mesure faite ainsi est fausse.

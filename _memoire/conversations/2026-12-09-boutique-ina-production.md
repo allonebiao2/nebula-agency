@@ -58,6 +58,12 @@ boutique, rai de lumière, ouverture, passage au clic), bouton dans l'en-tête e
 `_dist.py` inclut la boutique d'office. Défaut corrigé au passage : la page sautait au milieu de la galerie au
 chargement. Détail : `clients/04-luxury-skin-clinic/CONTEXT.md`, section du 2026-12-09 (soir).
 
+## La nuit du 09/12 : les retours de Mongazi, un par un
+Treize corrections de la boutique (viewport, Panier, qualité adaptée sans chute, textes, porte, regard, marche à pas,
+repères, rue de Cotonou, sortie vers les autres mondes, coffret redressé, vraie photo, étiquettes 2 048 px par zone) et le
+site compact au téléphone. Dernier déploiement `24f702d0`. Liste complète : `clients/04-luxury-skin-clinic/CONTEXT.md`
+(section « LA BOUTIQUE 3D, LES RETOURS DE MONGAZI UN PAR UN »). La conseillère animée puis la voix restent la suite.
+
 ## Ce qui attend
 - **Mongazi lance la cuisson 4096 sur Colab** (gratuit, 8 cellules) :
   https://colab.research.google.com/github/allonebiao2/nebula-agency/blob/main/monde/_outils/cuisson_colab.ipynb

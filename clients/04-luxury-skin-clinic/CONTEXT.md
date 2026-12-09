@@ -912,3 +912,33 @@ par un petit bouton posé par `_dist.py` à côté de « Faire ma consultation �
   dans le premier écran au-dessus de la barre du bas, la boutique est annoncée partout ; contrastes de la porte mesurés).
 - Vérifié en ligne par le corps (4 adresses, 297 292 octets) et dans un vrai navigateur : porte ouverte, défilement 0,
   le bouton mène à luxuryclub229.com/boutique-3d/.
+
+## 2026-12-09 (nuit) · LA BOUTIQUE 3D, LES RETOURS DE MONGAZI UN PAR UN (dernier déploiement `24f702d0`)
+Source privée `nebula-apercus/_socle/essais/boutique-ina/index.html` (commits e587676 → adde579). Chaque point vérifié en
+local (Playwright, GPU) et dans la page servie ; plusieurs dans le Chrome de Mongazi.
+1. **`<meta name="viewport">` manquait** : l'iPhone affichait 980 px réduits (boutons, chargement, textes à 40 %).
+2. **Le Panier clignotait** : la classe `.rond` servait aussi au cercle animé du chargement (→ `.ronde`).
+3. **Qualité adaptée sans chute** : MSAA sur téléphone ; carte intégrée Intel = FXAA dans une image intermédiaire marquée
+   `isXRRenderTarget` (tons et sRGB dans les matières : mélanges identiques à l'écran ; en linéaire la lueur des niches
+   disparaissait) ; jamais sous la définition de l'écran à l'arrêt ; définition dynamique (×0,85 seulement en mouvement) ;
+   plafond 4K (3840 × 2160, ×3 au plus) ; Intel : vernis, ombres des projecteurs et lampes cuites coupés d'un coup (UNE
+   compilation) ; `compileAsync` : chargement 38 → 14 s sur l'Intel HD 5500 ; visite à 43-60 i/s (16 avant).
+4. **Plaques de texte** à 2 048 px/m qui tiennent en hauteur (« CRÈMES », « SÉRUMS » coupés).
+5. **Rayures noires de la porte** : montants et linteau à 6 mm du mur (deux surfaces au même endroit).
+6. **Regard** : glisser sur la largeur tourne de ce que l'écran montre (avant 100° pour 36° visibles) ; virages à 1,5 rad/s.
+7. **La marche du salon d'Hillary** : 1,3 m/s, un pas tous les 0,68 m (tête 2,2 cm, son Kenney CC0), îlots contournés.
+8. **Repères** dans la scène : zones (« Visage · 9 »), rayons (« Crèmes · 3 »), « Parler à la conseillère », « Sortir ».
+9. **La rue** : la boutique au pied d'un immeuble de Cotonou (étages, voisins, chaussée, réverbères, ciel, vitrines aux
+   VRAIS produits, palmiers, plaque « COTONOU · BÉNIN ») ; musique étouffée dehors (passe-bas 650 Hz, Web Audio).
+10. **Sortir vers les autres mondes** : « Voulez-vous aller dans une autre boutique ? » → salon d'Hillary (il arrive sur SON
+    trottoir), hall Luxury Club 229, clinique, cabinet ; voile d'or « Vers … » puis redirection ; retour arrière propre.
+11. **Le site plus compact au téléphone** (`salon3d.css`, en fin de feuille) : 44 px sous le doigt, 34-36 à l'œil (bord
+    transparent), deux boutons sur une ligne ; fiche de l'accueil 263 → 172 px, du cabinet 405 → 308 px ; QC 390 verts.
+12. **Le coffret LIPIBOXE** : face avant redressée (4 coins relevés au pixel), motif de lèvres à l'échelle sur les autres
+    faces (`fabriquer_produits.py`, `REDRESSES`).
+13. **La vraie photo dans la fiche** (catalogue du site, 700 px, agrandie d'un toucher) ; **étiquettes 2 048 px** pour les
+    produits de la zone où l'on s'arrête (seule l'image change, la zone quittée rend sa mémoire).
+⏳ **Limite honnête** : les photos détourées qui font les modèles sont minuscules (Rose Hydra Sérum 211 px de large une fois
+agrandi, Nettoyant Ice 246, Sérum Ice 315…) : une étiquette 4K sur le modèle exige de NOUVELLES photos (face, dos, bien
+éclairées). Étape intermédiaire possible : redétourer depuis les photos du catalogue (700 px). ⏳ Le Lip Jelly (verre) se
+« tourne » mal (bandes). ⏳ Lien vers le salon d'Hillary : son accord écrit est toujours à déposer.

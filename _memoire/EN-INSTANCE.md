@@ -83,6 +83,12 @@
 ---
 - **Royaltech** (26 tablettes, 25 000 F pour lancer) : il a dit « laissez-moi vous relancer » le 21/11. Mongazi, 23/11 : plus de message pour l'instant, peut-être d'ici quelques jours, en douceur et sans prix. Message adouci prêt : `nebula-agency/_memoire/prospection/VENDEUR.md` § « Le ton et le prix ».
 
+- **Boutique 3D INA, après les 13 corrections du 09/12 (`24f702d0`)** : ⏳ **Sabrina : nouvelles photos des produits** (face et
+  dos, droites, bien éclairées ; les plus urgentes : Rose Hydra Sérum, Nettoyant Ice, Sérum Ice, Crème Pré-Nettoyante, Huile
+  Intime, Rose Solution Micellaire, Rose Hydra Crème, Gel Lavant Skin, Gel Nettoyant Intime, Lip Jelly, Baume Douceur) :
+  sans elles, pas d'étiquette 4K honnête ; ⏳ en attendant, redétourer depuis les photos du catalogue (700 px) et refaire
+  `fabriquer_produits.py` (un produit à la fois) ; ⏳ le Lip Jelly (verre) se tourne mal ; ⏳ accord écrit d'Hillary avant
+  de garder le lien « Sortir → salon d'Hillary » ; ⏳ mesurer sur l'iPhone de Mongazi avec `?mesure` (fenêtre au premier plan).
 - **Boutique 3D INA (🟢 EN PRODUCTION le 09/12 : https://luxuryclub229.com/boutique-3d/)** : ⏳ **Mongazi lance la cuisson
   4096 sur Colab** (carte graphique gratuite, 8 cellules : https://colab.research.google.com/github/allonebiao2/nebula-agency/blob/main/monde/_outils/cuisson_colab.ipynb ,
   fichier `nebula-apercus/_socle/essais/boutique-ina/_cuisson/boutique-decor-tous.glb`), puis je calibre et compare ; ⏳ la capture
