@@ -9,7 +9,8 @@
 On règle `intensite_lumiere` pour que la MÉDIANE de la carte de lumière (luminance linéaire, hors vide de l'atlas et
 hors bande blanche) multipliée par l'intensité vaille CIBLE. La cible 1.164 vient de la cuisson INA validée à l'œil
 dans Chrome le 09/12 (médiane 0,00894 × 130,224). ⚠️ Sur la cuisson 1536 « planes seules » du 09/12, 1.164
-surexposait la pièce et la tirait vers l'orange : 0.8 et --saturation 0.55 (vu en captures avant/après). ⚠️ Un livrable ne copie que .webp/.glb/.json : sans ce script, la
+surexposait la pièce et la tirait vers l'orange. Retenu : spots gardés EN DIRECT dans la page (lumière hybride),
+--calibrer 0.5 --saturation 0.55 (vu en captures avant/après, mis en ligne le 09/12). ⚠️ Un livrable ne copie que .webp/.glb/.json : sans ce script, la
 page ne trouve pas ses cartes et tombe sans un mot sur l'éclairage non cuit.
 """
 import argparse

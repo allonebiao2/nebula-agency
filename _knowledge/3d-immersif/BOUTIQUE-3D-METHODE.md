@@ -242,3 +242,11 @@ https://scaniverse.com/news/spz-gaussian-splat-open-source-file-format · https:
   qu'elle parle. ⚠️ Chrome se fige à chaque action quand Blender cuit : passer Blender en priorité basse.
 - **Un détecteur se renforce à chaque cas qu'il rate** : `code_avale.py` ne voyait pas « // … seul if (mat.map) … });
   ». Deux motifs ajoutés (`if/for/while (`, fin de bloc `});`), et il a aussitôt attrapé une autre ligne avalée.
+- **La lumière cuite, HYBRIDE** (vu en captures avant/après le 09/12). La cuisson seule surexposait, tirait vers
+  l'orange et **décollait les îlots du sol** : dans Blender, les spots ne pesaient que 0,39 W face aux rubans LED, et
+  la page retirait leur lumière directe. Retenu : les **spots restent en temps réel** avec leurs ombres, la carte ne
+  remplace que les lampes ponctuelles et la lumière qui **rebondit** (la méthode des jeux). `cuisson_finir.py
+  --calibrer 0.5 --saturation 0.55`. Ce qu'elle apporte et qu'aucun réglage en direct ne donne : les **niches en arche
+  éclairées de l'intérieur** et la lumière douce sur les murs.
+- **Toujours comparer avec et sans** (`?sans-cuisson`) sur les mêmes vues avant de publier, et **zoomer sur le pied
+  d'un objet** : c'est là qu'une lumière fausse se voit d'abord.
