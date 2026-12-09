@@ -94,7 +94,11 @@ def main():
     if fuites:
         sys.exit("⛔ des fichiers exclus ont suivi : " + ", ".join(fuites))
 
-    if "--boutique-3d" in sys.argv:
+    # (09/12) la boutique 3D est EN PRODUCTION et la page INA l'annonce partout (porte, en-tête, barre du bas) : elle part
+    # D'OFFICE. `--boutique-3d` reste accepté (sans effet) ; `--sans-boutique-3d` la retire, liens compris.
+    if "--sans-boutique-3d" in sys.argv:
+        sans_boutique_3d()
+    else:
         boutique_3d()
         for base, _, noms in os.walk(os.path.join(DIST, "boutique-3d")):
             for n in noms:
@@ -108,7 +112,9 @@ def main():
 # LA BOUTIQUE 3D INA (2026-12-08) : sa source vit dans le dépôt PRIVÉ `nebula-apercus` (les modèles 3D des produits ne
 # vont pas sur le GitHub public avant la validation de Sabrina). `--boutique-3d` la copie dans `_dist/boutique-3d/` et
 # ajoute le bouton « Visiter la boutique en 3D » sur la page INA DU LIVRABLE (la source de la page ne change pas).
-# ⚠️ Un déploiement est un instantané complet : un livrable SANS `--boutique-3d` retire la boutique du site.
+# ⚠️ Un déploiement est un instantané complet : (09/12) la boutique part donc D'OFFICE, et si sa source manque le script
+#    S'ARRÊTE au lieu de publier une page INA dont la porte mènerait à une 404. Les liens vers la boutique vivent dans la
+#    SOURCE de la page, entre <!--B3D--> et <!--/B3D--> (et dans le raccourci du Menu) : `--sans-boutique-3d` les retire.
 BOUTIQUE = os.path.normpath(os.path.join(RACINE, "..", "..", "..", "nebula-apercus", "_socle", "essais", "boutique-ina"))
 B_FICHIERS = ["index.html", "catalogue.js"]
 B_DOSSIERS = {"three": None, "produits": None, "produits-hd": None, "meubles": (".glb",), "cuisson": (".webp", ".glb", ".json"), "vignettes": None, "ph": None, "son": (".mp3",), "perso": ("conseillere-fixe.webp", "conseillere-profondeur.webp")}
@@ -128,15 +134,24 @@ def boutique_3d():
         if not os.path.isdir(os.path.join(BOUTIQUE, d)):
             print("  boutique 3D : pas de dossier " + d + " (passé)"); continue
         shutil.copytree(os.path.join(BOUTIQUE, d), os.path.join(dst, d), ignore=ignore)
+    s = io.open(os.path.join(DIST, "ina-luxury.html"), encoding="utf-8").read()
+    if s.count("<!--B3D-->") < 4 or 'href="boutique-3d/"' not in s:
+        sys.exit("⛔ boutique 3D : la page INA n'annonce plus la boutique (blocs <!--B3D--> absents), rien n'est publié")
+    print("  boutique 3D : copiée dans _dist/boutique-3d/ (annoncée par %d blocs sur la page INA)" % s.count("<!--B3D-->"))
+
+
+RACCOURCI_B3D = '{"t": "Visiter la boutique en 3D", "h": "boutique-3d/"}, '
+
+
+def sans_boutique_3d():
+    import re
     page = os.path.join(DIST, "ina-luxury.html")
     s = io.open(page, encoding="utf-8").read()
-    ancre = '<button class="guide-cta" type="button" id="consultBtn">Faire ma consultation</button>'
-    if ancre not in s:
-        sys.exit("⛔ --boutique-3d : le bouton de consultation a changé dans ina-luxury.html, le lien n'a pas été posé")
-    lien = '<a class="guide-cta" href="boutique-3d/" style="margin-left:8px">Visiter la boutique en 3D</a>'
-    s = s.replace(ancre, ancre + "\n      " + lien)
+    s = re.sub(r"<!--B3D-->.*?<!--/B3D-->\n?", "", s, flags=re.S).replace(RACCOURCI_B3D, "")
+    if "boutique-3d/" in s:
+        sys.exit("⛔ --sans-boutique-3d : un lien vers la boutique reste dans la page INA")
     io.open(page, "w", encoding="utf-8").write(s)
-    print("  boutique 3D : copiée dans _dist/boutique-3d/ (+ bouton sur la page INA)")
+    print("  boutique 3D : RETIRÉE (--sans-boutique-3d), liens compris")
 
 
 if __name__ == "__main__":

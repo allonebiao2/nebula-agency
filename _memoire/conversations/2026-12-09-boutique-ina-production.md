@@ -51,6 +51,13 @@ l'animation et la modélisation de la conseillère ». Donc, dans cet ordre :
   `secrets/cloudflare.env`, retirer `CLOUDFLARE_AI_TOKEN` et `CLOUDFLARE_SUBDOMAIN`), puis vérifier par le contenu
   (curl avec un vrai User-Agent).
 
+## La porte sur la page INA (soir du 09/12, déploiement `ceeb1d6f`)
+Mongazi : « déployer sur INA Luxury l'immersion 3D, ça doit être bien visible ». La boutique n'était annoncée que par un
+petit bouton sous toute la galerie. Désormais : « la porte » tout en haut de `/ina-luxury` (façade capturée dans la
+boutique, rai de lumière, ouverture, passage au clic), bouton dans l'en-tête et la barre du bas, raccourci du Menu.
+`_dist.py` inclut la boutique d'office. Défaut corrigé au passage : la page sautait au milieu de la galerie au
+chargement. Détail : `clients/04-luxury-skin-clinic/CONTEXT.md`, section du 2026-12-09 (soir).
+
 ## Ce qui attend
 - **Mongazi lance la cuisson 4096 sur Colab** (gratuit, 8 cellules) :
   https://colab.research.google.com/github/allonebiao2/nebula-agency/blob/main/monde/_outils/cuisson_colab.ipynb

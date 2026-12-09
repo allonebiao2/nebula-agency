@@ -18,6 +18,7 @@ PAGES = {
         {"t": "Tous les soins et leurs tarifs", "h": "#soins"}, {"t": "Réserver un rendez-vous", "h": "#rdv-booking"},
         {"t": "Questions fréquentes", "h": "#questions"}]},
     "ina-luxury.html": {"familles": True, "raccourcis": [
+        {"t": "Visiter la boutique en 3D", "h": "boutique-3d/"},          # (09/12) `_dist.py --sans-boutique-3d` le retire
         {"t": "Tous les produits", "h": ".layout"}, {"t": "Mon panier", "clic": "#cartBtn"},
         {"t": "Faire ma consultation", "clic": "#consultBtn"}]},
     "harmonisation-faciale.html": {"techniques": True, "raccourcis": [

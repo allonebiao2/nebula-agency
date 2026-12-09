@@ -207,6 +207,10 @@ ZONES = {
     ("#bio", [(".hub-bio-inner p", "biographie"), (".hub-bio-inner h2", "titre de la biographie")]),
   ],
   "ina-luxury.html": [
+    # (09/12) la porte de la boutique 3D, en haut de la page
+    ("#porte-3d", [(".b3d-kick", "sur-titre de la porte 3D"), (".b3d-titre", "titre de la porte 3D"),
+                   (".b3d-titre em", "italique de la porte 3D"), (".b3d-lead", "texte de la porte 3D"),
+                   (".b3d-cta", "bouton Entrer dans la boutique"), (".b3d-note", "note de la porte 3D")]),
     (".guide", [(".guide-txt b", "titre de l'encart conseil"), (".guide-txt p", "texte de l'encart"),
                 (".guide-cta", "bouton de consultation")]),
     (".fam-cards", [(".fam-card h3", "nom d'une famille"), (".fam-card p", "texte d'une famille"),
@@ -488,6 +492,25 @@ def controles_navigateur(chemin, largeurs=(390, 1440)):
 
             att(not erreurs, "%d px : aucune erreur JavaScript%s" % (w, (" — " + erreurs[0][:90]) if erreurs else ""))
             att(not echecs, "%d px : aucune ressource en echec%s" % (w, (" — " + ", ".join(echecs[:3])) if echecs else ""))
+
+            # (09/12) LA PORTE DE LA BOUTIQUE 3D : la page s'ouvre EN HAUT (l'init du catalogue la faisait sauter au
+            # milieu de la galerie), la porte et son bouton tiennent dans le premier écran, au-dessus de la barre du bas,
+            # et la boutique est annoncée partout (barre du bas, Menu ; en-tête sur ordinateur)
+            if os.path.basename(chemin) == "ina-luxury.html":
+                p3 = page.evaluate("""() => { const q = s => document.querySelector(s), r = e => e && e.getBoundingClientRect();
+                    const cta = r(q('.b3d-cta')), dock = r(q('.lc-dock')), tete = q('.b3d-tete');
+                    return {y: scrollY, porte: !!q('#porte-3d'), ouverte: q('#porte-3d')?.classList.contains('ouverte'),
+                            ctaBas: cta ? Math.round(cta.bottom) : 9999, ctaHaut: cta ? Math.round(cta.top) : -1,
+                            dockHaut: dock ? Math.round(dock.top) : innerHeight,
+                            dockB3d: !!q('.b3d-dock') && r(q('.b3d-dock')).width > 30,
+                            tete: !!tete && getComputedStyle(tete).display !== 'none',
+                            menu: JSON.stringify(window.LC_MENU || {}).includes('boutique-3d/')}; }""")
+                att(p3["porte"] and p3["y"] == 0, "%d px : la page s'ouvre en haut, sur la porte de la boutique 3D (defilement %d)" % (w, p3["y"]))
+                att(p3["ouverte"], "%d px : la porte s'est ouverte apres l'ecran d'accueil" % w)
+                att(p3["ctaHaut"] > 0 and p3["ctaBas"] <= p3["dockHaut"],
+                    "%d px : « Entrer dans la boutique » tient dans le premier ecran (bas %d, barre %d)" % (w, p3["ctaBas"], p3["dockHaut"]))
+                att(p3["dockB3d"] and p3["menu"] and (p3["tete"] or mobile),
+                    "%d px : la boutique 3D est annoncee dans la barre du bas, le Menu%s" % (w, "" if mobile else " et l'en-tete"))
 
             # la visite 3D (26/11) : elle se lance, et chaque station a son calque
             if page.evaluate("() => !!document.querySelector('.s3d')"):

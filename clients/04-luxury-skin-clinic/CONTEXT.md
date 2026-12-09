@@ -887,3 +887,28 @@ Recopiée telle quelle avant d'être remplacée par un résumé (règle « CLAUD
   étiquette par zone, produit qui se lève.
 - ✅ **09/12 : ACCORD DE SABRINA** (transmis par Mongazi) : ses 34 produits modélisés en 3D peuvent aller en ligne.
   Restent : le passage des commandes sur SON WhatsApp, et la décision de production de Mongazi.
+
+## 2026-12-09 (soir) · LA PORTE DE LA BOUTIQUE 3D SUR LA PAGE INA (déploiement `ceeb1d6f`)
+Mongazi : « déployer sur INA Luxury l'immersion 3D, ça doit être bien visible ». Avant, la boutique n'était annoncée que
+par un petit bouton posé par `_dist.py` à côté de « Faire ma consultation », SOUS toute la galerie 3D : invisible.
+- **« La porte »**, tout en haut de `/ina-luxury` (section `#porte-3d`, avant la galerie des arches) : « Poussez la porte
+  de la boutique INA », la vraie façade de la boutique (capture de la boutique 3D elle-même, `assets/images/ina-luxury/
+  boutique-3d/`, 10 à 47 Ko, ordinateur et téléphone), bouton « Entrer dans la boutique ». Animation signature : un rai de
+  lumière au milieu, l'image s'ouvre depuis le centre comme deux battants, lente avancée vers la porte ; au clic on
+  FRANCHIT la porte (zoom dans l'embrasure, l'intérieur apparaît) puis la boutique s'ouvre. Elle attend la fin de l'écran
+  d'accueil pour s'ouvrir. `prefers-reduced-motion` : rien ne bouge.
+- **Partout ailleurs** : bouton or « Boutique 3D » dans l'en-tête (ordinateur, en-tête passé en grille 1fr/auto/1fr : le
+  logo est enfin centré), pastille « 3D » à gauche de la barre du bas (toutes tailles), premier raccourci du Menu
+  (`_menu_poser.py`), et le bouton près de la consultation (désormais dans la source).
+- **Or plus clair** (`--b3d-or`) pour ces boutons : au téléphone le bouton fait toute la largeur et `--gold-grad`
+  finissait à 4,21:1 sous le texte (mesuré par le QC).
+- ⛔ **DÉFAUT TROUVÉ ET CORRIGÉ** : l'appel d'INIT de `render()` défilait jusqu'au catalogue AVANT que la galerie 3D ait
+  pris sa hauteur : la visiteuse arrivait au milieu de la galerie (« 01 Visage »), jamais en haut. `render.dejaRendu`.
+- **Publication** : la boutique part **d'office** (`python _outils/_dist.py`) ; si la source privée manque, le script
+  s'arrête au lieu de publier une porte qui mène à une 404. `--sans-boutique-3d` retire les 5 blocs `<!--B3D-->` et le
+  raccourci du Menu (vérifié : 0 lien restant). ⚠️ Ne jamais écrire les marqueurs eux-mêmes dans un commentaire
+  (le premier essai du retrait s'arrêtait au milieu du CSS).
+- **QC** INA : 28 verts en 390 et en 1440 (4 contrôles neufs : la page s'ouvre en haut, la porte s'ouvre, le bouton tient
+  dans le premier écran au-dessus de la barre du bas, la boutique est annoncée partout ; contrastes de la porte mesurés).
+- Vérifié en ligne par le corps (4 adresses, 297 292 octets) et dans un vrai navigateur : porte ouverte, défilement 0,
+  le bouton mène à luxuryclub229.com/boutique-3d/.
