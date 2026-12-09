@@ -250,3 +250,6 @@ https://scaniverse.com/news/spz-gaussian-splat-open-source-file-format · https:
   éclairées de l'intérieur** et la lumière douce sur les murs.
 - **Toujours comparer avec et sans** (`?sans-cuisson`) sur les mêmes vues avant de publier, et **zoomer sur le pied
   d'un objet** : c'est là qu'une lumière fausse se voit d'abord.
+- **Un meuble TRELLIS s'allège avant de partir** : le palmier faisait 80 800 triangles (×3 dans la pièce). Blender sans
+  écran, modificateur « Decimate » à 0,33 sur le .glb BRUT, puis `finir_produit.py` : 22 900 triangles, identique à
+  l'œil à 1,5 m, 174 000 triangles de moins dans la scène. `monde/_outils/decimer_blender.py`.
