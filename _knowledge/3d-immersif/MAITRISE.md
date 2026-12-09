@@ -209,11 +209,11 @@ faire acheter, publier en modules [la page en ligne bloque fetch et data URI], c
 | Domaine | Produit et vérifié | Manque (et ce qui le débloque) |
 |---|---|---|
 | Produits en 3D | rond : « le tour », forme exacte + étiquette déroulée ; autre : TRELLIS + photo projetée ; or, verre (coque de reflets), taille réelle, 0,31 Mo | photos en grande taille (le client) ; produits souples (tissu) |
-| Pièce | matières CC0 + chaux et marbres CUITS en images, arches, gorge lumineuse, occlusion peinte, panorama en reflets, cadrage téléphone/PC | **beauté cuite** de toute la pièce (Cycles sur carte graphique gratuite, § 20) ; **vraie pièce filmée** en splat |
-| Personnes | méthode LE MONDE (vraie personne filmée, détourée, accord écrit) | **la personne et son accord** (questions 1 et 2 à Mongazi) |
+| Pièce | **vrais marbres et laine photographiés** (ambientCG CC0) taillés en dalles ; meubles **reconstruits par TRELLIS** depuis des planches et finis ; **lumière cuite HYBRIDE** dans Blender sur ce PC (rebonds et LED cuits, spots en direct avec leurs ombres), comparée avec/sans (09/12) | beauté cuite COMPLÈTE (Cycles sur carte graphique gratuite, meubles compris) ; **vraie pièce filmée** en splat |
+| Personnes | méthode LE MONDE (vraie personne filmée, détourée, accord écrit) ; **relief 2,5D** par carte de profondeur (Depth Anything V2 Small, Apache-2.0, 09/12) | **la personne et son accord** ; ses gestes filmés |
 | Achat | prise en main, fiche, panier, WhatsApp, vérifiés EN LIGNE | paiement Mobile Money dans la page ; « Voir chez moi » (réalité augmentée) |
-| Son | vraie musique au premier toucher, bruitages | voix d'accueil (selon la question 4) |
-| Défilement, récit | Le voyage NEBULA (séquence pré-rendue, rythme, 58 i/s) ; coffre de 7 composants | un récit filmé (plans Flow/Higgsfield) quand il y aura des crédits |
+| Son | vraie musique au premier toucher, bruitages ; **voix de la conseillère** (ElevenLabs, 7 phrases au même volume, musique qui baisse quand elle parle, EN LIGNE 09/12) | une voix par produit ; licence commerciale ElevenLabs à confirmer |
+| Défilement, récit | Le voyage NEBULA (séquence pré-rendue, 58 i/s) ; coffre de 7 composants ; **LA LIGNE DE TEMPS UNIQUE** (`coffre/ligne.js`, § 21) : un t pilote caméra, textes, lumière, son, voix ; 60 i/s téléphone et PC, test 12/12 | l'appliquer à un vrai voyage client ; un récit filmé (Flow/Higgsfield) quand il y aura des crédits |
 | Publication | modules (la page en ligne bloque fetch), banc à la même règle, vérif en Chrome | — |
 | Preuve de valeur | — | **un client qui paie** une boutique 3D (250 000 à 300 000 F) : c'est la seule preuve qui compte |
 
@@ -248,6 +248,25 @@ relançant le code.
 **3. Ce qui est déjà juste chez nous, confirmé par eux** : réflexions et matières par textures cuites plutôt que calculées,
 la vraie personne en vidéo plutôt qu'un humain 3D, des effets coupés sur les appareils faibles (Active Theory, Halo 5), le
 brouillard et les silhouettes pour alléger (Active Theory, Hogwarts).
+
+## 21. La ligne de temps unique, construite et éprouvée (09/12) → `nebula-apercus/_socle/coffre/ligne.js`
+
+Ce qui manquait après le § 20 (« une seule ligne de temps pilote tout ») est un composant du coffre, sans dépendance :
+- **t suit le défilement par un ressort amorti CRITIQUE** (solution exacte, indépendante de la fréquence d'images) :
+  un saut du haut en bas est lissé (t = 0,33 à 0,57 après 0,25 s selon l'écran), monte sans jamais reculer et ne
+  dépasse jamais sa cible. Le doigt peut être brusque, l'image ne l'est jamais.
+- **Le son a une PLAGE, pas une position** : dans sa plage il joue à vitesse 1 et monte en fondu compté en SECONDES ;
+  hors plage il descend puis se met en pause. Vérifié : vitesse 1 à chaque image d'un saut brutal. Une **parole** se dit
+  une fois à son repère et baisse l'ambiance.
+- **Repères avec hystérésis** : un doigt qui hésite sur un seuil (± 0,15 %) ne fait rien clignoter (0 bascule mesurée).
+- **`?regler`** : forcer t, déplacer une clé, copier le JSON. On règle le rythme à l'œil, pas en relançant le code.
+- **Au téléphone, la caméra recule** (× 1,45 en portrait) : le produit reste au-dessus du texte. Vu sur la première
+  capture, où « Apaise, répare, hydrate » passait sur l'étiquette.
+- Pas de boucle propre : la page appelle `L.avancer(dt)` dans LA sienne (règle du coffre). Démonstration :
+  `coffre/ligne-demo.html` (« le soin qui se dépose », Crème Ice HD, voix et musique de la boutique) ; test :
+  `python _socle/coffre/tester_ligne.py`.
+→ **Chez nous** : le prochain voyage au défilement (client ou démonstration NEBULA) part de ce composant, avec son
+panneau `?regler` pour caler le rythme avec Mongazi devant l'écran.
 
 ## Sources
 - Baked lighting dans three.js, cuisine Corona : https://maverickframe.com/blog/baked-lighting-three-js/
