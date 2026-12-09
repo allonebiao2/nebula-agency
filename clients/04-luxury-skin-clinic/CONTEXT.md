@@ -938,6 +938,9 @@ local (Playwright, GPU) et dans la page servie ; plusieurs dans le Chrome de Mon
     faces (`fabriquer_produits.py`, `REDRESSES`).
 13. **La vraie photo dans la fiche** (catalogue du site, 700 px, agrandie d'un toucher) ; **étiquettes 2 048 px** pour les
     produits de la zone où l'on s'arrête (seule l'image change, la zone quittée rend sa mémoire).
+14. **Le produit pris en main finit ÉTIQUETTE FACE À SOI** (`7853f951`) : la levée tournait de 135° et ce tour était GARDÉ
+    comme orientation (le Savon Noir Papaya se présentait de dos) ; la levée fait un tour complet et se pose face à soi.
+    Vérifié sur les 34 produits (planche). La version détaillée d'un produit reposé rend la mémoire de la carte graphique.
 ⏳ **Limite honnête** : les photos détourées qui font les modèles sont minuscules (Rose Hydra Sérum 211 px de large une fois
 agrandi, Nettoyant Ice 246, Sérum Ice 315…) : une étiquette 4K sur le modèle exige de NOUVELLES photos (face, dos, bien
 éclairées). Étape intermédiaire possible : redétourer depuis les photos du catalogue (700 px). ⏳ Le Lip Jelly (verre) se
