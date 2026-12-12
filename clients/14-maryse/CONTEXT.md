@@ -11,6 +11,17 @@
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
 
+## ⏳ EN COURS (12/12, nuit, après le plantage du PC)
+- ✅ **Son VRAI logo reçu** (`_sources/logo/logo-maryse-original.jpg`, « Maryse · Les douceurs d'intérieur · Bougies bien-être »),
+  détouré par la CHROMA `R - B` en or uni (`python _outils/logo.py`) : barre du haut (flamme + nom), téléphone (flamme seule),
+  pied (logo complet), favicons PNG. Version `?v=20261212d`. ⚠️ **QC pas encore relancé, rien déployé.**
+- ✅ **Son vocal transcrit** (`_outils/transcrire.py`, texte hors git) : **OUI, des coffrets de 3 bougies**, une par humeur ;
+  trois senteurs : **vanille** (« la douceur, t'enveloppe, te réchauffe le cœur »), **fruit de la passion**, et une troisième
+  entendue « la vente » = probablement **lavande** (⚠️ à confirmer). Coffrets de parfums et de bougies « en forme » : plus tard.
+- 🔴 **Reste** : renommer les 3 bougies d'exemple d'après ses senteurs, ajouter le produit **coffret** (forme `coffret` dans
+  `scene.js` = boîte + 3 petits `pot()`, flamme sur celle du milieu ; `dessins.js` ; `catalogue.js`), QC 40 verts, planches
+  390/1440, puis déployer sur `apercu`.
+
 ## La cliente
 - **Marque** : MARYSE · santé & bien-être · Cotonou · amie de Mongazi, **cliente payante** (pas un site offert).
 - **WhatsApp** : +229 01 66 36 44 44 (`2290166364444`) · e-mail dans le formulaire (gardé hors du dépôt, qui est public)
@@ -73,7 +84,7 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
   `set -a && . ../../secrets/cloudflare.env && set +a && wrangler pages deploy _dist --project-name maryse --branch apercu --commit-dirty=true`
   (**`--branch main` seulement quand les vrais produits sont là**). Vérifier par le CORPS avec un vrai `User-Agent` (l'alias met
   quelques secondes à basculer).
-- ⚠️ **Bumper `?v=`** (aujourd'hui `20261212c`) dans `index.html`, `app.js` et `commande.js` à chaque modification d'un JS ou du
+- ⚠️ **Bumper `?v=`** (aujourd'hui `20261212d`) dans `index.html`, `app.js` et `commande.js` à chaque modification d'un JS ou du
   CSS : `_headers` garde `/assets/*` une heure (jamais `immutable`, les images n'ont pas de `?v=`).
 - ⚠️ **À la mise en production** : repasser `og:url` et `og:image` de `apercu.maryse.pages.dev` à `maryse.pages.dev` (le QC
   l'exige dès qu'il n'y a plus d'exemple), et retirer `noindex` quand Maryse a validé.

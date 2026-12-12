@@ -27,7 +27,7 @@ ENTETES = """/*
 # ⚠️ une heure, JAMAIS `immutable` : les images ne portent pas de ?v= (seuls le JS et le CSS en ont un)
 
 PAGE_404 = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page introuvable · MARYSE</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<title>Page introuvable · MARYSE</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/images/favicon-192.png" type="image/png">
 <style>@font-face{font-family:Gloock;src:url(/assets/fonts/gloock.woff2) format("woff2")}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f4f2;color:#201913;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
 h1{font:clamp(44px,9vw,96px)/1 Gloock,Georgia,serif;letter-spacing:.18em;color:#9a7430;margin:0 0 12px}
