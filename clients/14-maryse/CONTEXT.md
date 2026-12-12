@@ -1,7 +1,7 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
 ## 🔴 REPRENDRE ICI (état du 12/12, soir)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `d58271bb`,
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `b488cb62`,
   `noindex`), vérifié par le contenu servi. **La production `https://maryse.pages.dev` est volontairement VIDE** tant que les
   produits sont des exemples (rien de fictif à l'adresse définitive).
 - **Les 9 produits sont des FORMES D'ATTENTE** (3 bougies, 3 savons, 3 parfums) modélisées en code, marquées « Exemple · photos
@@ -40,6 +40,9 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 
 ## Ce qui est construit (12/12)
 - **La phrase** : une maison de senteurs, c'est une **flamme** qui réveille un parfum.
+- **Palette et typo** : blanc de marbre `#f5f4f2` (jamais #fff), encre `#201913`, or uni `#a98138` ; Gloock (la voix) +
+  **Albert Sans** (le texte). ⛔ Ni crème (`#f7f3ec`) ni Instrument Sans ni texte en dégradé ni halo coloré : le contrôle de
+  design (`impeccable detect site/index.html`) les relève comme tics de sites faits par IA ; il est à 0 depuis le 12/12.
 - **Chargement** : la fumée écrit MARYSE (SVG, turbulence qui s'apaise), une mèche avance. 1,7 s la première fois, 0,5 s ensuite.
 - **Héros (KERNEL)** : MARYSE en Gloock géant, **or uni** `#a98138`, la bougie en 3D sur un socle de marbre cerclé d'or ; panneau
   « Bougies, savons et parfums de bien-être » + « Voir les produits » à gauche, **senteurs** (les 3 bougies) à droite. On glisse :
@@ -70,7 +73,7 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
   `set -a && . ../../secrets/cloudflare.env && set +a && wrangler pages deploy _dist --project-name maryse --branch apercu --commit-dirty=true`
   (**`--branch main` seulement quand les vrais produits sont là**). Vérifier par le CORPS avec un vrai `User-Agent` (l'alias met
   quelques secondes à basculer).
-- ⚠️ **Bumper `?v=`** (aujourd'hui `20261212b`) dans `index.html`, `app.js` et `commande.js` à chaque modification d'un JS ou du
+- ⚠️ **Bumper `?v=`** (aujourd'hui `20261212c`) dans `index.html`, `app.js` et `commande.js` à chaque modification d'un JS ou du
   CSS : `_headers` garde `/assets/*` une heure (jamais `immutable`, les images n'ont pas de `?v=`).
 - ⚠️ **À la mise en production** : repasser `og:url` et `og:image` de `apercu.maryse.pages.dev` à `maryse.pages.dev` (le QC
   l'exige dès qu'il n'y a plus d'exemple), et retirer `noindex` quand Maryse a validé.
@@ -102,3 +105,5 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
   texte s'étire et fait le tour du pot.
 - Le contrôle du socle `verifier_son.py` cherche `son.js` à la racine du site : ici ses 4 règles sont reprises dans `qc.py`.
 - Le jeton Workers AI (`image_cf.py`) a répondu 401 le 12/12 : le marbre a été calculé à la place (meilleur ainsi).
+- Le détecteur de design ne lit pas `clamp()` : la section sombre passait pour « sans retrait » ; des paliers `@media`
+  donnent le même rendu et le contentent (aucune exception ajoutée).

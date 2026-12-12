@@ -15,7 +15,7 @@
 - **12 questions posées, 12 réponses** (détail dans le CONTEXT) : les deux références mariées, démarrage immédiat avec des
   exemples, maryse.pages.dev, marbre blanc et or, couleur de la senteur, Didone, les 4 effets, onglets + glisser, fiche de
   commande complète, coffret en attente de la réponse de Maryse, jazz lounge.
-- **Construit et publié en aperçu** : https://apercu.maryse.pages.dev (`d58271bb`, `noindex`). Production vide exprès.
+- **Construit et publié en aperçu** : https://apercu.maryse.pages.dev (`b488cb62`, `noindex`). Production vide exprès.
   Héros KERNEL (bougie 3D sur socle de marbre, flamme, notes qui s'échappent), vitrine FOLIA (fond couleur de la senteur, bulles,
   360° au doigt, étiquettes animées), fiche détail, commande WhatsApp à fiche complète, la maison, contact, jazz lounge.
 - **Musique** : « Jazz Lounge Restaurant Music » (alex-morgan, Pixabay 563576), téléchargé avec l'accord de Mongazi (fichier de
@@ -25,9 +25,14 @@
   (étiquette du pot étirée, notes sur le titre, étiquettes qui dérivent pendant le passage, flèches, bouton du son, dégradé
   doré et halos remplacés par l'or uni et des épingles ivoire).
 
+- **Contrôle de design** (`impeccable detect`, relancé par un crochet) : texte en dégradé, halos colorés, police trop vue
+  (Instrument Sans), fond crème, retrait « invisible » (le détecteur ne lit pas `clamp()`) et rebond du cachet. **Tout corrigé,
+  aucune exception** : or uni, ombres neutres, **Albert Sans**, **blanc de marbre `#f5f4f2`** (plus fidèle au « blanc et or »
+  de Maryse et au « marbre blanc » choisi par Mongazi), paliers `@media`, décélération douce. Détection à 0, QC 40 verts.
+
 ## Fichiers touchés
 - `clients/14-maryse/` : `CONTEXT.md`, `site/` (index, CSS, `catalogue.js`, `app.js`, `scene.js`, `commande.js`, `dessins.js`,
-  `son.js` du socle, three r180 en local, polices Gloock + Instrument Sans, marbre, favicon, image de partage), `_outils/`
+  `son.js` du socle, three r180 en local, polices Gloock + Albert Sans, marbre, favicon, image de partage), `_outils/`
   (`servir.py`, `voir.py`, `qc.py`, `distribuer.py`, `matieres.py`, `musique.py`, `image_partage.py`).
 - `CLAUDE.md` (ligne 14), `_memoire/TRAVAUX.md` + `travaux.json`, `_memoire/EN-INSTANCE.md`, `_memoire/journal/2026-12-12-journal.md`,
   `_memoire/apprentissages/2026-12-12-catalogue-3d-sticky-et-etiquettes.md`, `.gitignore` (MP3 de Maryse hors dépôt).

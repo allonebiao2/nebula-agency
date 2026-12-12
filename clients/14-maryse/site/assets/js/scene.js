@@ -31,15 +31,15 @@ function degrade(couleurs) {   // un dégradé radial (ombre de contact, halo, f
 }
 function etiquetteBougie(p) {
   return toile(3072, 392, (g, l, h) => {
-    g.fillStyle = "#f8f3ea"; g.fillRect(0, 0, l, h);
-    for (let i = 0; i < 3200; i++) { g.fillStyle = `rgba(120,95,60,${Math.random() * 0.05})`; g.fillRect(Math.random() * l, Math.random() * h, 2, 2); }
+    g.fillStyle = "#faf9f6"; g.fillRect(0, 0, l, h);
+    for (let i = 0; i < 3200; i++) { g.fillStyle = `rgba(110,100,90,${Math.random() * 0.045})`; g.fillRect(Math.random() * l, Math.random() * h, 2, 2); }
     g.fillStyle = "#b58a3c";
     [[16, 3], [28, 1.2], [h - 30, 1.2], [h - 19, 3]].forEach(([y, e]) => g.fillRect(0, y, l, e));
     g.textBaseline = "alphabetic"; g.fillStyle = "#201913"; g.font = "118px Gloock, serif";
     texte(g, "MARYSE", l / 2, 200, 22);
-    g.fillStyle = "#7a5a1e"; g.font = "600 34px 'Instrument Sans', sans-serif";
+    g.fillStyle = "#7a5a1e"; g.font = "600 34px 'Albert Sans', sans-serif";
     texte(g, p.nom.toUpperCase(), l / 2, 262, 8);
-    g.font = "500 25px 'Instrument Sans', sans-serif"; g.fillStyle = "#6a5d50";
+    g.font = "500 25px 'Albert Sans', sans-serif"; g.fillStyle = "#6a5d50";
     texte(g, `${p.senteur} · ${p.contenance}`, l / 2, 312, 3);
   });
 }
@@ -49,8 +49,8 @@ function etiquetteFlacon(p) {
     g.strokeStyle = "#c9a14a"; g.lineWidth = 5; g.strokeRect(70, 250, l - 140, 520); g.lineWidth = 2; g.strokeRect(92, 272, l - 184, 476);
     g.fillStyle = "#d9b56a"; g.font = "150px Gloock, serif"; g.textBaseline = "alphabetic";
     texte(g, "MARYSE", l / 2, 520, 18);
-    g.font = "600 46px 'Instrument Sans', sans-serif"; texte(g, p.nom.toUpperCase(), l / 2, 610, 10);
-    g.font = "500 38px 'Instrument Sans', sans-serif"; texte(g, p.contenance, l / 2, 680, 6);
+    g.font = "600 46px 'Albert Sans', sans-serif"; texte(g, p.nom.toUpperCase(), l / 2, 610, 10);
+    g.font = "500 38px 'Albert Sans', sans-serif"; texte(g, p.contenance, l / 2, 680, 6);
   });
 }
 function reliefSavon() {   // le cachet en relief sur le dessus du savon (carte de relief : blanc = bosse)
@@ -88,7 +88,7 @@ function iconeNote(type) {   // les notes qui s'échappent : un dessin au trait 
 function environnement(renderer) {
   const pm = new THREE.PMREMGenerator(renderer);
   const s = new THREE.Scene();
-  s.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xefe6d8, side: THREE.BackSide })));
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xeeece8, side: THREE.BackSide })));
   const panneau = (l, h, pos, couleur, force) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(l, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(couleur).multiplyScalar(force), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m);
@@ -119,7 +119,7 @@ void main(){
 }`;
 
 export async function creerScene({ canvas, produits, faible = false }) {
-  try { await Promise.all([document.fonts.load("150px Gloock"), document.fonts.load("600 46px 'Instrument Sans'")]); } catch (e) { /* les toiles prendront la police de repli */ }
+  try { await Promise.all([document.fonts.load("150px Gloock"), document.fonts.load("600 46px 'Albert Sans'")]); } catch (e) { /* les toiles prendront la police de repli */ }
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setClearColor(0x000000, 0);
@@ -193,7 +193,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
     relief.repeat.set(1 / l, 1 / d); relief.offset.set(0.5, 0.5);
     const corps = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ color: p.matiere, roughness: 0.5, sheen: 0.6, sheenColor: new THREE.Color("#ffffff"),
       sheenRoughness: 0.6, bumpMap: relief, bumpScale: 2.2, clearcoat: 0.15, clearcoatRoughness: 0.5 }));
-    const bande = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.36, d + 0.14), new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.82 }));
+    const bande = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.36, d + 0.14), new THREE.MeshStandardMaterial({ color: 0xf4f2ed, roughness: 0.82 }));
     bande.position.set(0.27, 0.165, 0);
     const sceau = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.062, 0.018, 40), or); sceau.position.set(0.27, 0.352, 0.12);
     g.add(corps, bande, sceau); g.scale.setScalar(0.98);

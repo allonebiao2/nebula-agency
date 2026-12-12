@@ -60,8 +60,8 @@ def marbre(n=2048):
     halo = flou(principale, n / 90) * 0.55 + flou(seconde, n / 120) * 0.35   # le gris laiteux autour des veines
     nuage = (fbm(n, 4, 6) - 0.5) * 0.05
     dore = np.clip((fbm(n, 2, 3) - 0.42) * 4, 0, 1)      # l'or ne court que sur une partie des grandes veines
-    fond = np.array([247, 243, 236], float) / 255        # ivoire, jamais un blanc pur
-    c_gris = np.array([150, 142, 132], float) / 255
+    fond = np.array([245, 244, 241], float) / 255        # blanc de marbre, jamais un blanc pur
+    c_gris = np.array([146, 143, 138], float) / 255
     c_or = np.array([181, 138, 58], float) / 255
     img = np.ones((n, n, 3)) * fond + nuage[..., None]
     img = img * (1 - halo[..., None] * 0.22) + c_gris * halo[..., None] * 0.22
@@ -82,7 +82,7 @@ if __name__ == "__main__":
     # le fond des sections : le même marbre, adouci et pâli (il ne doit jamais gêner la lecture)
     doux = im.resize((1024, 1024), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
     a = np.asarray(doux).astype(float)
-    a = 246 - (246 - a) * 0.42
+    a = 245 - (245 - a) * 0.42
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(os.path.join(OUT, "marbre-doux.webp"), quality=82, method=6)
     for f in ("marbre.webp", "marbre-doux.webp"):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "Ko")

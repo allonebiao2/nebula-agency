@@ -37,6 +37,13 @@ Appris en construisant le catalogue de MARYSE (`clients/14-maryse/`), fusion des
   (« pas de son.js ») alors que tout est conforme : ses 4 règles (module identique au socle, `?v=`, -12 LUFS ± 1,5,
   volume ≥ 0,5) sont reprises dans le `qc.py` du client.
 
-## 6. Le texte en dégradé est un tic des sites faits par IA
+## 6. Les tics que relève le contrôle de design (et ce qui les remplace)
 - Le contrôle de design l'a relevé sur le grand nom doré : l'**or uni** (`#a98138`) est plus chic et ne trahit rien. Même
   chose pour les halos colorés autour des points (une épingle ivoire et une ombre neutre à la place).
+- **Les ombres colorées** (brun-doré sous un bouton, ombre intérieure d'un cachet) : le détecteur les signale une par une ;
+  les passer TOUTES à l'encre (`rgba(32,25,19,a)`) d'un coup. Un champ en erreur : une bordure de 2 px, pas un halo.
+- **Instrument Sans** est déjà une police « de site fait par IA » (comme Inter, Geist, Space Grotesk) : Albert Sans ici.
+- **Le fond crème** est la surface « de bon goût » prise par réflexe : partir du brief. Maryse a dit « blanc », Mongazi a
+  choisi « marbre blanc » : blanc de marbre `#f5f4f2`, et la chaleur vient de l'or et de la lumière, pas du fond.
+- **Le détecteur ne lit pas `clamp()`** : une section au retrait en `clamp()` passait pour « collée au bord ». Des paliers
+  `@media` donnent le même rendu. Ne jamais ajouter d'exception pour faire taire un faux positif qu'on peut lever proprement.
