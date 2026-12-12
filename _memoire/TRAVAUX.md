@@ -54,6 +54,12 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | 11 | Boutique 3D INA : la conseillère interpelle le visiteur (« approchez-vous si vous voulez un conseil »), pose des questions définies et trouve le besoin de chaque cliente dans toutes les situations, ultra optimisée pour la vente | Luxury Club 229 | Tout ce que Sabrina a écrit sur ses produits (fiches, soucis, types de peau, routines) lu dans la page INA, jamais recopié ; un arbre de questions (peau, souci, budget, pour qui) qui mène toujours à une routine ; les 5 vidéos Flow de la conseillère ; aucune promesse de résultat sur la peau |  |
 | 12 | Boutique 3D INA : un petit tutoriel simple dès l'entrée (quoi faire, sans encombre), chaque action avec une animation fluide et propre digne d'un site à 10 000 $, le tout en 4K et à plus de 60 i/s | Luxury Club 229 | Trois gestes montrés en animation (glisser pour regarder, toucher un produit, ajouter ou trouver mon soin), une seule fois, passable ; une revue de chaque action (ouvrir, prendre, reposer, ajouter, conseil, panier) avec sa courbe d'animation ; mesure ?mesure au téléphone |  |
 
+## 🔜 Vague 5
+
+| Rang | Travail | Client | Ce qu'il faut | Échéance |
+|---|---|---|---|---|
+| 13 | Catalogue digital 3D au défilement, bougies, savons et parfums : un modèle 3D par produit, blanc et or, commande WhatsApp | Maryse | ses photos (6 par produit), logo, fiches produits | le plus vite possible |
+
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
 |---|---|---|---|
