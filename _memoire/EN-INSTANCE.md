@@ -9,11 +9,16 @@
 >
 > 🙋 attend une réponse ou un geste de Mongazi · 🤖 Claude peut le faire · 🕰️ plus tard, exprès
 >
-> Dernière mise à jour : **2026-12-03**.
+> Dernière mise à jour : **2026-12-12**.
 
 ---
 
 ## 1. À reprendre bientôt
+- 🙋 **MARYSE (client 14)** : aperçu EN LIGNE (https://apercu.maryse.pages.dev, produits d'exemple). Attendus de Maryse :
+  photos (6 par produit, en « Document »), fiches (nom, prix, contenance, senteur, dimensions), logo, réseaux, adresse, avis,
+  **coffrets oui ou non**. Mongazi : écouter la musique jazz lounge choisie. Puis modèles 3D validés par elle, production
+  `main`, affiche A4 + QR, **30 000 F** à encaisser. Renvoi : `clients/14-maryse/CONTEXT.md`.
+- 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).
 - 🙋 **Dany Code · historique git** : les 4 MP3 Pixabay (musique de studio, bruitages) ont été poussés par erreur dans le commit public `37e2d32`, puis retirés du suivi ; ils restent dans l'historique. Réécrire l'historique ou non : décision de Mongazi (opération destructive).
 - 🙋 **Dany Code (Dylan)** : site EN LIGNE le 02/12 (https://danycode.pages.dev, `noindex`), à lui envoyer et à faire valider. Attendus de lui : ses originaux 4K et ses clips finis, les liens Instagram, YouTube, LinkedIn, l'accord écrit des personnes photographiées, la confirmation des formats proposés (clip, pub, film d'entreprise, événement, réseaux, portrait). 🤖 Refaire `evenement-ong` en 2x IA quand le quota Hugging Face revient (`preparer.py photos evenement-ong`). Renvoi : `clients/13-dany-code/CONTEXT.md`.
 - 🤖 **CarEasy 229** : passe du 02/12 **publiée** (`fb7d30c5`). Reste la vague B (espace de Kanel) et les réponses de Kanel. Renvoi : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».

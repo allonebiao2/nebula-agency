@@ -191,3 +191,4 @@ clients/09-au-braise-dor/imprimer/
 
 # modèles d IA téléchargés (lourds, refaits par leur outil) : jamais dans git
 monde/_outils/modeles/
+clients/14-maryse/site/assets/son/*.mp3

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MARYSE · Bougies, savons et parfums de bien-être · Cotonou</title>
+<meta name="description" content="MARYSE, maison de senteurs à Cotonou : bougies parfumées de bien-être, savons décoratifs et parfums. Voir les produits en 3D et commander sur WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="canonical" href="https://maryse.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apercu.maryse.pages.dev/">
+<meta property="og:title" content="MARYSE · Bougies, savons et parfums de bien-être">
+<meta property="og:description" content="Maison de senteurs à Cotonou. Voir chaque produit en 3D et commander sur WhatsApp.">
+<meta property="og:image" content="https://apercu.maryse.pages.dev/assets/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/images/favicon.svg?v=20261212b" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css?v=20261212b">
+</head>
+<body>
+
+<div id="chargement" aria-hidden="true">
+  <svg class="ch-svg" viewBox="0 0 1000 300" role="presentation">
+    <defs>
+      <filter id="fumee" x="-10%" y="-40%" width="120%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.03" numOctaves="2" seed="7" result="n">
+          <animate attributeName="baseFrequency" dur="1.8s" values="0.011 0.03;0.006 0.018;0.002 0.004" fill="freeze"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26">
+          <animate attributeName="scale" dur="1.5s" values="34;14;0" fill="freeze"/>
+        </feDisplacementMap>
+      </filter>
+    </defs>
+    <text class="ch-mot" x="500" y="190" text-anchor="middle" filter="url(#fumee)">MARYSE</text>
+  </svg>
+  <div class="ch-meche"><i></i></div>
+</div>
+
+<header class="barre">
+  <a class="marque" href="#heros" aria-label="MARYSE, retour en haut"><span class="marque-mot">MARYSE</span><span class="marque-m" aria-hidden="true">M</span></a>
+  <nav class="onglets" aria-label="Les produits par famille">
+    <button type="button" data-famille="bougies">Bougies</button>
+    <button type="button" data-famille="savons">Savons</button>
+    <button type="button" data-famille="parfums">Parfums</button>
+  </nav>
+  <button type="button" class="btn-panier" aria-label="Ma commande">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11.2a1.6 1.6 0 0 1-1.6 1.4H8.6A1.6 1.6 0 0 1 7 19.2L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span class="compte" hidden>0</span>
+  </button>
+</header>
+
+<main>
+  <div id="voyage">
+    <div class="fond" aria-hidden="true">
+      <div class="fond-marbre"></div>
+      <div class="fond-lumiere"></div>
+      <div class="geant"><span>MARYSE</span></div>
+      <div class="monde">
+        <div class="monde-couche monde-base"></div>
+        <div class="monde-couche monde-neuf"></div>
+      </div>
+      <div class="ombre-2d"></div>
+    </div>
+
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <section id="heros" aria-label="MARYSE">
+      <div class="heros-cadre">
+        <div class="produit-2d" aria-hidden="true"></div>
+        <div class="verre verre-accroche">
+          <p class="sur">Maison de senteurs · Cotonou</p>
+          <h1>Bougies, savons <br>et parfums de bien-être</h1>
+          <p class="sous">Pour se faire plaisir, ou pour offrir.</p>
+          <a class="bouton bouton-or" href="#vitrine" data-aller="vitrine">Voir les produits <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="verre verre-senteurs">
+          <p class="sur">Senteur</p>
+          <div class="pastilles" role="radiogroup" aria-label="Choisir la senteur de la bougie"></div>
+        </div>
+        <div class="notes" aria-hidden="true"></div>
+        <p class="glisser" aria-hidden="true"><span></span>Glissez, la bougie s'allume</p>
+      </div>
+    </section>
+
+    <section id="vitrine" aria-label="Les produits">
+      <div class="vitrine-titre">
+        <p class="sur" id="vitrine-famille">Bougies</p>
+        <p class="phrase" id="vitrine-phrase"></p>
+      </div>
+      <div class="prise" aria-hidden="true"></div>
+      <div class="etiquettes" aria-hidden="true"></div>
+      <div class="produits-2d" aria-hidden="true"></div>
+      <button type="button" class="fleche fleche-prec" aria-label="Produit précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="fleche fleche-suiv" aria-label="Produit suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="aide-360" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>360° · glissez sur le produit</p>
+      <div class="fiche verre" aria-live="polite">
+        <div class="fiche-tete">
+          <p class="sur"><span id="fiche-famille">Bougie</span> · <span id="fiche-rang">1/3</span></p>
+          <span class="exemple" id="fiche-exemple" hidden>Exemple · photos à venir</span>
+        </div>
+        <h2 id="fiche-nom">Vanille ambrée</h2>
+        <p class="fiche-senteur" id="fiche-senteur"></p>
+        <div class="fiche-bas">
+          <p class="prix" id="fiche-prix"></p>
+          <div class="actions">
+            <button type="button" class="bouton bouton-ligne" id="fiche-details">Détails</button>
+            <button type="button" class="bouton bouton-or" id="fiche-ajouter">Ajouter</button>
+          </div>
+        </div>
+        <div class="points" role="tablist" aria-label="Produits de la famille"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="maison" class="sombre" aria-labelledby="maison-titre">
+    <div class="maison-cadre">
+      <p class="sur">La maison</p>
+      <h2 id="maison-titre">L'élégance, la douceur, <em>le plaisir des senteurs.</em></h2>
+      <p class="maison-texte" id="maison-texte"></p>
+      <ul class="piliers">
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><path class="trace" d="M32 6c6 9 12 15 12 25a12 12 0 0 1-24 0c0-7 4-11 6-16 2 5 6 6 6 11"/><path class="trace" d="M22 52h20M26 58h12"/></svg><h3>Des senteurs choisies</h3><p>Chaque parfum est sélectionné pour une expérience douce et raffinée.</p></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><path class="trace" d="M32 8C24 20 16 28 16 38a16 16 0 0 0 32 0C48 28 40 20 32 8Z"/><path class="trace" d="M25 40a7 7 0 0 0 7 7"/></svg><h3>Le soin du détail</h3><p>Conditionnés avec soin, du flacon jusqu'à l'emballage.</p></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><path class="trace" d="M10 26h44v30H10zM6 18h52v8H6zM32 18v38"/><path class="trace" d="M32 18c-4-8-14-10-14-4s10 4 14 4c4 0 14 2 14-4s-10-4-14 4"/></svg><h3>À offrir ou à s'offrir</h3><p>Pour se faire plaisir, ou pour faire plaisir à ses proches.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="avis" aria-labelledby="avis-titre" hidden>
+    <div class="cadre">
+      <p class="sur">Elles en parlent</p>
+      <h2 id="avis-titre">Les avis</h2>
+      <div class="avis-liste"></div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-titre">
+    <div class="cadre contact-cadre">
+      <div class="cachet" aria-hidden="true"><span>M</span></div>
+      <p class="sur">Commander</p>
+      <h2 id="contact-titre">Une commande, <em>c'est un message.</em></h2>
+      <p class="contact-texte">Choisissez vos produits, remplissez votre fiche, et votre commande part toute prête sur le WhatsApp de Maryse.</p>
+      <div class="contact-actions">
+        <a class="bouton bouton-or" id="contact-wa" target="_blank" rel="noopener">Écrire à Maryse sur WhatsApp</a>
+        <button type="button" class="bouton bouton-ligne" data-aller="vitrine">Voir les produits</button>
+      </div>
+      <p class="contact-lieu">Cotonou, Bénin</p>
+      <div class="reseaux"></div>
+      <div class="carte" id="carte" hidden></div>
+    </div>
+  </section>
+
+  <footer class="pied">
+    <p class="pied-marque">MARYSE</p>
+    <p>Bougies, savons et parfums de bien-être · Cotonou</p>
+    <p class="pied-credit">Réalisé par <a href="https://www.nebula-agency.online" target="_blank" rel="noopener">NEBULA Agency</a></p>
+  </footer>
+</main>
+
+<dialog id="details" aria-labelledby="det-nom">
+  <div class="det-cadre">
+    <button type="button" class="det-fermer" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="det-visuel"></div>
+    <div class="det-texte">
+      <p class="sur" id="det-famille"></p>
+      <h2 id="det-nom"></h2>
+      <p class="det-senteur" id="det-senteur"></p>
+      <div class="det-notes" id="det-notes"></div>
+      <dl class="det-infos" id="det-infos"></dl>
+      <p class="prix" id="det-prix"></p>
+      <div class="det-actions">
+        <div class="qte" role="group" aria-label="Quantité">
+          <button type="button" data-qte="-1" aria-label="Moins">−</button><output id="det-qte">1</output><button type="button" data-qte="1" aria-label="Plus">+</button>
+        </div>
+        <button type="button" class="bouton bouton-or" id="det-ajouter">Ajouter à ma commande</button>
+      </div>
+      <p class="exemple" id="det-exemple" hidden>Produit d'exemple : les photos, le nom et le prix de Maryse arrivent.</p>
+    </div>
+  </div>
+</dialog>
+
+<div id="panier" class="panier" hidden>
+  <div class="panier-voile" data-fermer></div>
+  <aside class="panier-feuille" role="dialog" aria-modal="true" aria-labelledby="panier-titre">
+    <div class="panier-tete">
+      <h2 id="panier-titre">Ma commande</h2>
+      <button type="button" class="det-fermer" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="panier-corps">
+      <ul class="panier-liste"></ul>
+      <p class="panier-vide">Votre commande est vide. Ajoutez un produit depuis la vitrine.</p>
+      <p class="panier-total"></p>
+      <form class="panier-fiche" novalidate>
+        <p class="sur">Votre fiche</p>
+        <label><span class="l">Prénom <b aria-hidden="true">*</b></span><input name="prenom" autocomplete="given-name" maxlength="60" required></label>
+        <label><span class="l">Téléphone <b aria-hidden="true">*</b></span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01 XX XX XX XX" required></label>
+        <label><span class="l">Adresse de livraison <b aria-hidden="true">*</b></span><input name="adresse" autocomplete="street-address" maxlength="140" placeholder="Quartier, rue, repère" required></label>
+        <label>Date souhaitée<input name="date" type="date"></label>
+        <label class="case"><input name="cadeau" type="checkbox"> C'est un cadeau : emballage cadeau</label>
+        <label class="mot" hidden>Petit mot à glisser<textarea name="mot" maxlength="200" rows="2"></textarea></label>
+        <p class="panier-erreur" role="alert"></p>
+        <button type="submit" class="bouton bouton-or bouton-large">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4Z"/></svg>
+          Envoyer ma commande sur WhatsApp
+        </button>
+        <p class="panier-note">Rien n'est payé ici : Maryse vous répond sur WhatsApp pour la livraison et le paiement.</p>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<script type="module" src="assets/js/app.js?v=20261212b"></script>
+</body>
+</html>
