@@ -1,15 +1,49 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
-## 🔴 REPRENDRE ICI (état du 12/12, soir)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `b488cb62`,
-  `noindex`), vérifié par le contenu servi. **La production `https://maryse.pages.dev` est volontairement VIDE** tant que les
-  produits sont des exemples (rien de fictif à l'adresse définitive).
-- **Les 9 produits sont des FORMES D'ATTENTE** (3 bougies, 3 savons, 3 parfums) modélisées en code, marquées « Exemple · photos
-  à venir » sur la page. Noms, senteurs et notes d'exemple, **aucun prix** (« Prix sur demande »).
-- **Prochaine action** : quand les photos de Maryse arrivent (6 par produit, en « Document »), remplir `site/assets/js/catalogue.js`
-  (seule source), faire chaque modèle 3D (voir « Plan technique »), le faire VALIDER par Maryse, puis publier en `main`.
+## 🔴 REPRENDRE ICI (état du 13/12, nuit)
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `56cd9f5d`,
+  `noindex`), vérifié par le contenu servi. **La production `https://maryse.pages.dev` reste VIDE** : les savons et les parfums
+  sont encore des exemples, et les modèles 3D doivent être validés par Maryse.
+- **SES VRAIES BOUGIES SONT DEDANS** (photos et textes envoyés par elle le 12/12) : **Douce Vanille 12 000 F**, **Évasion Passion
+  12 000 F**, **Nuit Divine 7 000 F**, **Coffret 3 bougies 30 600 F**. Savons (3) et parfums (3) : toujours « Exemple ».
+- **Prochaine action** : lui faire VALIDER les bougies 3D (lien de l'aperçu), obtenir les réponses de « Ce qu'il faut recevoir
+  d'elle », puis les photos des savons et des parfums. `main` seulement quand tout est réel et validé.
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+
+## ✅ FAIT le 13/12 dans la nuit : ses vrais produits · déploiement `56cd9f5d` sur `apercu`, QC 42 verts, `?v=20261212f`
+- **Ses données, mot pour mot** (ses messages du 12/12) dans `catalogue.js` : nom, parfum, couleur (« Blanc crème »), contenant,
+  la phrase de chaque étiquette, le prix. Nuit Divine : son texte disait « PRODUIT : DOUCE VANILLE » par erreur, l'étiquette
+  dit NUIT DIVINE, parfum **Lavande** (la question du vocal est tranchée). Aucune contenance, durée ni dimension inventée : la
+  fiche dit « Contenant » et « Fabrication : Au Bénin » (écrit « Made in Bénin » sur ses étiquettes).
+- **Le coffret** : ses trois bougies, **toutes en verre givré avec couvercle de bambou** (Nuit Divine aussi, dans le coffret),
+  boîte blanche aimantée, papier de soie rouge, une carte. **Prix 30 600 F** (le sien). ⚠️ **Elle ne lui a pas donné de nom** :
+  « Coffret 3 bougies » en attendant ; « Le coffret des humeurs » est une proposition à lui faire, pas un fait.
+- **`python _outils/produits.py`** fabrique tout depuis `_sources/photos/` (hors git) : galerie détourée (masques BiRefNet de
+  `_sources/_travail/masques/`), **la cire déroulée** de chaque bougie, l'en-tête d'étiquette, le bambou, `site/assets/js/medias.js`.
+  - **L'étiquette est un FILM TRANSPARENT** imprimé, collé sur le verre : on y voit la cire et la rose. Sous la ligne « LES
+    DOUCEURS D'INTÉRIEUR », la photo de face est donc **déroulée** autour du pot (x = c + r·sin θ, y = ligne − b·(1 − cos θ)) :
+    c'est elle qui habille le pot. Au-dessus, la photo montre la rose à travers le film : l'en-tête (flamme, « Maryse », la
+    ligne) vient de **son logo**, coupé dans le blanc sous « LES DOUCEURS D'INTÉRIEUR ». Le raccord ne se voit pas.
+  - **Mesuré sur les trois photos** : le logo imprimé fait 0,30 de la hauteur du pot, et la cire arrive à la ligne du slogan.
+    Les trois pots ont donc la même hauteur, et une seule mise en page sert aux trois (`MISE`). Le haut du logo tombe à 0,869,
+    mesuré 0,86 à 0,87 sur les photos.
+  - Flancs et dos : **pas** la couleur du bord de la photo (le verre y est assombri par l'angle, teinté par la table verte vue
+    au travers) mais le fond de la fenêtre de l'étiquette, ligne par ligne, blanchi pour le verre givré.
+  - **Bambou** : grain et cercle de la vue du dessus (DV-04), couleur de la vue de trois quarts (DV-01), parce que la première,
+    en lumière froide, rendait le bambou gris (183, 173, 175 au lieu de 213, 193, 155).
+  - Galerie : **nuit-divine-01 exclue** (son masque emporte le livre posé derrière) ; un couvercle posé à côté est retiré
+    (plus grande composante gardée) ; le coffret garde ses photos entières, recadrées sur la boîte (sans la main ni le sol).
+- **La 3D** (`scene.js`, `potReel`, `coffret`) : verre **givré** (droit, couvercle de bambou) ou **clair** (gobelet évasé, fond
+  épais) ; **rose de cire** en dôme (pétales en spirale, couleur par bougie) ; **une ou deux mèches**, autant de flammes ; le
+  **couvercle se soulève** et flotte quand la bougie s'allume ; la cire, la rose et le verre givré prennent la lueur de la flamme.
+  ⚠️ Le verre givré est en **deux faces** : la paroi du fond, PUIS la flamme, PUIS celle de devant. La fenêtre du film y est plus
+  claire (on voit la flamme et la rose au travers, comme sur ses photos).
+- Icônes des notes du héros par bougie (gousse, fruit de la passion, lavande ; goutte ; pot). Panier, message WhatsApp et secours
+  sans 3D montrent la **photo** du produit. Fiche détail : sa phrase, une **galerie** avec vignettes.
+- ⚠️ **Détourage** : le quota gratuit ZeroGPU s'épuise vite (8 photos le 12/12). Repli **sans quota** :
+  `BIREFNET_ESPACE=BrianCassidy/birefnet-background-removal`. Le serveur ZhengPeng7 a **renommé ses poids** (« General »
+  refusé ; `BiRefNet`, `BiRefNet_HR`…) : `birefnet_hf.py` est à jour.
 
 ## ✅ FAIT le 12/12 dans la nuit (après le plantage du PC) · déploiement `70d535ed` sur `apercu`, vérifié par le contenu
 - **Son VRAI logo** (`_sources/logo/logo-maryse-original.jpg`, « Maryse · Les douceurs d'intérieur · Bougies bien-être »),
@@ -86,13 +120,16 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
   `set -a && . ../../secrets/cloudflare.env && set +a && wrangler pages deploy _dist --project-name maryse --branch apercu --commit-dirty=true`
   (**`--branch main` seulement quand les vrais produits sont là**). Vérifier par le CORPS avec un vrai `User-Agent` (l'alias met
   quelques secondes à basculer).
-- ⚠️ **Bumper `?v=`** (aujourd'hui `20261212e`) dans `index.html`, `app.js` et `commande.js` à chaque modification d'un JS ou du
+- ⚠️ **Bumper `?v=`** (aujourd'hui `20261212f`) dans `index.html`, `app.js` et `commande.js` à chaque modification d'un JS ou du
   CSS : `_headers` garde `/assets/*` une heure (jamais `immutable`, les images n'ont pas de `?v=`).
 - ⚠️ **À la mise en production** : repasser `og:url` et `og:image` de `apercu.maryse.pages.dev` à `maryse.pages.dev` (le QC
   l'exige dès qu'il n'y a plus d'exemple), et retirer `noindex` quand Maryse a validé.
 
 ## Plan technique des vrais produits
-- **Ronds** (bougies en pot, flacons cylindriques) → « le tour » : `python monde/_outils/tourner_produit.py photo-detouree.png brut.glb`.
+- ✅ **Les bougies en pot sont faites ainsi** (13/12) : `_outils/produits.py` (photo déroulée + verre, rose, mèches modélisés) ;
+  pour une nouvelle bougie, ajouter sa photo de face et ses lignes (haut de bande, bas, fond, b) dans `BOUGIES`, la détourer,
+  relancer. Les lignes se lisent sur une planche quadrillée de la photo (voir la conversation du 13/12).
+- **Ronds** (flacons cylindriques) → « le tour » : `python monde/_outils/tourner_produit.py photo-detouree.png brut.glb`.
 - **Non ronds** (savons sculptés, flacons à facettes) → TRELLIS : `python monde/_outils/en_3d.py photo.png --sortie brut.glb
   --texture 2048 --faces 100000`, puis la vraie photo projetée de face (l'IA brouille tout texte d'étiquette).
 - **Finir** : `python monde/_outils/finir_produit.py brut.glb fini.glb --hauteur-cm N` (taille réelle, 0,65 Mo par produit).
@@ -102,8 +139,14 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 - ⛔ Chaque modèle 3D est **validé par Maryse** avant la production. ⛔ Aucun produit généré par IA. ⛔ Aucun prix inventé.
 
 ## Ce qu'il faut recevoir d'elle
-1. **Photos** : 6 par produit (face, dos, côté, trois-quarts un peu au-dessus, dessus, étiquette de près), **en « Document »**.
-   Message prêt envoyé par Mongazi le 12/12 (lien wa.me dans la conversation du jour).
+0. **REÇU le 12/12** : photos des 3 bougies et du coffret, nom, parfum, couleur, contenant, phrase, prix de chacun. Aussi
+   d'anciennes commandes (Sensualicia, étiquette personnalisée, 3 000 F ; une boîte rose, bougie en forme de rose + petite
+   Évasion Passion, 7 000 F ; une petite bougie à fleur violette sans aucune information) : **rien n'en est publié**.
+   À lui demander : le **nom du coffret** ; **Nuit Divine existe-t-elle aussi en verre givré** (c'est le cas dans le coffret) ;
+   contenance, durée de flamme, dimensions ; si les commandes personnalisées (étiquette à son nom, boîte rose) deviennent une
+   offre « sur commande » (et l'accord de la cliente Sensualicia avant de montrer son étiquette) ; la bougie violette.
+1. **Photos des savons et des parfums** : 6 par produit (face, dos, côté, trois-quarts un peu au-dessus, dessus, étiquette de
+   près), **en « Document »** (les photos des bougies sont arrivées compressées par WhatsApp, 810 × 1080).
 2. **Par produit** : nom, prix, contenance, senteur (notes), durée de combustion (bougies), **dimensions en cm**, variantes, stock.
 3. **Logo** haute définition · liens TikTok / Instagram / Facebook · adresse ou point de retrait (Google Maps) · livraison.
 4. Avis réels (captures, avec accord) · **coffrets** : oui ou non (Mongazi lui a demandé le 12/12).

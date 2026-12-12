@@ -6,6 +6,7 @@
 import hashlib
 import io
 import os
+import json
 import re
 import subprocess
 import sys
@@ -53,6 +54,13 @@ cat = (SITE / "assets/js/catalogue.js").read_text(encoding="utf-8")
 verif("le numéro WhatsApp du formulaire est celui du catalogue", f'whatsapp: "{NUMERO}"' in cat)
 verif("aucun prix inventé tant que les produits sont des exemples",
       not re.search(r"exemple: true[^}]*prix: \d", cat.replace("\n", " ")))
+# les vrais produits (photos de Maryse, _outils/produits.py) : chacun a ses médias, et chaque fichier existe
+med = (SITE / "assets/js/medias.js").read_text(encoding="utf-8")
+MED = json.loads(med.split("export const MEDIAS = ", 1)[1].strip().rstrip(";"))
+reels = re.findall(r'id: "([^"]+)"[^}]*?exemple: false', cat.replace("\n", " "))
+verif("chaque vrai produit du catalogue a ses photos", reels and all(MED.get(i, {}).get("photos") for i in reels), ", ".join(i for i in reels if not MED.get(i)))
+manquants = [f for v in MED.values() for f in v["photos"] + ([v["corps"]["cire"], v["corps"]["logo"]] if "corps" in v else []) if not (SITE / f).exists()]
+verif("ses photos détourées et ses cires déroulées sont toutes là", not manquants, ", ".join(manquants))
 exemples = "exemple: true" in cat
 verif("image de partage : l'aperçu tant qu'il y a des exemples, l'adresse définitive ensuite",
       ("apercu.maryse.pages.dev/assets/images/og.jpg" in html) if exemples else ('content="https://maryse.pages.dev/assets/images/og.jpg"' in html and "apercu." not in html))

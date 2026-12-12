@@ -14,9 +14,10 @@
 ---
 
 ## 1. À reprendre bientôt
-- 🙋 **MARYSE (client 14)** : aperçu EN LIGNE (https://apercu.maryse.pages.dev, produits d'exemple). Attendus de Maryse :
-  photos (6 par produit, en « Document »), fiches (nom, prix, contenance, senteur, dimensions), logo, réseaux, adresse, avis,
-  **coffrets oui ou non**. Mongazi : écouter la musique jazz lounge choisie. Puis modèles 3D validés par elle, production
+- 🙋 **MARYSE (client 14)** : aperçu EN LIGNE avec **ses 3 vraies bougies et son coffret en 3D** (13/12,
+  https://apercu.maryse.pages.dev ; savons et parfums encore en exemple). À obtenir d'elle : **validation des bougies 3D**, nom
+  du coffret, Nuit Divine aussi en verre givré ?, contenances et dimensions, photos des savons et parfums (en « Document »),
+  commandes personnalisées en offre « sur commande » ?. Mongazi : écouter la musique jazz lounge choisie. Puis production
   `main`, affiche A4 + QR, **30 000 F** à encaisser. Renvoi : `clients/14-maryse/CONTEXT.md`.
 - 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).
 - 🙋 **Dany Code · historique git** : les 4 MP3 Pixabay (musique de studio, bruitages) ont été poussés par erreur dans le commit public `37e2d32`, puis retirés du suivi ; ils restent dans l'historique. Réécrire l'historique ou non : décision de Mongazi (opération destructive).

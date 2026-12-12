@@ -3,7 +3,8 @@
 // Les prix viennent du catalogue ; un prix absent s'écrit « prix à confirmer », jamais deviné.
 // Le panier et la fiche restent dans le navigateur du visiteur (une commodité, jamais une vérité).
 
-import { svgProduit } from "./dessins.js?v=20261212e";
+import { svgProduit } from "./dessins.js?v=20261212f";
+import { courtDe } from "./catalogue.js?v=20261212f";
 
 const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -27,7 +28,7 @@ export function commande({ maison, produits, son = null, surChangement = () => {
     liste.innerHTML = lignes.map((l) => {
       const p = parId[l.id];
       return `<li data-id="${p.id}"><span class="vignette" style="--c:${p.teinte}">${svgProduit(p)}</span>
-        <div><b>${esc(p.nom)}</b><small>${esc(p.contenance)} · ${p.prix == null ? "prix sur demande" : fmt(p.prix * l.q) + " F"}</small></div>
+        <div><b>${esc(p.nom)}</b><small>${esc(courtDe(p))} · ${p.prix == null ? "prix sur demande" : fmt(p.prix * l.q) + " F"}</small></div>
         <div class="qte" role="group" aria-label="Quantité de ${esc(p.nom)}"><button type="button" data-moins aria-label="Moins">−</button><output>${l.q}</output><button type="button" data-plus aria-label="Plus">+</button></div></li>`;
     }).join("");
     vide.hidden = lignes.length > 0;
@@ -53,8 +54,8 @@ export function commande({ maison, produits, son = null, surChangement = () => {
     let somme = 0, tousConnus = true;
     lignes.forEach((l) => {
       const p = parId[l.id];
-      if (p.prix == null) { tousConnus = false; L.push(`• ${l.q} × ${p.nom} (${p.contenance}) : prix à confirmer`); }
-      else { somme += p.prix * l.q; L.push(`• ${l.q} × ${p.nom} (${p.contenance}) : ${fmt(p.prix * l.q)} F`); }
+      if (p.prix == null) { tousConnus = false; L.push(`• ${l.q} × ${p.nom} (${courtDe(p)}) : prix à confirmer`); }
+      else { somme += p.prix * l.q; L.push(`• ${l.q} × ${p.nom} (${courtDe(p)}) : ${fmt(p.prix * l.q)} F`); }
     });
     L.push(tousConnus ? `Total : ${fmt(somme)} F` : somme ? `Sous-total connu : ${fmt(somme)} F (le reste à confirmer)` : "Pouvez-vous me confirmer les prix ?");
     L.push("", `Prénom : ${f.prenom}`, `Téléphone : ${f.tel}`, `Livraison : ${f.adresse}`);

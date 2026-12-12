@@ -4,6 +4,8 @@
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 export function svgProduit(p, { flamme = false } = {}) {
+  // un vrai produit : sa photo (détourée), jamais un dessin à sa place
+  if (p.photos?.length) return `<img class="photo-produit${p.detourees ? " detouree" : ""}" src="${p.photos[0]}" alt="" draggable="false" loading="lazy">`;
   const m = p.matiere;
   if (p.forme === "savon") {
     return `<svg viewBox="0 0 220 170" aria-hidden="true">

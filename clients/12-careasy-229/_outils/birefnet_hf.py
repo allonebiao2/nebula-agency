@@ -3,7 +3,7 @@
 Sur ce PC (8 Go), BiRefNet en local fait geler la machine ; isnet, lui, laisse des bords déchiquetés.
 
     python _outils/birefnet_hf.py <image> <sortie.png> [poids] [résolution]
-    poids : General-HR (défaut), Matting-HR, General…   résolution : 2048x2048 (défaut)
+    poids : BiRefNet_HR (défaut), BiRefNet, BiRefNet_HR-matting… (noms du serveur au 12/12/2026)   résolution : 2048x2048 (défaut)
 
 Écrit le masque (niveaux de gris, taille de l'image) : l'alpha du détourage rendu par le modèle."""
 import os
@@ -16,7 +16,7 @@ from gradio_client import Client, handle_file  # noqa: E402
 from PIL import Image  # noqa: E402
 
 src, sortie = sys.argv[1], sys.argv[2]
-poids = sys.argv[3] if len(sys.argv) > 3 else "General-HR"
+poids = sys.argv[3] if len(sys.argv) > 3 else "BiRefNet_HR"
 reso = sys.argv[4] if len(sys.argv) > 4 else "2048x2048"
 # sans quota de carte graphique (ZeroGPU épuisé le 29/11 : quelques minutes par jour en gratuit), un espace qui tourne
 # sur PROCESSEUR : mêmes poids « General », plus lent, mais illimité
