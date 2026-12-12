@@ -1,10 +1,10 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte } from "./catalogue.js?v=20261212d";
-import { svgProduit } from "./dessins.js?v=20261212d";
-import { commande } from "./commande.js?v=20261212d";
-import { ambiance } from "./son.js?v=20261212d";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, contenu } from "./catalogue.js?v=20261212e";
+import { svgProduit } from "./dessins.js?v=20261212e";
+import { commande } from "./commande.js?v=20261212e";
+import { ambiance } from "./son.js?v=20261212e";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -30,7 +30,7 @@ const actuel = () => liste()[etat.courant];
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261212d", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261212e", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7a5a1e", fond: "rgba(247,243,236,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -54,7 +54,7 @@ if (MAISON.avis.length) { $("#avis").hidden = false;
   $(".avis-liste").innerHTML = MAISON.avis.map((a) => `<figure><blockquote>${esc(a.texte)}</blockquote><figcaption>${esc(a.nom)}</figcaption></figure>`).join(""); }
 
 // ── le héros : les senteurs (les bougies) et la bougie dessinée en attendant la 3D ────────────────────────────────
-const bougies = PRODUITS.filter((p) => p.famille === "bougies");
+const bougies = PRODUITS.filter((p) => p.forme === "pot");   // les senteurs du héros (le coffret n'en est pas une)
 const pastilles = $(".pastilles");
 pastilles.innerHTML = bougies.map((p) => `<button type="button" class="pastille" role="radio" aria-checked="${p === etat.vedette}" data-id="${p.id}" style="--c:${p.matiere}">
   <i></i><span>${esc(p.nom)}<small>${esc(p.senteur)}</small></span></button>`).join("");
@@ -62,7 +62,7 @@ pastilles.addEventListener("click", (e) => {
   const b = e.target.closest(".pastille"); if (!b) return;
   etat.vedette = PRODUITS.find((p) => p.id === b.dataset.id);
   $$(".pastille", pastilles).forEach((x) => x.setAttribute("aria-checked", x === b));
-  if (etat.famille === "bougies") choisir(bougies.indexOf(etat.vedette), { silence: true });
+  if (etat.famille === "bougies") choisir(liste().indexOf(etat.vedette), { silence: true });
   peindreNotes(); dessin2dHeros();
 });
 let flamme2d = false;
@@ -114,13 +114,13 @@ const etiquettesEl = $(".etiquettes");
 let etiqMesures = [];
 function peindreFiche() {
   const p = actuel(), n = liste().length;
-  fiche.famille.textContent = NOM_FAMILLE[p.famille]; fiche.rang.textContent = `${etat.courant + 1}/${n}`;
+  fiche.famille.textContent = (p.forme === "coffret" ? "Coffret" : NOM_FAMILLE[p.famille]); fiche.rang.textContent = `${etat.courant + 1}/${n}`;
   fiche.nom.textContent = p.nom; fiche.senteur.textContent = `${p.senteur} · ${p.contenance}`;
   fiche.prix.textContent = prixTexte(p); fiche.exemple.hidden = !p.exemple;
   points.innerHTML = liste().map((x, i) => `<button type="button" role="tab" aria-selected="${i === etat.courant}" aria-label="${esc(x.nom)}" data-i="${i}"></button>`).join("");
   const fam = FAMILLES.find((f) => f.id === etat.famille);
   $("#vitrine-famille").textContent = fam.nom; $("#vitrine-phrase").textContent = fam.phrase;
-  $(".produits-2d").innerHTML = svgProduit(p, { flamme: p.forme === "pot" });
+  $(".produits-2d").innerHTML = svgProduit(p, { flamme: p.forme !== "savon" && p.forme !== "flacon" });
   const infos = [["Senteur", p.senteur], [p.duree ? "Contenance · flamme" : "Contenance", p.duree ? `${p.contenance} · ${p.duree}` : p.contenance]];
   etiquettesEl.innerHTML = infos.map(([t, x], i) => `<div class="etiquette ${i === 0 ? "gauche" : "droite"}"><b></b><i></i><span><em>${t}</em>${esc(x)}</span></div>`).join("");
   etiqMesures = $$(".etiquette", etiquettesEl).map((e) => ({ e, l: e.offsetWidth, h: e.offsetHeight }));
@@ -134,7 +134,7 @@ function choisir(i, { silence = false } = {}) {
   etat.courant = i; etat.rotation = 0; vitesse = 0;
   peindreFiche(); mondeVers(actuel(), etat.t > 0.95);
   if (!silence) son.jouer("page");
-  if (actuel().famille === "bougies" && etat.t > 0.5) etat.vedette = actuel();
+  if (actuel().forme === "pot" && etat.t > 0.5) etat.vedette = actuel();
 }
 function famille(f, { aller = true } = {}) {
   if (f !== etat.famille) { etat.famille = f; etat.courant = 0; etat.rotation = 0; peindreFiche(); mondeVers(actuel(), etat.t > 0.95); son.jouer("page"); }
@@ -186,9 +186,10 @@ let detP = null, detQ = 1;
 function ouvrirDetails(p) {
   detP = p; detQ = 1;
   $(".det-visuel").style.background = p.teinte;
-  $(".det-visuel").innerHTML = p.photos?.length ? `<img src="${esc(p.photos[0])}" alt="${esc(p.nom)}">` : svgProduit(p, { flamme: p.forme === "pot" });
-  $("#det-famille").textContent = NOM_FAMILLE[p.famille]; $("#det-nom").textContent = p.nom; $("#det-senteur").textContent = p.senteur;
-  $("#det-notes").innerHTML = NOMS_NOTES.map(([k, n]) => `<div><small>${n}</small><span>${esc(p.notes[k])}</span></div>`).join("");
+  $(".det-visuel").innerHTML = p.photos?.length ? `<img src="${esc(p.photos[0])}" alt="${esc(p.nom)}">` : svgProduit(p, { flamme: p.forme !== "savon" && p.forme !== "flacon" });
+  $("#det-famille").textContent = (p.forme === "coffret" ? "Coffret" : NOM_FAMILLE[p.famille]); $("#det-nom").textContent = p.nom; $("#det-senteur").textContent = p.senteur;
+  $("#det-notes").innerHTML = p.notes ? NOMS_NOTES.map(([k, n]) => `<div><small>${n}</small><span>${esc(p.notes[k])}</span></div>`).join("")
+    : contenu(p).map((b) => `<div><small>Bougie</small><span>${esc(b.nom)}</span></div>`).join("");
   const dims = p.dims ? (p.dims.d ? `${p.dims.h} cm de haut · ${p.dims.d} cm de diamètre` : `${p.dims.h} × ${p.dims.l} cm`) : null;
   $("#det-infos").innerHTML = [["Contenance", p.contenance], ["Durée de flamme", p.duree], ["Dimensions", dims]].filter(([, x]) => x)
     .map(([t, x]) => `<dt>${t}</dt><dd>${esc(x)}</dd>`).join("");
@@ -213,7 +214,7 @@ async function chargerScene() {
   if (!webgl()) return;
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261212d");
+    const { creerScene } = await import("./scene.js?v=20261212e");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");

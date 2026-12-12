@@ -28,6 +28,26 @@ export function svgProduit(p, { flamme = false } = {}) {
       <text x="100" y="206" text-anchor="middle" font-family="Albert Sans, sans-serif" font-size="9.5" letter-spacing="2" fill="#7a5a1e">${esc(p.nom.toUpperCase())}</text>
     </svg>`;
   }
+  if (p.forme === "coffret") {
+    // trois petits pots dans une boîte ouverte ; couleurs = celles des bougies du coffret, données par `p.cires`
+    const cs = p.cires || ["#f3e6c8", "#f8d79a", "#e4dcef"];
+    const pots = cs.map((c, i) => {
+      const x = 46 + i * 64;
+      return `<g transform="translate(${x} 0)">
+        ${flamme && i === 1 ? `<ellipse cx="22" cy="34" rx="7" ry="15" fill="#ffc35a" opacity=".9"/>` : ""}
+        <line x1="22" y1="48" x2="22" y2="56" stroke="#2a2018" stroke-width="2" stroke-linecap="round"/>
+        <path d="M0 56 L44 56 L44 128 Q44 136 36 136 L8 136 Q0 136 0 128 Z" fill="${c}" stroke="rgba(32,25,19,.18)"/>
+        <rect x="0" y="82" width="44" height="26" fill="#faf9f6" stroke="rgba(181,138,60,.5)"/></g>`;
+    }).join("");
+    return `<svg viewBox="0 0 280 210" aria-hidden="true">
+      <rect x="40" y="36" width="200" height="70" rx="4" fill="#ece4d6" stroke="rgba(181,138,60,.45)" transform="rotate(-4 140 70)"/>
+      ${pots}
+      <rect x="24" y="112" width="232" height="72" rx="4" fill="#f1ebe1" stroke="rgba(32,25,19,.14)"/>
+      <line x1="24" y1="113" x2="256" y2="113" stroke="#c9a14a" stroke-width="3"/>
+      <text x="140" y="150" text-anchor="middle" font-family="Gloock, serif" font-size="22" letter-spacing="5" fill="#a98138">MARYSE</text>
+      <text x="140" y="168" text-anchor="middle" font-family="Albert Sans, sans-serif" font-size="8.5" letter-spacing="2" fill="#7a5a1e">${esc(p.nom.toUpperCase())}</text>
+    </svg>`;
+  }
   // la bougie en pot
   return `<svg viewBox="0 0 200 250" aria-hidden="true">
     <defs><linearGradient id="vr-${p.id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".18" stop-color="#fff" stop-opacity=".12"/><stop offset=".82" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>

@@ -28,18 +28,25 @@ export const FAMILLES = [
 // `teinte` = la couleur de la senteur (le fond du produit dans la vitrine) ; `profond` = la même, assez sombre pour
 // porter le motif du nom et rester lisible ; `matiere` = la couleur de la cire, du savon ou du jus.
 export const PRODUITS = [
+  // Ses TROIS senteurs (vocal du 12/12) : vanille, fruit de la passion, lavande (⚠️ « la vente » à l'écoute : à confirmer).
+  // Notes, contenance et durée restent des EXEMPLES tant que ses fiches ne sont pas arrivées.
   { id: "bougie-vanille", famille: "bougies", forme: "pot", exemple: true,
-    nom: "Vanille ambrée", senteur: "Vanille et ambre chaud", contenance: "200 g", duree: "≈ 40 h", dims: { h: 9, d: 8 },
-    notes: { tete: "Bergamote", coeur: "Fleur de vanille", fond: "Ambre" },
+    nom: "Vanille", senteur: "Douce, elle enveloppe et réchauffe le cœur", contenance: "200 g", duree: "≈ 40 h", dims: { h: 9, d: 8 },
+    notes: { tete: "Lait chaud", coeur: "Fleur de vanille", fond: "Ambre" },
     prix: null, teinte: "#efe1c3", profond: "#8a6a2c", matiere: "#f3e6c8" },
-  { id: "bougie-oranger", famille: "bougies", forme: "pot", exemple: true,
-    nom: "Fleur d'oranger", senteur: "Néroli et miel", contenance: "200 g", duree: "≈ 40 h", dims: { h: 9, d: 8 },
-    notes: { tete: "Orange douce", coeur: "Fleur d'oranger", fond: "Miel" },
-    prix: null, teinte: "#f6dcc0", profond: "#9a5a26", matiere: "#fae9d6" },
-  { id: "bougie-santal", famille: "bougies", forme: "pot", exemple: true,
-    nom: "Bois de santal", senteur: "Santal et cèdre", contenance: "200 g", duree: "≈ 40 h", dims: { h: 9, d: 8 },
-    notes: { tete: "Cardamome", coeur: "Cèdre", fond: "Santal" },
-    prix: null, teinte: "#e6d3bd", profond: "#6f4a2e", matiere: "#efe2d2" },
+  { id: "bougie-passion", famille: "bougies", forme: "pot", exemple: true,
+    nom: "Fruit de la passion", senteur: "Fruitée, elle réveille et fait sourire", contenance: "200 g", duree: "≈ 40 h", dims: { h: 9, d: 8 },
+    notes: { tete: "Agrumes", coeur: "Fruit de la passion", fond: "Musc doux" },
+    prix: null, teinte: "#f6dcb6", profond: "#8f4a1f", matiere: "#f8d79a" },
+  { id: "bougie-lavande", famille: "bougies", forme: "pot", exemple: true,
+    nom: "Lavande", senteur: "Apaisante, elle aide à lâcher prise", contenance: "200 g", duree: "≈ 40 h", dims: { h: 9, d: 8 },
+    notes: { tete: "Bergamote", coeur: "Lavande", fond: "Bois blanc" },
+    prix: null, teinte: "#e6e0ef", profond: "#5b4a7a", matiere: "#e4dcef" },
+  // Le COFFRET (vocal du 12/12) : les trois bougies ensemble, « ça dépend de ton humeur ». `trio` = les bougies qu'il
+  // contient (lues dans ce catalogue : un nom changé là change ici).
+  { id: "coffret-humeurs", famille: "bougies", forme: "coffret", exemple: true, trio: ["bougie-vanille", "bougie-passion", "bougie-lavande"],
+    nom: "Le coffret des humeurs", senteur: "Trois bougies, une pour chaque humeur", contenance: "3 bougies",
+    notes: null, prix: null, teinte: "#ecdcc4", profond: "#6b4f2a", matiere: "#f3e6c8" },
   { id: "savon-rose", famille: "savons", forme: "savon", exemple: true,
     nom: "Rose poudrée", senteur: "Rose et lait", contenance: "120 g", dims: { h: 3, l: 9 },
     notes: { tete: "Pétale de rose", coeur: "Lait", fond: "Musc" },
@@ -66,7 +73,11 @@ export const PRODUITS = [
     prix: null, teinte: "#eadde4", profond: "#71455e", matiere: "#f0d9e2" },
 ];
 
-// Le produit du héros (la bougie qui s'allume) : le premier produit de la famille « bougies ».
-export const VEDETTE = PRODUITS.find((p) => p.famille === "bougies");
+// Le produit du héros (la bougie qui s'allume) : la première bougie en pot.
+export const VEDETTE = PRODUITS.find((p) => p.forme === "pot");
 
 export const prixTexte = (p) => (p.prix == null ? "Prix sur demande" : p.prix.toLocaleString("fr-FR").replace(/ | /g, " ") + " F");
+
+// Les bougies d'un coffret, dans l'ordre où il les range.
+export const contenu = (p) => (p.trio || []).map((id) => PRODUITS.find((x) => x.id === id)).filter(Boolean);
+PRODUITS.filter((p) => p.trio).forEach((p) => { p.cires = contenu(p).map((b) => b.matiere); });

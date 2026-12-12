@@ -53,6 +53,16 @@ function etiquetteFlacon(p) {
     g.font = "500 38px 'Albert Sans', sans-serif"; texte(g, p.contenance, l / 2, 680, 6);
   });
 }
+function etiquetteCoffret(p) {   // la face avant du coffret : le nom de la maison, celui du coffret, un filet d'or
+  return toile(2048, 300, (g, l, h) => {
+    g.clearRect(0, 0, l, h);
+    g.fillStyle = "#b58a3c"; g.fillRect(120, 24, l - 240, 3); g.fillRect(120, h - 27, l - 240, 3);
+    g.fillStyle = "#a98138"; g.font = "116px Gloock, serif"; g.textBaseline = "alphabetic";
+    texte(g, "MARYSE", l / 2, 160, 26);
+    g.font = "600 38px 'Albert Sans', sans-serif"; g.fillStyle = "#7a5a1e";
+    texte(g, p.nom.toUpperCase(), l / 2, 232, 9);
+  });
+}
 function reliefSavon() {   // le cachet en relief sur le dessus du savon (carte de relief : blanc = bosse)
   return toile(1024, 700, (g, l, h) => {
     g.fillStyle = "#000"; g.fillRect(0, 0, l, h);
@@ -223,10 +233,50 @@ export async function creerScene({ canvas, produits, faible = false }) {
     return g;
   }
 
+  // le coffret : une boîte de carton crème cerclée d'or, ouverte, ses trois bougies debout dedans, le couvercle posé
+  // derrière. La bougie du milieu est celle qui s'allume.
+  function coffret(p) {
+    const g = new THREE.Group();
+    const L = 1.62, P = 0.62, H = 0.26, e = 0.025;
+    const carton = new THREE.MeshStandardMaterial({ color: 0xf1ebe1, roughness: 0.78 });
+    const dedans = new THREE.MeshStandardMaterial({ color: 0x2a2019, roughness: 0.9 });
+    const paroi = (l, h, pr, x, y, z, m = carton) => { const b = new THREE.Mesh(new THREE.BoxGeometry(l, h, pr), m); b.position.set(x, y, z); g.add(b); return b; };
+    paroi(L, e, P, 0, e / 2, 0);
+    paroi(L, H, e, 0, H / 2, P / 2 - e / 2); paroi(L, H, e, 0, H / 2, -P / 2 + e / 2);
+    paroi(e, H, P, L / 2 - e / 2, H / 2, 0); paroi(e, H, P, -L / 2 + e / 2, H / 2, 0);
+    paroi(L - 2 * e, 0.004, P - 2 * e, 0, e + 0.002, 0, dedans);
+    // le filet d'or du bord
+    [[L + 0.004, 0.018, 0.012, 0, P / 2], [L + 0.004, 0.018, 0.012, 0, -P / 2], [0.012, 0.018, P + 0.004, L / 2, 0], [0.012, 0.018, P + 0.004, -L / 2, 0]]
+      .forEach(([l, h, pr, x, z]) => paroi(l, h, pr, x, H - 0.004, z, or));
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(L * 0.9, L * 0.9 * 300 / 2048),
+      new THREE.MeshStandardMaterial({ map: texDe(etiquetteCoffret(p), { aniso }), transparent: true, metalness: 0.5, roughness: 0.4, depthWrite: false }));
+    face.position.set(0, H * 0.5, P / 2 + 0.002); face.renderOrder = 3; g.add(face);
+    // le couvercle, debout derrière, un peu penché
+    const couv = new THREE.Group();
+    const plaque = new THREE.Mesh(new THREE.BoxGeometry(L + 0.03, P + 0.03, 0.03), carton); couv.add(plaque);
+    const sceau = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.014, 40), or); sceau.rotation.x = Math.PI / 2; sceau.position.z = 0.022; couv.add(sceau);
+    couv.position.set(0, (P + 0.03) / 2 - 0.02, -P / 2 - 0.09); couv.rotation.x = -0.2; g.add(couv);
+    // les trois bougies du coffret, prises dans le catalogue
+    const s = 0.44, ecart = 0.5;
+    const trio = (p.trio || []).map((id) => produits.find((x) => x.id === id)).filter(Boolean);
+    let milieu = null;
+    trio.forEach((b, i) => {
+      const petit = pot(b); petit.scale.setScalar(s);
+      petit.position.set((i - (trio.length - 1) / 2) * ecart, e, 0.02); g.add(petit);
+      if (i === Math.floor(trio.length / 2)) milieu = petit;
+    });
+    const um = milieu ? milieu.userData : {};
+    g.scale.setScalar(0.95);
+    g.userData = { cire: um.cire, flaque: um.flaque, echelleFlamme: s,
+      sommetMeche: milieu ? new THREE.Vector3(milieu.position.x, e + 0.88 * s, milieu.position.z) : new THREE.Vector3(0, 0.4, 0),
+      ancres: [new THREE.Vector3(-0.62, 0.5, 0.05), new THREE.Vector3(0.82, 0.14, 0.3)], hauteur: 0.75, rayon: 0.9 };
+    return g;
+  }
+
   const objets = produits.map((p) => {
-    const corps = p.forme === "savon" ? savon(p) : p.forme === "flacon" ? flacon(p) : pot(p);
+    const corps = p.forme === "savon" ? savon(p) : p.forme === "flacon" ? flacon(p) : p.forme === "coffret" ? coffret(p) : pot(p);
     const racine = new THREE.Group();
-    racine.add(ombre(corps.userData.rayon * (p.forme === "savon" ? 1.3 : 1.15)), corps);
+    racine.add(ombre(corps.userData.rayon * (p.forme === "savon" ? 1.3 : p.forme === "coffret" ? 1.35 : 1.15)), corps);
     racine.scale.setScalar(0.0001); racine.visible = false; scene.add(racine);
     return { p, racine, corps, pose: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, rotation: 0, force: 0 };
   });
@@ -311,13 +361,14 @@ export async function creerScene({ canvas, produits, faible = false }) {
       o.racine.visible = o.pose.s > 0.01;
       if (estCentre && o.pose.s > 0.5) centre = o;
       // la bougie brûle : au héros dès qu'on glisse un peu, dans la vitrine quand elle est au centre
-      const allume = o.p.forme === "pot" && ((o.p === heros && t < 0.5 && p > 0.1) || (t >= 0.5 && estCentre));
+      const brulable = o.p.forme === "pot" || o.p.forme === "coffret";
+      const allume = brulable && ((o.p === heros && t < 0.5 && p > 0.1) || (t >= 0.5 && estCentre));
       o.force += ((allume ? 1 : 0) - o.force) * (1 - Math.exp(-dt * 4));
       if (o.corps.userData.cire) {
         o.corps.userData.cire.emissiveIntensity = o.force * 0.22;
         o.corps.userData.flaque.material.opacity = o.force * 0.55;
       }
-      if (o.p.forme === "pot" && o.force > 0.02 && o.racine.visible && (!brule || o.force > brule.force)) brule = o;
+      if (brulable && o.force > 0.02 && o.racine.visible && (!brule || o.force > brule.force)) brule = o;
     });
 
     // le socle descend quand la vitrine arrive
@@ -327,9 +378,10 @@ export async function creerScene({ canvas, produits, faible = false }) {
     // la flamme
     if (brule) {
       v.copy(brule.corps.userData.sommetMeche); brule.corps.localToWorld(v);
-      flamme.position.set(v.x, v.y + 0.085 * brule.pose.s, v.z); flamme.scale.setScalar(brule.pose.s);
+      const ef = brule.pose.s * (brule.corps.userData.echelleFlamme || 1);
+      flamme.position.set(v.x, v.y + 0.085 * ef, v.z); flamme.scale.setScalar(ef);
       flamme.quaternion.copy(camera.quaternion);
-      halo.position.set(v.x, v.y + 0.07 * brule.pose.s, v.z); halo.scale.setScalar(0.62 * brule.pose.s);
+      halo.position.set(v.x, v.y + 0.07 * ef, v.z); halo.scale.setScalar(0.62 * ef);
       lumiere.position.set(v.x, v.y + 0.12, v.z);
       const vacille = 0.88 + Math.sin(temps * 17) * 0.06 + Math.sin(temps * 29) * 0.04;
       flammeMat.uniforms.uForce.value = brule.force; halo.material.opacity = brule.force * 0.75 * vacille;

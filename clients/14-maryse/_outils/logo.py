@@ -63,7 +63,7 @@ def ecrire(im, nom, largeur=None):
 
 # bandes mesurées sur l'original : flamme 200-367, Maryse 382-536, devise 537-572, filet 599-638, ligne 648-679
 ecrire(coupe(371, 200, 1138, 679), "logo-complet.webp")
-ecrire(coupe(520, 200, 988, 536), "logo-barre.webp")
+ecrire(img.crop((514, 194, 995, 536)), "logo-barre.webp")
 emb = coupe(711, 200, 823, 367, marge=2)
 ecrire(emb, "embleme.webp")
 
@@ -82,7 +82,7 @@ for taille, nom in ((192, "favicon-192.png"), (512, "favicon-512.png"), (180, "a
     ecrire(carre, nom)
 
 # la ligne pour la barre du haut : la flamme à gauche du nom, à la hauteur des capitales
-nom = coupe(520, 382, 988, 536, marge=4)
+nom = img.crop((516, 378, 993, 536))   # s'arrête AVANT la devise (qui commence à 537)
 fl = emb.resize((round(emb.width * nom.height * 1.05 / emb.height), round(nom.height * 1.05)), Image.LANCZOS)
 ecart = round(nom.height * 0.22)
 ligne = Image.new("RGBA", (fl.width + ecart + nom.width, max(fl.height, nom.height)), (0, 0, 0, 0))
