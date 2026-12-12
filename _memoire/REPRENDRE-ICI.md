@@ -1,5 +1,5 @@
 # REPRENDRE ICI
-## Point de reprise pour une session terminal · dernière mise à jour 2026-12-09
+## Point de reprise pour une session terminal · dernière mise à jour 2026-12-12
 
 > **À lire en premier** quand on ouvre une session sur ce dépôt.
 > Ce fichier dit où on en est, ce qui bloque, et par quoi commencer.
@@ -7,7 +7,14 @@
 
 ---
 
-> 🔴 **LA SESSION DU 09/12 (avant le clear de Mongazi) : REPRENDRE À LA LETTRE PRÈS** →
+> 🔴🔴 **LA SESSION DU 09 AU 12/12 · BOUTIQUE 3D INA : REPRENDRE À LA LETTRE PRÈS** →
+> `_memoire/conversations/2026-12-12-boutique-ina-REPRENDRE-ICI.md`.
+> - **Sa consigne du 12/12** : « mets tout en mémoire, il y a des corrections encore à apporter » → lui demander D'ABORD ses
+>   corrections, puis la liste du fichier (étiquettes 4K = photos de Sabrina, Lip Jelly, cadrage des stations, repères sans
+>   occultation, iPhone jamais mesuré, accord d'Hillary, univers, conseillère puis voix). Une par une, publiées au fur et à mesure.
+> - **En ligne** : boutique `a731356e` (15 corrections, univers NEBULA), salon d'Hillary `41315cf7` (QC 78/78).
+
+> (ancien) **LA SESSION DU 09/12 (avant le clear de Mongazi)** →
 > `_memoire/conversations/2026-12-09-boutique-ina-production.md`, section « REPRENDRE ICI ».
 > - **Sa consigne** : « finis, fais tout, et gère la VOIX À LA TOUTE FIN, après l'animation et la modélisation de la
 >   conseillère ». Prochaine action : regarder `perso/essai-attente.mp4` (boutique INA), le passer en production avec le

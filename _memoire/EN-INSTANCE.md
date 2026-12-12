@@ -83,6 +83,9 @@
 ---
 - **Royaltech** (26 tablettes, 25 000 F pour lancer) : il a dit « laissez-moi vous relancer » le 21/11. Mongazi, 23/11 : plus de message pour l'instant, peut-être d'ici quelques jours, en douceur et sans prix. Message adouci prêt : `nebula-agency/_memoire/prospection/VENDEUR.md` § « Le ton et le prix ».
 
+- **Boutique 3D INA (12/12, `a731356e`)** : ⏳ **Mongazi a encore des corrections à donner** ; la liste connue est dans
+  `_memoire/conversations/2026-12-12-boutique-ina-REPRENDRE-ICI.md` (cadrage des stations, repères sans occultation, Lip Jelly,
+  univers : sortie depuis le hall, la clinique et le cabinet, deux listes à synchroniser).
 - **Boutique 3D INA, après les 13 corrections du 09/12 (`24f702d0`)** : ⏳ **Sabrina : nouvelles photos des produits** (face et
   dos, droites, bien éclairées ; les plus urgentes : Rose Hydra Sérum, Nettoyant Ice, Sérum Ice, Crème Pré-Nettoyante, Huile
   Intime, Rose Solution Micellaire, Rose Hydra Crème, Gel Lavant Skin, Gel Nettoyant Intime, Lip Jelly, Baume Douceur) :

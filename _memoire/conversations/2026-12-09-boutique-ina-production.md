@@ -2,7 +2,9 @@
 
 Session terminal, nuit du 08 au 09/12, jusqu'au `clear` de Mongazi. Suite de `2026-12-08-boutique-ina-3d.md`.
 
-## 🔴 REPRENDRE ICI, À LA LETTRE PRÈS
+## ⚠️ PÉRIMÉ : l'état à jour est dans `_memoire/conversations/2026-12-12-boutique-ina-REPRENDRE-ICI.md` (12/12)
+
+## (ancien, 09/12) REPRENDRE ICI, À LA LETTRE PRÈS
 
 **La dernière consigne de Mongazi (09/12)** : « continue, finis, fais tout, et gère la VOIX À LA TOUTE FIN, APRÈS
 l'animation et la modélisation de la conseillère ». Donc, dans cet ordre :
