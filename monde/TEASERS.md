@@ -37,3 +37,6 @@ qui autorise la publicité (Pixabay le permet, sans redistribuer le morceau seul
 - ⛔ Aucun visage réel sans accord écrit (Hillary seulement avec le sien) ; les visiteuses sont des
   personnages inventés, jamais présentées comme de vraies clientes.
 - Le bandeau « MAQUETTE » n'apparaît pas dans un teaser : un teaser ne se tourne que sur un lieu fini.
+
+## 2026-12-09 · la façon 1 existe
+`monde/_outils/captures/horloge_film.js` + `tourner_tiktok.py` : le salon filmé image par image sous horloge virtuelle (vidéos d'Hillary comprises), 1080 × 1920. Premier usage : le TikTok du salon (`_memoire/conversations/2026-12-09-tiktok-salon-hillary.md`).

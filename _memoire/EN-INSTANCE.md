@@ -210,3 +210,4 @@ D'après `CLAUDE.md` et la mémoire de Claude au 2026-11-11 : l'état exact est 
   à la fois, aucun prix publié. ⛔ Ne pas contourner la règle du pays. **À revoir quand le français ET le
   Bénin arrivent** : vendeuse en visio sur les vitrines, coach d'anglais pour AXIO IA. Tout de suite :
   sujet de flash info TikTok (la démo Emma est gratuite).
+- **TikTok du salon d'Hillary** (09/12) : prises tournées, montage écrit, reste Root.tsx + rendu · `_memoire/conversations/2026-12-09-tiktok-salon-hillary.md` § REPRENDRE ICI
