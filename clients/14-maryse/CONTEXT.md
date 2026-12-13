@@ -10,6 +10,7 @@
 - **Prochaine action** : le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
   lui faire VALIDER les bougies 3D et la bougie personnalisée, obtenir ses prix par quantité, son minimum et son délai, puis
   les réponses de « Ce qu'il faut recevoir d'elle ». `main` seulement quand tout est réel et validé.
+- **Affiche A4 + QR prête** (13/12) : `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production.
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
 
@@ -189,7 +190,11 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 2. **Par produit** : nom, prix, contenance, senteur (notes), durée de combustion (bougies), **dimensions en cm**, variantes, stock.
 3. **Logo** haute définition · liens TikTok / Instagram / Facebook · adresse ou point de retrait (Google Maps) · livraison.
 4. Avis réels (captures, avec accord) · **coffrets** : oui ou non (Mongazi lui a demandé le 12/12).
-5. À la fin : **affiche A4 + QR** vers https://maryse.pages.dev (avec son vrai logo), QR décodé avant livraison.
+5. ✅ **Affiche A4 + QR FAITE le 13/12** (`python _outils/affiche.py`, serveur 8796 lancé ; `--sans-3d` réutilise la scène
+   déjà rendue) : `assets/docs/Affiche_MARYSE_A4.pdf` (+ `.png`, `qr-maryse.png/.svg`). Le haut est la VRAIE scène 3D du héros
+   (Douce Vanille allumée, MARYSE en or), le bas son logo, ses 3 senteurs + le coffret, la bougie personnalisée sur devis,
+   son WhatsApp. QR vers **https://maryse.pages.dev**, décodé sur le fichier ET sur l'affiche. ⛔ **Ne l'imprimer et ne
+   l'envoyer qu'une fois la production en ligne** (aujourd'hui l'adresse est vide). À refaire si le coffret reçoit son nom.
 
 ## Pièges rencontrés ici (détail : `_memoire/apprentissages/2026-12-12-catalogue-3d-sticky-et-etiquettes.md`)
 - Un titre DOM DERRIÈRE la 3D et des panneaux DEVANT : trois calques collants frères (fond, toile, contenu), parce qu'un
