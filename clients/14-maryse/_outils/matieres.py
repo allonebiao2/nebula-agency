@@ -262,11 +262,13 @@ def cire_voile():
 
 def cuire_matieres():
     # papier, lin et stuc : fondus d'avance sur LEURS couleurs (celles d'app.css, à changer ENSEMBLE) ; cire, or et
-    # grain : voiles. 13/12 : l'ivoire, la crème, le chocolat et le champagne de la nouvelle identité.
+    # grain : voiles. 13/12 au soir, second retour de la cliente (« beaucoup trop de blanc ») : plus aucun papier presque
+    # blanc. La crème (barre, fenêtres), l'ivoire chaud (cartes), le lin CARAMEL de la maison, l'enduit TAUPE du sur-mesure.
     pa = papier()
-    for nom, im, q in (("papier-fond", fondu(pa, "#f3eadc"), 82), ("papier-carte", fondu(pa, "#f8f1e6"), 82),
-                       ("papier-creme", fondu(pa, "#eadac0"), 82), ("lin-sombre", fondu(lin(), "#2b1c14"), 84),
+    for nom, im, q in (("papier-fond", fondu(pa, "#ebdec5"), 82), ("papier-carte", fondu(pa, "#f2e7d3"), 82),
+                       ("lin-sombre", fondu(lin(), "#2b1c14"), 84), ("lin-caramel", fondu(lin(), "#6e4524"), 84),
                        ("stuc", stuc(), 80), ("stuc-champagne", stuc(1024, "#d9be97", "#ead5b2", "#bd9a6c"), 80),
+                       ("stuc-taupe", stuc(1024, "#cfbea9", "#ddcfbe", "#c3b19c"), 80),
                        ("cire-voile", cire_voile(), 80), ("or", or_brosse(), 80), ("grain", grain(), 100)):
         chemin = os.path.join(OUT, nom + ".webp")
         if q == 100:

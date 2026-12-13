@@ -71,3 +71,63 @@ Suite de `2026-12-13-maryse-iphone-4k-fluidite.md`. Déploiement **`a2d53bc5`** 
 `clients/14-maryse/_outils/{matieres,logo,qc,voir}.py`, `site/index.html`, `site/assets/css/app.css`,
 `site/assets/js/{app,scene,catalogue,medias}.js`, images `stuc`, `stuc-champagne`, `papier-creme`, `marbre-chocolat`,
 `logo-complet-masque`, `logo-barre-masque` (+ `papier-fond`, `papier-carte`, `lin-sombre` refaits), photos `*-hd.webp`.
+
+---
+
+# SECONDE PASSE, le soir : « appliquer à 100 % » son message (13/12)
+
+Mongazi a renvoyé la capture WhatsApp de Maryse (15:06) : « Je veux que tu analyses en profondeur ce qu'elle a dit et que
+tu corriges et appliques de la manière la plus parfaite possible… Décomposes et applique en entièreté. »
+
+## Son message, décomposé (R1 à R16) et ce qui a été fait
+| # | Ce qu'elle demande | Ce qui est fait |
+|---|---|---|
+| R1 | garder la structure | mêmes sections, même ordre, mêmes textes |
+| R2, R15 | une identité visuelle, une vraie | le filet et le petit cœur de SON logo sous les titres ; ses phrases d'étiquette sous chaque nom ; son nom en or traversé par la lumière |
+| R3 | « beaucoup trop de blanc » | plus aucune surface presque blanche : crème `#ebdec5` (barre, fenêtres), ivoire chaud `#f2e7d3` (cartes), champs, pastilles, flèches, boutons, vignettes réchauffés |
+| R4 | du relief | niches creusées (ombres intérieures), pièce qui s'assombrit aux coins, studio de lumière derrière le produit |
+| R5, R6 | caractère, chaleureux, élégant, captivant | maison en lin CARAMEL, sur-mesure en enduit TAUPE, écrin chocolat pour les senteurs |
+| R7 | « un véritable effet waouh dès qu'on arrive » | à l'ouverture du chargement : la bougie s'allume SEULE, la pièce se réchauffe (mur ambré, coins dans l'ombre), puis un reflet passe UNE fois sur la feuille d'or de MARYSE |
+| R8 | crème, ivoire, beige chaud, caramel, taupe, chocolat, champagne doré | les huit ont chacun leur place : crème (barre), ivoire (cartes), beige (mur du héros), caramel (maison), taupe (sur-mesure), champagne (contact, niches), chocolat (écrin, étiquettes, pied, chargement), or (boutons, nom) |
+| R9, R10 | arrière-plans retravaillés, écritures derrière les bocaux plus discrètes | écritures à 0,06 / 0,1 (déjà) ; nouvelle lumière de studio dans la vitrine |
+| R11 | plus de place aux photos et aux produits | produit plus grand dans la vitrine (PC +8 %, téléphone +7 %) ; SES photos dans trois niches à la maison |
+| R12 | pas un site sombre, des contrastes entre sections chaudes | beige, couleur du produit, caramel, taupe, champagne, chocolat : clair et foncé alternent |
+| R13 | des photos qui mettent les bougies en valeur | niches éclairées : la lueur s'allume au fond et la photo s'éclaire quand on arrive dessus |
+| R14 | doux, raffiné, sensoriel | « Glissez, respirez ses notes » ; tout bouge une seule fois, lentement |
+| R16 | « Les douceurs d'intérieur » | titre de la page, `og:title`, carte du héros, logo ; « Maison de senteurs » n'existe plus nulle part (vérifié) |
+
+## Les choix
+- **La maison passe du chocolat au caramel** (`lin-caramel.webp`, `#6e4524`) : elle demandait le chocolat « en touches ».
+  Ivoire 6,9:1, or clair 5,4:1. La lueur de la maison plafonnée à 0,18 (sinon le texte passe sous 4,5:1 en son centre).
+- **Le sur-mesure en taupe** (`stuc-taupe.webp`, `#cfbea9`) : l'or-texte n'y tient pas 4,5:1 en petit, d'où `--or-nuit`
+  `#5e3d1e` pour les petits textes et une encre chaude `#46331f` pour le corps (mesuré jusque dans les ombres de l'enduit).
+- **Les niches** : Douce Vanille de face (`dv-07`), la rose d'Évasion Passion vue de dessus (`ep-04`), le coffret (`cof-02`).
+  Les photos d'Évasion Passion DE FACE ont un verre froid, bleuté : écartées. Au téléphone, les niches sont une rangée
+  qu'on fait glisser (76 % de l'écran chacune, la suivante dépasse au bord) : en quinconce à 136 px, les photos étaient
+  minuscules.
+- **Vitrine au PC** : `vH 2,4`, `vW 3,8`, produit posé à 0,495 ; le couvercle se soulève moins haut et moins penché dans la
+  vitrine (il touchait le titre, au téléphone aussi).
+- **L'écrin des senteurs** en chocolat opaque, au PC aussi (pas de flou sous un fond plein).
+- **L'affiche A4 et `og.jpg` refaites** aux nouvelles couleurs : son nom en or NET, bougie allumée par l'arrivée, sans les
+  cartes du site ; l'affiche passe du marbre blanc à la crème, bas en lin chocolat.
+
+## Pièges rencontrés (versés dans `_memoire/lecons.md`)
+- La lueur de l'arrivée, centrée sur la bougie, était **entièrement cachée par la 3D** : rien ne changeait à l'écran
+  (pixels du mur identiques). Une lumière qui « réchauffe la pièce » doit déborder largement de l'objet.
+- **`scroll-snap` aimante aussi les scripts de capture** : `og.jpg` et l'affiche photographiaient la page revenue en haut,
+  avec la carte du site et son bouton « Voir les produits » sur l'affiche.
+- Le détecteur de design lit le contraste contre le **fond du `body`** quand l'élément n'a pas le sien : l'invitation à
+  glisser, posée sur le socle 3D, était jugée à 1,2:1. Elle a maintenant sa pastille chocolat.
+- Le détecteur relève une image qui **part d'une opacité nulle** (« buried-raster ») : les photos des niches s'éclairent
+  (luminosité 0,62 → 1) au lieu d'apparaître.
+- Le détecteur sort ses relevés sur **stderr** : une recherche qui ne lit que stdout conclut à tort que tout va bien.
+
+## Contrôles
+QC **77 verts** (le carré « mur nu » du contrôle de vitrine déplacé à 20 % · 50 % : le produit agrandi, son étiquette de
+gauche entrait dans l'ancien carré). Détecteur de design à 0. En ligne, Chrome et WebKit : aucune erreur, aucun fichier
+manquant, logo à 1,6 s, arrêt sur étape juste. Aperçu **`d3c1a2ae`**, `?v=20261213i`.
+
+## Fichiers
+`clients/14-maryse/_outils/{matieres,qc,affiche,image_partage}.py`, `site/index.html`, `site/assets/css/app.css`,
+`site/assets/js/{app,scene,catalogue,commande}.js`, images `papier-fond`, `papier-carte`, `lin-caramel`, `stuc-taupe`,
+`og.jpg` (`papier-creme` retiré), `assets/docs/` (affiche, QR).

@@ -19,7 +19,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = os.path.join(ICI, "site").replace("\\", "/")
 URL = "https://maryse.pages.dev"
-ENCRE, OR, MARBRE = "#201913", "#a98138", "#f5f4f2"
+# 13/12 au soir : l'identité « luxe chaleureux » (plus de fond presque blanc) : la crème, l'encre, l'or, le chocolat du bas
+ENCRE, OR, MARBRE, OR_TEXTE, CHOCOLAT = "#2b1d14", "#b98d4a", "#efe3cc", "#7d5726", "#2b1c14"
 out = os.path.join(ICI, "assets", "docs"); os.makedirs(out, exist_ok=True)
 travail = os.path.join(ICI, "_sources", "_travail"); os.makedirs(travail, exist_ok=True)
 hero = os.path.join(travail, "affiche-hero.png")
@@ -31,14 +32,19 @@ if "--sans-3d" not in sys.argv or not os.path.exists(hero):
         pg = nav.new_page(viewport={"width": 800, "height": 1000}, device_scale_factor=3)
         pg.goto("http://127.0.0.1:8796/", wait_until="load")
         pg.wait_for_selector("#scene.pret", timeout=60000)
-        pg.evaluate("window.scrollTo(0, innerHeight * 0.33)"); time.sleep(3)
-        pg.add_style_tag(content="#chargement,.nb-son,.barre,.verre-senteurs,.notes,.glisser{display:none!important}")
+        pg.wait_for_selector("body.arrive", timeout=20000)   # après l'arrivée et le reflet sur son nom
+        # 13/12 au soir : en HAUT, la bougie allumée par l'arrivée, son nom en or net, sans les cartes du site.
+    # ⚠️ l'arrêt sur étape (scroll-snap) AIMANTE scrollTo : sans ceci, la page revenait en haut et la carte du site
+        # (avec son bouton « Voir les produits ») se retrouvait sur l'affiche
+        pg.add_style_tag(content="html{scroll-snap-type:none!important}")
+        pg.evaluate("window.scrollTo(0, 0)"); time.sleep(4.4)
+        pg.add_style_tag(content="#chargement,.nb-son,.barre,.verre-accroche,.verre-senteurs,.notes,.glisser{display:none!important}")
         time.sleep(0.5); pg.screenshot(path=hero); nav.close()
 
 # 2. le QR, décodé avant d'aller plus loin
 qr = segno.make(URL, error="h")
-qr.save(os.path.join(out, "qr-maryse.png"), scale=20, border=2, dark=ENCRE, light=MARBRE)
-qr.save(os.path.join(out, "qr-maryse.svg"), scale=10, border=2, dark=ENCRE, light=MARBRE)
+qr.save(os.path.join(out, "qr-maryse.png"), scale=20, border=2, dark=ENCRE, light="#f2e7d3")
+qr.save(os.path.join(out, "qr-maryse.svg"), scale=10, border=2, dark=ENCRE, light="#f2e7d3")
 lu, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.imread(os.path.join(out, "qr-maryse.png")))
 assert lu == URL, f"le QR ne mène pas au site : {lu!r}"
 print("QR décodé :", lu)
@@ -51,20 +57,20 @@ html = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8">
 @page{{size:A4;margin:0}} *{{box-sizing:border-box}} html,body{{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body{{width:210mm;height:297mm;background:{MARBRE};color:{ENCRE};font-family:'Albert Sans';position:relative;overflow:hidden}}
 .hero{{position:absolute;left:0;top:-4mm;width:210mm;height:262.5mm;object-fit:cover;object-position:center top}}
-.fondu{{position:absolute;left:0;right:0;top:158mm;height:60mm;background:linear-gradient(rgba(245,244,242,0),{MARBRE} 45%)}}
+.fondu{{position:absolute;left:0;right:0;top:158mm;height:60mm;background:linear-gradient(rgba(239,227,204,0),{MARBRE} 45%)}}
 .accroche{{position:absolute;left:0;right:0;top:183mm;text-align:center}}
-.accroche h1{{margin:0;font:400 26pt/1.05 Gloock;letter-spacing:-.01em}} .accroche h1 em{{font-style:normal;color:{OR}}}
-.accroche p{{margin:2.6mm auto 0;font-size:10.5pt;color:#4a3f35;max-width:180mm}}
+.accroche h1{{margin:0;font:400 26pt/1.05 Gloock;letter-spacing:-.01em}} .accroche h1 em{{font-style:normal;color:{OR_TEXTE}}}
+.accroche p{{margin:2.6mm auto 0;font-size:10.5pt;color:#57432f;max-width:180mm}}
 .filet{{width:22mm;height:.35mm;background:{OR};margin:3.4mm auto 0}}
-.bas{{position:absolute;left:0;right:0;bottom:0;height:85mm;background:{ENCRE};color:{MARBRE};padding:9mm 13mm}}
+.bas{{position:absolute;left:0;right:0;bottom:0;height:85mm;background:url({f(S)}/assets/images/lin-sombre.webp) 0 0/34mm,{CHOCOLAT};color:#f4ead9;padding:9mm 13mm}}
 .logo{{height:18mm;display:block;margin-bottom:4.5mm}}
-.senteurs{{margin:0 0 4.5mm;font:400 12pt/1.4 Gloock;color:#efe8dc;max-width:118mm}} .senteurs i{{font-style:normal;color:{OR};padding:0 1.6mm}}
-.perso{{margin:0 0 5mm;font-size:9.8pt;line-height:1.45;color:#cfc4b4;max-width:112mm}} .perso b{{color:{MARBRE};font-weight:600}}
+.senteurs{{margin:0 0 4.5mm;font:400 12pt/1.4 Gloock;color:#f4ead9;max-width:118mm}} .senteurs i{{font-style:normal;color:{OR};padding:0 1.6mm}}
+.perso{{margin:0 0 5mm;font-size:9.8pt;line-height:1.45;color:#dccbb3;max-width:112mm}} .perso b{{color:#f4ead9;font-weight:600}}
 .wa{{display:inline-block;padding:2.8mm 5.5mm;border-radius:99px;background:#157a45;color:#fff;font-weight:700;font-size:12pt;letter-spacing:.01em}}
-.carte{{position:absolute;right:13mm;top:5.5mm;width:56mm;padding:4mm 4mm 3mm;background:{MARBRE};border:.45mm solid {OR};box-shadow:0 3mm 8mm rgba(32,25,19,.28)}}
+.carte{{position:absolute;right:13mm;top:5.5mm;width:56mm;padding:4mm 4mm 3mm;background:#f2e7d3;border:.45mm solid {OR};box-shadow:0 3mm 8mm rgba(32,25,19,.28)}}
 .carte img{{display:block;width:100%}} .carte p{{margin:2.6mm 0 0;text-align:center;color:{ENCRE};font:700 8pt 'Albert Sans';letter-spacing:.2em}}
-.carte span{{display:block;margin-top:.8mm;font:400 7.4pt 'Albert Sans';letter-spacing:.02em;color:#6b5d4f}}
-.credit{{position:absolute;right:13mm;bottom:3.2mm;font-size:7.4pt;color:#8b7d6b}}
+.carte span{{display:block;margin-top:.8mm;font:400 7.4pt 'Albert Sans';letter-spacing:.02em;color:#6a5644}}
+.credit{{position:absolute;right:13mm;bottom:3.2mm;font-size:7.4pt;color:#b3a089}}
 </style></head><body>
 <img class="hero" src="{f(hero)}"><div class="fondu"></div>
 <div class="accroche"><h1>Une flamme, <em>et la maison sent bon.</em></h1>

@@ -137,7 +137,9 @@ with sync_playwright() as pw:
             return ImageStat.Stat(Image.open(io.BytesIO(png)).convert("L")).stddev[0]
         if b:
             r = max(24, int(b["r"] * 0.45)); coeur = ecart(b["x"], b["y"], r)
-            mur = ecart(L * 0.5, H * 0.66, r) if tel else ecart(L * 0.25, H * 0.45, r)   # du mur nu : ni étiquette, ni flèche
+            # du mur nu : ni étiquette, ni flèche, ni fiche (13/12 au soir : le produit agrandi au PC, son étiquette de
+            # gauche entrait dans le carré pris à 25 % · 45 %)
+            mur = ecart(L * 0.5, H * 0.66, r) if tel else ecart(L * 0.2, H * 0.5, r)
         verif("la vitrine DESSINE le produit (pas seulement ses étiquettes)", bool(b) and coeur > max(10, 1.6 * mur),
               f"cœur {coeur:.1f} · mur {mur:.1f}" if b else "pas de cadre du produit")
         page.click("#fiche-details"); time.sleep(0.5)

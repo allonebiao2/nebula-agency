@@ -823,7 +823,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
     const mobile = L < 760;
     const t = etat.t, p = etat.p;
     const hH = 2.5, hW = mobile ? 1.8 : 2.7;   // 13/12 : 2,0 avant, la bougie paraissait petite sur son socle
-    const vH = 2.6, vW = mobile ? 2.35 : 4.3;
+    // la vitrine au PC (13/12 au soir, « plus de place aux produits ») : le produit plus grand, ses voisins plus près du bord
+    const vH = mobile ? 2.6 : 2.4, vW = mobile ? 2.2 : 3.8;
     const Hv = lerp(hH, vH, t), Wv = lerp(hW, vW, t);
     let dist = Math.max(Hv / (2 * tanF), Wv / (2 * tanF * camera.aspect));
     // le rapproché quand la bougie s'allume : moindre au téléphone, où la bougie est déjà grande (13/12 : à 10 %, la
@@ -834,7 +835,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
     camera.position.set(Math.sin(angle) * dist, cibleY + dist * lerp(0.13, 0.08, t), Math.cos(angle) * dist);
     camera.lookAt(0, cibleY, 0);
     distCam = dist; angleCam = angle;
-    const cy = mobile ? lerp(0.44, 0.46, t) : lerp(0.53, 0.47, t);   // la hauteur du produit à l'écran
+    // la hauteur du produit à l'écran (au PC, la vitrine le pose un peu plus bas : son couvercle soulevé touchait le titre)
+    const cy = mobile ? lerp(0.44, 0.46, t) : lerp(0.53, 0.495, t);
     camera.setViewOffset(L, H, 0, (0.5 - cy) * H, L, H);
   }
 
@@ -948,7 +950,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
       if (estCentre && o.pose.s > 0.5) centre = o;
       // la bougie brûle : au héros dès qu'on glisse un peu, dans la vitrine quand elle est au centre
       const brulable = o.p.forme === "pot" || o.p.forme === "coffret";
-      const allume = !etat.eteinte && brulable && ((o.p === heros && t < 0.5 && p > 0.1) || (t >= 0.5 && estCentre));
+      const allume = !etat.eteinte && brulable && ((o.p === heros && t < 0.5 && (p > 0.1 || etat.allumee)) || (t >= 0.5 && estCentre));
       o.force += ((allume ? 1 : 0) - o.force) * (1 - Math.exp(-dt * 4));
       const ud = o.corps.userData;
       if (ud.lueurs) {          // ses vraies bougies : la cire, la rose et le verre givré prennent la lumière de la flamme
@@ -968,8 +970,10 @@ export async function creerScene({ canvas, produits, faible = false }) {
       }
       if (ud.couvercle) {       // le couvercle se soulève, s'écarte et flotte, son bambou tourné vers nous
         const lev = etape(0, 1, o.force), bob = Math.sin(temps * 1.6 + o.p.id.length) * 0.014 * lev;
-        ud.couvercle.position.set(0.5 * lev, ud.couvercleBase + 0.3 * lev + bob, -0.12 * lev);
-        ud.couvercle.rotation.set(0.42 * lev, 0, -0.24 * lev);
+        // dans la vitrine il se soulève moins haut (13/12 au soir : le produit agrandi, il touchait le titre du haut)
+        const haut = 0.3 - 0.19 * etape(0.5, 1, t);
+        ud.couvercle.position.set(0.5 * lev, ud.couvercleBase + haut * lev + bob, -0.12 * lev);
+        ud.couvercle.rotation.set((0.42 - 0.18 * etape(0.5, 1, t)) * lev, 0, -0.24 * lev);   // et moins penché
       }
       if (brulable && o.force > 0.02 && o.racine.visible && (!brule || o.force > brule.force)) brule = o;
     });

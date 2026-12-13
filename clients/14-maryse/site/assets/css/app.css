@@ -1,8 +1,9 @@
 /* MARYSE · le catalogue. « Les douceurs d'intérieur » (sa signature) : une flamme qui réchauffe une pièce.
    LUXE CHALEUREUX (13/12, retour de la cliente : « beaucoup trop de blanc », « plus chaleureux, élégant, captivant ») :
    ivoire, crème, beige chaud, caramel, taupe, touches de chocolat et de champagne doré. Pas un site sombre : des
-   sections qui ALTERNENT (mur beige, vitrine à la couleur du produit, maison chocolat, sur-mesure crème, contact
-   champagne, pied chocolat). Jamais #fff ni #000. Gloock pour la voix, Albert Sans pour le texte.
+   sections qui ALTERNENT (mur beige, vitrine à la couleur du produit, maison CARAMEL, sur-mesure TAUPE, contact
+   champagne, pied chocolat). Plus aucune surface presque blanche (13/12 au soir) : la crème pour la barre et les
+   fenêtres, l'ivoire chaud pour les cartes. Jamais #fff ni #000. Gloock pour la voix, Albert Sans pour le texte.
    ⛔ Aucune animation infinie sous un backdrop-filter · jamais de transform sur un ancêtre d'un élément fixe ou collant. */
 
 @font-face { font-family: "Gloock"; src: url("../fonts/gloock.woff2") format("woff2"); font-display: swap; }
@@ -10,11 +11,13 @@
 
 :root {
   /* ⚠️ papier, carte, crème, lin, stuc : les mêmes couleurs que _outils/matieres.py (les images y sont fondues d'avance) */
-  --papier: #f3eadc; --papier-2: #e9dcc6; --carte: #f8f1e6; --creme: #eadac0; --beige: #e2cdae; --champagne: #d9be97;
-  --chocolat: #2b1c14; --nuit: #1f140d;
+  /* 13/12 au soir : les huit tons qu'elle a nommés ont chacun leur place (crème, ivoire, beige chaud, caramel, taupe,
+     chocolat, champagne, or). Contrastes mesurés : l'encre-3 et l'or-texte passent 4,5:1 sur la crème et l'ivoire. */
+  --papier: #ebdec5; --carte: #f2e7d3; --ivoire: #f4ead9; --beige: #e2cdae; --champagne: #d9be97;
+  --caramel: #6e4524; --taupe: #cfbea9; --chocolat: #2b1c14; --nuit: #1f140d;
   --encre: #2b1d14; --encre-2: #57432f; --encre-3: #6a5644;
-  --or: #b98d4a; --or-vif: #d6b06a; --or-texte: #7d5726; --or-fonce: #6b4520; --or-clair: #e8cd96;
-  --verre: rgba(248, 241, 230, .66); --verre-bord: rgba(185, 141, 74, .3);
+  --or: #b98d4a; --or-vif: #d6b06a; --or-texte: #7d5726; --or-fonce: #6b4520; --or-nuit: #5e3d1e; --or-clair: #e8cd96;
+  --verre: rgba(241, 229, 207, .76); --verre-bord: rgba(185, 141, 74, .34);
   --teinte: #e6cfa9; --profond: #7a5426;
   --display: "Gloock", "Didot", "Bodoni 72", Georgia, serif;
   --texte: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -52,8 +55,8 @@ em { font-style: normal; color: var(--or-texte); }
   box-shadow: 0 1px 2px rgba(32, 25, 19, .22), 0 10px 22px -12px rgba(32, 25, 19, .5), inset 0 1px 0 rgba(255, 246, 220, .75), inset 0 -2px 4px rgba(96, 64, 18, .2); }
 .bouton-or:hover { transform: translateY(-2px); box-shadow: 0 2px 3px rgba(32, 25, 19, .18), 0 16px 28px -14px rgba(32, 25, 19, .55), inset 0 1px 0 rgba(255, 246, 220, .75), inset 0 -2px 4px rgba(96, 64, 18, .2); }
 .bouton-or:active { transform: translateY(0) scale(.98); }
-.bouton-ligne { color: var(--encre); background: rgba(250, 244, 234, .55); box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .55), 0 8px 16px -12px rgba(43, 29, 20, .35); }
-.bouton-ligne:hover { background: rgba(252, 247, 238, .92); }
+.bouton-ligne { color: var(--encre); background: rgba(244, 233, 213, .62); box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .55), 0 8px 16px -12px rgba(43, 29, 20, .35); }
+.bouton-ligne:hover { background: rgba(246, 237, 220, .96); }
 .bouton-large { width: 100%; }
 
 /* ── le chargement : son style est DANS index.html (<style> de l'en-tête), pas ici. 13/12 : app.css est appelé APRÈS
@@ -108,6 +111,17 @@ em { font-style: normal; color: var(--or-texte); }
     linear-gradient(105deg, rgba(255, 236, 204, .34) 0%, rgba(255, 236, 204, 0) 30%),
     radial-gradient(ellipse 112% 92% at 50% 46%, rgba(58, 36, 22, 0) 40%, rgba(58, 36, 22, .44) 100%),
     linear-gradient(180deg, rgba(43, 28, 20, 0) 52%, rgba(74, 48, 30, .36) 100%); }
+/* L'ARRIVÉE (13/12 au soir, la cliente : « un véritable effet waouh dès qu'on arrive sur le site ») : quand le chargement
+   s'ouvre, la bougie s'allume seule (app.js) et sa lueur RÉCHAUFFE la pièce, lentement, une seule fois : le mur prend
+   l'ambre, les coins rentrent dans l'ombre. C'est sa signature dite en lumière : une flamme qui réchauffe une pièce.
+   ⚠️ La lueur doit déborder LARGEMENT de la bougie : serrée autour d'elle, la 3D la cachait et rien ne changeait. */
+.fond-lumiere::before { content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 34% 26% at 50% 37%, rgba(255, 222, 165, .5), rgba(255, 222, 165, 0) 72%),
+    radial-gradient(ellipse 88% 64% at 50% 40%, rgba(255, 192, 116, .3), rgba(255, 192, 116, 0) 80%),
+    radial-gradient(ellipse 120% 96% at 50% 44%, rgba(46, 26, 12, 0) 46%, rgba(46, 26, 12, .26) 100%);
+  opacity: 0; transition: opacity 2.8s cubic-bezier(.3, 0, .2, 1) .35s; }
+.arrive .fond-lumiere::before { opacity: 1; }
 .geant { position: absolute; left: 0; right: 0; top: calc(var(--barre) + 2vh); display: grid; justify-items: center; pointer-events: none;
   will-change: transform, opacity; }
 .geant span { grid-area: 1 / 1; font: clamp(96px, 23vw, 400px)/.86 var(--display); letter-spacing: .02em; white-space: nowrap;
@@ -122,6 +136,17 @@ em { font-style: normal; color: var(--or-texte); }
   -webkit-background-clip: text; background-clip: text; }
 /* le même nom, flou (peint une seule fois) : il remplace le net quand la mise au point passe à la bougie */
 .geant .flou { color: transparent; text-shadow: 0 0 .045em rgba(190, 146, 80, .88); opacity: 0; }
+/* la lumière de la flamme passe UNE fois sur la feuille d'or : un calque clair et PLEIN, découvert par un masque qui
+   glisse (jamais de dégradé dans les lettres, règle du 12/12). Une seule fois : rien ne tourne en boucle. */
+.geant .reflet { color: #fff1d2; opacity: 0;
+  -webkit-mask-image: linear-gradient(100deg, transparent 40%, #000 50%, transparent 60%); mask-image: linear-gradient(100deg, transparent 40%, #000 50%, transparent 60%);
+  -webkit-mask-size: 300% 100%; mask-size: 300% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: 90% 0; mask-position: 90% 0; }
+.arrive .geant .reflet { animation: reflet 2.4s cubic-bezier(.45, 0, .25, 1) .8s 1 both; }
+@keyframes reflet {
+  0% { opacity: 0; -webkit-mask-position: 90% 0; mask-position: 90% 0; }
+  14%, 82% { opacity: .85; }
+  100% { opacity: 0; -webkit-mask-position: 10% 0; mask-position: 10% 0; } }
 
 .monde { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
 /* le monde de couleur est une CIRE (cire-voile.webp : marbrures et givre en voile transparent), le nom y est GRAVÉ (arête claire
@@ -141,12 +166,14 @@ em { font-style: normal; color: var(--or-texte); }
 .monde-couche .rang { white-space: nowrap; letter-spacing: .04em; text-transform: uppercase; }
 .monde-couche .rang:nth-child(odd) { transform: translateX(-12%); }
 .monde-couche .rang:nth-child(even) { transform: translateX(-38%); }
-/* la lumière du studio : la flaque claire derrière le produit, le sol qui s'assombrit vers le bas, les bords dans l'ombre */
+/* la lumière du studio (13/12 au soir, « des photos qui mettent réellement les bougies en valeur ») : une flaque de
+   lumière chaude DERRIÈRE le produit, le sol qui s'assombrit, les bords dans l'ombre : le produit est le point clair */
 .monde-couche::after { content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 46% 34% at 50% 30%, rgba(255, 244, 222, .34), transparent 74%),
-    linear-gradient(180deg, rgba(43, 28, 20, 0) 56%, rgba(43, 28, 20, .14) 80%, rgba(43, 28, 20, .3) 100%),
-    radial-gradient(ellipse 100% 82% at 50% 46%, rgba(43, 28, 20, 0) 36%, rgba(43, 28, 20, .46) 100%); }
+    radial-gradient(ellipse 32% 30% at 50% 45%, rgba(255, 238, 206, .5), rgba(255, 238, 206, 0) 76%),
+    radial-gradient(ellipse 60% 46% at 50% 38%, rgba(255, 244, 222, .24), transparent 74%),
+    linear-gradient(180deg, rgba(43, 28, 20, 0) 58%, rgba(43, 28, 20, .16) 78%, rgba(43, 28, 20, .34) 100%),
+    radial-gradient(ellipse 96% 80% at 50% 46%, rgba(43, 28, 20, 0) 34%, rgba(43, 28, 20, .5) 100%); }
 .ombre-2d { position: absolute; left: 50%; top: 66%; width: 300px; height: 40px; margin-left: -150px; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(60, 40, 20, .28), transparent); opacity: 0; }
 
@@ -169,16 +196,22 @@ em { font-style: normal; color: var(--or-texte); }
 .verre-accroche .bouton { justify-self: start; margin-top: 4px; }
 .verre-senteurs { position: absolute; right: clamp(16px, 4.5vw, 72px); top: 50%; transform: translateY(-20%); width: min(300px, 25vw);
   padding: 20px; display: grid; gap: 12px; }
+/* le choix de la senteur est un ÉCRIN CHOCOLAT (13/12 au soir, « jouer sur les contrastes ») : les couleurs de ses
+   bougies y ressortent, en face de la carte ivoire. Le chocolat reste une touche : ici, aux étiquettes et au pied. */
+.verre.verre-senteurs { background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); border-color: rgba(232, 205, 150, .3); color: var(--ivoire);
+  box-shadow: 0 1px 2px rgba(31, 20, 13, .3), 0 14px 30px -16px rgba(31, 20, 13, .62), inset 0 1px 0 rgba(255, 232, 196, .16); }
+.verre-senteurs .sur { color: var(--or-clair); }
 .pastilles { display: grid; gap: 8px; }
 .pastille { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px 6px 6px; border-radius: 16px; cursor: pointer;
-  border: 1px solid transparent; background: rgba(255, 250, 242, .4); text-align: left; font: 600 14px/1.2 var(--texte); color: var(--encre);
+  border: 1px solid transparent; background: rgba(244, 234, 217, .06); text-align: left; font: 600 14px/1.2 var(--texte); color: var(--ivoire);
   transition: border-color .25s, background-color .25s; }
 .pastille i { width: 36px; height: 36px; flex: none; border-radius: 12px; background: url("../images/cire-voile.webp") center / 140px, var(--c);
   box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .14), inset 0 -8px 12px rgba(255, 250, 240, .45); }
 .pastille i { display: grid; place-items: center; overflow: hidden; }
 .pastille i img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(43, 28, 20, .3)); }
-.pastille small { display: block; font-weight: 400; font-size: 12.5px; color: var(--encre-3); }
-.pastille[aria-checked="true"] { border-color: var(--or); background: rgba(255, 250, 242, .86); }
+.pastille small { display: block; font-weight: 400; font-size: 12.5px; color: #cdbba2; }
+.pastille[aria-checked="true"] { border-color: var(--or-vif); background: rgba(232, 205, 150, .16); }
+.pastille:hover { background: rgba(244, 234, 217, .1); }
 
 .notes { position: absolute; inset: 0; pointer-events: none; }
 .note { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; opacity: 0; will-change: transform, opacity; }
@@ -189,9 +222,11 @@ em { font-style: normal; color: var(--or-texte); }
 
 .glisser { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   display: flex; align-items: center; gap: 10px; font: 600 11.5px/1 var(--texte); letter-spacing: .2em; text-transform: uppercase;
-  /* elle est posée SUR le socle de marbre chocolat (13/12 : en or foncé, on ne la voyait plus) */
-  color: var(--or-clair); text-shadow: 0 1px 2px rgba(31, 20, 13, .55); transition: opacity .4s; }
-.glisser span { width: 1px; height: 26px; background: linear-gradient(var(--or-clair), transparent); animation: glisser 1.8s ease-in-out infinite; }
+  /* elle est posée SUR le socle de marbre chocolat (13/12 : en or foncé, on ne la voyait plus). 13/12 au soir : dans sa
+     propre pastille chocolat, comme les notes, pour rester lisible quel que soit ce qui passe derrière */
+  color: var(--or-clair); padding: 8px 15px; border-radius: 999px; background: var(--chocolat);
+  box-shadow: inset 0 0 0 1px rgba(232, 205, 150, .22), 0 8px 18px -10px rgba(20, 12, 7, .6); transition: opacity .4s; }
+.glisser span { width: 1px; height: 16px; background: linear-gradient(var(--or-clair), transparent); animation: glisser 1.8s ease-in-out infinite; }
 .insecable { white-space: nowrap; }
 @keyframes glisser { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
 
@@ -217,22 +252,23 @@ em { font-style: normal; color: var(--or-texte); }
 .etiquette.vue { opacity: 1; }
 
 .fleche { position: absolute; top: 46%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; border: 0; cursor: pointer;
-  display: grid; place-items: center; background: rgba(248, 241, 230, .8); color: var(--encre); box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .2), 0 10px 24px -14px rgba(43, 28, 20, .45);
+  display: grid; place-items: center; background: rgba(242, 230, 208, .9); color: var(--encre); box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .2), 0 10px 24px -14px rgba(43, 28, 20, .45);
   transition: transform .2s var(--douce), background-color .2s; }
 .fleche svg { width: 22px; height: 22px; }
-.fleche:hover { background: rgba(250, 244, 234, .96); transform: scale(1.06); }
+.fleche:hover { background: rgba(246, 236, 218, .98); transform: scale(1.06); }
 .fleche-prec { left: clamp(10px, 3vw, 48px); }
 .fleche-suiv { right: clamp(10px, 3vw, 48px); }
-.aide-360 { position: absolute; left: 50%; top: 70%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap;
+.aide-360 { position: absolute; left: 50%; top: 73%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap;
   font: 600 11px/1 var(--texte); letter-spacing: .18em; text-transform: uppercase; color: var(--encre-2); pointer-events: none; transition: opacity .5s;
-  padding: 8px 14px; border-radius: 999px; background: rgba(246, 238, 226, .92); }
+  padding: 8px 14px; border-radius: 999px; background: rgba(240, 227, 204, .92); }
 .aide-360 svg { width: 16px; height: 16px; }
 
 .fiche { position: absolute; left: clamp(16px, 4.5vw, 72px); bottom: calc(clamp(16px, 4vh, 48px) + env(safe-area-inset-bottom)); width: min(400px, 32vw);
   padding: 20px 22px 16px; display: grid; gap: 8px; }
 .fiche-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .fiche h2 { font: clamp(28px, 2.6vw, 38px)/1.02 var(--display); }
-.fiche-senteur { color: var(--encre-2); font-size: 15px; }
+/* sous le nom : la phrase de SON étiquette, dans sa voix (13/12 au soir ; le parfum et le verre sont déjà sur les étiquettes 3D) */
+.fiche-senteur { color: var(--encre-2); font: 16.5px/1.35 var(--display); }
 .fiche-bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
 .prix { font: 600 17px/1.2 var(--texte); color: var(--encre); }
 .actions { display: flex; gap: 8px; }
@@ -245,31 +281,58 @@ em { font-style: normal; color: var(--or-texte); }
 .points button[aria-selected="true"]::before { width: 22px; border-radius: 4px; background: var(--chocolat); }
 
 /* ── la maison (sombre) ─────────────────────────────────────────────── */
-/* le sombre est une toile de LIN couleur CHOCOLAT (lin-sombre.webp, déjà fondue dans sa couleur), jamais un aplat */
-.sombre { background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); color: #f5ecdd; }
-.sombre .sur { color: var(--or-clair); }
-.sombre em { color: var(--or-clair); }
+/* la maison est une toile de LIN couleur CARAMEL (lin-caramel.webp, fondue d'avance), jamais un aplat. 13/12 au soir :
+   elle était chocolat ; la cliente veut « des sections plus chaleureuses » et le brun chocolat « en touches » (il reste
+   au pied, au chargement, à l'écrin des senteurs, aux étiquettes). L'ivoire y tient 6,9:1, l'or clair 5,4:1. */
+.caramel { background: url("../images/lin-caramel.webp") 0 0 / 192px, var(--caramel); color: var(--ivoire); }
+.caramel .sur { color: var(--or-clair); }
+.caramel em { color: var(--or-clair); }
 #maison { position: relative; z-index: 3; padding: 88px 22px; overflow: hidden; isolation: isolate;
-  box-shadow: inset 0 26px 40px -30px rgba(0, 0, 0, .7), inset 0 -26px 40px -30px rgba(0, 0, 0, .7); }
-/* la lumière d'une bougie posée hors champ, en haut à gauche : elle glisse moins vite que le texte (--prof, app.js) */
+  box-shadow: inset 0 26px 40px -30px rgba(31, 16, 6, .75), inset 0 -26px 40px -30px rgba(31, 16, 6, .75); }
+/* la lumière d'une bougie posée hors champ, en haut à gauche : elle glisse moins vite que le texte (--prof, app.js).
+   ⚠️ Pas plus de 0,18 : au centre de la lueur, le texte doit garder 4,5:1. */
 #maison::before { content: ""; position: absolute; z-index: -1; inset: -25% -10%; pointer-events: none;
-  background: radial-gradient(ellipse 55% 45% at 18% 26%, rgba(240, 196, 130, .18), rgba(240, 196, 130, 0) 70%),
-    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(16, 9, 5, 0) 55%, rgba(16, 9, 5, .4) 100%);
+  background: radial-gradient(ellipse 55% 45% at 18% 26%, rgba(255, 210, 145, .18), rgba(255, 210, 145, 0) 70%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(36, 18, 6, 0) 50%, rgba(36, 18, 6, .45) 100%);
   transform: translate3d(0, var(--prof, 0px), 0); }
 @media (min-width: 760px) { #maison { padding: 120px 56px; } }
 @media (min-width: 1200px) { #maison { padding: 160px 96px; } }
 .maison-cadre { max-width: 1120px; margin: 0 auto; display: grid; gap: 22px; }
 .maison-cadre h2 { font: clamp(36px, 5.4vw, 76px)/1.02 var(--display); max-width: 14ch; }
-.maison-texte { max-width: 60ch; color: #dccdb8; font-size: 17px; }
-.piliers { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 40px); }
-.piliers li { display: grid; gap: 10px; padding-top: 22px; border-top: 1px solid rgba(232, 205, 150, .26); }
-.piliers svg { width: 56px; height: 56px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45)); }
-.piliers .trace { fill: none; stroke: var(--or-clair); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1.6s var(--douce); }
-.piliers li.vu .trace { stroke-dashoffset: 0; }
-.piliers li:nth-child(2) .trace { transition-delay: .2s; } .piliers li:nth-child(3) .trace { transition-delay: .4s; }
-.piliers h3 { font: 23px/1.15 var(--display); color: #f8efe1; }
-.piliers p { color: #cdbca6; font-size: 15px; }
+.maison-texte { max-width: 60ch; color: var(--ivoire); font-size: 17px; }
+/* SES TROIS PILIERS, chacun dans une NICHE (13/12 au soir, « plus de place aux photos et aux produits ») : SES photos
+   détourées, posées dans une arche d'enduit champagne creusée dans le mur caramel. Quand on arrive dessus, la lueur
+   d'une bougie s'allume au fond de la niche et la pièce s'y pose. Les dessins au trait d'avant sont retirés. */
+.piliers { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 40px); }
+.piliers li { display: grid; gap: 10px; align-content: start; }
+.arche { position: relative; margin: 0 0 8px; aspect-ratio: 5 / 6; overflow: hidden; isolation: isolate;
+  border-radius: 50% 50% 14px 14px / 41.7% 41.7% 14px 14px;
+  display: grid; place-items: end center; padding: 17% 12% 10%;
+  background: url("../images/grain.webp") 0 0 / 64px, url("../images/stuc-champagne.webp") center / 900px, var(--champagne);
+  border: 1px solid rgba(232, 205, 150, .6);
+  box-shadow: inset 0 24px 34px -20px rgba(58, 32, 12, .55), inset 0 -16px 24px -20px rgba(58, 32, 12, .4), 0 22px 40px -24px rgba(20, 10, 4, .75); }
+.arche::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse 72% 52% at 50% 50%, rgba(255, 238, 204, .85), rgba(255, 238, 204, 0) 72%);
+  opacity: .2; transition: opacity 1.9s var(--douce); }
+.arche::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 8%; height: 8%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(58, 32, 12, .45), rgba(58, 32, 12, 0)); }
+.arche img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  /* elle n'est jamais invisible : dans la pénombre de la niche, puis ÉCLAIRÉE quand la lueur s'allume */
+  filter: brightness(.62) saturate(.85) drop-shadow(0 4px 4px rgba(58, 32, 12, .3)) drop-shadow(0 16px 18px rgba(58, 32, 12, .26));
+  transform: translateY(12px) scale(.97); transition: filter 1.6s var(--douce), transform 1.5s var(--douce); }
+.arche-large { padding-inline: 5%; padding-bottom: 13%; }
+.arche-dessus img { object-position: 50% 62%; }
+.piliers li.vu .arche::before { opacity: 1; }
+.piliers li.vu .arche img { transform: none;
+  filter: brightness(1) saturate(1) drop-shadow(0 4px 4px rgba(58, 32, 12, .3)) drop-shadow(0 16px 18px rgba(58, 32, 12, .26)); }
+.piliers li:nth-child(2) .arche::before, .piliers li:nth-child(2) .arche img { transition-delay: .18s; }
+.piliers li:nth-child(3) .arche::before, .piliers li:nth-child(3) .arche img { transition-delay: .36s; }
+.piliers h3 { font: 23px/1.15 var(--display); color: var(--ivoire); }
+.piliers p { color: #e3d2b9; font-size: 15px; }
+/* SON CŒUR (le filet et le petit cœur de son logo) : la marque de ses titres */
+.orne { width: 120px; height: 11px; overflow: visible; color: var(--or); margin: -4px 0 2px; }
+.orne path { fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.caramel .orne { color: var(--or-clair); }
 
 /* ── avis, contact, pied ──────────────────────────────────────────── */
 .cadre { max-width: 1120px; margin: 0 auto; padding: clamp(72px, 11vw, 140px) clamp(20px, 6vw, 96px); }
@@ -312,17 +375,18 @@ em { font-style: normal; color: var(--or-texte); }
 #details::backdrop { background: rgba(31, 20, 13, .58); backdrop-filter: blur(4px); }
 .det-cadre { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
 .det-fermer { position: absolute; top: 12px; right: 12px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
-  display: grid; place-items: center; background: rgba(250, 244, 234, .88); box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .16); }
+  display: grid; place-items: center; background: rgba(244, 232, 211, .92); box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .16); }
 .det-fermer svg { width: 20px; height: 20px; }
 /* le visuel est une ALCÔVE de cire à la couleur du produit : l'ombre du haut et du bas la creuse */
-.det-visuel { background: url("../images/grain.webp") 0 0 / 64px, url("../images/cire-voile.webp") center / 480px, var(--teinte);
+.det-visuel { background: url("../images/grain.webp") 0 0 / 64px, radial-gradient(ellipse 58% 46% at 50% 46%, rgba(255, 242, 216, .46), rgba(255, 242, 216, 0) 74%),
+    url("../images/cire-voile.webp") center / 480px, var(--teinte);
   box-shadow: inset 0 30px 44px -34px rgba(32, 25, 19, .3), inset 0 -46px 56px -50px rgba(32, 25, 19, .34); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px; min-height: 380px; }
 .det-visuel svg { width: min(240px, 70%); height: auto; }
 .det-photo { display: block; width: 100%; max-height: 420px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(60, 40, 20, .18)) drop-shadow(0 22px 26px rgba(60, 40, 20, .2)); }
 .det-photo.entiere { object-fit: cover; aspect-ratio: 4 / 5; max-height: 460px; border-radius: 16px; filter: none; }
 .det-vignettes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .det-vignettes button { width: 54px; height: 54px; padding: 4px; border-radius: 12px; border: 1px solid rgba(32, 25, 19, .12);
-  background: rgba(255, 255, 255, .55); cursor: pointer; transition: border-color .2s, transform .2s; }
+  background: rgba(246, 236, 218, .72); cursor: pointer; transition: border-color .2s, transform .2s; }
 .det-vignettes button[aria-selected="true"] { border-color: var(--or-texte); box-shadow: 0 0 0 2px rgba(181, 138, 60, .25); }
 .det-vignettes button:hover { transform: translateY(-2px); }
 .det-vignettes img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -330,7 +394,7 @@ em { font-style: normal; color: var(--or-texte); }
 .det-texte h2 { font: clamp(32px, 3.4vw, 44px)/1.02 var(--display); }
 .det-senteur { color: var(--encre-2); }
 .det-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.det-notes div { padding: 10px; border-radius: 14px; background: rgba(181, 138, 60, .1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 1px 2px rgba(32, 25, 19, .07); }
+.det-notes div { padding: 10px; border-radius: 14px; background: rgba(181, 138, 60, .1); box-shadow: inset 0 1px 0 rgba(255, 244, 222, .6), 0 1px 2px rgba(32, 25, 19, .07); }
 .det-notes small { display: block; font: 600 10px/1.2 var(--texte); letter-spacing: .16em; text-transform: uppercase; color: var(--or-texte); margin-bottom: 4px; }
 .det-notes span { font-size: 14px; }
 .det-infos { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14.5px; }
@@ -354,7 +418,7 @@ em { font-style: normal; color: var(--or-texte); }
 .panier-corps { overflow-y: auto; padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; align-content: start; }
 .panier-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .panier-liste li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; background: rgba(181, 138, 60, .08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 2px rgba(32, 25, 19, .06); }
+  box-shadow: inset 0 1px 0 rgba(255, 244, 222, .55), 0 1px 2px rgba(32, 25, 19, .06); }
 .panier-liste .vignette { width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; background: url("../images/cire-voile.webp") center / 140px, var(--c); }
 .panier-liste .vignette svg { width: 34px; height: auto; }
 .panier-liste .vignette img { width: 46px; height: 46px; object-fit: contain; }
@@ -369,7 +433,7 @@ em { font-style: normal; color: var(--or-texte); }
 .panier-fiche label { display: grid; gap: 6px; font: 600 13.5px/1.2 var(--texte); color: var(--encre-2); }
 .panier-fiche label .l b { color: var(--or-texte); font-weight: 600; }
 .panier-fiche input, .panier-fiche textarea { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(43, 29, 20, .24);
-  background: #fdf9f2; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(32, 25, 19, .07); }
+  background: #f6ecdb; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(32, 25, 19, .07); }
 .panier-fiche textarea { padding: 12px 14px; resize: vertical; }
 .panier-fiche input[aria-invalid="true"] { border: 2px solid #a3402c; }
 .panier-fiche .case { display: flex; align-items: center; gap: 10px; font-weight: 500; min-height: 44px; }
@@ -384,6 +448,8 @@ em { font-style: normal; color: var(--or-texte); }
 /* le verre dépoli seulement au PC : la scène 3D bouge dessous, et un flou recalculé à chaque image coûte cher au téléphone */
 @media (hover: hover) and (min-width: 900px) {
   .verre { background: url("../images/grain.webp") 0 0 / 64px, var(--verre); backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25); }
+  /* l'écrin chocolat reste opaque au PC aussi (le détecteur et la lecture le veulent) : pas de flou sous un fond plein */
+  .verre.verre-senteurs { background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 /* ── téléphone ───────────────────────────────────────────────────── */
@@ -417,10 +483,18 @@ em { font-style: normal; color: var(--or-texte); }
   .aide-360 { top: calc(var(--barre) + 110px); font-size: 10px; }
   .fiche { left: 12px; right: 12px; width: auto; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 14px 16px 10px; gap: 6px; border-radius: 22px; }
   .fiche h2 { font-size: 27px; }
-  .fiche-senteur { font-size: 14px; }
+  .fiche-senteur { font-size: 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .etiquette span { max-width: 118px; font-size: 11.5px; padding: 6px 9px; }
   .etiquette i { width: 16px; }
-  .piliers { grid-template-columns: 1fr; }
+  /* au téléphone, les trois niches sont une RANGÉE qu'on fait glisser au doigt : chacune prend presque tout l'écran (la
+     cliente veut « plus de place aux photos »), la suivante dépasse au bord pour inviter le geste, et sa lueur s'allume
+     quand elle arrive. La page reste courte. */
+  .piliers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%; gap: 16px; margin: 34px -22px 0;
+    padding: 0 22px 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 22px;
+    scrollbar-width: none; }
+  .piliers::-webkit-scrollbar { display: none; }
+  .piliers li { scroll-snap-align: start; }
+  .piliers h3 { font-size: 22px; }
   .det-cadre { grid-template-columns: 1fr; }
   .det-visuel { min-height: 240px; padding: 28px; }
   .det-texte { padding: 22px 20px 24px; }
@@ -430,21 +504,24 @@ em { font-style: normal; color: var(--or-texte); }
 @media (max-width: 360px) { .onglets button { padding: 0 9px; font-size: 12.5px; } }
 
 /* ── sur mesure : la bougie personnalisée (son vocal du 12/12) ─────── */
-/* la CRÈME, entre le chocolat de la maison et le champagne du contact */
-#evenements { position: relative; z-index: 3; background: radial-gradient(ellipse 60% 70% at 78% 40%, rgba(255, 244, 224, .55), rgba(255, 244, 224, 0) 70%),
-  url("../images/grain.webp") 0 0 / 64px, url("../images/papier-creme.webp") 0 0 / 512px, var(--creme);
-  box-shadow: inset 0 26px 40px -30px rgba(31, 20, 13, .45); }
+/* le TAUPE (13/12 au soir), entre le caramel de la maison et le champagne du contact : un enduit grège, et la lumière qui
+   tombe sur l'exemple d'étiquette. ⚠️ Sur le taupe, l'or-texte n'atteint pas 4,5:1 en petit : les petits textes y
+   prennent l'or-nuit (#5e3d1e), le corps une encre chaude (#46331f), mesurés jusque dans les ombres de l'enduit. */
+#evenements { position: relative; z-index: 3; background: radial-gradient(ellipse 52% 64% at 76% 44%, rgba(255, 240, 214, .5), rgba(255, 240, 214, 0) 70%),
+  url("../images/grain.webp") 0 0 / 64px, url("../images/stuc-taupe.webp") center / 1100px repeat, var(--taupe);
+  box-shadow: inset 0 26px 40px -30px rgba(31, 20, 13, .5); }
+#evenements .sur { color: var(--or-nuit); }
 .evenements-cadre { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .evenements-texte { display: grid; gap: 16px; justify-items: start; }
 .evenements-texte h2 { font: clamp(34px, 4.4vw, 58px)/1.02 var(--display); }
-.evenements-phrase { color: var(--encre-2); font-size: 17px; max-width: 34em; }
+.evenements-phrase { color: #46331f; font-size: 17px; max-width: 34em; }
 .evenements-etapes { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 10px; }
-.evenements-etapes li { display: flex; gap: 12px; align-items: center; color: var(--encre-2); }
+.evenements-etapes li { display: flex; gap: 12px; align-items: center; color: #46331f; }
 .evenements-etapes b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  font: 600 13px/1 var(--texte); color: var(--or-texte); background: #fbf5ea; box-shadow: inset 0 0 0 1.2px var(--or), 0 4px 8px -4px rgba(43, 28, 20, .32); }
-.evenements-prix { font: 600 14px/1.3 var(--texte); color: var(--or-texte); }
+  font: 600 13px/1 var(--texte); color: var(--or-nuit); background: var(--ivoire); box-shadow: inset 0 0 0 1.2px var(--or), 0 4px 8px -4px rgba(43, 28, 20, .32); }
+.evenements-prix { font: 600 14px/1.3 var(--texte); color: var(--or-nuit); }
 .evenements-visuel { margin: 0; display: grid; justify-items: center; gap: 10px; translate: 0 var(--prof, 0px); }
-.evenements-visuel figcaption { font: 600 11px/1 var(--texte); letter-spacing: .18em; text-transform: uppercase; color: var(--encre-2); }
+.evenements-visuel figcaption { font: 600 11px/1 var(--texte); letter-spacing: .18em; text-transform: uppercase; color: #46331f; }
 .evenements-pot, .perso-pot { display: block; width: min(100%, 380px); height: auto; aspect-ratio: 780 / 900;
   filter: drop-shadow(0 4px 5px rgba(60, 40, 20, .16)) drop-shadow(0 26px 30px rgba(60, 40, 20, .2)); }
 
@@ -453,7 +530,7 @@ em { font-style: normal; color: var(--or-texte); }
   box-shadow: 0 2px 6px rgba(31, 20, 13, .14), 0 40px 90px -30px rgba(31, 20, 13, .55), inset 0 1px 0 rgba(255, 252, 245, .7); }
 #perso::backdrop { background: rgba(31, 20, 13, .58); backdrop-filter: blur(4px); }
 .perso-cadre { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; }
-.perso-visuel { background: url("../images/cire-voile.webp") center / 480px, radial-gradient(circle at 50% 38%, #f8efe0 0%, #e4cfae 100%);
+.perso-visuel { background: url("../images/cire-voile.webp") center / 480px, radial-gradient(circle at 50% 38%, #f1e3c8 0%, #d9bf98 100%);
   box-shadow: inset -30px 0 44px -40px rgba(32, 25, 19, .3); display: grid; place-items: center; align-content: center;
   gap: 12px; padding: 28px; }
 .perso-note { font-size: 12.5px; color: var(--encre-3); text-align: center; max-width: 26em; }
@@ -463,7 +540,7 @@ em { font-style: normal; color: var(--or-texte); }
 .perso-fiche label small { font-weight: 400; color: var(--encre-3); }
 .perso-fiche label .l b { color: var(--or-texte); font-weight: 600; }
 .perso-fiche input:not([type="radio"]), .perso-fiche textarea, .perso-fiche select { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 14px;
-  border: 1px solid rgba(43, 29, 20, .24); background: #fdf9f2; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(43, 29, 20, .07); }
+  border: 1px solid rgba(43, 29, 20, .24); background: #f6ecdb; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(43, 29, 20, .07); }
 .perso-fiche textarea { padding: 12px 14px; resize: vertical; }
 .perso-fiche [aria-invalid="true"] { border: 2px solid #a3402c; }
 .perso-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -472,7 +549,7 @@ em { font-style: normal; color: var(--or-texte); }
 .perso-occasions label { display: block; position: relative; }
 .perso-occasions input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .perso-occasions span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font: 600 14px/1 var(--texte);
-  color: var(--encre-2); background: rgba(255, 250, 242, .6); box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .26); transition: background-color .2s, color .2s; }
+  color: var(--encre-2); background: rgba(246, 236, 218, .72); box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .26); transition: background-color .2s, color .2s; }
 .perso-occasions input:checked + span { background: var(--chocolat); color: var(--papier); box-shadow: none; }
 .perso-occasions input:focus-visible + span { outline: 2px solid var(--or); outline-offset: 3px; }
 .perso-prix { font: 600 14px/1.35 var(--texte); color: var(--or-texte); }

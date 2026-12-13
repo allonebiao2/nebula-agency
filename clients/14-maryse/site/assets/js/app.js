@@ -1,11 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213h";
-import { svgProduit } from "./dessins.js?v=20261213h";
-import { commande } from "./commande.js?v=20261213h";
-import { perso } from "./perso.js?v=20261213h";
-import { ambiance } from "./son.js?v=20261213h";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213i";
+import { svgProduit } from "./dessins.js?v=20261213i";
+import { commande } from "./commande.js?v=20261213i";
+import { perso } from "./perso.js?v=20261213i";
+import { ambiance } from "./son.js?v=20261213i";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -41,7 +41,10 @@ let scene = null;   // la 3D, chargée après le premier écran
     if (fini) return; fini = true; avance(1);
     setTimeout(() => {
       ch.classList.add("fini");
-      $('meta[name="theme-color"]')?.setAttribute("content", "#f3eadc");
+      $('meta[name="theme-color"]')?.setAttribute("content", "#ebdec5");
+      // L'ARRIVÉE (13/12 au soir, la cliente : « un véritable effet waouh dès qu'on arrive sur le site ») : la bougie
+      // s'allume seule, sa lueur réchauffe le mur, puis sa lumière passe une fois sur la feuille d'or de son nom (app.css)
+      setTimeout(() => { document.body.classList.add("arrive"); etat.allumee = true; }, moinsDeMouvement ? 0 : 480);
     }, moinsDeMouvement ? 0 : 420);
   };
   addEventListener("maryse:3d", () => setTimeout(finir, Math.max(0, min - performance.now())), { once: true });
@@ -49,8 +52,8 @@ let scene = null;   // la 3D, chargée après le premier écran
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213h", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
-  couleur: "#7d5726", fond: "rgba(246,238,226,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213i", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+  couleur: "#7d5726", fond: "rgba(240,227,204,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
 const compte = $(".btn-panier .compte");
@@ -150,7 +153,8 @@ let etiqMesures = [];
 function peindreFiche() {
   const p = actuel(), n = liste().length;
   fiche.famille.textContent = (p.forme === "coffret" ? "Coffret" : NOM_FAMILLE[p.famille]); fiche.rang.textContent = `${etat.courant + 1}/${n}`;
-  fiche.nom.textContent = p.nom; fiche.senteur.textContent = ligneDe(p);
+  // sous le nom, la phrase de SON étiquette (ses mots) ; les exemples gardent leur ligne (13/12 au soir)
+  fiche.nom.textContent = p.nom; fiche.senteur.textContent = p.phrase && !p.exemple ? p.phrase : ligneDe(p);
   fiche.prix.textContent = prixTexte(p); fiche.exemple.hidden = !p.exemple;
   $("#fiche-ajouter").textContent = p.perso ? "Personnaliser" : "Ajouter";
   points.innerHTML = liste().map((x, i) => `<button type="button" role="tab" aria-selected="${i === etat.courant}" aria-label="${esc(x.nom)}" data-i="${i}"></button>`).join("");
@@ -271,7 +275,7 @@ async function chargerScene() {
   if (!webgl()) return prevenir();
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261213h");
+    const { creerScene } = await import("./scene.js?v=20261213i");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");
@@ -319,9 +323,9 @@ function boucle(maintenant) {
   const visible = rv.bottom > 0;
   profondeurDom(vh);   // ses lectures AVANT toute écriture de cette image (sinon : mise en page forcée)
 
-  // la bougie s'allume (une fois par passage)
-  if (etat.p > 0.1 && etat.t < 0.5 && !dejaAllume) { dejaAllume = true; son.jouer("feu"); flamme2d = true; dessin2dHeros(); }
-  if (etat.p < 0.06 && dejaAllume) { dejaAllume = false; flamme2d = false; dessin2dHeros(); }
+  // la bougie s'allume : seule à l'arrivée (etat.allumee, posé quand le chargement s'ouvre), sinon dès qu'on glisse
+  if ((etat.p > 0.1 || etat.allumee) && etat.t < 0.5 && !dejaAllume) { dejaAllume = true; son.jouer("feu"); flamme2d = true; dessin2dHeros(); }
+  if (etat.p < 0.06 && dejaAllume && !etat.allumee) { dejaAllume = false; flamme2d = false; dessin2dHeros(); }
 
   // le fond : le grand nom monte et s'efface, le monde de couleur s'ouvre en bulles (rien n'est réécrit si rien ne bouge)
   const cleNeuve = etat.p.toFixed(4) + "|" + etat.t.toFixed(4) + "|" + innerWidth;

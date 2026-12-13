@@ -16,11 +16,12 @@
 ## 1. À reprendre bientôt
 - 🙋 **MARYSE (client 14)** : aperçu EN LIGNE (https://apercu.maryse.pages.dev) avec **ses 3 vraies bougies et son coffret en
   3D photoréaliste** et **la bougie personnalisée sur devis** (son vocal) ; savons et parfums encore en exemple. **13/12 au
-  soir : identité « luxe chaleureux » et signature « Les douceurs d'intérieur » faites d'après SON retour écrit** : lui demander
-  si c'est l'effet voulu. À obtenir d'elle (message Suivi du dim. 13/12, 9 h) : **validation**, **ses prix par quantité, son minimum et son délai**
-  pour les bougies personnalisées, nom du coffret, Nuit Divine aussi en verre givré ?, contenances, photo du coffret posé sans
-  main, photos des savons et parfums (en « Document »). Puis : refaire l'affiche A4 + QR et `og.jpg` aux nouvelles couleurs
-  (`python _outils/affiche.py`, encore en blanc), production `main`, envoi de l'affiche, **30 000 F** à encaisser.
+  soir : son retour écrit appliqué point par point (seconde passe, 16 demandes)** : caramel, taupe, crème, plus de blanc,
+  arrivée qui allume la bougie seule, ses photos dans des niches, « Les douceurs d'intérieur » ; affiche A4 et `og.jpg`
+  refaites aux nouvelles couleurs. **Lui demander si c'est l'effet voulu.** À obtenir d'elle (message Suivi du dim. 13/12,
+  9 h) : **validation**, **ses prix par quantité, son minimum et son délai** pour les bougies personnalisées, nom du coffret,
+  Nuit Divine aussi en verre givré ?, contenances, photo du coffret posé sans main, photos des savons et parfums (en
+  « Document »). Puis : production `main` (repasser `og:image` sur maryse.pages.dev), envoi de l'affiche, **30 000 F**.
   Renvoi : `clients/14-maryse/CONTEXT.md`.
 - 🙋 **Mongazi : redémarrer le PC** (13/12) : son Chrome reste bloqué (un processus que seul un redémarrage libère ; Edge marche).
 - 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).

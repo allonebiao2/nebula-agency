@@ -3177,3 +3177,26 @@ la matière directement dans sa couleur (lerp vers une teinte claire ou une ombr
 ### 2026-12-13 · Nettoyer un masque de logo efface ses petites lettres (MARYSE)
 `sans_debris(aire_min=400)` retirait les « I » de « BOUGIES BIEN-ÊTRE » et l'apostrophe de « D'INTÉRIEUR » : un trait
 fin est une petite tache. Seuil bas (20) et regarder le masque rendu, lettre par lettre.
+
+### 2026-12-13 · Une lumière qui « réchauffe la pièce » doit déborder de l'objet (MARYSE)
+La lueur de l'arrivée, centrée sur la bougie et serrée autour d'elle, était **entièrement cachée par la scène 3D** posée
+devant : les pixels du mur étaient identiques avant et après. Une lumière d'ambiance se règle là où on la VOIT (le mur
+autour), et se vérifie en mesurant des pixels du fond, pas en lisant le CSS. Ce qui a marché : une nappe large (88 % × 64 %)
+qui ambre tout le mur, plus des coins qui rentrent dans l'ombre.
+
+### 2026-12-13 · `scroll-snap` aimante aussi les scripts de capture (MARYSE)
+Après l'arrêt sur étape, `window.scrollTo()` revient sur le cran le plus proche : `og.jpg` et l'affiche A4 photographiaient
+la page revenue en haut, avec la carte du site et son bouton « Voir les produits » imprimés sur l'affiche. Tout script qui
+défile (captures, QC, images de partage) injecte `html{scroll-snap-type:none!important}` avant de défiler.
+
+### 2026-12-13 · Le détecteur de design : trois façons de se tromper de diagnostic (MARYSE)
+- Un texte sans fond propre est jugé contre le **fond du `body`** : l'invitation à glisser, posée sur le socle 3D, valait
+  « 1,2:1 ». Un petit texte posé sur la 3D prend sa propre pastille (c'est aussi plus sûr pour l'œil).
+- Une image qui **part d'une opacité nulle** est relevée comme « buried-raster ». Faire apparaître par la lumière
+  (`brightness(.62)` → `1`) plutôt que par l'opacité : jamais invisible, et plus parlant (la niche s'éclaire).
+- Ses relevés sortent sur **stderr** : un script qui ne lit que stdout conclut que tout va bien.
+
+### 2026-12-13 · Des photos de produit au verre froid jurent dans une palette chaude (MARYSE)
+Avant de poser ses photos dans un décor, les regarder ENSEMBLE sur la couleur du décor (planche) : les vues de face
+d'Évasion Passion avaient un verre givré bleuté, celles de Douce Vanille un verre crème. Le même produit peut avoir des
+photos chaudes et froides selon la lumière de la prise de vue.

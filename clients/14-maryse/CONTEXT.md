@@ -1,26 +1,52 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
 ## 🔴 REPRENDRE ICI (état du 13/12, soir)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `a2d53bc5`,
-  `noindex`, `?v=20261213h`), vérifié par le contenu servi, dans Chrome et dans le moteur de Safari. QC **77 verts**,
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `d3c1a2ae`,
+  `noindex`, `?v=20261213i`), vérifié par le contenu servi, dans Chrome et dans le moteur de Safari. QC **77 verts**,
   détecteur de design à **0**.
+- **SECONDE PASSE DU 13/12 AU SOIR** (Mongazi : « applique à 100 % ce qu'elle a dit ») : son message décomposé en 16
+  demandes, toutes appliquées. Voir « FAIT le 13/12, seconde passe » juste dessous : caramel, taupe, crème, arrivée qui
+  allume la bougie seule, ses photos dans des niches.
 - **NOUVELLE IDENTITÉ « LUXE CHALEUREUX »** (13/12 au soir, retour écrit de la cliente) et **sa vraie signature « Les
   douceurs d'intérieur »** (plus jamais « Maison de senteurs ») : voir la section « FAIT le 13/12 au soir » juste dessous. **La production `https://maryse.pages.dev`
   reste VIDE** : les savons et les parfums sont encore des exemples, et les modèles 3D doivent être validés par Maryse.
 - **SES VRAIES BOUGIES** : **Douce Vanille 12 000 F**, **Évasion Passion 12 000 F**, **Nuit Divine 7 000 F**, **Coffret 3 bougies
   30 600 F**, en 3D photoréaliste depuis le 13/12 au matin. **+ LA BOUGIE PERSONNALISÉE** (son vocal du 12/12), **sur devis** :
   le visiteur écrit son texte, l'étiquette s'écrit sur la bougie 3D, la demande part sur son WhatsApp. **Aucun prix affiché**.
-- **Prochaine action** : lui montrer la nouvelle identité (luxe chaleureux, « Les douceurs d'intérieur ») et lui demander
-  si l'effet est celui qu'elle voulait ; puis le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
+- **Prochaine action** : lui montrer la seconde passe (lien de l'aperçu, en lui disant de laisser la page s'ouvrir : la
+  bougie s'allume seule) et lui demander si l'effet est celui qu'elle voulait ; puis le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
   lui faire VALIDER les bougies 3D et la bougie personnalisée, obtenir ses prix par quantité, son minimum et son délai, puis
   les réponses de « Ce qu'il faut recevoir d'elle ». `main` seulement quand tout est réel et validé.
 - **SON LOGO à la place du « M »** dans « Commander » (13/12, Mongazi : « Le M n'est plus censé être là mais plutôt le logo
   de Maryse ») : la flamme et « Maryse » (`logo-barre.webp`) en dorure (masque CSS, or brossé, un reflet qui passe une fois).
 - **PROFONDEUR ET MATIÈRES dans tout le catalogue** (13/12 après-midi, demande de Mongazi) : voir la section du même nom
   plus bas. Cinq matières procédurales (`python _outils/matieres.py matieres`), trois voiles de lumière et une brume en 3D.
-- **Affiche A4 + QR prête** (13/12) : `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production.
+- **Affiche A4 + QR prête, AUX NOUVELLES COULEURS** (13/12 au soir : crème, lin chocolat, son nom en or net) :
+  `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production (le QR mène à `maryse.pages.dev`).
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+
+## ✅ FAIT le 13/12, seconde passe : son message appliqué point par point · déploiement `d3c1a2ae`, `?v=20261213i`
+Récit et tableau R1 à R16 : `_memoire/conversations/2026-12-13-maryse-identite-luxe-chaleureux.md` (« SECONDE PASSE »).
+- **Jetons (remplacent ceux de la section suivante)** : crème `--papier #ebdec5` (barre, fenêtres, panier) · ivoire chaud
+  `--carte #f2e7d3` (cartes) · `--ivoire #f4ead9` (texte sur caramel) · beige `#e2cdae` · champagne `#d9be97` · **caramel
+  `#6e4524`** · **taupe `#cfbea9`** · chocolat `#2b1c14` · nuit `#1f140d` · or-nuit `#5e3d1e` (petits textes sur le taupe) ·
+  `--verre rgba(241,229,207,.76)`. ⛔ `--creme`, `--papier-2` et `papier-creme.webp` n'existent plus.
+- **Rythme des sections** : mur beige (héros) · couleur du produit (vitrine) · **lin CARAMEL** (maison,
+  `lin-caramel.webp`) · **enduit TAUPE** (sur-mesure, `stuc-taupe.webp`) · champagne (contact) · lin chocolat (pied).
+  Le chocolat reste en touches : écrin des senteurs, étiquettes et notes, invitation à glisser, pied, chargement.
+- **L'arrivée** (« effet waouh ») : `body.arrive` + `etat.allumee` posés 0,48 s après l'ouverture du chargement (app.js) ;
+  la bougie du héros s'allume seule (scene.js, `p > 0.1 || etat.allumee`), `.fond-lumiere::before` réchauffe la pièce
+  (2,8 s) et `.geant .reflet` passe UNE fois sur MARYSE (calque plein + masque qui glisse, jamais de dégradé de texte).
+- **Les niches de la maison** : `figure.arche` + SES photos (`douce-vanille-07`, `evasion-passion-04`, `coffret-02`,
+  `srcset` HD) ; la lueur s'allume et la photo s'éclaire (luminosité 0,62 → 1) quand `.vu` est posé ; au téléphone, une
+  rangée qu'on fait glisser (`scroll-snap-type: x`). ⛔ Les photos d'Évasion Passion de face : verre bleuté, écartées.
+- **Fiche de la vitrine** : la phrase de SON étiquette (`p.phrase`) sous le nom ; les exemples gardent `ligneDe`.
+- **Vitrine** : PC `vH 2,4 · vW 3,8 · cy 0,495`, téléphone `vW 2,2` ; couvercle moins haut et moins penché dans la vitrine.
+- **Ornement** `.orne` : le filet et le petit cœur de son logo, sous « La maison » et « Sur mesure ».
+- **Contrastes** : ivoire sur caramel 6,9 · or clair 5,4 · `#e3d2b9` 5,6 · encre chaude `#46331f` et or-nuit sur le taupe
+  ≥ 4,5 jusque dans les ombres de l'enduit · encre-3 et or-texte sur la crème 5,2 et 4,8.
+- **`og.jpg` et l'affiche** : photographiées EN HAUT (nom net), après l'arrivée, sans les cartes ; aimantation coupée.
 
 ## ✅ FAIT le 13/12 au soir : identité « luxe chaleureux », arrêt sur chaque étape, chargement · déploiement `a2d53bc5`, `?v=20261213h`
 Récit complet : `_memoire/conversations/2026-12-13-maryse-identite-luxe-chaleureux.md`.
