@@ -47,3 +47,9 @@ Suite de `2026-12-13-maryse-vrais-produits.md` (client 14). Tout le détail vit 
 `site/assets/js/` (`perso.js` nouveau, `app.js`, `catalogue.js`, `scene.js`, `commande.js`, `medias.js`), images produits
 (`cire.webp`, `cire-vierge.webp`, `dessus.webp`, `rose.webp`, `relief.png`, galeries) ; `CLAUDE.md` (ligne 14) ;
 `_memoire/` (journal, EN-INSTANCE, apprentissage, leçons) ; `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`.
+
+## Suite : l'affiche A4 + QR (13/12, après le redémarrage du PC)
+Mongazi : « le pc c'est éteint, continu le travail à Maryse ». Aucune réponse de Maryse sur le disque : fait ce qui ne
+dépend pas d'elle, l'affiche (`_outils/affiche.py`, `assets/docs/Affiche_MARYSE_A4.pdf`). La scène 3D du site sert de
+visuel, ce sont ses vraies bougies. QR vers l'adresse définitive, donc à n'envoyer qu'après la mise en production. Si le
+coffret reçoit son nom, relancer `python _outils/affiche.py --sans-3d`.

@@ -18,7 +18,8 @@
   son coffret en 3D photoréaliste** et **la bougie personnalisée sur devis** (son vocal) ; savons et parfums encore en exemple.
   À obtenir d'elle (message Suivi du dim. 13/12, 9 h) : **validation**, **ses prix par quantité, son minimum et son délai**
   pour les bougies personnalisées, nom du coffret, Nuit Divine aussi en verre givré ?, contenances, photo du coffret posé sans
-  main, photos des savons et parfums (en « Document »). Puis production `main`, affiche A4 + QR, **30 000 F** à encaisser.
+  main, photos des savons et parfums (en « Document »). Puis production `main`, puis envoi de l'affiche A4 + QR (**prête** depuis le 13/12,
+  `clients/14-maryse/assets/docs/`), **30 000 F** à encaisser.
   Renvoi : `clients/14-maryse/CONTEXT.md`.
 - 🙋 **Mongazi : redémarrer le PC** (13/12) : son Chrome reste bloqué (un processus que seul un redémarrage libère ; Edge marche).
 - 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).
