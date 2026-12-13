@@ -1,11 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213b";
-import { svgProduit } from "./dessins.js?v=20261213b";
-import { commande } from "./commande.js?v=20261213b";
-import { perso } from "./perso.js?v=20261213b";
-import { ambiance } from "./son.js?v=20261213b";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213c";
+import { svgProduit } from "./dessins.js?v=20261213c";
+import { commande } from "./commande.js?v=20261213c";
+import { perso } from "./perso.js?v=20261213c";
+import { ambiance } from "./son.js?v=20261213c";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -32,7 +32,7 @@ let scene = null;   // la 3D, chargée après le premier écran
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213b", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213c", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7a5a1e", fond: "rgba(247,243,236,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -237,7 +237,7 @@ async function chargerScene() {
   if (!webgl()) return;
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261213b");
+    const { creerScene } = await import("./scene.js?v=20261213c");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");

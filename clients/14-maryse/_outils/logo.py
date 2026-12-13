@@ -53,6 +53,21 @@ def coupe(x0, y0, x1, y1, marge=6):
     return img.crop((x0 - marge, y0 - marge, x1 + marge + 1, y1 + marge + 1))
 
 
+from scipy.ndimage import label  # noqa: E402
+
+
+def sans_debris(im, aire_min=400):
+    """Retire ce qu'une coupe attrape d'une autre ligne (l'accent du « É » d'INTÉRIEUR monte dans la bande du nom et
+    faisait un petit trait doré sous le « e ») et le grain du JPEG : toute tache de moins de `aire_min` pixels."""
+    px = np.array(im)
+    lab, _ = label(px[..., 3] > 6, structure=np.ones((3, 3)))
+    aire = np.bincount(lab.ravel())
+    petit = aire < aire_min
+    petit[0] = False
+    px[petit[lab], 3] = 0
+    return Image.fromarray(px, "RGBA")
+
+
 def ecrire(im, nom, largeur=None):
     if largeur and im.width != largeur:
         im = im.resize((largeur, round(im.height * largeur / im.width)), Image.LANCZOS)
@@ -63,7 +78,7 @@ def ecrire(im, nom, largeur=None):
 
 # bandes mesurées sur l'original : flamme 200-367, Maryse 382-536, devise 537-572, filet 599-638, ligne 648-679
 ecrire(coupe(371, 200, 1138, 679), "logo-complet.webp")
-ecrire(img.crop((514, 194, 995, 536)), "logo-barre.webp")
+ecrire(sans_debris(img.crop((514, 194, 995, 536))), "logo-barre.webp")
 emb = coupe(711, 200, 823, 367, marge=2)
 ecrire(emb, "embleme.webp")
 
@@ -82,7 +97,7 @@ for taille, nom in ((192, "favicon-192.png"), (512, "favicon-512.png"), (180, "a
     ecrire(carre, nom)
 
 # la ligne pour la barre du haut : la flamme à gauche du nom, à la hauteur des capitales
-nom = img.crop((516, 378, 993, 536))   # s'arrête AVANT la devise (qui commence à 537)
+nom = sans_debris(img.crop((516, 378, 993, 536)))   # s'arrête AVANT la devise (qui commence à 537)
 fl = emb.resize((round(emb.width * nom.height * 1.05 / emb.height), round(nom.height * 1.05)), Image.LANCZOS)
 ecart = round(nom.height * 0.22)
 ligne = Image.new("RGBA", (fl.width + ecart + nom.width, max(fl.height, nom.height)), (0, 0, 0, 0))

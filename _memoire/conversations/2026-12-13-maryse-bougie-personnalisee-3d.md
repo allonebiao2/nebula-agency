@@ -63,3 +63,11 @@ Mongazi : « Donc tu veux dire que j'ai pas envoyer de photo. ? Ajoutes plus de 
   section « profondeur et matières ». Déploiement `907eeefa`, `?v=20261213b`.
 - **Regardé** sur planches 390 et 1440 : deux réglages après la première planche (la cire faisait crépi, le papier taché :
   adoucis ; les flous du premier plan étaient invisibles sur fond clair : teintés champagne).
+
+## Suite : son logo à la place du « M »
+- Mongazi a d'abord ouvert `maryse.pages.dev` (« Je vois rien ») : c'est la production, vide exprès ; l'aperçu est
+  `apercu.maryse.pages.dev`.
+- Puis : « Le M n'est plus censé être là mais plutôt le logo de Maryse ». Fait : son logo (flamme + Maryse) en dorure à la
+  place du cachet « M ». Débris du logo nettoyés à la source (`sans_debris`).
+- Piège trouvé en le faisant : le cachet ne se dévoilait plus depuis la retouche faite pour le détecteur (clip-path sur
+  l'élément observé). Corrigé, contrôle ajouté, leçon dans `_memoire/lecons.md` et la mémoire (`reference_io-clip-path`).

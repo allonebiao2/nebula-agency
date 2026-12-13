@@ -1,8 +1,8 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
 ## 🔴 REPRENDRE ICI (état du 13/12, après-midi)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `907eeefa`,
-  `noindex`, `?v=20261213b`), vérifié par le contenu servi et dans un navigateur. **La production `https://maryse.pages.dev`
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `97aff36e`,
+  `noindex`, `?v=20261213c`), vérifié par le contenu servi et dans un navigateur. **La production `https://maryse.pages.dev`
   reste VIDE** : les savons et les parfums sont encore des exemples, et les modèles 3D doivent être validés par Maryse.
 - **SES VRAIES BOUGIES** : **Douce Vanille 12 000 F**, **Évasion Passion 12 000 F**, **Nuit Divine 7 000 F**, **Coffret 3 bougies
   30 600 F**, en 3D photoréaliste depuis le 13/12 au matin. **+ LA BOUGIE PERSONNALISÉE** (son vocal du 12/12), **sur devis** :
@@ -10,11 +10,26 @@
 - **Prochaine action** : le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
   lui faire VALIDER les bougies 3D et la bougie personnalisée, obtenir ses prix par quantité, son minimum et son délai, puis
   les réponses de « Ce qu'il faut recevoir d'elle ». `main` seulement quand tout est réel et validé.
+- **SON LOGO à la place du « M »** dans « Commander » (13/12, Mongazi : « Le M n'est plus censé être là mais plutôt le logo
+  de Maryse ») : la flamme et « Maryse » (`logo-barre.webp`) en dorure (masque CSS, or brossé, un reflet qui passe une fois).
 - **PROFONDEUR ET MATIÈRES dans tout le catalogue** (13/12 après-midi, demande de Mongazi) : voir la section du même nom
   plus bas. Cinq matières procédurales (`python _outils/matieres.py matieres`), trois voiles de lumière et une brume en 3D.
 - **Affiche A4 + QR prête** (13/12) : `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production.
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+
+## ✅ FAIT le 13/12 : SON logo à la place du « M » · déploiement `97aff36e`, `?v=20261213c`
+- Le cachet doré « M » (une lettre inventée en attendant son logo) devient **son logo** : la flamme et « Maryse »
+  (`logo-barre.webp`) posés en **masque CSS** sur de l'or brossé (`or.webp` + dégradé), relief par l'ombre du parent, un
+  reflet qui le traverse une fois à l'apparition. Jamais tourné. Le pied garde le logo complet.
+- **`_outils/logo.py` : `sans_debris()`** retire ce qu'une coupe attrape d'une autre ligne : l'accent du « É »
+  d'INTÉRIEUR montait dans la bande du nom et faisait un petit trait doré sous le « e » (`logo-barre`, `logo-ligne`).
+- ⛔ **PIÈGE, et il était en ligne une heure** (`907eeefa`) : pour satisfaire le détecteur, le cachet se dévoilait par un
+  `clip-path: circle(0%)` posé sur l'élément OBSERVÉ. Chrome compte ce clip-path dans IntersectionObserver : intersection
+  nulle, `.vu` jamais posé, **le cachet ne s'affichait plus**. Mesuré : 0,00 avec, 1,00 sans. Le cercle est maintenant sur
+  le `span`, et **le QC le vérifie** (« Commander montre SON logo et il se dévoile »). La retouche avait été faite APRÈS
+  le QC et les photos : après toute retouche, relancer le QC et regarder la section.
+- Contrôles : QC **61 verts** · détecteur à **0** · vérifié en ligne dans un vrai navigateur (logo dévoilé, aucune erreur).
 
 ## ✅ FAIT le 13/12 après-midi : profondeur et matières dans tout le catalogue · déploiement `907eeefa`
 Mongazi : « Ajoutes plus de profondeur et de textures dans le catalogue entier ».

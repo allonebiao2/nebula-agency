@@ -3116,3 +3116,9 @@ dans `requestIdleCallback`), et une mesure de fluidité regarde la PLUS LONGUE i
 J'allais flouter la rose derrière le logo d'un pot en verre givré. Ses photos de face la montrent nette : un film collé rend
 le dépoli transparent. Seul le dos, sans film, la floute. Avant de « corriger » un rendu, le poser à côté de la vraie photo.
 
+
+### 2026-12-13 · L'élément observé ne porte jamais le clip-path qui le cache (MARYSE)
+Pour satisfaire le détecteur de design, le cachet s'est dévoilé par un `clip-path: circle(0%)` posé sur l'élément que
+surveille IntersectionObserver. Chrome compte ce clip-path : intersection nulle, l'élément ne se dévoile jamais. La
+retouche était faite APRÈS le QC et les photos, elle est partie en ligne sans avoir été ni contrôlée ni regardée. Le
+masquage va sur un enfant, et toute retouche, même « pour le détecteur », repasse le QC et se regarde.

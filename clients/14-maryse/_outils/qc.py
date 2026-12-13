@@ -162,6 +162,11 @@ with sync_playwright() as pw:
                                         "Prénom : Afi", "Téléphone : 01 97 00 00 00", "devis")), texte[:160])
         verif("la demande ne porte AUCUN prix (c'est Maryse qui le donne)", not re.search(r"\d\s*F\b", texte), texte[:160])
         page.keyboard.press("Escape"); time.sleep(0.4)
+        # son logo à la place du « M » (13/12), et qui APPARAÎT : un clip-path sur l'élément observé l'empêchait de se dévoiler
+        page.evaluate("document.querySelector('#contact').scrollIntoView({block:'start'})"); time.sleep(1.2)
+        c = page.evaluate("""(() => { const c = document.querySelector('.cachet'), st = getComputedStyle(c.querySelector('span'));
+          return { vu: c.classList.contains('vu'), texte: c.textContent.trim(), masque: st.maskImage || st.webkitMaskImage }; })()""")
+        verif("« Commander » montre SON logo (pas un « M ») et il se dévoile", c["vu"] and not c["texte"] and "logo-barre" in c["masque"], str(c))
         verif("aucune erreur dans la console", not erreurs, " | ".join(erreurs[:3]))
         verif("aucun fichier manquant", not manquants, " | ".join(manquants[:3]))
         if pret is not None:
