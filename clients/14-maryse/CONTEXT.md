@@ -1,8 +1,8 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
-## 🔴 REPRENDRE ICI (état du 13/12, matin)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `4afeccef`,
-  `noindex`, `?v=20261213a`), vérifié par le contenu servi et dans un navigateur. **La production `https://maryse.pages.dev`
+## 🔴 REPRENDRE ICI (état du 13/12, après-midi)
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `907eeefa`,
+  `noindex`, `?v=20261213b`), vérifié par le contenu servi et dans un navigateur. **La production `https://maryse.pages.dev`
   reste VIDE** : les savons et les parfums sont encore des exemples, et les modèles 3D doivent être validés par Maryse.
 - **SES VRAIES BOUGIES** : **Douce Vanille 12 000 F**, **Évasion Passion 12 000 F**, **Nuit Divine 7 000 F**, **Coffret 3 bougies
   30 600 F**, en 3D photoréaliste depuis le 13/12 au matin. **+ LA BOUGIE PERSONNALISÉE** (son vocal du 12/12), **sur devis** :
@@ -10,9 +10,35 @@
 - **Prochaine action** : le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
   lui faire VALIDER les bougies 3D et la bougie personnalisée, obtenir ses prix par quantité, son minimum et son délai, puis
   les réponses de « Ce qu'il faut recevoir d'elle ». `main` seulement quand tout est réel et validé.
+- **PROFONDEUR ET MATIÈRES dans tout le catalogue** (13/12 après-midi, demande de Mongazi) : voir la section du même nom
+  plus bas. Cinq matières procédurales (`python _outils/matieres.py matieres`), trois voiles de lumière et une brume en 3D.
 - **Affiche A4 + QR prête** (13/12) : `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production.
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+
+## ✅ FAIT le 13/12 après-midi : profondeur et matières dans tout le catalogue · déploiement `907eeefa`
+Mongazi : « Ajoutes plus de profondeur et de textures dans le catalogue entier ».
+- **Cinq matières, faites par le code, aucune image générée** (`_outils/matieres.py`, `python _outils/matieres.py matieres`
+  pour les recuire seules) : `papier.webp` (papier de coton, fibres), `cire.webp` (marbrures et givre), `lin.webp` (toile
+  de lin), `or.webp` (or brossé, stries et paillettes), `grain.webp`. ⚠️ **Papier, cire et lin sont des GRIS NEUTRES** (128
+  = rien) fondus en CSS par `background-blend-mode: hard-light` : en RGBA, la couche alpha (compressée sans perte) pesait 10
+  fois plus (871 Ko → 6 Ko). L'or et le grain restent des voiles RGBA en mélange normal.
+- **Où** : la vitrine (le monde de couleur est une cire, le nom y est GRAVÉ : arête claire dessous, ombre dessus ; lumière de
+  studio : flaque derrière le produit, sol plus sombre, bords dans l'ombre), les cartes (papier de coton, avec épaisseur :
+  arête claire, ombre de contact, ombre portée), « La maison » et le pied (toile de lin, lumière d'une bougie hors champ),
+  boutons et cachet (or brossé, relief), fiche détail (alcôve de cire à la couleur du produit, **`--teinte` posée par
+  app.js**, plus `style.background` qui écrasait la matière), panier, sur-mesure, champs (creux).
+- **Profondeur au défilement** (`data-profondeur` dans la page, `profondeurDom()` dans app.js) : la lumière de la maison, le
+  pot du sur-mesure et le cachet glissent moins vite que le texte. On mesure le CONTENEUR, jamais l'objet déplacé. Le mur du
+  nom glisse de 3,2 % par produit (`--mur`) : il est loin derrière.
+- **3D** (scene.js) : trois voiles de lumière accrochés à la caméra (grains d'or derrière le produit, taches tendres entre
+  les deux, gros flous devant, gardés sur les bords), décalés comme des objets réels au glissé et quand la caméra tourne ;
+  **brume** (`THREE.Fog`) à la couleur du monde (`etat.teinte`) : les produits voisins s'y fondent. Posée avant la
+  compilation des shaders. Figés si mouvement réduit.
+- ⚠️ **Le cachet** n'apparaît plus en fondu (le détecteur de design le relevait : de l'or sous une opacité nulle) : il se
+  dévoile en cercle (`clip-path`).
+- Contrôles : QC **59 verts** · détecteur `impeccable detect site/index.html` à **0** (ℹ️ sur la page servie, il relève 4
+  petits sur-titres au-dessus des titres, déjà là avant, non touchés) · 390 : 52 à 57 i/s · 1440 : 43 à 60 i/s · aucune erreur.
 
 ## ✅ FAIT le 13/12 au matin : bougie personnalisée, 3D photoréaliste · déploiement `4afeccef` sur `apercu`, QC 59 verts, `?v=20261213a`
 - **La bougie personnalisée** (son vocal du 12/12 : des clientes lui demandent des bougies personnalisées pour une soutenance,

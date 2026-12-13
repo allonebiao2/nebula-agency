@@ -53,3 +53,13 @@ Mongazi : « le pc c'est éteint, continu le travail à Maryse ». Aucune répon
 dépend pas d'elle, l'affiche (`_outils/affiche.py`, `assets/docs/Affiche_MARYSE_A4.pdf`). La scène 3D du site sert de
 visuel, ce sont ses vraies bougies. QR vers l'adresse définitive, donc à n'envoyer qu'après la mise en production. Si le
 coffret reçoit son nom, relancer `python _outils/affiche.py --sans-3d`.
+
+## Suite : profondeur et matières dans tout le catalogue (après-midi)
+Mongazi : « Donc tu veux dire que j'ai pas envoyer de photo. ? Ajoutes plus de profondeur et de textures dans le catalogue entier ».
+- **Photos** : il a bien envoyé celles des 3 bougies (7 + 7 + 4) et du coffret (3) ; ce sont elles qui sont en 3D. Ce qui
+  n'est jamais arrivé : les photos des **savons** et des **parfums**, et une photo du coffret **posé** (sans la main).
+- **Fait** : cinq matières procédurales (gris neutres en `hard-light`, la leçon : l'alpha d'un WebP RGBA est sans perte et
+  coûte 10 fois plus), profondeur au défilement, voiles de lumière et brume en 3D. Détail : `clients/14-maryse/CONTEXT.md`,
+  section « profondeur et matières ». Déploiement `907eeefa`, `?v=20261213b`.
+- **Regardé** sur planches 390 et 1440 : deux réglages après la première planche (la cire faisait crépi, le papier taché :
+  adoucis ; les flous du premier plan étaient invisibles sur fond clair : teintés champagne).

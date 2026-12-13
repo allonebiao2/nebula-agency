@@ -1,11 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213a";
-import { svgProduit } from "./dessins.js?v=20261213a";
-import { commande } from "./commande.js?v=20261213a";
-import { perso } from "./perso.js?v=20261213a";
-import { ambiance } from "./son.js?v=20261213a";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213b";
+import { svgProduit } from "./dessins.js?v=20261213b";
+import { commande } from "./commande.js?v=20261213b";
+import { perso } from "./perso.js?v=20261213b";
+import { ambiance } from "./son.js?v=20261213b";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,7 +17,7 @@ const MESURE = new URLSearchParams(location.search).has("mesure");
 const NOM_FAMILLE = { bougies: "Bougie", savons: "Savon", parfums: "Parfum" };
 
 // ── l'état ────────────────────────────────────────────────────────────────────────────────────────────────────────
-const etat = { famille: "bougies", courant: 0, vedette: VEDETTE, p: 0, t: 0, rotation: 0, prise: false };
+const etat = { famille: "bougies", courant: 0, vedette: VEDETTE, p: 0, t: 0, rotation: 0, prise: false, teinte: null };
 const liste = () => PRODUITS.filter((p) => p.famille === etat.famille);
 const actuel = () => liste()[etat.courant];
 let scene = null;   // la 3D, chargée après le premier écran
@@ -32,7 +32,7 @@ let scene = null;   // la 3D, chargée après le premier écran
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213a", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213b", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7a5a1e", fond: "rgba(247,243,236,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -102,12 +102,13 @@ function remplir(couche, p) {
   const rang = Array(7).fill(p.nom.toUpperCase()).join(" · ");
   couche.style.setProperty("--teinte", p.teinte);
   couche.style.color = p.profond;
-  couche.innerHTML = Array.from({ length: 11 }, () => `<div class="rang">${esc(rang)}</div>`).join("");
+  couche.innerHTML = `<div class="rangs">${Array.from({ length: 11 }, () => `<div class="rang">${esc(rang)}</div>`).join("")}</div>`;
 }
 let changement = null;   // { debut } pendant que les bulles s'étendent
 function mondeVers(p, anime) {
   document.documentElement.style.setProperty("--profond", p.profond);
   document.documentElement.style.setProperty("--teinte", p.teinte);
+  etat.teinte = p.teinte;   // la 3D y fond les produits voisins (la brume du lointain)
   if (!anime || moinsDeMouvement) { remplir(base, p); neuf.innerHTML = ""; bulles(cerclesBulles, 0); changement = null; return; }
   remplir(neuf, p); bulles(cerclesBulles, 0); changement = { debut: performance.now(), p };
 }
@@ -197,7 +198,7 @@ const det = $("#details");
 let detP = null, detQ = 1;
 function ouvrirDetails(p) {
   detP = p; detQ = 1;
-  $(".det-visuel").style.background = p.teinte;
+  $(".det-visuel").style.setProperty("--teinte", p.teinte);   // la couleur seule : la cire et les ombres de l'alcôve restent
   peindreGalerie(p, 0);
   $("#det-famille").textContent = (p.forme === "coffret" ? "Coffret" : NOM_FAMILLE[p.famille]); $("#det-nom").textContent = p.nom; $("#det-senteur").textContent = p.phrase || p.senteur;
   $("#det-notes").innerHTML = notesDe(p).map(([n, x]) => `<div><small>${esc(n)}</small><span>${esc(x)}</span></div>`).join("");
@@ -236,7 +237,7 @@ async function chargerScene() {
   if (!webgl()) return;
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261213a");
+    const { creerScene } = await import("./scene.js?v=20261213b");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");
@@ -245,6 +246,22 @@ async function chargerScene() {
 if (document.readyState === "complete") setTimeout(chargerScene, 60); else addEventListener("load", () => setTimeout(chargerScene, 60));
 addEventListener("resize", () => { scene?.taille(toileEl.clientWidth, toileEl.clientHeight); cle = "";
   etiqMesures.forEach((m) => { m.l = m.e.offsetWidth; m.h = m.e.offsetHeight; }); notesMes.forEach((m) => { m.l = m.e.offsetWidth; }); });
+
+// ── la profondeur au défilement (13/12) ─────────────────────────────────────────────────────────────────────────
+// Quelques plans glissent moins vite que le texte : la lumière de la maison, le pot du sur-mesure, le cachet. On mesure
+// le CONTENEUR (data-profondeur), jamais l'objet déplacé, sinon la mesure suit le décalage et tremble.
+const plans = $$("[data-profondeur]").map((e) => ({ e, k: parseFloat(e.dataset.profondeur) || 0 }));
+let yPlans = null;
+function profondeurDom(vh) {
+  if (moinsDeMouvement || scrollY === yPlans) return;
+  yPlans = scrollY;
+  for (const m of plans) {
+    const r = m.e.getBoundingClientRect();
+    if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
+    m.e.style.setProperty("--prof", ((r.top + r.height / 2 - vh / 2) * m.k).toFixed(1) + "px");
+  }
+}
+let murLisse = 0, murVu = null;   // le mur du nom glisse d'un trentième de sa largeur par produit : il est loin derrière
 
 // ── LA boucle ────────────────────────────────────────────────────────────────────────────────────────────────────
 const herosEl = $("#heros"), vitrineEl = $("#vitrine"), geant = $(".geant"), glisser = $(".glisser"), aide = $(".aide-360");
@@ -283,6 +300,10 @@ function boucle(maintenant) {
     accroche.style.visibility = senteurs.style.visibility = hors > 0.98 ? "hidden" : "";
     glisser.style.opacity = (1 - etape(0.02, 0.12, etat.p)).toFixed(3);
   }
+  profondeurDom(vh);
+  murLisse += (etat.courant - murLisse) * (1 - Math.exp(-dt * 7.5));
+  const murNeuf = moinsDeMouvement ? 0 : -murLisse * 3.2;
+  if (murVu === null || Math.abs(murNeuf - murVu) > 0.004) { murVu = murNeuf; monde.style.setProperty("--mur", murNeuf.toFixed(3) + "%"); }
   if (changement) {
     const k = clamp((maintenant - changement.debut) / 800);
     bulles(cerclesBulles, k);

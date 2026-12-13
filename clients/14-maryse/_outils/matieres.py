@@ -4,6 +4,18 @@
 Aucune image générée par IA : du bruit, des veines, des couleurs, calculés ici.
     python _outils/matieres.py      → site/assets/images/marbre.webp (2048, se répète sans couture)
                                     → site/assets/images/marbre-doux.webp (1024, fond des sections, très pâle)
+                                    + les cinq matières ci-dessous
+    python _outils/matieres.py matieres     → seulement les cinq matières (13/12, « plus de profondeur et de textures ») :
+        papier.webp  le papier de coton (cartes, fenêtres, panier, sur-mesure) : épair nuageux, fibres
+        cire.webp    la cire (les mondes de couleur de la vitrine, le visuel de la fiche) : marbrures et givre de cire
+        lin.webp     le lin sombre (la maison, le pied) : une toile tissée, fil dessus, fil dessous
+        or.webp      l'or brossé (boutons, cachet) : des stries fines et quelques paillettes
+        grain.webp   le grain photographique (marbre des fonds, verre au PC)
+    papier, cire et lin sont des GRIS NEUTRES (128 = rien ne change), fondus sur leur couleur par le CSS :
+    background-blend-mode: hard-light (au-dessous de 128 la couleur s'assombrit, au-dessus elle s'éclaire).
+    Le même dessin en RGBA pesait 10 fois plus : WebP compresse son plan d'opacité sans perte.
+    or et grain restent des VOILES RGBA (blanc ou encre à quelques pour cent), posés sans mode de fusion.
+    Jamais de mix-blend-mode sur un calque plein écran : il se recompose à chaque image.
 """
 import os
 import sys
@@ -74,7 +86,130 @@ def marbre(n=2048):
     return np.clip(img * 255, 0, 255).astype(np.uint8)
 
 
+
+# ── les cinq voiles (13/12) ─────────────────────────────────────────────────────────────────────────────────────────
+def flou_periodique(a, sx, sy=None):
+    """Un flou gaussien calculé en fréquences : il se raccorde de lui-même (la texture se répète sans couture)."""
+    sy = sx if sy is None else sy
+    fy = np.fft.fftfreq(a.shape[0])[:, None]; fx = np.fft.fftfreq(a.shape[1])[None, :]
+    g = np.exp(-2 * np.pi ** 2 * ((sx * fx) ** 2 + (sy * fy) ** 2))
+    return np.real(np.fft.ifft2(np.fft.fft2(a) * g))
+
+
+def norme(a):
+    """Centré sur zéro, écart type 1 : chaque composante pèse ce qu'on lui donne, pas ce que son bruit donnait."""
+    return (a - a.mean()) / (a.std() + 1e-9)
+
+
+def voile(v, clair, sombre, encre=(32, 25, 19)):
+    """Un champ signé (v > 0 : lumière, v < 0 : ombre) devient une image RGBA : blanc ou encre, à faible opacité."""
+    h, w = v.shape
+    out = np.zeros((h, w, 4), np.uint8)
+    haut = v > 0
+    # la couleur suit le signe d'un champ ADOUCI : des plages entières de blanc ou d'encre, pas un pixel sur deux
+    # (sinon la compression paie le bruit deux fois, dans la couleur et dans l'opacité)
+    lisse = flou_periodique(v, 1.5) > 0
+    out[lisse, :3] = 255
+    out[~lisse, :3] = encre
+    a = np.where(haut, v * clair, -v * sombre)
+    out[..., 3] = np.clip(a * 255, 0, 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+def gris(v, clair, sombre):
+    """Un champ signé devient un gris neutre pour hard-light : 0,5 + l/2 éclaire de l (part vers le blanc), 0,5 - d/2
+    assombrit de d (part de la couleur retirée)."""
+    t = np.where(v > 0, 0.5 + 0.5 * np.clip(v * clair, 0, 1), 0.5 - 0.5 * np.clip(-v * sombre, 0, 1))
+    return Image.fromarray(np.clip(np.round(t * 255), 0, 255).astype(np.uint8), "L")
+
+
+def fibres(n, nombre, alea):
+    """Des fibres de coton : de courts traits un peu courbes, clairs ou sombres, dessinés aussi de l'autre côté du
+    bord pour que la feuille se raccorde."""
+    from PIL import ImageDraw
+    calques = []
+    for _ in range(2):
+        im = Image.new("L", (n, n), 0); d = ImageDraw.Draw(im)
+        for _ in range(nombre):
+            x, y = alea.random() * n, alea.random() * n
+            ang = alea.random() * np.pi; lg = 6 + alea.random() ** 2 * 34; cb = (alea.random() - 0.5) * 0.9
+            pts = [(x + np.cos(ang + cb * k) * lg * k, y + np.sin(ang + cb * k) * lg * k) for k in (0, 0.5, 1)]
+            val = int(90 + alea.random() * 165)
+            for ox in (-n, 0, n):
+                for oy in (-n, 0, n):
+                    d.line([(px + ox, py + oy) for px, py in pts], fill=val, width=1)
+        calques.append(np.asarray(im).astype(float) / 255)
+    return flou_periodique(calques[0] - calques[1], 0.55)
+
+
+def papier(n=512):
+    alea = np.random.default_rng(2012)
+    epair = norme(flou_periodique(alea.random((n, n)), n / 40) + 0.6 * norme(flou_periodique(alea.random((n, n)), n / 120)))
+    fib = norme(fibres(n, 700, alea))
+    v = np.clip(0.15 * epair + 0.42 * fib, -1.8, 1.8)
+    return gris(v, 0.05, 0.05)
+
+
+def cire(n=512):
+    alea = np.random.default_rng(1313)
+    marbrure = norme(flou_periodique(alea.random((n, n)), n / 13) + 0.35 * norme(flou_periodique(alea.random((n, n)), n / 40)))
+    fin = flou_periodique(alea.random((n, n)), 1.5)
+    zone = flou_periodique(alea.random((n, n)), n / 18)
+    givre = np.clip((norme(fin) - 0.9) * 0.9, 0, None) * np.clip(norme(zone) * 0.9, 0, None)   # le blanchiment de la cire
+    v = np.clip(0.42 * marbrure + 1.0 * givre, -1.5, 2.2)
+    return gris(v, 0.11, 0.05)
+
+
+def lin(n=256, pas=4):
+    alea = np.random.default_rng(1966 + 13)
+    y, x = np.mgrid[0:n, 0:n]
+    fils = n // pas
+    rang, col = alea.normal(0, 1, fils), alea.normal(0, 1, fils)
+    nodule = norme(flou_periodique(alea.random((n, n)), 5, 0.8))          # les irrégularités le long des fils
+    nodule_v = norme(flou_periodique(alea.random((n, n)), 0.8, 5))
+    py = np.sin(np.pi * ((y % pas) + 0.5) / pas) ** 2
+    px = np.sin(np.pi * ((x % pas) + 0.5) / pas) ** 2
+    # chaque fil a sa propre teinte et ses nodosités : c'est elles qui font le lin, pas le quadrillage
+    H = py * (0.55 + 0.30 * rang[y // pas] + 0.35 * nodule)
+    V = px * (0.55 + 0.30 * col[x // pas] + 0.35 * nodule_v)
+    dessus = ((y // pas) + (x // pas)) % 2 == 0                            # toile : un fil dessus, un fil dessous
+    tissu = H + V + 0.12 * np.where(dessus, H - V, V - H)
+    nuage = norme(flou_periodique(alea.random((n, n)), n / 10))
+    v = np.clip(0.5 * norme(tissu) + 0.3 * nuage, -2, 2)
+    return gris(v, 0.07, 0.22)
+
+
+def or_brosse(n=256):
+    alea = np.random.default_rng(7)
+    stries = norme(flou_periodique(alea.normal(0, 1, (n, n)), 46, 0.7))   # le brossage : de longues stries horizontales
+    paillettes = np.zeros((n, n)); i = alea.integers(0, n, (70, 2)); paillettes[i[:, 0], i[:, 1]] = 1
+    paillettes = norme(flou_periodique(paillettes, 0.6)) * 0.35
+    v = np.clip(0.8 * stries + np.clip(paillettes, 0, None), -2, 3)
+    return voile(v, 0.11, 0.09, encre=(74, 50, 14))
+
+
+def grain(n=128):
+    alea = np.random.default_rng(64)
+    v = norme(flou_periodique(alea.normal(0, 1, (n, n)), 0.45))
+    return voile(np.clip(v, -2.5, 2.5), 0.03, 0.035)
+
+
+def cuire_matieres():
+    for nom, im, q in (("papier", papier(), 80), ("cire", cire(), 80), ("lin", lin(), 82), ("or", or_brosse(), 80),
+                       ("grain", grain(), 100)):
+        chemin = os.path.join(OUT, nom + ".webp")
+        if q == 100:
+            im.save(chemin, lossless=True, method=6)
+        elif im.mode == "L":
+            im.save(chemin, quality=q, method=6)
+        else:
+            im.save(chemin, quality=q, alpha_quality=40, method=6)
+        print(nom + ".webp", im.size[0], "px,", os.path.getsize(chemin) // 1024, "Ko")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["matieres"]:
+        os.makedirs(OUT, exist_ok=True); cuire_matieres(); sys.exit(0)
     os.makedirs(OUT, exist_ok=True)
     m = marbre(2048)
     im = Image.fromarray(m)
@@ -86,3 +221,4 @@ if __name__ == "__main__":
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(os.path.join(OUT, "marbre-doux.webp"), quality=82, method=6)
     for f in ("marbre.webp", "marbre-doux.webp"):
         print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "Ko")
+    cuire_matieres()

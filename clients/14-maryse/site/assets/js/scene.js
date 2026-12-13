@@ -176,6 +176,9 @@ export async function creerScene({ canvas, produits, faible = false }) {
 
   const scene = new THREE.Scene();
   scene.environment = environnement(renderer);
+  // la brume du lointain (13/12) : dans la vitrine, les produits voisins se fondent dans la couleur du monde ; au héros
+  // elle est repoussée loin derrière tout. Posée AVANT la compilation : tous les matériaux la connaissent d'avance.
+  scene.fog = new THREE.Fog(0xf5f4f2, 400, 500);
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 80);
   const soleil = new THREE.DirectionalLight(0xffe0b4, 1.7); soleil.position.set(-3.5, 4.5, 3); scene.add(soleil);
   const contre = new THREE.DirectionalLight(0xfff3e2, 0.7); contre.position.set(3, 2.5, -2.5); scene.add(contre);
@@ -738,7 +741,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
   let iconesDe = null;
 
   // ── le cadrage ─────────────────────────────────────────────────────────────────────────────────────────────────────
-  let L = 1, H = 1;
+  let L = 1, H = 1, distCam = 5, angleCam = 0;
   function taille(l, h) {
     L = l; H = h; renderer.setSize(l, h, false); camera.aspect = l / h; camera.updateProjectionMatrix();
   }
@@ -755,9 +758,75 @@ export async function creerScene({ canvas, produits, faible = false }) {
     const angle = (1 - t) * (0.32 * etape(0, 1, p) - 0.1);
     camera.position.set(Math.sin(angle) * dist, cibleY + dist * lerp(0.13, 0.08, t), Math.cos(angle) * dist);
     camera.lookAt(0, cibleY, 0);
+    distCam = dist; angleCam = angle;
     const cy = mobile ? lerp(0.44, 0.46, t) : lerp(0.53, 0.47, t);   // la hauteur du produit à l'écran
     camera.setViewOffset(L, H, 0, (0.5 - cy) * H, L, H);
   }
+
+  // ── la profondeur (13/12) : trois voiles de lumière à trois distances, et la brume qui fond les voisins ──────────────
+  // Comme une photo de produit prise à grande ouverture : de gros flous de lumière DEVANT le produit, des grains d'or
+  // DERRIÈRE lui, quelques taches tendres entre les deux. Ils sont accrochés à la caméra (même cadrage au téléphone et au
+  // PC) et décalés comme des objets réels : quand on glisse, le devant file plus vite que le produit et le fond plus
+  // lentement ; quand la caméra tourne autour de la bougie, le devant et le fond partent en sens contraires.
+  // z = la distance, en fractions de celle du produit (z < 1 devant lui, z > 1 derrière) ; taille en fraction de hauteur.
+  const MOINS = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const voiles = [];
+  function voileLumiere({ n, z0, z1, t0, t1, a0, a1, doux, lisere = 0, couleur, graine, horsCentre = 0, ordre }) {
+    let g = graine;
+    const hasard = () => (g = (g * 16807) % 2147483647) / 2147483647;
+    const pos = new Float32Array(n * 3), taille = new Float32Array(n), alpha = new Float32Array(n), phase = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let x = hasard() * 2.4 - 1.2;
+      if (horsCentre && Math.abs(x) < horsCentre) x = (x < 0 ? -1 : 1) * (horsCentre + hasard() * (1.2 - horsCentre));
+      pos[i * 3] = x; pos[i * 3 + 1] = hasard() * 2.4 - 1.2; pos[i * 3 + 2] = lerp(z0, z1, hasard());
+      taille[i] = lerp(t0, t1, hasard() ** 1.7); alpha[i] = lerp(a0, a1, hasard()); phase[i] = hasard();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("aTaille", new THREE.BufferAttribute(taille, 1));
+    geo.setAttribute("aAlpha", new THREE.BufferAttribute(alpha, 1));
+    geo.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uTemps: { value: 0 }, uGlisse: { value: 0 }, uOrbite: { value: 0 }, uDist: { value: 5 }, uTanF: { value: tanF },
+        uAspect: { value: 1 }, uPx: { value: 1000 }, uForce: { value: 1 }, uDoux: { value: doux }, uLisere: { value: lisere },
+        uCouleur: { value: new THREE.Vector3(couleur[0] / 255, couleur[1] / 255, couleur[2] / 255) } },
+      vertexShader: `
+        attribute float aTaille; attribute float aAlpha; attribute float aPhase;
+        uniform float uTemps, uGlisse, uOrbite, uDist, uTanF, uAspect, uPx;
+        varying float vA;
+        void main() {
+          float z = position.z, d = z * uDist;
+          float x = position.x + uGlisse / z + uOrbite * (1.0 / z - 1.0) + sin(uTemps * 0.23 + aPhase * 6.283) * 0.025;
+          float y = position.y + uTemps * (0.008 + 0.018 * aPhase) / z;
+          x = mod(x + 1.2, 2.4) - 1.2; y = mod(y + 1.2, 2.4) - 1.2;
+          gl_Position = projectionMatrix * vec4(x * d * uTanF * uAspect, y * d * uTanF, -d, 1.0);
+          gl_PointSize = aTaille * uPx;
+          vA = aAlpha * (0.74 + 0.26 * sin(uTemps * (0.5 + aPhase) + aPhase * 40.0));
+        }`,
+      fragmentShader: `
+        uniform vec3 uCouleur; uniform float uForce, uDoux, uLisere;
+        varying float vA;
+        void main() {
+          float r = length(gl_PointCoord - 0.5) * 2.0;
+          if (r > 1.0) discard;
+          float net = 1.0 - smoothstep(0.55, 1.0, r);
+          float tendre = exp(-r * r * 3.0) * (1.0 - smoothstep(0.82, 1.0, r));
+          float bord = smoothstep(0.6, 0.9, r) * (1.0 - smoothstep(0.9, 1.0, r)) * uLisere;   // le liseré d'un flou d'objectif
+          gl_FragColor = vec4(uCouleur, vA * uForce * (mix(net, tendre, uDoux) + bord));
+        }`,
+      transparent: true, depthWrite: false });
+    const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false; pts.renderOrder = ordre;   // le fond avant le verre (il se voit AU TRAVERS), le devant en dernier
+    camera.add(pts); voiles.push(pts);
+    return pts;
+  }
+  scene.add(camera);
+  voileLumiere({ n: 46, z0: 1.25, z1: 2.0, t0: 0.0032, t1: 0.0095, a0: 0.3, a1: 0.75, doux: 0.15, couleur: [201, 154, 62], graine: 11, ordre: -2 });
+  voileLumiere({ n: 12, z0: 1.08, z1: 1.3, t0: 0.012, t1: 0.03, a0: 0.2, a1: 0.38, doux: 0.7, couleur: [243, 214, 150], graine: 29, ordre: -1 });
+  voileLumiere({ n: 8, z0: 0.38, z1: 0.62, t0: 0.07, t1: 0.17, a0: 0.12, a1: 0.24, doux: 0.5, lisere: 0.35, couleur: [238, 205, 140], graine: 47,
+    horsCentre: 0.38, ordre: 10 });
+  let glisseLisse = 0, teinteVue = null;
+  const teinteCible = new THREE.Color(0xf5f4f2);
 
   // ── les poses : héros (sur le socle) → vitrine (le carrousel) ──────────────────────────────────────────────────────
   const CACHE = { x: 0, y: -0.25, z: 0, s: 0, ry: 0 };
@@ -882,6 +951,23 @@ export async function creerScene({ canvas, produits, faible = false }) {
       v.set(0, centre.corps.userData.hauteur * centre.corps.scale.y, 0); centre.racine.localToWorld(v); const haut = ecran(v);
       boite = { x: bas.x, y: (bas.y + haut.y) / 2, r: Math.max(60, Math.abs(bas.y - haut.y) * 0.75) };
     }
+
+    // la profondeur : les voiles de lumière suivent le glissé et la caméra, la brume prend la couleur du monde
+    glisseLisse += (etat.courant - glisseLisse) * k;           // le même amorti que les produits
+    const tv = etape(0.5, 0.95, t), feu = brule ? brule.force : 0;
+    const pasN = (L < 760 ? 1.42 : 1.85) / (distCam * tanF * camera.aspect);   // un produit qui passe, en largeurs d'écran
+    const forces = [0.55 + 0.35 * tv + 0.35 * feu, 0.45 + 0.55 * tv, 0.5 + 0.5 * tv];
+    voiles.forEach((pts, i) => {
+      const u = pts.material.uniforms;
+      u.uTemps.value = MOINS ? 0 : temps;
+      u.uGlisse.value = -glisseLisse * pasN * tv;
+      u.uOrbite.value = -angleCam / (tanF * camera.aspect) * 0.5;
+      u.uDist.value = distCam; u.uAspect.value = camera.aspect; u.uPx.value = H * ratio; u.uForce.value = forces[i];
+    });
+    if (etat.teinte && etat.teinte !== teinteVue) { teinteVue = etat.teinte; teinteCible.set(etat.teinte); }
+    scene.fog.color.lerp(teinteCible, 1 - Math.exp(-dt * 5));
+    const recul = (1 - tv) * 12;                               // au héros, la brume commence loin derrière tout
+    scene.fog.near = distCam + 0.45 + recul; scene.fog.far = distCam + 3.1 + recul * 1.5;
 
     renderer.render(scene, camera);
 
