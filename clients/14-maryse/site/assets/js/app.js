@@ -1,11 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213c";
-import { svgProduit } from "./dessins.js?v=20261213c";
-import { commande } from "./commande.js?v=20261213c";
-import { perso } from "./perso.js?v=20261213c";
-import { ambiance } from "./son.js?v=20261213c";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213e";
+import { svgProduit } from "./dessins.js?v=20261213e";
+import { commande } from "./commande.js?v=20261213e";
+import { perso } from "./perso.js?v=20261213e";
+import { ambiance } from "./son.js?v=20261213e";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,7 +22,7 @@ const liste = () => PRODUITS.filter((p) => p.famille === etat.famille);
 const actuel = () => liste()[etat.courant];
 let scene = null;   // la 3D, chargée après le premier écran
 
-// ── le chargement : la fumée écrit MARYSE ─────────────────────────────────────────────────────────────────────────
+// ── le chargement : son logo en dorure monte, la mèche se consume ─────────────────────────────────────────────────────────────────────────
 (() => {
   const ch = $("#chargement");
   const deja = sessionStorage.getItem("maryse:vu");
@@ -32,7 +32,7 @@ let scene = null;   // la 3D, chargée après le premier écran
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213c", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213e", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7a5a1e", fond: "rgba(247,243,236,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -237,7 +237,7 @@ async function chargerScene() {
   if (!webgl()) return;
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261213c");
+    const { creerScene } = await import("./scene.js?v=20261213e");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");
@@ -255,11 +255,15 @@ let yPlans = null;
 function profondeurDom(vh) {
   if (moinsDeMouvement || scrollY === yPlans) return;
   yPlans = scrollY;
+  // toutes les LECTURES d'abord, puis les écritures : lire après avoir écrit forcerait une mise en page par plan.
+  // Au pixel entier : un logo déplacé d'une fraction de pixel se lit flou.
+  const vus = [];
   for (const m of plans) {
     const r = m.e.getBoundingClientRect();
     if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
-    m.e.style.setProperty("--prof", ((r.top + r.height / 2 - vh / 2) * m.k).toFixed(1) + "px");
+    vus.push([m.e, Math.round((r.top + r.height / 2 - vh / 2) * m.k)]);
   }
+  for (const [e, d] of vus) e.style.setProperty("--prof", d + "px");
 }
 let murLisse = 0, murVu = null;   // le mur du nom glisse d'un trentième de sa largeur par produit : il est loin derrière
 
@@ -276,6 +280,7 @@ function boucle(maintenant) {
   etat.p = clamp(-rh.top / (rh.height - vh));
   etat.t = clamp(1 - rv.top / vh);
   const visible = rv.bottom > 0;
+  profondeurDom(vh);   // ses lectures AVANT toute écriture de cette image (sinon : mise en page forcée)
 
   // la bougie s'allume (une fois par passage)
   if (etat.p > 0.1 && etat.t < 0.5 && !dejaAllume) { dejaAllume = true; son.jouer("feu"); flamme2d = true; dessin2dHeros(); }
@@ -300,7 +305,6 @@ function boucle(maintenant) {
     accroche.style.visibility = senteurs.style.visibility = hors > 0.98 ? "hidden" : "";
     glisser.style.opacity = (1 - etape(0.02, 0.12, etat.p)).toFixed(3);
   }
-  profondeurDom(vh);
   murLisse += (etat.courant - murLisse) * (1 - Math.exp(-dt * 7.5));
   const murNeuf = moinsDeMouvement ? 0 : -murLisse * 3.2;
   if (murVu === null || Math.abs(murNeuf - murVu) > 0.004) { murVu = murNeuf; monde.style.setProperty("--mur", murNeuf.toFixed(3) + "%"); }

@@ -91,6 +91,12 @@ with sync_playwright() as pw:
         verif("la 3D est prête", pret is not None, "pas prête en 25 s")
         time.sleep(1.8)
         verif("le chargement s'est retiré", page.evaluate("document.querySelector('#chargement').classList.contains('fini')"))
+        # 13/12 : Safari (iPhone) n'appliquait pas background-blend-mode, les matières grises couvraient tout le catalogue
+        melanges = page.evaluate("""[...document.querySelectorAll('*')].filter((e) => getComputedStyle(e).backgroundBlendMode
+          .split(',').some((m) => m.trim() !== 'normal')).map((e) => e.id || e.className).slice(0, 5)""")
+        verif("aucun mélange de fond (background-blend-mode) : Safari ne l'applique pas", not melanges, str(melanges))
+        masque = page.evaluate("(() => { const st = getComputedStyle(document.querySelector('#chargement .dorure')); return st.maskImage || st.webkitMaskImage; })()")
+        verif("le chargement montre SON logo en dorure", "logo-barre" in masque, masque[:80])
         deb = page.evaluate("document.scrollingElement.scrollWidth - innerWidth")
         verif("aucun débordement horizontal", deb <= 0, f"{deb} px")
         # les cibles tactiles visibles

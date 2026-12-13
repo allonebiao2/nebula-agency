@@ -194,9 +194,36 @@ def grain(n=128):
     return voile(np.clip(v, -2.5, 2.5), 0.03, 0.035)
 
 
+def fondu(gris_im, couleur):
+    """Le hard-light d'un gris neutre sur une couleur, calculé ICI comme le ferait le navigateur. ⛔ Le 13/12, Safari
+    (iPhone) n'appliquait pas `background-blend-mode` : les gris s'affichaient bruts, tout le catalogue devenait gris.
+    Une matière posée sur une couleur FIXE est donc livrée déjà fondue, opaque : elle ne dépend d'aucun mélange."""
+    t = np.asarray(gris_im.convert("L"), np.float32)[..., None] / 255
+    c = np.array([int(couleur[i:i + 2], 16) for i in (1, 3, 5)], np.float32) / 255
+    out = np.where(t < 0.5, 2 * t * c, 1 - 2 * (1 - t) * (1 - c))
+    return Image.fromarray(np.clip(np.round(out * 255), 0, 255).astype(np.uint8), "RGB")
+
+
+def cire_voile():
+    """La cire se pose sur des couleurs qui CHANGENT (chaque produit a la sienne) : elle ne peut pas être fondue d'avance,
+    elle devient un voile (blanc ou encre, transparent) en mélange normal, que tous les navigateurs savent poser."""
+    capte = {}
+    global gris
+    vrai = gris
+    gris = lambda v, clair, sombre: capte.setdefault("c", (v, clair, sombre)) and vrai(v, clair, sombre)
+    try:
+        cire()
+    finally:
+        gris = vrai
+    v, clair, sombre = capte["c"]
+    return voile(v, clair, sombre)
+
+
 def cuire_matieres():
-    for nom, im, q in (("papier", papier(), 80), ("cire", cire(), 80), ("lin", lin(), 82), ("or", or_brosse(), 80),
-                       ("grain", grain(), 100)):
+    # papier et lin : fondus d'avance sur LEURS couleurs (celles d'app.css) ; cire : voile ; or et grain : voiles
+    for nom, im, q in (("papier-fond", fondu(papier(), "#f5f4f2"), 82), ("papier-carte", fondu(papier(), "#fafaf8"), 82),
+                       ("lin-sombre", fondu(lin(), "#1d1712"), 84), ("cire-voile", cire_voile(), 80),
+                       ("or", or_brosse(), 80), ("grain", grain(), 100)):
         chemin = os.path.join(OUT, nom + ".webp")
         if q == 100:
             im.save(chemin, lossless=True, method=6)

@@ -164,13 +164,20 @@ void main(){
 export async function creerScene({ canvas, produits, faible = false }) {
   try { await Promise.all([document.fonts.load("150px Gloock"), document.fonts.load("600 46px 'Albert Sans'")]); } catch (e) { /* les toiles prendront la police de repli */ }
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  // ⚡ DÉFINITION « 4K » ET 60 i/s (13/12, Mongazi : « Les images doivent être en 4k », « plus de 60 images par seconde ») :
+  // on dessine à la définition NATIVE de l'écran (jusqu'à 3 pixels par point), et un écran à gros pixels est SURÉCHANTILLONNÉ
+  // jusqu'à 2 (un écran 1080p dessiné en 4K, plus net qu'un MSAA), le tout plafonné au nombre de pixels d'un écran 4K.
+  // C'est la définition qui cède, jamais la fluidité. ⛔ Pas de MSAA : sur la carte Intel de ce PC il coûtait 35 % des
+  // images (vitrine à 35-38 i/s au format PC), comme dans LE MONDE (30 → 55 i/s en le coupant).
+  const DPR = Math.min(window.devicePixelRatio || 1, 3);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;      // Khronos PBR Neutral : la tonalité des photos de produits
   renderer.toneMappingExposure = 1.0;
-  const ratioMax = Math.min(window.devicePixelRatio || 1, faible ? 1.5 : 2);
-  let ratio = ratioMax;
+  const PIXELS_4K = 3840 * 2160, PLAFOND = Math.max(DPR, 2);
+  let ratioMax = PLAFOND;
+  let ratio = faible ? Math.min(DPR, 2) : Math.max(DPR, 1.5);   // un appareil modeste part bas et monte s'il tient
   renderer.setPixelRatio(ratio);
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
@@ -743,7 +750,10 @@ export async function creerScene({ canvas, produits, faible = false }) {
   // ── le cadrage ─────────────────────────────────────────────────────────────────────────────────────────────────────
   let L = 1, H = 1, distCam = 5, angleCam = 0;
   function taille(l, h) {
-    L = l; H = h; renderer.setSize(l, h, false); camera.aspect = l / h; camera.updateProjectionMatrix();
+    L = l; H = h;
+    ratioMax = Math.max(1, Math.min(PLAFOND, Math.sqrt(PIXELS_4K / Math.max(1, l * h))));
+    if (ratio > ratioMax) { ratio = ratioMax; renderer.setPixelRatio(ratio); }
+    renderer.setSize(l, h, false); camera.aspect = l / h; camera.updateProjectionMatrix();
   }
   const tanF = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   function cadrer(etat) {
@@ -823,7 +833,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
   scene.add(camera);
   voileLumiere({ n: 46, z0: 1.25, z1: 2.0, t0: 0.0032, t1: 0.0095, a0: 0.3, a1: 0.75, doux: 0.15, couleur: [201, 154, 62], graine: 11, ordre: -2 });
   voileLumiere({ n: 12, z0: 1.08, z1: 1.3, t0: 0.012, t1: 0.03, a0: 0.2, a1: 0.38, doux: 0.7, couleur: [243, 214, 150], graine: 29, ordre: -1 });
-  voileLumiere({ n: 8, z0: 0.38, z1: 0.62, t0: 0.07, t1: 0.17, a0: 0.12, a1: 0.24, doux: 0.5, lisere: 0.35, couleur: [238, 205, 140], graine: 47,
+  voileLumiere({ n: 6, z0: 0.38, z1: 0.62, t0: 0.07, t1: 0.15, a0: 0.12, a1: 0.24, doux: 0.5, lisere: 0.35, couleur: [238, 205, 140], graine: 47,
     horsCentre: 0.38, ordre: 10 });
   let glisseLisse = 0, teinteVue = null;
   const teinteCible = new THREE.Color(0xf5f4f2);
@@ -845,7 +855,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
     return { x: (v.x + 1) / 2 * L, y: (1 - v.y) / 2 * H, devant: v.z < 1 };
   }
 
-  let temps = 0, cumul = 0, images = 0;
+  let temps = 0, cumul = 0, images = 0, calme = 0, echec = Infinity, quandEchec = 0, attente = 30, essai = null, bloque = 3, pause = 20;
   function rendre(dt, etat) {
     temps += dt;
     cadrer(etat);
@@ -971,19 +981,48 @@ export async function creerScene({ canvas, produits, faible = false }) {
 
     renderer.render(scene, camera);
 
-    // la finesse s'adapte : jamais d'image qui traîne, et on remonte quand l'appareil a de la marge
+    // la finesse s'adapte en une demi-seconde : sous 54 i/s, elle descend D'UN COUP à ce que l'appareil tient (le coût
+    // suit le nombre de pixels, donc le carré de la finesse) ; après 4 s à 60 i/s ou plus, elle retente un cran au-dessus,
+    // sans revenir avant 30 s à une finesse qui a déjà fait chuter (60 s si elle rechute, et ainsi de suite)
+    // ⚠️ une baisse qui n'accélère rien est ANNULÉE : si ce sont le processeur ou la page qui freinent, et pas le nombre de
+    // pixels, baisser la définition rendrait l'image floue pour rien (vu le 13/12 : tombée à 1,0 sans gagner une image).
+    // Même chose quand l'écran lui-même bride (iPhone en économie d'énergie : 30 i/s quoi qu'on fasse).
     cumul += dt; images++;
-    if (cumul > 1.5) {
-      const moy = cumul / images;
-      if (moy > 0.026 && ratio > 1) { ratio = Math.max(1, ratio - 0.25); renderer.setPixelRatio(ratio); taille(L, H); }
-      else if (moy < 0.0135 && ratio < ratioMax) { ratio = Math.min(ratioMax, ratio + 0.25); renderer.setPixelRatio(ratio); taille(L, H); }
+    if (cumul >= 0.5) {
+      const moy = cumul / images, maintenantS = temps;
+      if (essai) {
+        if (moy > essai.moy * 0.92) {
+          ratio = essai.de; renderer.setPixelRatio(ratio); taille(L, H);
+          bloque = maintenantS + pause; pause = Math.min(pause * 2, 160); echec = Infinity;
+        }
+        essai = null;
+      } else if (moy > 1 / 54 && ratio > 1 && maintenantS > bloque) {
+        essai = { de: ratio, moy };
+        attente = echec === ratio ? Math.min(attente * 2, 240) : 30;
+        echec = ratio; quandEchec = maintenantS; calme = 0;
+        ratio = Math.max(1, Math.floor(ratio * Math.sqrt((1 / 60) / moy) * 0.95 * 4) / 4);
+        renderer.setPixelRatio(ratio); taille(L, H);
+      } else if (moy < 1 / 57) {
+        calme += cumul;
+        const suivant = Math.min(ratioMax, ratio + 0.25);
+        if (calme > 4 && suivant > ratio && (suivant < echec || maintenantS - quandEchec > attente)) {
+          ratio = suivant; calme = 0; renderer.setPixelRatio(ratio); taille(L, H);
+        }
+      } else calme = 0;
       cumul = 0; images = 0;
     }
     return { notes: sorties, etiquettes, boite, ips: images ? null : null };
   }
 
-  // tous les matériaux compilés d'avance, en tâche de fond (13/12) : sans cela, le premier passage sur un produit figeait
-  // la page le temps de compiler ses shaders (3,5 s quand le coffret apparaissait à côté de la bougie personnalisée)
-  (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => { renderer.compileAsync(scene, camera).catch(() => {}); }, { timeout: 1500 });
+  // ⚡ tout est COMPILÉ et ENVOYÉ à la carte graphique AVANT que la 3D remplace le dessin 2D (13/12). Avant, la première
+  // image compilait tous les shaders d'un coup (3,5 s de page figée sur ce PC) alors que le dessin 2D était DÉJÀ caché :
+  // on ne voyait plus rien (« Le chargement est bizarre on voit rien »). compileAsync laisse la page vivre là où le
+  // navigateur compile en parallèle (KHR_parallel_shader_compile) ; ailleurs, l'attente a lieu pendant que le dessin 2D
+  // est encore là. Les produits cachés sont compilés aussi : le premier passage sur l'un d'eux ne fige plus la page.
+  try { await renderer.compileAsync(scene, camera); } catch (e) { /* la première image compilera */ }
+  scene.traverse((o) => {
+    const m = o.material; if (!m) return;
+    (Array.isArray(m) ? m : [m]).forEach((mt) => { for (const k in mt) { const v = mt[k]; if (v && v.isTexture && v.image) renderer.initTexture(v); } });
+  });
   return { rendre, taille, majEtiquette() { TOILES.forEach((t) => { t.needsUpdate = true; }); }, get ratio() { return ratio; }, renderer };
 }

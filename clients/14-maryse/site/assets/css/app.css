@@ -43,13 +43,20 @@ em { font-style: normal; color: var(--or-texte); }
 
 /* ── chargement : la fumée écrit MARYSE ─────────────────────────────────── */
 #chargement { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; align-content: center; gap: 18px;
-  background: url("../images/papier.webp") 0 0 / 512px, var(--papier); background-blend-mode: hard-light; transition: opacity .7s var(--douce), visibility 0s .7s; }
+  background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); transition: opacity .7s var(--douce), visibility 0s .7s; }
 #chargement.fini { opacity: 0; visibility: hidden; pointer-events: none; }
-.ch-svg { width: min(78vw, 640px); height: auto; overflow: visible; }
-.ch-mot { font: 200px var(--display); letter-spacing: .06em; fill: #a98138; fill-opacity: 0; stroke: #a87e32; stroke-width: 1.4;
-  stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: ch-trace 1.25s var(--douce) .1s forwards, ch-plein .6s ease 1.05s forwards; }
-@keyframes ch-trace { to { stroke-dashoffset: 0; } }
-@keyframes ch-plein { to { fill-opacity: 1; stroke-opacity: 0; } }
+/* SA DORURE, partagée par le chargement et « Commander » : la forme vient de son logo (masque), la matière de l'or brossé
+   posé sur un dégradé ; le premier calque est un reflet, rangé hors du logo tant qu'il ne passe pas */
+.dorure { display: block; width: 100%; height: 100%;
+  -webkit-mask: url("../images/logo-barre.webp") center / contain no-repeat; mask: url("../images/logo-barre.webp") center / contain no-repeat;
+  background: linear-gradient(105deg, rgba(255, 249, 232, 0) 40%, rgba(255, 249, 232, .8) 50%, rgba(255, 249, 232, 0) 60%) 130% 0 / 260% 100% no-repeat,
+    url("../images/or.webp") 0 0 / 96px, linear-gradient(172deg, #e9c681 0%, #c8975a 48%, #996a2d 100%); }
+/* au chargement, son logo MONTE comme une flamme qu'on allume, puis le reflet le traverse */
+.ch-logo { width: min(56vw, 270px); aspect-ratio: 481 / 342;
+  filter: drop-shadow(0 1px 1px rgba(32, 25, 19, .28)) drop-shadow(0 12px 16px rgba(32, 25, 19, .14)); }
+.ch-logo .dorure { clip-path: inset(100% 0 0 0); animation: ch-monte 1.05s var(--douce) .05s forwards, ch-reflet 1.3s cubic-bezier(.4, 0, .2, 1) .75s forwards; }
+@keyframes ch-monte { to { clip-path: inset(0 0 0 0); } }
+@keyframes ch-reflet { to { background-position: -30% 0, 0 0, 0 0; } }
 .ch-meche { position: relative; width: 140px; height: 1px; background: rgba(122, 90, 30, .25); }
 .ch-meche i { position: absolute; left: 0; top: -9px; width: 7px; height: 11px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
   background: linear-gradient(#f6d58a, #c98a2c); animation: ch-meche 1.5s var(--douce) forwards; }
@@ -58,7 +65,7 @@ em { font-style: normal; color: var(--or-texte); }
 /* ── la barre ──────────────────────────────────────────────────────────── */
 .barre { position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: var(--barre); display: flex; align-items: center;
   justify-content: space-between; gap: 12px; padding: 0 clamp(14px, 3vw, 36px); padding-top: env(safe-area-inset-top);
-  background: url("../images/papier.webp") 0 0 / 512px, var(--papier); background-blend-mode: hard-light; border-bottom: 1px solid rgba(181, 138, 60, .18);
+  background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); border-bottom: 1px solid rgba(181, 138, 60, .18);
   box-shadow: 0 12px 26px -24px rgba(32, 25, 19, .5); }
 .marque { display: flex; align-items: center; text-decoration: none; min-height: 44px; }
 .marque img { display: block; width: auto; }
@@ -98,10 +105,10 @@ em { font-style: normal; color: var(--or-texte); }
   color: #a98138; }
 
 .monde { position: absolute; inset: 0; opacity: 0; }
-/* le monde de couleur est une CIRE (cire.webp fondue en hard-light : marbrures et givre), le nom y est GRAVÉ (arête claire
+/* le monde de couleur est une CIRE (cire-voile.webp : marbrures et givre en voile transparent), le nom y est GRAVÉ (arête claire
    dessous, ombre dessus), et ce mur du fond glisse moins vite que les produits (--mur, posé par app.js) */
 .monde-couche { position: absolute; inset: 0; overflow: hidden; font: clamp(54px, 9.5vh, 120px)/1 var(--display);
-  background: url("../images/grain.webp") 0 0 / 64px, url("../images/cire.webp") center / 560px, var(--teinte); background-blend-mode: normal, hard-light; }
+  background: url("../images/grain.webp") 0 0 / 64px, url("../images/cire-voile.webp") center / 560px, var(--teinte); }
 .monde-couche .rangs { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .08em;
   transform: translate3d(var(--mur, 0%), 0, 0); will-change: transform; }
 .monde-couche .rang { opacity: .5; text-shadow: 0 .02em 0 rgba(255, 255, 255, .55), 0 -.014em 0 rgba(32, 25, 19, .22); }
@@ -127,7 +134,7 @@ em { font-style: normal; color: var(--or-texte); }
 
 /* au téléphone, les panneaux sont des CARTES de papier de coton (opaques : la scène bouge dessous et un flou coûterait
    cher), avec une épaisseur : l'arête claire en haut, l'ombre de contact serrée, puis l'ombre portée large */
-.verre { background: url("../images/papier.webp") 0 0 / 512px, #fafaf8; background-blend-mode: hard-light; border: 1px solid var(--verre-bord); border-radius: 26px;
+.verre { background: url("../images/papier-carte.webp") 0 0 / 512px, #fafaf8; border: 1px solid var(--verre-bord); border-radius: 26px;
   box-shadow: 0 1px 2px rgba(32, 25, 19, .1), 0 12px 24px -18px rgba(32, 25, 19, .28), 0 30px 60px -36px rgba(32, 25, 19, .38),
     inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(32, 25, 19, .05); }
 .verre-accroche { position: absolute; left: clamp(16px, 4.5vw, 72px); top: 50%; transform: translateY(-20%); width: min(380px, 31vw);
@@ -141,7 +148,7 @@ em { font-style: normal; color: var(--or-texte); }
 .pastille { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px 6px 6px; border-radius: 16px; cursor: pointer;
   border: 1px solid transparent; background: rgba(255, 255, 255, .35); text-align: left; font: 600 14px/1.2 var(--texte); color: var(--encre);
   transition: border-color .25s, background-color .25s; }
-.pastille i { width: 36px; height: 36px; flex: none; border-radius: 12px; background: url("../images/cire.webp") center / 140px, var(--c); background-blend-mode: hard-light;
+.pastille i { width: 36px; height: 36px; flex: none; border-radius: 12px; background: url("../images/cire-voile.webp") center / 140px, var(--c);
   box-shadow: inset 0 0 0 1px rgba(32, 25, 19, .12), inset 0 -8px 12px rgba(255, 255, 255, .45); }
 .pastille small { display: block; font-weight: 400; font-size: 12.5px; color: var(--encre-3); }
 .pastille[aria-checked="true"] { border-color: var(--or); background: rgba(255, 255, 255, .78); }
@@ -162,7 +169,7 @@ em { font-style: normal; color: var(--or-texte); }
 /* ── la vitrine ───────────────────────────────────────────────────────── */
 #vitrine { height: 100vh; overflow: hidden; }
 .vitrine-titre { position: absolute; left: 50%; top: calc(var(--barre) + 16px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
-  text-align: center; display: grid; gap: 4px; padding: 10px 22px 11px; border-radius: 999px; background: url("../images/papier.webp") 0 0 / 512px, var(--papier); background-blend-mode: hard-light;
+  text-align: center; display: grid; gap: 4px; padding: 10px 22px 11px; border-radius: 999px; background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier);
   box-shadow: 0 1px 2px rgba(32, 25, 19, .1), 0 10px 26px -18px rgba(32, 25, 19, .45), inset 0 1px 0 rgba(255, 255, 255, .8); pointer-events: none; }
 .vitrine-titre .sur { color: var(--profond); }
 .vitrine-titre .phrase { font: clamp(20px, 2vw, 28px)/1.15 var(--display); color: var(--encre); }
@@ -209,8 +216,8 @@ em { font-style: normal; color: var(--or-texte); }
 .points button[aria-selected="true"]::before { width: 22px; border-radius: 4px; background: var(--encre); }
 
 /* ── la maison (sombre) ─────────────────────────────────────────────── */
-/* le sombre est une toile de LIN (lin.webp fondue en hard-light), jamais un aplat */
-.sombre { background: url("../images/lin.webp") 0 0 / 192px, #1d1712; background-blend-mode: hard-light; color: #f3ece0; }
+/* le sombre est une toile de LIN (lin-sombre.webp, déjà fondue dans sa couleur), jamais un aplat */
+.sombre { background: url("../images/lin-sombre.webp") 0 0 / 192px, #1d1712; color: #f3ece0; }
 .sombre .sur { color: var(--or-clair); }
 .sombre em { color: var(--or-clair); }
 #maison { position: relative; z-index: 3; padding: 88px 22px; overflow: hidden; isolation: isolate;
@@ -253,22 +260,19 @@ em { font-style: normal; color: var(--or-texte); }
 .cachet { width: clamp(150px, 36vw, 190px); aspect-ratio: 481 / 342; margin-bottom: 4px; translate: 0 var(--prof, 0px);
   filter: drop-shadow(0 1px 1px rgba(32, 25, 19, .3)) drop-shadow(0 10px 12px rgba(32, 25, 19, .16));
   transform: scale(1.12); transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
-.cachet span { display: block; width: 100%; height: 100%; clip-path: circle(0% at 50% 50%);
-  -webkit-mask: url("../images/logo-barre.webp") center / contain no-repeat; mask: url("../images/logo-barre.webp") center / contain no-repeat;
-  background: linear-gradient(105deg, rgba(255, 249, 232, 0) 40%, rgba(255, 249, 232, .8) 50%, rgba(255, 249, 232, 0) 60%) 130% 0 / 260% 100% no-repeat,
-    url("../images/or.webp") 0 0 / 96px, linear-gradient(172deg, #e9c681 0%, #c8975a 48%, #996a2d 100%);
+.cachet span { clip-path: circle(0% at 50% 50%);
   transition: clip-path .7s cubic-bezier(.16, 1, .3, 1), background-position 1.6s .35s cubic-bezier(.4, 0, .2, 1); }
 .cachet.vu { transform: scale(1); }
 .cachet.vu span { clip-path: circle(100% at 50% 50%); background-position: -30% 0, 0 0, 0 0; }
 .reseaux { display: flex; gap: 10px; }
-.pied { position: relative; z-index: 3; background: url("../images/lin.webp") 0 0 / 192px, #1d1712; background-blend-mode: hard-light;
+.pied { position: relative; z-index: 3; background: url("../images/lin-sombre.webp") 0 0 / 192px, #1d1712;
   box-shadow: inset 0 24px 36px -28px rgba(0, 0, 0, .7); color: #cbbfae; text-align: center; padding: 48px 20px calc(48px + env(safe-area-inset-bottom)); display: grid; gap: 8px; font-size: 14px; }
 .pied-marque { display: block; width: min(250px, 62vw); height: auto; margin: 0 auto 10px; }
 .pied-credit a { color: var(--or-clair); }
 
 /* ── la fiche détail ──────────────────────────────────────────────── */
 #details { width: min(920px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 28px;
-  background: url("../images/papier.webp") 0 0 / 512px, var(--papier); background-blend-mode: hard-light; color: var(--encre);
+  background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); color: var(--encre);
   box-shadow: 0 2px 6px rgba(20, 16, 12, .12), 0 40px 90px -30px rgba(20, 16, 12, .5), inset 0 1px 0 rgba(255, 255, 255, .7); }
 #details::backdrop { background: rgba(29, 23, 18, .55); backdrop-filter: blur(4px); }
 .det-cadre { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
@@ -276,7 +280,7 @@ em { font-style: normal; color: var(--or-texte); }
   display: grid; place-items: center; background: rgba(252, 248, 241, .85); box-shadow: inset 0 0 0 1px rgba(32, 25, 19, .15); }
 .det-fermer svg { width: 20px; height: 20px; }
 /* le visuel est une ALCÔVE de cire à la couleur du produit : l'ombre du haut et du bas la creuse */
-.det-visuel { background: url("../images/grain.webp") 0 0 / 64px, url("../images/cire.webp") center / 480px, var(--teinte); background-blend-mode: normal, hard-light;
+.det-visuel { background: url("../images/grain.webp") 0 0 / 64px, url("../images/cire-voile.webp") center / 480px, var(--teinte);
   box-shadow: inset 0 30px 44px -34px rgba(32, 25, 19, .3), inset 0 -46px 56px -50px rgba(32, 25, 19, .34); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 40px; min-height: 380px; }
 .det-visuel svg { width: min(240px, 70%); height: auto; }
 .det-photo { display: block; width: 100%; max-height: 420px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(60, 40, 20, .18)) drop-shadow(0 22px 26px rgba(60, 40, 20, .2)); }
@@ -306,7 +310,7 @@ em { font-style: normal; color: var(--or-texte); }
 .panier[hidden] { display: none; }
 .panier-voile { position: absolute; inset: 0; background: rgba(29, 23, 18, .45); opacity: 0; transition: opacity .35s; }
 .panier.ouvert .panier-voile { opacity: 1; }
-.panier-feuille { position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); background: url("../images/papier.webp") 0 0 / 512px, var(--papier); background-blend-mode: hard-light; display: flex; flex-direction: column;
+.panier-feuille { position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform .45s var(--douce); box-shadow: -30px 0 60px -30px rgba(20, 16, 12, .4); }
 .panier.ouvert .panier-feuille { transform: none; }
 .panier-tete { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid rgba(181, 138, 60, .2); }
@@ -316,7 +320,7 @@ em { font-style: normal; color: var(--or-texte); }
 .panier-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .panier-liste li { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; background: rgba(181, 138, 60, .08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 2px rgba(32, 25, 19, .06); }
-.panier-liste .vignette { width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; background: url("../images/cire.webp") center / 140px, var(--c); background-blend-mode: hard-light; }
+.panier-liste .vignette { width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center; background: url("../images/cire-voile.webp") center / 140px, var(--c); }
 .panier-liste .vignette svg { width: 34px; height: auto; }
 .panier-liste .vignette img { width: 46px; height: 46px; object-fit: contain; }
 .panier-liste .vignette img:not(.detouree) { object-fit: cover; border-radius: 9px; }
@@ -344,7 +348,7 @@ em { font-style: normal; color: var(--or-texte); }
 
 /* le verre dépoli seulement au PC : la scène 3D bouge dessous, et un flou recalculé à chaque image coûte cher au téléphone */
 @media (hover: hover) and (min-width: 900px) {
-  .verre { background: url("../images/grain.webp") 0 0 / 64px, var(--verre); background-blend-mode: normal; backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25); }
+  .verre { background: url("../images/grain.webp") 0 0 / 64px, var(--verre); backdrop-filter: blur(16px) saturate(1.25); -webkit-backdrop-filter: blur(16px) saturate(1.25); }
 }
 
 /* ── téléphone ───────────────────────────────────────────────────── */
@@ -391,8 +395,8 @@ em { font-style: normal; color: var(--or-texte); }
 @media (max-width: 360px) { .onglets button { padding: 0 9px; font-size: 12.5px; } }
 
 /* ── sur mesure : la bougie personnalisée (son vocal du 12/12) ─────── */
-#evenements { position: relative; z-index: 3; background: url("../images/grain.webp") 0 0 / 64px, url("../images/papier.webp") 0 0 / 512px, linear-gradient(180deg, #f8f4ed 0%, var(--papier) 100%);
-  background-blend-mode: normal, hard-light, normal; }
+#evenements { position: relative; z-index: 3; background: linear-gradient(180deg, rgba(250, 245, 236, .7) 0%, rgba(250, 245, 236, 0) 65%),
+  url("../images/grain.webp") 0 0 / 64px, url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); }
 .evenements-cadre { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .evenements-texte { display: grid; gap: 16px; justify-items: start; }
 .evenements-texte h2 { font: clamp(34px, 4.4vw, 58px)/1.02 var(--display); }
@@ -408,11 +412,11 @@ em { font-style: normal; color: var(--or-texte); }
   filter: drop-shadow(0 4px 5px rgba(60, 40, 20, .16)) drop-shadow(0 26px 30px rgba(60, 40, 20, .2)); }
 
 #perso { width: min(1000px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 28px;
-  background: url("../images/papier.webp") 0 0 / 512px, var(--papier); background-blend-mode: hard-light; color: var(--encre);
+  background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); color: var(--encre);
   box-shadow: 0 2px 6px rgba(20, 16, 12, .12), 0 40px 90px -30px rgba(20, 16, 12, .5), inset 0 1px 0 rgba(255, 255, 255, .7); }
 #perso::backdrop { background: rgba(29, 23, 18, .55); backdrop-filter: blur(4px); }
 .perso-cadre { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; }
-.perso-visuel { background: url("../images/cire.webp") center / 480px, radial-gradient(circle at 50% 38%, #fbf7ef 0%, #efe6d6 100%); background-blend-mode: hard-light;
+.perso-visuel { background: url("../images/cire-voile.webp") center / 480px, radial-gradient(circle at 50% 38%, #fbf7ef 0%, #efe6d6 100%);
   box-shadow: inset -30px 0 44px -40px rgba(32, 25, 19, .3); display: grid; place-items: center; align-content: center;
   gap: 12px; padding: 28px; }
 .perso-note { font-size: 12.5px; color: var(--encre-3); text-align: center; max-width: 26em; }
@@ -450,5 +454,4 @@ em { font-style: normal; color: var(--or-texte); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .ch-mot { stroke-dashoffset: 0; fill-opacity: 1; }
 }
