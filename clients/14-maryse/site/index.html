@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/app.css?v=20261212f">
+<link rel="stylesheet" href="assets/css/app.css?v=20261213a">
 </head>
 <body>
 
@@ -130,6 +130,27 @@
     </div>
   </section>
 
+  <section id="evenements" aria-labelledby="evenements-titre">
+    <div class="cadre evenements-cadre">
+      <div class="evenements-texte">
+        <p class="sur">Sur mesure</p>
+        <h2 id="evenements-titre">Votre événement, <em>sur l'étiquette.</em></h2>
+        <p class="evenements-phrase">Mariage, soutenance, anniversaire, baptême ou cadeau d'entreprise : Maryse prépare vos bougies avec votre texte sur l'étiquette.</p>
+        <ol class="evenements-etapes">
+          <li><b>1</b><span>Vous choisissez l'occasion et le parfum.</span></li>
+          <li><b>2</b><span>Vous écrivez votre texte : il s'affiche sur la bougie.</span></li>
+          <li><b>3</b><span>Maryse vous répond sur WhatsApp avec son devis.</span></li>
+        </ol>
+        <p class="evenements-prix">Le prix dépend du nombre de bougies.</p>
+        <button type="button" class="bouton bouton-or" data-perso>Personnaliser ma bougie <span aria-hidden="true">→</span></button>
+      </div>
+      <figure class="evenements-visuel">
+        <canvas class="evenements-pot" width="780" height="900" aria-hidden="true"></canvas>
+        <figcaption>Exemple d'étiquette</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="avis" aria-labelledby="avis-titre" hidden>
     <div class="cadre">
       <p class="sur">Elles en parlent</p>
@@ -183,6 +204,37 @@
   </div>
 </dialog>
 
+<dialog id="perso" aria-labelledby="perso-titre">
+  <div class="perso-cadre">
+    <button type="button" class="det-fermer" data-fermer aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="perso-visuel">
+      <canvas class="perso-pot" width="780" height="900" aria-hidden="true"></canvas>
+      <p class="perso-note">Aperçu indicatif : Maryse prépare l'étiquette finale avec vous.</p>
+    </div>
+    <form class="perso-fiche" novalidate>
+      <p class="sur">Bougie personnalisée</p>
+      <h2 id="perso-titre">Votre texte, <em>sur sa bougie.</em></h2>
+      <fieldset class="perso-occasions"><legend>L'occasion</legend><label><input type="radio" name="occasion" value="Mariage" checked><span>Mariage</span></label><label><input type="radio" name="occasion" value="Soutenance"><span>Soutenance</span></label><label><input type="radio" name="occasion" value="Anniversaire"><span>Anniversaire</span></label><label><input type="radio" name="occasion" value="Baptême"><span>Baptême</span></label><label><input type="radio" name="occasion" value="Entreprise"><span>Entreprise</span></label><label><input type="radio" name="occasion" value="Autre"><span>Autre</span></label></fieldset>
+      <label><span class="l">Le texte de l'étiquette <b aria-hidden="true">*</b></span><input name="texte" maxlength="28" placeholder="Exemple : Awa &amp; Koffi" required></label>
+      <label>Un petit mot <small>(facultatif)</small><input name="mot" maxlength="56" placeholder="Exemple : Merci d'être à nos côtés"></label>
+      <div class="perso-deux">
+        <label>Date de l'événement<input name="date" type="date"></label>
+        <label><span class="l">Nombre de bougies <b aria-hidden="true">*</b></span><input name="quantite" type="number" min="1" max="100000" step="1" inputmode="numeric" placeholder="Exemple : 50" required></label>
+      </div>
+      <label>Le parfum<select name="parfum"><option>Vanille</option><option>Fruits de passion</option><option>Lavande</option><option value="">À voir avec Maryse</option></select></label>
+      <div class="perso-deux">
+        <label><span class="l">Votre prénom <b aria-hidden="true">*</b></span><input name="prenom" autocomplete="given-name" maxlength="60" required></label>
+        <label><span class="l">Téléphone <b aria-hidden="true">*</b></span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="01 XX XX XX XX" required></label>
+      </div>
+      <label>Précisions <small>(facultatif)</small><textarea name="precisions" maxlength="300" rows="2" placeholder="Couleurs, emballage, ruban, livraison…"></textarea></label>
+      <p class="perso-prix">Le prix dépend du nombre de bougies : Maryse vous répond sur WhatsApp avec son devis.</p>
+      <p class="perso-erreur" role="alert"></p>
+      <button type="submit" class="bouton bouton-or bouton-large">Envoyer ma demande à Maryse</button>
+      <p class="panier-note">Rien n'est payé ici : la demande part sur le WhatsApp de Maryse.</p>
+    </form>
+  </div>
+</dialog>
+
 <div id="panier" class="panier" hidden>
   <div class="panier-voile" data-fermer></div>
   <aside class="panier-feuille" role="dialog" aria-modal="true" aria-labelledby="panier-titre">
@@ -213,6 +265,6 @@
   </aside>
 </div>
 
-<script type="module" src="assets/js/app.js?v=20261212f"></script>
+<script type="module" src="assets/js/app.js?v=20261213a"></script>
 </body>
 </html>

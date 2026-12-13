@@ -1,10 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261212f";
-import { svgProduit } from "./dessins.js?v=20261212f";
-import { commande } from "./commande.js?v=20261212f";
-import { ambiance } from "./son.js?v=20261212f";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213a";
+import { svgProduit } from "./dessins.js?v=20261213a";
+import { commande } from "./commande.js?v=20261213a";
+import { perso } from "./perso.js?v=20261213a";
+import { ambiance } from "./son.js?v=20261213a";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -19,6 +20,7 @@ const NOM_FAMILLE = { bougies: "Bougie", savons: "Savon", parfums: "Parfum" };
 const etat = { famille: "bougies", courant: 0, vedette: VEDETTE, p: 0, t: 0, rotation: 0, prise: false };
 const liste = () => PRODUITS.filter((p) => p.famille === etat.famille);
 const actuel = () => liste()[etat.courant];
+let scene = null;   // la 3D, chargée après le premier écran
 
 // ── le chargement : la fumée écrit MARYSE ─────────────────────────────────────────────────────────────────────────
 (() => {
@@ -30,12 +32,16 @@ const actuel = () => liste()[etat.courant];
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261212f", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213a", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7a5a1e", fond: "rgba(247,243,236,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
 const compte = $(".btn-panier .compte");
 const cmd = commande({ maison: MAISON, produits: PRODUITS, son, surChangement: (n) => { compte.hidden = !n; compte.textContent = n; } });
+// la bougie personnalisée : son étiquette (un canvas) est AUSSI la texture de sa bougie 3D, réécrite à chaque lettre
+const PERSO = PRODUITS.find((p) => p.perso);
+const pers = PERSO ? perso({ maison: MAISON, produit: PERSO, son, surEtiquette: () => scene?.majEtiquette?.() }) : null;
+if (PERSO && pers) PERSO.corps = { ...PERSO.corps, toile: pers.toile };
 $(".btn-panier").addEventListener("click", () => cmd.ouvrir());
 function ajouterAuPanier(p, q = 1) {
   cmd.ajouter(p.id, q); son.jouer("cristal");
@@ -54,7 +60,7 @@ if (MAISON.avis.length) { $("#avis").hidden = false;
   $(".avis-liste").innerHTML = MAISON.avis.map((a) => `<figure><blockquote>${esc(a.texte)}</blockquote><figcaption>${esc(a.nom)}</figcaption></figure>`).join(""); }
 
 // ── le héros : les senteurs (les bougies) et la bougie dessinée en attendant la 3D ────────────────────────────────
-const bougies = PRODUITS.filter((p) => p.forme === "pot");   // les senteurs du héros (le coffret n'en est pas une)
+const bougies = PRODUITS.filter((p) => p.forme === "pot" && !p.perso);   // les senteurs du héros (ni le coffret, ni la personnalisée)
 const pastilles = $(".pastilles");
 pastilles.innerHTML = bougies.map((p) => `<button type="button" class="pastille" role="radio" aria-checked="${p === etat.vedette}" data-id="${p.id}" style="--c:${p.matiere}">
   <i></i><span>${esc(p.nom)}<small>${esc(p.senteur)}</small></span></button>`).join("");
@@ -116,6 +122,7 @@ function peindreFiche() {
   fiche.famille.textContent = (p.forme === "coffret" ? "Coffret" : NOM_FAMILLE[p.famille]); fiche.rang.textContent = `${etat.courant + 1}/${n}`;
   fiche.nom.textContent = p.nom; fiche.senteur.textContent = ligneDe(p);
   fiche.prix.textContent = prixTexte(p); fiche.exemple.hidden = !p.exemple;
+  $("#fiche-ajouter").textContent = p.perso ? "Personnaliser" : "Ajouter";
   points.innerHTML = liste().map((x, i) => `<button type="button" role="tab" aria-selected="${i === etat.courant}" aria-label="${esc(x.nom)}" data-i="${i}"></button>`).join("");
   const fam = FAMILLES.find((f) => f.id === etat.famille);
   $("#vitrine-famille").textContent = fam.nom; $("#vitrine-phrase").textContent = fam.phrase;
@@ -132,7 +139,7 @@ function choisir(i, { silence = false } = {}) {
   etat.courant = i; etat.rotation = 0; vitesse = 0;
   peindreFiche(); mondeVers(actuel(), etat.t > 0.95);
   if (!silence) son.jouer("page");
-  if (actuel().forme === "pot" && etat.t > 0.5) etat.vedette = actuel();
+  if (actuel().forme === "pot" && !actuel().perso && etat.t > 0.5) etat.vedette = actuel();
 }
 function famille(f, { aller = true } = {}) {
   if (f !== etat.famille) { etat.famille = f; etat.courant = 0; etat.rotation = 0; peindreFiche(); mondeVers(actuel(), etat.t > 0.95); son.jouer("page"); }
@@ -141,8 +148,15 @@ function famille(f, { aller = true } = {}) {
 $$(".onglets button").forEach((b) => b.addEventListener("click", () => famille(b.dataset.famille)));
 $(".fleche-prec").addEventListener("click", () => choisir(etat.courant - 1));
 $(".fleche-suiv").addEventListener("click", () => choisir(etat.courant + 1));
-$("#fiche-ajouter").addEventListener("click", () => ajouterAuPanier(actuel()));
-$("#fiche-details").addEventListener("click", () => ouvrirDetails(actuel()));
+$("#fiche-ajouter").addEventListener("click", () => (actuel().perso ? pers?.ouvrir() : ajouterAuPanier(actuel())));
+$("#fiche-details").addEventListener("click", () => (actuel().perso ? pers?.ouvrir() : ouvrirDetails(actuel())));
+// « Personnaliser ma bougie » (section Sur mesure) : la vitrine se met sur la bougie personnalisée, la fenêtre s'ouvre
+document.querySelectorAll("[data-perso]").forEach((b) => b.addEventListener("click", () => {
+  if (!PERSO) return;
+  if (etat.famille !== "bougies") famille("bougies", { aller: false });
+  choisir(liste().indexOf(PERSO), { silence: true });
+  pers?.ouvrir();
+}));
 $$("[data-aller='vitrine']").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); allerVitrine(); }));
 function allerVitrine() {
   const v = $("#vitrine"); const y = v.getBoundingClientRect().top + scrollY;
@@ -216,13 +230,13 @@ $$(".piliers li, .cachet").forEach((x) => vu.observe(x));
 
 // ── la 3D (chargée après le premier écran) ──────────────────────────────────────────────────────────────────────
 const toileEl = $("#scene");
-let scene = null;
+// (scene : déclarée en haut, la bougie personnalisée la prévient dès le départ)
 function webgl() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
 async function chargerScene() {
   if (!webgl()) return;
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261212f");
+    const { creerScene } = await import("./scene.js?v=20261213a");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");
@@ -318,4 +332,4 @@ function boucle(maintenant) {
 // ── le départ ────────────────────────────────────────────────────────────────────────────────────────────────────
 peindreFiche(); mondeVers(actuel(), false);
 requestAnimationFrame(boucle);
-window.__maryse = { etat, cmd, choisir, famille, PRODUITS };
+window.__maryse = { etat, cmd, choisir, famille, PRODUITS, pers, get scene() { return scene; } };

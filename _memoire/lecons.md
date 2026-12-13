@@ -3106,3 +3106,13 @@ interpolation de mouvement (`monde/_outils/fluidifier_videos.py`). Puis trois pi
 en boucle à sa première image en la reprenant (le décodeur cherche l'image clé), relancer une vidéo que le navigateur met en
 pause, et télécharger EN ENTIER (blob) une vidéo qu'on voit en permanence : en ligne, la lecture en continu attendait le
 réseau (6 gels jusqu'à 1,2 s, aucun en local). Mesurer en suivant `currentTime` toutes les 100 ms, en ligne ET en local.
+
+### 2026-12-13 · Le premier passage sur un objet 3D figeait la page (MARYSE)
+three.js compile les shaders d'un objet à son PREMIER affichage : le coffret voisin de la bougie personnalisée gelait la page
+3,5 s au premier glissé. Toute scène à plusieurs produits précompile en tâche de fond (`renderer.compileAsync(scene, camera)`
+dans `requestIdleCallback`), et une mesure de fluidité regarde la PLUS LONGUE image, pas seulement la moyenne.
+
+### 2026-12-13 · Comparer le rendu à la photo du produit, pas à l'idée du matériau (MARYSE)
+J'allais flouter la rose derrière le logo d'un pot en verre givré. Ses photos de face la montrent nette : un film collé rend
+le dépoli transparent. Seul le dos, sans film, la floute. Avant de « corriger » un rendu, le poser à côté de la vraie photo.
+

@@ -35,7 +35,7 @@ html = (SITE / "index.html").read_text(encoding="utf-8")
 app = (SITE / "assets/js/app.js").read_text(encoding="utf-8")
 versions = set(re.findall(r"\?v=(\d{8}[a-z])", html + app + (SITE / "assets/js/commande.js").read_text(encoding="utf-8")))
 verif("une seule version ?v= partout", len(versions) == 1, str(versions))
-md5 = lambda p: hashlib.md5(Path(p).read_bytes()).hexdigest()
+md5 = lambda p: hashlib.md5(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()   # les fins de ligne (CRLF de git sous Windows) ne comptent pas
 verif("son.js = celui du socle, au caractère près", md5(SITE / "assets/js/son.js") == md5(SOCLE / "son.js"))
 appel = app[app.index("ambiance("): app.index("ambiance(") + 400]
 src = re.search(r'musique:\s*"([^"]+)"', appel)
@@ -57,10 +57,14 @@ verif("aucun prix inventé tant que les produits sont des exemples",
 # les vrais produits (photos de Maryse, _outils/produits.py) : chacun a ses médias, et chaque fichier existe
 med = (SITE / "assets/js/medias.js").read_text(encoding="utf-8")
 MED = json.loads(med.split("export const MEDIAS = ", 1)[1].strip().rstrip(";"))
-reels = re.findall(r'id: "([^"]+)"[^}]*?exemple: false', cat.replace("\n", " "))
+reels = re.findall(r'id: "([^"]+)"[^}]*?exemple: false(?![^}]*perso: true)', cat.replace("\n", " "))
 verif("chaque vrai produit du catalogue a ses photos", reels and all(MED.get(i, {}).get("photos") for i in reels), ", ".join(i for i in reels if not MED.get(i)))
-manquants = [f for v in MED.values() for f in v["photos"] + ([v["corps"]["cire"], v["corps"]["logo"]] if "corps" in v else []) if not (SITE / f).exists()]
+manquants = [f for v in MED.values() for f in v["photos"] + [v["corps"][k] for k in ("cire", "logo", "dessus", "rose", "relief", "vierge") if k in v.get("corps", {})]
+             if not (SITE / f).exists()]
 verif("ses photos détourées et ses cires déroulées sont toutes là", not manquants, ", ".join(manquants))
+perso = re.search(r'id: "bougie-personnalisee".*?\}', cat, flags=re.S)
+verif("la bougie personnalisée est au catalogue, SANS prix (sur devis : c'est Maryse qui le donne)",
+      perso and "prix: null" in perso.group(0) and "surDevis: true" in perso.group(0))
 exemples = "exemple: true" in cat
 verif("image de partage : l'aperçu tant qu'il y a des exemples, l'adresse définitive ensuite",
       ("apercu.maryse.pages.dev/assets/images/og.jpg" in html) if exemples else ('content="https://maryse.pages.dev/assets/images/og.jpg"' in html and "apercu." not in html))
@@ -117,8 +121,9 @@ with sync_playwright() as pw:
         page.click(".panier-fiche button[type=submit]"); time.sleep(0.3)
         msg = page.text_content(".panier-erreur")
         verif("la commande refuse une fiche incomplète", "prénom" in msg and "téléphone" in msg and "adresse" in msg, msg)
-        page.fill("input[name=prenom]", "Afi"); page.fill("input[name=tel]", "01 97 00 00 00"); page.fill("input[name=adresse]", "Fidjrossè, près de l'église")
-        page.check("input[name=cadeau]"); page.fill("textarea[name=mot]", "Joyeux anniversaire")
+        page.fill(".panier-fiche input[name=prenom]", "Afi"); page.fill(".panier-fiche input[name=tel]", "01 97 00 00 00")
+        page.fill(".panier-fiche input[name=adresse]", "Fidjrossè, près de l'église")
+        page.check(".panier-fiche input[name=cadeau]"); page.fill(".panier-fiche textarea[name=mot]", "Joyeux anniversaire")
         page.click(".panier-fiche button[type=submit]"); time.sleep(0.4)
         ouverts = page.evaluate("window.__ouverts")
         u = ouverts[-1] if ouverts else ""
@@ -129,6 +134,34 @@ with sync_playwright() as pw:
               all(k in texte for k in ("Je souhaite commander", "Prénom : Afi", "Téléphone : 01 97 00 00 00", "Livraison : Fidjrossè", "Emballage cadeau : oui", "Joyeux anniversaire")), texte[:120])
         verif("un prix absent s'écrit « à confirmer », jamais deviné", "prix à confirmer" in texte or "F" in texte)
         page.keyboard.press("Escape"); time.sleep(0.5)
+        # ── la bougie personnalisée (son vocal du 12/12) ──
+        page.evaluate("document.querySelector('#evenements').scrollIntoView()"); time.sleep(4.0)
+        dessine = page.evaluate("""(() => { const c = document.querySelector('.evenements-pot'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+            let n = 0; for (let i = 3; i < d.length; i += 4 * 97) if (d[i] > 0) n++; return n; })()""")
+        verif("la section « Sur mesure » dessine son pot et son étiquette", dessine > 300, str(dessine))
+        page.click("#evenements [data-perso]"); time.sleep(0.9)
+        verif("« Personnaliser ma bougie » ouvre la fenêtre", page.evaluate("document.querySelector('#perso').open"))
+        f = page.evaluate("({ nom: document.querySelector('#fiche-nom').textContent, b: document.querySelector('#fiche-ajouter').textContent })")
+        verif("la vitrine se met sur la bougie personnalisée, bouton « Personnaliser »", f["nom"] == "Bougie personnalisée" and f["b"] == "Personnaliser", str(f))
+        signe = """(() => { const c = __maryse.pers.toile, d = c.getContext('2d').getImageData(568, 50, 400, 80).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i]; return s; })()"""
+        avant = page.evaluate(signe)
+        page.fill("#perso input[name=texte]", "Bravo Kofi"); time.sleep(0.4)
+        verif("l'étiquette (celle de la bougie 3D) s'écrit avec le texte du visiteur", page.evaluate(signe) != avant)
+        page.click("#perso button[type=submit]"); time.sleep(0.3)
+        msg = page.text_content(".perso-erreur")
+        verif("la demande refuse une fiche incomplète", "nombre de bougies" in msg and "prénom" in msg, msg)
+        page.click("#perso .perso-occasions label:has(input[value=Soutenance])")
+        page.fill("#perso input[name=quantite]", "40"); page.fill("#perso input[name=prenom]", "Afi"); page.fill("#perso input[name=tel]", "01 97 00 00 00")
+        page.click("#perso button[type=submit]"); time.sleep(0.4)
+        ouverts = page.evaluate("window.__ouverts")
+        u = ouverts[-1] if ouverts else ""
+        texte = unquote(u.split("?text=")[-1]) if u else ""
+        verif("la demande part vers le WhatsApp de Maryse", u.startswith(f"https://wa.me/{NUMERO}?text="), u[:60])
+        verif("la demande porte occasion, texte, nombre, prénom et téléphone",
+              all(k in texte for k in ("bougies personnalisées", "Occasion : Soutenance", "Texte sur l'étiquette : Bravo Kofi", "Nombre de bougies : 40",
+                                        "Prénom : Afi", "Téléphone : 01 97 00 00 00", "devis")), texte[:160])
+        verif("la demande ne porte AUCUN prix (c'est Maryse qui le donne)", not re.search(r"\d\s*F\b", texte), texte[:160])
+        page.keyboard.press("Escape"); time.sleep(0.4)
         verif("aucune erreur dans la console", not erreurs, " | ".join(erreurs[:3]))
         verif("aucun fichier manquant", not manquants, " | ".join(manquants[:3]))
         if pret is not None:

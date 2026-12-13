@@ -101,13 +101,16 @@ function iconeNote(nom) {   // les notes qui s'échappent : un dessin au trait d
     g.stroke();
   });
 }
-function petale(l, h, creux, ouvre) {   // un pétale de rose moulée : étroit à la base, large et ROND au bord, creusé en coupe
-  const geo = new THREE.PlaneGeometry(l, h, 10, 10);
+function petale(l, h, creux, ouvre, onde = 0) {   // un pétale de rose moulée : étroit à la base, LARGE et ROND au bord, creusé en coupe
+  const geo = new THREE.PlaneGeometry(1, 1, 12, 12);
   const pos = geo.attributes.position;
   for (let j = 0; j < pos.count; j++) {
-    const t = Math.min(1, Math.max(0, (pos.getY(j) + h / 2) / h));   // borné : l'arrondi rendait -1e-17, et la racine un NaN
-    const x = pos.getX(j) * (0.34 + 0.66 * Math.sqrt(Math.max(0, 1 - (1 - t) ** 2))) * Math.sqrt(Math.max(0, 1 - t ** 6));
-    pos.setXYZ(j, x, t * h, creux * (x * x) / l - ouvre * t * t * h);
+    const u = pos.getX(j) * 2;                                            // -1 → 1 d'un bord à l'autre
+    const t = Math.min(1, Math.max(0, pos.getY(j) + 0.5));               // 0 à la base, 1 au bord
+    const larg = 0.34 + 0.66 * Math.sin(Math.min(1, t / 0.72) * Math.PI / 2);   // s'élargit jusqu'aux trois quarts et le reste
+    const x = u * larg * l / 2;
+    const y = h * t * (1 - 0.34 * u * u * t * t);                        // le haut s'arrondit : les coins descendent
+    pos.setXYZ(j, x, y, creux * (x * x) / l - ouvre * t * t * h + onde * h * t * t * Math.sin(u * 4.6 + t * 3));
   }
   geo.computeVertexNormals();
   return geo;
@@ -136,6 +139,8 @@ function environnement(renderer) {
   panneau(8, 1.4, [0, 5.8, 0], "#fff8ee", 3.5);   // la lumière du plafond
   panneau(3, 2, [0, 0.5, -5.8], "#f2dfbf", 1.4);
   panneau(4, 1, [0, -5.8, 0], "#c9a982", 0.6);    // le sol chaud
+  panneau(0.8, 5.5, [-4.3, 1.4, -2.0], "#ffffff", 6); // deux bandes de lumière en retrait : le filet blanc sur le verre
+  panneau(0.8, 5.5, [4.4, 1.4, -1.5], "#fff4e6", 4.5);
   const t = pm.fromScene(s, 0.035).texture; pm.dispose(); return t;
 }
 
@@ -162,8 +167,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMapping = THREE.NeutralToneMapping;      // Khronos PBR Neutral : la tonalité des photos de produits
+  renderer.toneMappingExposure = 1.0;
   const ratioMax = Math.min(window.devicePixelRatio || 1, faible ? 1.5 : 2);
   let ratio = ratioMax;
   renderer.setPixelRatio(ratio);
@@ -183,6 +188,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
   const ombreTex = degrade([[0, "rgba(58,38,18,.62)"], [0.5, "rgba(58,38,18,.2)"], [1, "rgba(58,38,18,0)"]]);
   const haloTex = degrade([[0, "rgba(255,214,140,1)"], [0.25, "rgba(255,180,90,.45)"], [1, "rgba(255,160,60,0)"]]);
   const flaqueTex = degrade([[0, "rgba(255,226,170,1)"], [0.45, "rgba(255,190,110,.5)"], [1, "rgba(255,170,80,0)"]]);
+  const contactTex = degrade([[0, "rgba(40,28,16,.6)"], [0.8, "rgba(40,28,16,.46)"], [0.9, "rgba(40,28,16,.14)"], [1, "rgba(40,28,16,0)"]]);
   const marbreTex = new THREE.TextureLoader().load("assets/images/marbre.webp");
   marbreTex.colorSpace = THREE.SRGBColorSpace; marbreTex.wrapS = marbreTex.wrapT = THREE.RepeatWrapping; marbreTex.repeat.set(2, 0.6); marbreTex.anisotropy = aniso;
 
@@ -195,6 +201,76 @@ export async function creerScene({ canvas, produits, faible = false }) {
   socle.add(pierre, anneau); scene.add(socle);
 
   // ── les produits ───────────────────────────────────────────────────────────────────────────────────────────────────
+  function contact(r, force = 1) {      // l'ombre serrée là où le verre touche la table : c'est elle qui pose l'objet
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(r * 2.3, r * 2.3), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false, opacity: force }));
+    m.rotation.x = -Math.PI / 2; m.position.y = 0.005; return m;
+  }
+  function fusion(geos) {    // plusieurs géométries indexées en une seule (un seul appel de dessin)
+    let nv = 0, ni = 0; geos.forEach((g) => { nv += g.attributes.position.count; ni += g.index.count; });
+    const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), idx = new Uint32Array(ni);
+    let ov = 0, oi = 0;
+    geos.forEach((g) => {
+      pos.set(g.attributes.position.array, ov * 3); nor.set(g.attributes.normal.array, ov * 3);
+      const ix = g.index.array; for (let k = 0; k < ix.length; k++) idx[oi + k] = ix[k] + ov;
+      ov += g.attributes.position.count; oi += ix.length;
+    });
+    const out = new THREE.BufferGeometry();
+    out.setAttribute("position", new THREE.BufferAttribute(pos, 3)); out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
+    out.setIndex(new THREE.BufferAttribute(idx, 1)); return out;
+  }
+  function fresnel(mat, a0, a1, puiss = 2.6) {   // le verre : presque invisible de face, laiteux et brillant sur les bords
+    mat.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>",
+        `float frs = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), ${puiss.toFixed(2)});
+        diffuseColor.a = clamp(diffuseColor.a * mix(${a0.toFixed(3)}, ${a1.toFixed(3)}, frs), 0.0, 1.0);
+        #include <opaque_fragment>`);
+    };
+    mat.customProgramCacheKey = () => `fresnel-${a0}-${a1}-${puiss}`;
+    return mat;
+  }
+  // LA ROSE AU TRAVERS DU DÉPOLI (13/12, d'après sa photo prise de dos) : derrière le verre givré, la rose n'est qu'une
+  // lueur rose floue. Pour chaque point de la paroi, on suit le regard dans le pot : plus il passe près de la rose, plus
+  // le dépoli prend sa couleur et s'épaissit (la forme nette disparaît). Dans la fenêtre du film (verre rendu clair par
+  // le film collé) rien ne change : la rose y reste nette, comme sur ses photos de face. La lueur suit la lumière du
+  // verre, donc s'allume avec la bougie.
+  function lueurRose(mesh, centre, rayon, couleur) {
+    const mat = mesh.material, avant = mat.onBeforeCompile, cle = mat.customProgramCacheKey();
+    const u = { uRoseC: { value: centre }, uRoseR: { value: rayon }, uRoseCol: { value: new THREE.Color(couleur) }, uCamO: { value: new THREE.Vector3() } };
+    mat.onBeforeCompile = (sh, r) => {
+      avant(sh, r);
+      Object.assign(sh.uniforms, u);
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObjP;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvObjP = transformed;");
+      sh.fragmentShader = sh.fragmentShader
+        .replace("#include <common>", "#include <common>\nvarying vec3 vObjP;\nuniform vec3 uRoseC, uRoseCol, uCamO;\nuniform float uRoseR;")
+        .replace("#include <opaque_fragment>", `{
+          vec3 dirO = normalize(vObjP - uCamO), versC = uRoseC - vObjP;
+          float t = dot(versC, dirO);
+          vec3 q = versC - dirO * max(t, 0.0); q.y *= 1.45;
+          float k = step(0.0, t) * exp(-dot(q, q) / (uRoseR * uRoseR * 1.3));
+          #ifdef USE_ALPHAMAP
+            k *= smoothstep(0.25, 0.65, texture2D(alphaMap, vAlphaMapUv).g);
+          #endif
+          float lum = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+          outgoingLight = mix(outgoingLight, uRoseCol * (lum * 1.05 + 0.04), k * 0.62);
+          diffuseColor.a = mix(diffuseColor.a, max(diffuseColor.a, 0.94), k);
+        }
+        #include <opaque_fragment>`);
+    };
+    mat.customProgramCacheKey = () => cle + "-lueur";
+    mesh.onBeforeRender = (r, s, cam) => { u.uCamO.value.copy(cam.position); mesh.worldToLocal(u.uCamO.value); };
+  }
+  function boiteArrondie(l, h, pr, r, seg = 5) {   // une boîte aux arêtes adoucies (le carton n'a jamais d'arête vive)
+    const geo = new THREE.BoxGeometry(l, h, pr, seg, seg, seg), pos = geo.attributes.position, nor = geo.attributes.normal;
+    const a = new THREE.Vector3(), c = new THREE.Vector3(), hx = l / 2 - r, hy = h / 2 - r, hz = pr / 2 - r;
+    for (let i = 0; i < pos.count; i++) {
+      a.fromBufferAttribute(pos, i);
+      c.set(THREE.MathUtils.clamp(a.x, -hx, hx), THREE.MathUtils.clamp(a.y, -hy, hy), THREE.MathUtils.clamp(a.z, -hz, hz));
+      a.sub(c); const n = a.lengthSq() > 1e-12 ? a.normalize() : a.set(0, 1, 0);
+      nor.setXYZ(i, n.x, n.y, n.z); pos.setXYZ(i, c.x + n.x * r, c.y + n.y * r, c.z + n.z * r);
+    }
+    return geo;
+  }
   function ombre(rayon) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(rayon * 2, rayon * 2), new THREE.MeshBasicMaterial({ map: ombreTex, transparent: true, depthWrite: false }));
     m.rotation.x = -Math.PI / 2; m.position.y = 0.003; return m;
@@ -211,46 +287,127 @@ export async function creerScene({ canvas, produits, faible = false }) {
     if (repete) { t.wrapS = THREE.RepeatWrapping; t.repeat.set(repete[0], repete[1]); }
     return (IMAGES[url] = t);
   }
+  const TOILES = [];   // les étiquettes dessinées dans la page (la bougie personnalisée) : réécrites à chaque lettre
+  function toileTex(cv) { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; TOILES.push(t); return t; }
+  const RELIEFS = {};
+  await Promise.all([...new Set(produits.map((p) => p.corps?.relief).filter(Boolean))].map((url) => new Promise((ok) => {
+    const im = new Image();
+    im.onload = () => {
+      const n = im.width, c = document.createElement("canvas"); c.width = n; c.height = im.height;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, n, im.height).data, h = new Float32Array(n * im.height);
+      for (let i = 0; i < h.length; i++) h[i] = d[i * 4] / 255;
+      RELIEFS[url] = { h, n }; ok();
+    };
+    im.onerror = () => ok(); im.src = url;
+  })));
   const LUEUR = new THREE.Color("#ff9a3c"), BLANC = new THREE.Color("#ffffff");
   const FORMES = { givre: { haut: 0.395, bas: 0.374, ep: 0.022 }, clair: { haut: 0.392, bas: 0.314, ep: 0.02 } };
-  const boisMat = new THREE.MeshStandardMaterial({ color: 0xc9ac7c, roughness: 0.6 });
-  const mecheMat = new THREE.MeshStandardMaterial({ color: 0x2b2119, roughness: 0.9 });
   const jointMat = new THREE.MeshStandardMaterial({ color: 0xf1efea, roughness: 0.75 });
   function tour(h0, h1, rayon, n = 28) {   // une paroi tournée de h0 à h1 (u = 0,5 devant, v = 0 en bas)
     const pts = [];
     for (let i = 0; i <= n; i++) { const h = h0 + (h1 - h0) * i / n; pts.push(new THREE.Vector2(rayon(h), h)); }
     return new THREE.LatheGeometry(pts, 128, -Math.PI, Math.PI * 2);
   }
-  function roseCire(couleur, R) {   // une rose moulée : un bouton serré au cœur, des pétales en spirale qui s'ouvrent au bord
-    const g = new THREE.Group();
-    const mat = new THREE.MeshStandardMaterial({ color: couleur, roughness: 0.42, side: THREE.DoubleSide, emissive: LUEUR.clone(), emissiveIntensity: 0 });
-    // [pétales, distance au cœur, hauteur, largeur, ouverture (rad), creux] : un dôme serré, comme ses roses moulées
-    [[3, 0.06, 0.62, 0.55, 0, 2], [4, 0.2, 0.62, 0.62, 0.12, 1.8], [5, 0.36, 0.6, 0.7, 0.3, 1.6], [6, 0.54, 0.54, 0.74, 0.52, 1.4], [7, 0.72, 0.44, 0.74, 0.8, 1.2]]
+  function roseCire(couleur, rayon, tex = null, onde = 0) {
+    // une rose moulée : un bouton serré au cœur, des pétales en spirale qui s'ouvrent au bord, bâtie en UNE géométrie.
+    // Sa PHOTO prise d'en haut (_outils/produits.py) y est projetée d'aplomb : ses vrais pétales, ses vraies ombres.
+    const R = 0.15, tmp = new THREE.Group(), geos = [];
+    // [pétales, distance au cœur, hauteur, largeur, ouverture (rad), creux] : sur ses photos de profil la rose est un
+    // dôme compact, haute d'environ la moitié de sa largeur ; le cœur est un bouton fermé, seul le dernier rang s'ouvre
+    [[3, 0.03, 0.8, 0.5, -0.16, 2.7], [5, 0.15, 0.82, 0.6, -0.02, 2.3], [6, 0.29, 0.78, 0.7, 0.13, 2.0], [7, 0.44, 0.7, 0.78, 0.27, 1.7],
+      [8, 0.6, 0.58, 0.84, 0.42, 1.4], [9, 0.75, 0.44, 0.86, 0.62, 1.15]]
       .forEach(([n, rho, h, l, beta, creux], a) => {
-      const geo = petale(l * R, h * R * 1.45, creux, 0.18);
-      for (let i = 0; i < n; i++) {
-        const pivot = new THREE.Group(); pivot.rotation.y = (i / n) * Math.PI * 2 + a * 0.73;
-        const incl = new THREE.Group(); incl.position.z = rho * R; incl.rotation.x = beta; pivot.add(incl);
-        const m = new THREE.Mesh(geo, mat); m.rotation.y = Math.PI; incl.add(m); g.add(pivot);
-      }
-    });
-    const coeur = new THREE.Mesh(new THREE.SphereGeometry(0.2 * R, 16, 12), mat); coeur.scale.y = 1.5; coeur.position.y = 0.28 * R; g.add(coeur);
+        const base = petale(l * R, h * R * 1.45, creux, 0.2, onde);
+        for (let i = 0; i < n; i++) {
+          const pivot = new THREE.Group(); pivot.rotation.y = (i / n) * Math.PI * 2 + a * 0.73;
+          const incl = new THREE.Group(); incl.position.z = rho * R; incl.rotation.x = beta; pivot.add(incl);
+          const m = new THREE.Mesh(base); m.rotation.y = Math.PI; incl.add(m); tmp.add(pivot);
+          tmp.updateMatrixWorld(true); geos.push(base.clone().applyMatrix4(m.matrixWorld));
+        }
+      });
+    const coeur = new THREE.SphereGeometry(0.22 * R, 18, 12); coeur.scale(1, 1.9, 1); coeur.translate(0, 0.5 * R, 0); geos.push(coeur);
+    const geo = fusion(geos);
+    // à l'échelle du rayon mesuré sur sa photo, puis la projection d'en haut (le carré de la photo couvre 1,08 rayon)
+    const pos = geo.attributes.position; let rmax = 0, ymax = 0;
+    for (let i = 0; i < pos.count; i++) { rmax = Math.max(rmax, Math.hypot(pos.getX(i), pos.getZ(i))); ymax = Math.max(ymax, pos.getY(i)); }
+    geo.scale(rayon / rmax, (0.88 * rayon) / ymax, rayon / rmax);          // le dôme : 0,44 fois le diamètre, comme sur ses photos
+    geo.computeVertexNormals();
+    const uv = new Float32Array(pos.count * 2), Rt = rayon * 1.08;
+    for (let i = 0; i < pos.count; i++) { uv[2 * i] = 0.5 + pos.getX(i) / (2 * Rt); uv[2 * i + 1] = 0.5 - pos.getZ(i) / (2 * Rt); }
+    geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    const mat = new THREE.MeshPhysicalMaterial({ color: tex ? 0xffffff : couleur, map: tex, roughness: 0.5, sheen: 0.45, sheenRoughness: 0.45,
+      sheenColor: new THREE.Color(couleur).lerp(BLANC, 0.55), side: THREE.DoubleSide, emissive: LUEUR.clone(), emissiveIntensity: 0 });
+    const g = new THREE.Group(); g.add(new THREE.Mesh(geo, mat));
     return { g, mat };
   }
-  function couvercleBambou(R) {   // son couvercle de bambou, et le joint blanc qui entre dans le pot
-    const g = new THREE.Group(), ep = 0.082;
-    const cote = new THREE.Mesh(new THREE.CylinderGeometry(R, R, ep - 0.014, 128, 1, true),
-      new THREE.MeshStandardMaterial({ map: image("assets/images/bambou-cote.webp", [3, 1]), roughness: 0.62 }));
-    const dessus = new THREE.Mesh(new THREE.CircleGeometry(R - 0.007, 128), new THREE.MeshStandardMaterial({ map: image("assets/images/bambou-dessus.webp"), roughness: 0.55 }));
+  function roseRelief(couleur, rayon, tex, rel) {
+    // sa rose est MOULÉE (un bloc de cire plein) : la hauteur vient de sa photo (_outils/produits.py, relief.png),
+    // la couleur aussi, projetée d'aplomb, au même point : le relief et l'image tombent pile ensemble
+    const NR = 46, NA = 132, Rt = rayon * 1.08, H = 0.88 * rayon, n = rel.n, hh = rel.h;
+    const lire = (x, z) => {
+      const fx = Math.min(n - 1.001, Math.max(0, (x / (2 * Rt) + 0.5) * (n - 1)));
+      const fz = Math.min(n - 1.001, Math.max(0, (z / (2 * Rt) + 0.5) * (n - 1)));
+      const i = Math.floor(fx), j = Math.floor(fz), a = fx - i, b = fz - j;
+      return (hh[j * n + i] * (1 - a) + hh[j * n + i + 1] * a) * (1 - b) + (hh[(j + 1) * n + i] * (1 - a) + hh[(j + 1) * n + i + 1] * a) * b;
+    };
+    const pos = [0, lire(0, 0) * H, 0], uv = [0.5, 0.5], idx = [];
+    for (let i = 1; i <= NR; i++) {
+      const r = (i / NR) * Rt;
+      for (let k = 0; k < NA; k++) {
+        const a = (k / NA) * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r, hv = lire(x, z);
+        pos.push(x, hv > 0.01 ? hv * H : -0.006, z); uv.push(0.5 + x / (2 * Rt), 0.5 - z / (2 * Rt));   // hors de la fleur : sous la cire
+      }
+    }
+    for (let k = 0; k < NA; k++) idx.push(0, 1 + ((k + 1) % NA), 1 + k);
+    for (let i = 1; i < NR; i++) for (let k = 0; k < NA; k++) {
+      const a = 1 + (i - 1) * NA + k, b = 1 + (i - 1) * NA + ((k + 1) % NA), c = 1 + i * NA + k, d = 1 + i * NA + ((k + 1) % NA);
+      idx.push(a, b, c, b, d, c);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx); geo.computeVertexNormals();
+    // l'ombre entre les pétales : plus sombre là où la cire est raide (sous un pétale) et près du pied
+    const nor = geo.attributes.normal, pp = geo.attributes.position, col = new Float32Array(pp.count * 3);
+    for (let i = 0; i < pp.count; i++) {
+      const v = (0.6 + 0.4 * THREE.MathUtils.smoothstep(nor.getY(i), 0.15, 0.85)) * (0.86 + 0.14 * Math.min(1, Math.max(0, pp.getY(i)) / H * 1.6));
+      col[3 * i] = col[3 * i + 1] = col[3 * i + 2] = v;
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, map: tex, bumpMap: tex, bumpScale: 0.7, roughness: 0.52, sheen: 0.4, sheenRoughness: 0.5,
+      sheenColor: new THREE.Color(couleur).lerp(BLANC, 0.55), emissive: LUEUR.clone(), emissiveIntensity: 0, envMapIntensity: 0.8 });
+    const g = new THREE.Group(); g.add(new THREE.Mesh(geo, mat));
+    return { g, mat };
+  }
+  function couvercleBambou(R) {   // son couvercle de bambou (le grain en relief), arêtes arrondies, et le joint qui entre dans le pot
+    const g = new THREE.Group(), ep = 0.082, rb = 0.012;
+    const dTex = image("assets/images/bambou-dessus.webp"), cTex = image("assets/images/bambou-cote.webp", [3, 1]);
+    const coteMat = new THREE.MeshPhysicalMaterial({ map: cTex, bumpMap: cTex, bumpScale: 1.4, roughness: 0.58, sheen: 0.15, sheenRoughness: 0.6 });
+    const dessusMat = new THREE.MeshPhysicalMaterial({ map: dTex, bumpMap: dTex, bumpScale: 1.4, roughness: 0.55, sheen: 0.15, sheenRoughness: 0.6 });
+    const cote = new THREE.Mesh(new THREE.CylinderGeometry(R, R, ep - 2 * rb, 128, 1, true), coteMat);
+    const dessus = new THREE.Mesh(new THREE.CircleGeometry(R - rb, 128), dessusMat);
     dessus.rotation.x = -Math.PI / 2; dessus.position.y = ep / 2;
-    const arrondi = new THREE.Mesh(new THREE.TorusGeometry(R - 0.007, 0.007, 8, 128), boisMat); arrondi.rotation.x = Math.PI / 2; arrondi.position.y = ep / 2 - 0.007;
-    const arrondiBas = arrondi.clone(); arrondiBas.position.y = -ep / 2 + 0.007;
-    const dessous = new THREE.Mesh(new THREE.CircleGeometry(R - 0.007, 64), boisMat); dessous.rotation.x = Math.PI / 2; dessous.position.y = -ep / 2;
+    const arrondi = new THREE.Mesh(new THREE.TorusGeometry(R - rb, rb, 12, 128), coteMat); arrondi.rotation.x = Math.PI / 2; arrondi.position.y = ep / 2 - rb;
+    const arrondiBas = arrondi.clone(); arrondiBas.position.y = -ep / 2 + rb;
+    const dessous = new THREE.Mesh(new THREE.CircleGeometry(R - rb, 64), dessusMat); dessous.rotation.x = Math.PI / 2; dessous.position.y = -ep / 2;
     const joint = new THREE.Mesh(new THREE.CylinderGeometry(R - 0.03, R - 0.034, 0.03, 64), jointMat); joint.position.y = -ep / 2 - 0.015;
     g.add(cote, dessus, arrondi, arrondiBas, dessous, joint);
     g.userData.ep = ep;
     return g;
   }
+  // le film imprimé de l'étiquette (±54° autour du devant) : lui seul brille, le verre givré reste mat
+  const filmTex = texDe(toile(256, 64, (gc, l, h) => {
+    gc.fillStyle = "#000"; gc.fillRect(0, 0, l, h);
+    gc.filter = "blur(2px)"; gc.fillStyle = "#fff"; gc.fillRect(l * (0.5 - 54 / 360), 0, l * (108 / 360), h * 0.94);
+  }), { srgb: false, aniso });
+  const metalMat = new THREE.MeshStandardMaterial({ color: 0xc9c6bf, metalness: 1, roughness: 0.32 });
+  const mecheGeo = (() => {   // la mèche : coton blanc tressé (ses bougies sont neuves : photos de Nuit Divine), le bout à peine doré
+    const geo = new THREE.CylinderGeometry(0.0056, 0.0072, 0.075, 8, 8), pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+    const coton = new THREE.Color("#f2ede2"), bout = new THREE.Color("#cdbfa4"), c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) { c.copy(coton).lerp(bout, THREE.MathUtils.smoothstep(pos.getY(i), 0.022, 0.0375)); col.set([c.r, c.g, c.b], 3 * i); }
+    geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); return geo;
+  })();
+  const mecheMatV = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 });
   function potReel(p, { givre = p.corps.verre === "givre", couvercle = !!p.couvercle } = {}) {
     const g = new THREE.Group(), c = p.corps;
     const F = givre ? FORMES.givre : FORMES.clair;
@@ -259,56 +416,79 @@ export async function creerScene({ canvas, produits, faible = false }) {
       return h >= arrondi ? r : r - arrondi + Math.sqrt(Math.max(0, arrondi * arrondi - (arrondi - h) ** 2)); };
     const rInt = (h) => F.bas + (F.haut - F.bas) * h - F.ep;
     const lueurs = [];
-    // la photo déroulée (sa cire derrière le film imprimé) : sur le verre s'il est givré, sur la cire s'il est clair
-    const cireTex = image(c.cire);
+    // la photo déroulée (sa cire derrière le film imprimé) : sur le verre s'il est givré, sur la cire s'il est clair.
+    // Le film brille (vernis sur sa largeur), le verre givré autour reste mat.
+    const cireTex = c.toile ? toileTex(c.toile) : image(c.cire);
     const base = givre ? 0 : c.bas;
     cireTex.repeat.set(1, (c.haut - base) / (c.haut - c.bas)); cireTex.offset.set(0, -(c.bas - base) / (c.haut - c.bas));
-    const bandeMat = new THREE.MeshStandardMaterial({ map: cireTex, emissiveMap: cireTex, emissive: BLANC.clone(), emissiveIntensity: 0.32,
-      roughness: givre ? 0.5 : 0.62, envMapIntensity: 0.55 });
-    lueurs.push({ m: bandeMat, i0: 0.32, i1: 0.62 });
+    const bandeMat = new THREE.MeshPhysicalMaterial({ map: cireTex, emissiveMap: cireTex, emissive: BLANC.clone(), emissiveIntensity: 0.3,
+      roughness: givre ? 0.5 : 0.62, envMapIntensity: 0.55, ...(givre ? { clearcoat: 1, clearcoatMap: filmTex, clearcoatRoughness: 0.12 } : {}) });
+    lueurs.push({ m: bandeMat, i0: 0.3, i1: 0.6 });
     const bande = new THREE.Mesh(tour(base, c.haut, givre ? rExt : (h) => rInt(h) - 0.003), bandeMat);
     g.add(bande);
-    // la cire au-dessus de la photo, et son dessus (le blanc grenu des photos du dessus)
-    const cireMat = new THREE.MeshStandardMaterial({ color: c.teinteCire, roughness: 0.85, emissive: LUEUR.clone(), emissiveIntensity: 0 });
+    // la cire au-dessus de la photo
+    const cireMat = new THREE.MeshStandardMaterial({ color: c.teinteCire, roughness: 0.8, emissive: LUEUR.clone(), emissiveIntensity: 0 });
     lueurs.push({ m: cireMat, i0: 0, i1: 0.3 });
     g.add(new THREE.Mesh(tour(c.haut - 0.01, c.niveau, (h) => rInt(h) - 0.003, 4), cireMat));
-    const dessusMat = new THREE.MeshStandardMaterial({ color: 0xf8f5ef, roughness: 0.9, emissive: LUEUR.clone(), emissiveIntensity: 0 });
-    lueurs.push({ m: dessusMat, i0: 0, i1: 0.32 });
-    const dessus = new THREE.Mesh(new THREE.CircleGeometry(rInt(c.niveau) - 0.002, 96), dessusMat);
-    dessus.rotation.x = -Math.PI / 2; dessus.position.y = c.niveau; g.add(dessus);
-    const flaque = new THREE.Mesh(new THREE.CircleGeometry(rInt(c.niveau) - 0.01, 64), new THREE.MeshBasicMaterial({ map: flaqueTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-    flaque.rotation.x = -Math.PI / 2; flaque.position.y = c.niveau + 0.003; g.add(flaque);
-    // sa rose de cire, et ses mèches
+    // le DESSUS : sa vraie cire, photographiée d'en haut (le grain en relief sous la flamme)
+    const dTex = c.dessus ? image(c.dessus) : null;
+    const dessusMat = new THREE.MeshStandardMaterial({ color: dTex ? 0xffffff : 0xf8f5ef, map: dTex, bumpMap: dTex, bumpScale: 0.9,
+      roughness: 0.78, emissive: LUEUR.clone(), emissiveIntensity: 0 });
+    lueurs.push({ m: dessusMat, i0: 0, i1: 0.3 });
     const ri = rInt(c.niveau);
-    const rose = roseCire(p.rose || "#efe4d2", 0.15);
-    rose.g.position.set(p.posRose[0] * ri, c.niveau, p.posRose[1] * ri); rose.g.rotation.y = 0.6; g.add(rose.g);
+    const dessus = new THREE.Mesh(new THREE.CircleGeometry(ri - 0.002, 96), dessusMat);
+    dessus.rotation.x = -Math.PI / 2; dessus.position.y = c.niveau; g.add(dessus);
+    const flaque = new THREE.Mesh(new THREE.CircleGeometry(ri - 0.01, 64), new THREE.MeshBasicMaterial({ map: flaqueTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    flaque.rotation.x = -Math.PI / 2; flaque.position.y = c.niveau + 0.003; g.add(flaque);
+    // sa rose de cire, à sa place et à sa taille (mesurées sur la photo du dessus), sa photo projetée dessus
+    const posR = c.posRose || p.posRose || [0, -0.4];
+    const rel = c.relief && RELIEFS[c.relief];
+    const rose = rel && c.rose ? roseRelief(p.rose || "#efe4d2", (c.rayonRose || 0.45) * ri, image(c.rose), rel)
+      : roseCire(p.rose || "#efe4d2", (c.rayonRose || 0.45) * ri, c.rose ? image(c.rose) : null, c.onde || 0);
+    rose.g.position.set(posR[0] * ri, c.niveau, posR[1] * ri); g.add(rose.g);
     lueurs.push({ m: rose.mat, i0: 0, i1: 0.22 });
-    const meches = (p.meches || [[0, 0]]).map(([x, z]) => {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0062, 0.0078, 0.06, 6), mecheMat);
-      m.position.set(x * ri, c.niveau + 0.03, z * ri); m.rotation.z = 0.1 * (x < 0 ? 1 : -1); g.add(m);
-      return new THREE.Vector3(x * ri - 0.003 * (x < 0 ? 1 : -1), c.niveau + 0.06, z * ri);
+    // ses mèches (pastille de métal, coton noirci) ; la braise et la cire qui fond en flaque brillante quand elle brûle
+    const braiseMat = new THREE.MeshBasicMaterial({ color: 0xff7a2a, transparent: true, opacity: 0 });
+    const bassinMat = new THREE.MeshPhysicalMaterial({ color: 0xf1e6cf, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03,
+      transparent: true, opacity: 0, depthWrite: false, envMapIntensity: 1.3, emissive: LUEUR.clone(), emissiveIntensity: 0.12 });
+    const bassins = [];
+    const meches = (c.meches || p.meches || [[0, 0]]).map(([x, z]) => {
+      const sx = x < 0 ? 1 : -1, bx = x * ri, bz = z * ri;
+      const pastille = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.02, 0.004, 20), metalMat); pastille.position.set(bx, c.niveau + 0.0015, bz); g.add(pastille);
+      const m = new THREE.Mesh(mecheGeo, mecheMatV); m.position.set(bx, c.niveau + 0.0375, bz); m.rotation.z = 0.08 * sx; g.add(m);
+      const braise = new THREE.Mesh(new THREE.SphereGeometry(0.0072, 10, 8), braiseMat); braise.position.set(bx - 0.003 * sx, c.niveau + 0.073, bz); g.add(braise);
+      const bassin = new THREE.Mesh(new THREE.CircleGeometry(0.095, 40), bassinMat); bassin.rotation.x = -Math.PI / 2;
+      bassin.position.set(bx, c.niveau + 0.0012, bz); bassin.scale.setScalar(0.35); g.add(bassin); bassins.push(bassin);
+      return new THREE.Vector3(bx - 0.003 * sx, c.niveau + 0.075, bz);
     });
     // le verre
     if (givre) {
       // au-dessus de la photo, le verre givré, en deux faces : la paroi du fond, la flamme, puis celle de devant
-      // (la fenêtre du film d'étiquette y est claire : on voit la rose et la flamme au travers, comme sur ses photos)
+      // (la fenêtre du film d'étiquette y est claire : on voit la rose et la flamme au travers, comme sur ses photos) ;
+      // Fresnel : plus laiteux et plus brillant là où le verre fuit le regard, comme un vrai verre dépoli
       const fen = texDe(fenetreEtiquette(c.haut), { srgb: false, aniso });
-      const givreMat = (cote) => new THREE.MeshPhysicalMaterial({ color: 0xf7f5f0, roughness: 0.55, metalness: 0, transparent: true, alphaMap: fen,
-        side: cote, depthWrite: false, clearcoat: 0.25, clearcoatRoughness: 0.45, envMapIntensity: 0.8, emissive: LUEUR.clone(), emissiveIntensity: 0 });
+      const givreMat = (cote) => fresnel(new THREE.MeshPhysicalMaterial({ color: 0xf7f5f0, roughness: 0.55, metalness: 0, transparent: true, alphaMap: fen,
+        side: cote, depthWrite: false, clearcoat: 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.85, emissive: LUEUR.clone(), emissiveIntensity: 0 }), 0.9, 1.7);
       const geo = tour(c.haut, 1, rExt, 12);
       const dos = new THREE.Mesh(geo, givreMat(THREE.BackSide)); dos.renderOrder = 2;
       const face = new THREE.Mesh(geo, givreMat(THREE.FrontSide)); face.renderOrder = 6;
+      const rr = (c.rayonRose || 0.45) * ri;
+      lueurRose(face, new THREE.Vector3(posR[0] * ri, c.niveau + 0.36 * rr, posR[1] * ri), rr, p.rose || "#efe4d2");
       lueurs.push({ m: dos.material, i0: 0, i1: 0.38 }, { m: face.material, i0: 0, i1: 0.3 });
-      const bord = new THREE.Mesh(new THREE.RingGeometry(rInt(1), rExt(1), 128), new THREE.MeshStandardMaterial({ color: 0xf2f0eb, roughness: 0.5 }));
-      bord.rotation.x = -Math.PI / 2; bord.position.y = 1; g.add(dos, face, bord);
+      // la lèvre du pot : un bord arrondi, plus blanc (on y voit le verre sur toute son épaisseur)
+      const epv = rExt(1) - rInt(1);
+      const levre = new THREE.Mesh(new THREE.TorusGeometry((rExt(1) + rInt(1)) / 2, epv / 2, 10, 128),
+        new THREE.MeshPhysicalMaterial({ color: 0xf6f4ef, roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.2, transparent: true, opacity: 0.92 }));
+      levre.rotation.x = Math.PI / 2; levre.position.y = 1 - epv * 0.15; levre.renderOrder = 6;
+      g.add(dos, face, levre);
     } else {
-      // le gobelet clair : un seul tour fermé (paroi, bord, paroi intérieure, fond épais)
+      // le gobelet clair : un seul tour fermé (paroi, bord, paroi intérieure, fond épais), Fresnel franc
       const pts = [[0, 0], [rExt(0) - 0.02, 0], [rExt(0.02), 0.02]];
       for (let i = 1; i <= 16; i++) { const h = 0.02 + 0.98 * i / 16; pts.push([rExt(h), h]); }
       pts.push([rInt(1) + 0.004, 1], [rInt(1), 0.99]);
       for (let i = 16; i >= 0; i--) { const h = c.bas + (0.99 - c.bas) * i / 16; pts.push([rInt(h), h]); }
       pts.push([0, c.bas]);
-      const verreMat = verre.clone(); verreMat.opacity = 0.3;
+      const verreMat = fresnel(verre.clone(), 0.62, 4.2); verreMat.opacity = 0.17;
       const gob = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 128), verreMat); gob.renderOrder = 2;
       g.add(gob);
     }
@@ -321,7 +501,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
     let couv = null;
     if (couvercle) { couv = couvercleBambou(rExt(1) + 0.004); couv.position.y = 1 + couv.userData.ep / 2; g.add(couv); }
     g.userData = { lueurs, flaque, meches, sommetMeche: meches[0], echelleFlamme: meches.length > 1 ? 0.88 : 1,
-      couvercle: couv, couvercleBase: couv ? couv.position.y : 0,
+      couvercle: couv, couvercleBase: couv ? couv.position.y : 0, braiseMat, bassinMat, bassins, rayonBase: rExt(0), verreClair: !givre,
       ancres: [new THREE.Vector3(-0.32, 0.9, 0.1), new THREE.Vector3(0.44, 0.42, 0.05)], hauteur: 1.0, rayon: 0.58 };
     return g;
   }
@@ -400,38 +580,127 @@ export async function creerScene({ canvas, produits, faible = false }) {
     const e = 0.018, Hm = 0.18;
     const Li = trio.length * dPot + (trio.length + 1) * jeu, Pi = dPot + 0.2;
     const L = Li + 2 * e, Pt = Pi + 2 * e;
-    const blanc = new THREE.MeshStandardMaterial({ color: 0xf7f6f2, roughness: 0.7 });
-    const paroi = (l, h, pr, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(l, h, pr), blanc); b.position.set(x, y, z); g.add(b); return b; };
+    const blanc = new THREE.MeshPhysicalMaterial({ color: 0xf2f2f0, roughness: 0.8, clearcoat: 0.08, clearcoatRoughness: 0.6, sheen: 0.2, sheenRoughness: 0.8, envMapIntensity: 0.32 });
+    const paroi = (l, h, pr, x, y, z) => { const b = new THREE.Mesh(boiteArrondie(l, h, pr, Math.min(l, h, pr) * 0.42), blanc); b.position.set(x, y, z); g.add(b); return b; };
     paroi(L, e, Pt, 0, e / 2, 0);
     paroi(L, Hm, e, 0, Hm / 2, Pt / 2 - e / 2); paroi(L, Hm, e, 0, Hm / 2, -Pt / 2 + e / 2);
     paroi(e, Hm, Pt, L / 2 - e / 2, Hm / 2, 0); paroi(e, Hm, Pt, -L / 2 + e / 2, Hm / 2, 0);
     // le couvercle ouvert : il tourne sur l'arête haute de derrière et se tient debout, un peu renversé
     const charniere = new THREE.Group(); charniere.position.set(0, Hm, -Pt / 2);
-    const plaque = new THREE.Mesh(new THREE.BoxGeometry(L + 0.012, 0.022, Pt + 0.012), blanc); plaque.position.set(0, 0.011, (Pt + 0.012) / 2);
+    const plaque = new THREE.Mesh(boiteArrondie(L + 0.012, 0.022, Pt + 0.012, 0.009), blanc); plaque.position.set(0, 0.011, (Pt + 0.012) / 2);
     charniere.add(plaque); charniere.rotation.x = -(Math.PI / 2 + 0.16); g.add(charniere);
     // les trois bougies
     let milieu = null;
     pots.forEach((pt, i) => {
       pt.scale.setScalar(s); pt.position.set((i - (pots.length - 1) / 2) * (dPot + jeu), e, -0.02); g.add(pt);
       if (i === Math.floor(pots.length / 2)) milieu = pt;
+      if (pt.userData.rayonBase) { const c = contact(pt.userData.rayonBase * s); c.position.set(pt.position.x, e + 0.002, pt.position.z); g.add(c); }
+    });
+    // l'ombre du fond de la boîte : plus sombre le long des parois (la lumière y entre mal)
+    const fondAO = texDe(toile(256, 128, (gc, l, h) => {
+      gc.fillStyle = "rgba(60,44,30,0.30)"; gc.fillRect(0, 0, l, h);
+      gc.globalCompositeOperation = "destination-out"; gc.filter = "blur(14px)";
+      gc.fillStyle = "rgba(0,0,0,0.9)"; gc.fillRect(l * 0.09, h * 0.16, l * 0.82, h * 0.68);
+    }));
+    const ao = new THREE.Mesh(new THREE.PlaneGeometry(Li, Pi), new THREE.MeshBasicMaterial({ map: fondAO, transparent: true, depthWrite: false }));
+    ao.rotation.x = -Math.PI / 2; ao.position.y = e + 0.001; g.add(ao);
+    const paroiAO = texDe(toile(64, 64, (gc, l, h) => {
+      const d = gc.createLinearGradient(0, h, 0, 0); d.addColorStop(0, "rgba(60,44,30,0.34)"); d.addColorStop(1, "rgba(60,44,30,0)");
+      gc.fillStyle = d; gc.fillRect(0, 0, l, h);
+    }));
+    [[Li, 0, -Pi / 2 + 0.001, 0], [Li, 0, Pi / 2 - 0.001, Math.PI], [Pi, -Li / 2 + 0.001, 0, Math.PI / 2], [Pi, Li / 2 - 0.001, 0, -Math.PI / 2]].forEach(([l, x, z, ry]) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(l, Hm - e), new THREE.MeshBasicMaterial({ map: paroiAO, transparent: true, depthWrite: false }));
+      m.position.set(x, e + (Hm - e) / 2, z); m.rotation.y = ry; g.add(m);
     });
     // le papier de soie rouge, froissé, devant les pots et derrière à gauche ; la carte, derrière
-    const papier = new THREE.MeshStandardMaterial({ color: 0xb4232d, roughness: 0.82, side: THREE.DoubleSide });
+    const papier = new THREE.MeshPhysicalMaterial({ color: 0xb01f2b, roughness: 0.72, sheen: 0.8, sheenRoughness: 0.35, sheenColor: new THREE.Color("#ff8a8a"), side: THREE.DoubleSide });
     let graine = 11;
     const hasard = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
     const froisse = (l, h, x, y, z, rx, ry = 0) => {
-      const geo = new THREE.PlaneGeometry(l, h, 16, 5), pos = geo.attributes.position;
-      for (let k = 0; k < pos.count; k++) pos.setZ(k, (hasard() - 0.5) * 0.04 + Math.sin(pos.getX(k) * 40) * 0.008);
+      const geo = new THREE.PlaneGeometry(l, h, 40, 12), pos = geo.attributes.position;   // froissé : plis en tous sens
+      const ph = [hasard() * 6, hasard() * 6, hasard() * 6];
+      for (let k = 0; k < pos.count; k++) {
+        const x = pos.getX(k), y = pos.getY(k);
+        pos.setZ(k, Math.sin(x * 38 + ph[0]) * 0.007 + Math.sin((x + y) * 71 + ph[1]) * 0.004 + Math.sin((x * 0.6 - y) * 120 + ph[2]) * 0.0025 + (hasard() - 0.5) * 0.006);
+      }
       geo.computeVertexNormals();
       const m = new THREE.Mesh(geo, papier); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); g.add(m);
     };
-    froisse(Li - 0.04, 0.12, 0, Hm - 0.035, Pt / 2 - e - 0.05, -0.5);
-    froisse(0.2, 0.14, -L / 2 + 0.16, Hm + 0.06, -Pt / 2 + 0.07, 0.25, 0.3);
-    const carte = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.13, 0.004), new THREE.MeshStandardMaterial({ color: 0xfdfcf9, roughness: 0.6 }));
-    carte.position.set(-L / 2 + 0.2, Hm + 0.1, -Pt / 2 + 0.06); carte.rotation.set(-0.22, 0.18, 0.05); g.add(carte);
+    froisse(Li - 0.04, 0.075, 0, Hm - 0.06, Pt / 2 - e - 0.03, -0.85);
+    // des touffes de papier de soie qui dépassent : aux coins de devant, entre les pots, derrière à gauche (ses photos)
+    const touffe = (x, y, z, taille, ry) => {
+      for (let f = 0; f < 3; f++) {
+        const geo = new THREE.PlaneGeometry(taille, taille * 0.9, 18, 16), pos = geo.attributes.position;
+        const ph = [hasard() * 6, hasard() * 6];
+        for (let k = 0; k < pos.count; k++) {
+          const u = pos.getX(k) / taille, v = pos.getY(k) / taille;
+          pos.setX(k, pos.getX(k) * (0.55 + 0.45 * (v + 0.5)));                       // pincée en bas, ouverte en haut
+          pos.setZ(k, -0.05 * taille * Math.cos(u * 5.5) + Math.sin(u * 23 + ph[0]) * 0.012 * taille + Math.sin((u - v) * 41 + ph[1]) * 0.008 * taille);
+        }
+        geo.computeVertexNormals();
+        const m = new THREE.Mesh(geo, papier); m.position.set(x, y + taille * 0.36, z); m.rotation.set(-0.15 + hasard() * 0.3, ry + f * 1.05, (hasard() - 0.5) * 0.5); g.add(m);
+      }
+    };
+    const pasX = dPot + jeu;
+    touffe(-Li / 2 + 0.03, Hm - 0.05, Pt / 2 - 0.08, 0.11, 0.4); touffe(Li / 2 - 0.03, Hm - 0.05, Pt / 2 - 0.08, 0.1, -0.5);
+    touffe(-pasX / 2, Hm - 0.04, Pt / 2 - 0.09, 0.09, 0.1); touffe(pasX / 2, Hm - 0.04, Pt / 2 - 0.09, 0.09, -0.2);
+    // DERRIÈRE LES POTS, comme sur ses trois photos (13/12) : un lit de papier de soie rouge contre la paroi du fond, une
+    // touffe qui dépasse entre la première et la deuxième bougie, la carte « MERCI » derrière Douce Vanille, un ruban doré
+    // frisé, et à droite un sachet de cellophane plein de grains sombres. Tout dépasse un peu des couvercles, comme chez elle.
+    const fondZ = -Pt / 2 + e;
+    [[-pasX, 0.2], [-pasX / 2, 0.19], [0, 0.18], [pasX / 2, 0.2], [pasX, 0.19]].forEach(([x, t], n) => touffe(x + (n % 2 ? 0.02 : -0.02), 0.2, fondZ + 0.04, t, n * 0.7));
+    touffe(-pasX / 2 - 0.02, 0.35, fondZ + 0.05, 0.16, 0.25);
+    touffe(-pasX - 0.09, 0.32, fondZ + 0.04, 0.12, -0.3);
+    const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), eu = new THREE.Euler(), v = new THREE.Vector3(), un = new THREE.Vector3(1, 1, 1);
+    // le sachet : des grains sombres en vrac (un seul appel de dessin), tassés au fond, le haut froissé et noué
+    const sacC = new THREE.Vector3(pasX + 0.02, 0.45, fondZ + 0.05), sacR = new THREE.Vector3(0.13, 0.09, 0.048);
+    const grainGeo = new THREE.IcosahedronGeometry(0.0085, 1); grainGeo.scale(1, 0.72, 0.8);
+    const grains = new THREE.InstancedMesh(grainGeo, new THREE.MeshPhysicalMaterial({ color: 0x2b211b, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.3 }), 620);
+    for (let n = 0; n < 620; n++) {
+      let x, y, z; do { x = hasard() * 2 - 1; y = hasard() * 2 - 1; z = hasard() * 2 - 1; } while (x * x + y * y + z * z > 1);
+      y = Math.min(y, 0.55);
+      v.set(sacC.x + x * sacR.x * 0.9, sacC.y + y * sacR.y * 0.9, sacC.z + z * sacR.z * 0.88);
+      q.setFromEuler(eu.set(hasard() * 6.3, hasard() * 6.3, hasard() * 6.3));
+      grains.setMatrixAt(n, mtx.compose(v, q, un.setScalar(0.85 + hasard() * 0.35)));
+    }
+    g.add(grains);
+    const filmGeo = new THREE.SphereGeometry(1, 40, 28), fp = filmGeo.attributes.position;
+    for (let n = 0; n < fp.count; n++) {
+      v.fromBufferAttribute(fp, n);
+      const plis = 1 + Math.sin(v.x * 17 + v.y * 9) * 0.035 + Math.sin(v.y * 23 - v.z * 13) * 0.03 + Math.sin(v.z * 29 + v.x * 11) * 0.02;
+      const col = v.y > 0.55 ? Math.max(0.18, 1 - (v.y - 0.55) * 1.8) : 1;        // le col du sachet, serré par le ruban
+      fp.setXYZ(n, v.x * sacR.x * plis * col, v.y * sacR.y * (v.y > 0 ? 1.4 : 1.02), v.z * sacR.z * plis * col);
+    }
+    filmGeo.computeVertexNormals();
+    const film = new THREE.Mesh(filmGeo, fresnel(new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 1, roughness: 0.1,
+      clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.5, depthWrite: false, side: THREE.DoubleSide }), 0.07, 0.75, 2.2));
+    film.position.copy(sacC); film.renderOrder = 3; g.add(film);
+    // le ruban d'or frisé : il part du col du sachet vers la carte
+    const spirale = new THREE.CatmullRomCurve3(Array.from({ length: 32 }, (_, n) => {
+      const t = n / 31; return new THREE.Vector3(sacC.x - 0.02 - t * 0.19, sacC.y + sacR.y * 1.25 - 0.01 + Math.sin(t * 12) * 0.016 - t * 0.02, fondZ + 0.06 + Math.cos(t * 12) * 0.016);
+    }));
+    const ruban = new THREE.Mesh(new THREE.TubeGeometry(spirale, 120, 0.0032, 5), new THREE.MeshStandardMaterial({ color: 0xd9b24a, metalness: 0.85, roughness: 0.3 }));
+    g.add(ruban);
+    // la carte « MERCI » : l'or en capitales, puis ses lignes de texte (trop petites pour être lues, comme sur sa photo)
+    const dessinCarte = (gc, l, h) => {
+      gc.fillStyle = "#fdfcf9"; gc.fillRect(0, 0, l, h);
+      const d = gc.createLinearGradient(0, 50, 0, 112); d.addColorStop(0, "#d6ae55"); d.addColorStop(1, "#9a7428");
+      gc.fillStyle = d; gc.font = "66px Gloock"; gc.textBaseline = "alphabetic"; gc.fillText("MERCI", 40, 112);
+      gc.fillStyle = "rgba(70,58,44,.5)";
+      [[40, 158, 330], [40, 190, 392], [40, 222, 300], [40, 254, 210]].forEach(([x, y, w]) => gc.fillRect(x, y, w, 9));
+    };
+    const cvCarte = toile(512, 320, dessinCarte), carteTex = texDe(cvCarte);
+    document.fonts?.load("66px Gloock").then(() => { dessinCarte(cvCarte.getContext("2d"), 512, 320); carteTex.needsUpdate = true; }).catch(() => {});
+    const carte = new THREE.Mesh(boiteArrondie(0.2, 0.125, 0.004, 0.0018, 2), new THREE.MeshPhysicalMaterial({ color: 0xfdfcf9, roughness: 0.5, sheen: 0.2 }));
+    const recto = new THREE.Mesh(new THREE.PlaneGeometry(0.196, 0.121), new THREE.MeshStandardMaterial({ map: carteTex, roughness: 0.55 }));
+    recto.position.z = 0.0021; carte.add(recto);
+    carte.position.set(-pasX - 0.02, 0.46, fondZ + 0.03); carte.rotation.set(-0.16, 0.12, -0.03); g.add(carte);
     g.scale.setScalar(k);
+    // présenté comme sur ses photos : la boîte s'incline vers nous, posée sur son arête de devant, on voit dedans
+    const incl = 0.3; g.rotation.x = incl; g.position.y = (Pt / 2) * Math.sin(incl) * k;
     const um = milieu.userData;
     g.userData = { lueurs: um.lueurs, flaque: um.flaque, couvercle: um.couvercle, couvercleBase: um.couvercleBase,
+      braiseMat: um.braiseMat, bassinMat: um.bassinMat, bassins: um.bassins,
       meches: (um.meches || []).map((m) => m.clone().multiplyScalar(s).add(milieu.position)), echelleFlamme: s * k * (um.echelleFlamme || 1),
       ancres: [new THREE.Vector3(-L * 0.42, 0.62, 0.1), new THREE.Vector3(L * 0.5, 0.16, Pt / 2)], hauteur: 0.72, rayon: 0.9 };
     g.userData.sommetMeche = g.userData.meches[0];
@@ -441,6 +710,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
     const corps = p.forme === "savon" ? savon(p) : p.forme === "flacon" ? flacon(p) : p.forme === "coffret" ? coffret(p) : pot(p);
     const racine = new THREE.Group();
     racine.add(ombre(corps.userData.rayon * (p.forme === "savon" ? 1.3 : p.forme === "coffret" ? 1.25 : 1.15)), corps);
+    if (corps.userData.rayonBase) racine.add(contact(corps.userData.rayonBase, corps.userData.verreClair ? 0.45 : 1));
     racine.scale.setScalar(0.0001); racine.visible = false; scene.add(racine);
     return { p, racine, corps, pose: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, rotation: 0, force: 0 };
   });
@@ -534,7 +804,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
       if (estCentre && o.pose.s > 0.5) centre = o;
       // la bougie brûle : au héros dès qu'on glisse un peu, dans la vitrine quand elle est au centre
       const brulable = o.p.forme === "pot" || o.p.forme === "coffret";
-      const allume = brulable && ((o.p === heros && t < 0.5 && p > 0.1) || (t >= 0.5 && estCentre));
+      const allume = !etat.eteinte && brulable && ((o.p === heros && t < 0.5 && p > 0.1) || (t >= 0.5 && estCentre));
       o.force += ((allume ? 1 : 0) - o.force) * (1 - Math.exp(-dt * 4));
       const ud = o.corps.userData;
       if (ud.lueurs) {          // ses vraies bougies : la cire, la rose et le verre givré prennent la lumière de la flamme
@@ -543,6 +813,11 @@ export async function creerScene({ canvas, produits, faible = false }) {
           if (l.i0) l.m.emissive.copy(BLANC).lerp(LUEUR, o.force * 0.7);
         }
         ud.flaque.material.opacity = o.force * 0.55;
+        if (ud.bassinMat) {     // la cire fond autour de la mèche : une flaque qui s'étend et qui brille
+          ud.bassinMat.opacity = Math.min(1, o.force * 1.15) * 0.82;
+          for (const b of ud.bassins) b.scale.setScalar(0.35 + 0.65 * etape(0, 1, o.force));
+          ud.braiseMat.opacity = o.force;
+        }
       } else if (ud.cire) {
         ud.cire.emissiveIntensity = o.force * 0.22;
         ud.flaque.material.opacity = o.force * 0.55;
@@ -621,5 +896,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
     return { notes: sorties, etiquettes, boite, ips: images ? null : null };
   }
 
-  return { rendre, taille, get ratio() { return ratio; }, renderer };
+  // tous les matériaux compilés d'avance, en tâche de fond (13/12) : sans cela, le premier passage sur un produit figeait
+  // la page le temps de compiler ses shaders (3,5 s quand le coffret apparaissait à côté de la bougie personnalisée)
+  (window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => { renderer.compileAsync(scene, camera).catch(() => {}); }, { timeout: 1500 });
+  return { rendre, taille, majEtiquette() { TOILES.forEach((t) => { t.needsUpdate = true; }); }, get ratio() { return ratio; }, renderer };
 }

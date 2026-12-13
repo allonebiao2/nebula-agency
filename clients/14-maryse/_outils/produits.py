@@ -24,12 +24,15 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import map_coordinates, median_filter, binary_erosion, binary_opening, gaussian_filter, label
+import cv2
+from scipy.ndimage import (distance_transform_edt, map_coordinates, median_filter, binary_erosion, binary_dilation, binary_opening, binary_closing,
+                           binary_fill_holes, gaussian_filter, label)
 
 sys.stdout.reconfigure(encoding="utf-8")
 ICI = Path(__file__).resolve().parent.parent
 PHOTOS = ICI / "_sources" / "photos"
 MASQUES = ICI / "_sources" / "_travail" / "masques"
+MASQUES_HR = ICI / "_sources" / "_travail" / "masques-hr"      # refaits le 13/12 (coffret, nuit-divine-01)
 SITE = ICI / "site"
 SORTIE = SITE / "assets" / "images" / "produits"
 
@@ -41,19 +44,33 @@ MISE = {"haut": 0.625, "cire": 0.655, "logo_l": 0.48}
 # Par bougie : la photo de face, et sur elle (lignes du DEVANT du pot) : le haut de la bande (juste sous « LES DOUCEURS
 # D'INTÉRIEUR », au-dessus du cœur), la dernière ligne gardée, le fond ; b = demi-hauteur de l'ellipse en haut et en
 # bas de la bande ; givre = verre givré (ses flancs sont plus blancs que la fenêtre claire de l'étiquette).
-# ⛔ nuit-divine-01 n'est pas dans la galerie : son masque emporte le livre posé derrière.
+# ⛔ nuit-divine-01 n'est pas dans la galerie : le livre posé derrière se voit AU TRAVERS du verre clair (vérifié le
+# 13/12 avec le masque haute définition : aucun masque ne l'enlève). Coffret : seule la 02 ; la 01 et la 03 sont tenues
+# à la main sur fond blanc, le masque est flou et la main reste collée à la boîte (photos posées à lui demander).
 BOUGIES = {
     "douce-vanille": dict(face="douce-vanille-07", haut=446, bas=728, fond=752, b=(27, 30), givre=True,
-                          galerie=["03", "07", "01", "05", "06"]),
+                          galerie=["03", "07", "01", "05", "06"], dessus="05", rose="rose", rose_vers=(-0.05, -0.42),
+                          mesures=dict(rose=(364, 526, 105), meches=[(283, 602), (464, 589)])),
     "evasion-passion": dict(face="evasion-passion-01", haut=752, bas=1000, fond=1031, b=(44, 46), givre=True,
-                            galerie=["01", "03", "04", "05", "06"]),
-    "nuit-divine": dict(face="nuit-divine-03", haut=441, bas=668, fond=724, b=(24, 27), givre=False,
-                        galerie=["03", "02", "04"]),
+                            galerie=["01", "03", "04", "05", "06"], dessus="04", rose="rose", rose_vers=(0.26, -0.36), onde=0.32,
+                            mesures=dict(rose=(379, 600, 86), meches=[(333, 676)])),
+    "nuit-divine": dict(face="nuit-divine-03", haut=441, bas=658, fond=724, b=(24, 27), givre=False,
+                        galerie=["03", "02", "04"], dessus="04", rose="creme", rose_vers=(0.28, -0.36), onde=0.12,
+                        mesures=dict(rose=(498, 507, 104), meches=[(450, 350), (552, 387)])),
 }
-# le coffret : ses photos entières, recadrées sur la boîte (la main qui la tient, le sol), en fractions de l'image
-COFFRET = {"coffret-trois-bougies": dict(dossier="coffret-trois", galerie={"02": (0.08, 0.03, 1.0, 0.88),
-                                                                         "01": (0.10, 0.0, 1.0, 0.86),
-                                                                         "03": (0.10, 0.0, 1.0, 0.90)})}
+# le coffret : ses photos DÉTOURÉES depuis le 13/12 (masques BiRefNet de masques-hr/)
+COFFRET = {"coffret-trois-bougies": dict(dossier="coffret-trois", galerie=["02"])}
+
+
+# « BLANC CRÈME », écrit sur ses trois étiquettes : la couleur vers laquelle on ramène la cire. Ses photos sont prises
+# sous une lumière froide (cire mesurée #e9edf0, bleutée) ; on corrige la TEINTE seulement, jamais la luminosité.
+CREME = np.array([0.968, 0.949, 0.906])
+
+
+def vers_creme(ref):
+    """Les gains par canal qui donnent à la couleur `ref` la teinte du blanc crème, à luminosité égale."""
+    ref = np.asarray(ref, dtype=np.float64)
+    return (CREME / CREME.mean()) / (ref / ref.mean())
 
 
 def source(stem):
@@ -64,8 +81,11 @@ def source(stem):
 
 
 def masque(photo):
-    m = MASQUES / (photo.stem + ".png")
-    return m if m.exists() else None
+    for d in (MASQUES_HR, MASQUES):
+        m = d / (photo.stem + ".png")
+        if m.exists():
+            return m
+    return None
 
 
 def ecrire_webp(im, chemin, qualite=88):
@@ -78,24 +98,78 @@ def ecrire_webp(im, chemin, qualite=88):
 
 
 # ── 1. la galerie ──────────────────────────────────────────────────────────────────────────────────────────────────
-def detourer(photo, mq, cote=1000):
-    rgb = Image.open(photo).convert("RGB")
-    a = Image.open(mq).convert("L").resize(rgb.size, Image.LANCZOS)
-    al = np.asarray(a).astype(np.float32) / 255
-    al = np.where(al < 0.12, 0, al)                           # débris de fond
-    lab, n = label(al > 0.5)                                  # le produit seul : un couvercle posé à côté s'en va
+def decontaminer(I, al):
+    """Retire la couleur du fond qui transparaît dans les pixels du bord (le vert de la table, le beige du set) :
+    I = α·F + (1 − α)·B, donc F = (I − (1 − α)·B) / α, B étant le fond voisin (convolution normalisée par 1 − α)."""
+    w = (1 - al) ** 2
+    num = np.dstack([gaussian_filter(I[..., k] * w, 9) for k in range(3)])
+    B = num / np.maximum(gaussian_filter(w, 9), 1e-4)[..., None]
+    F = (I - (1 - al[..., None]) * B) / np.maximum(al, 1e-3)[..., None]
+    bord = ((al > 0.02) & (al < 0.97))[..., None]
+    return np.where(bord, np.clip(F, 0, 1), I)
+
+
+def alpha_net(al, garder="grand"):
+    """L'alpha du modèle, rendu net : les voiles faibles partent, les trous intérieurs se bouchent (un produit n'a pas
+    de trou : le fond vu à travers un verre clair fait partie de sa photo), et seuls les grands morceaux restent."""
+    al = np.clip((al - 0.1) / 0.8, 0, 1)
+    lab, n = label(al > 0.5)
     if n > 1:
         tailles = np.bincount(lab.ravel())[1:]
         garde = np.isin(lab, 1 + np.flatnonzero(tailles >= 0.25 * tailles.max()))
-        loin = ~binary_erosion(~garde, iterations=6)          # la lisière douce autour de ce qu'on garde
-        al = np.where(loin, al, 0)
-    dur = binary_erosion(al > 0.5, iterations=1)             # une lisière d'un pixel en moins : pas de liseré du fond
-    al = np.where(dur, al, al * 0.6)
+        al = np.where(~binary_erosion(~garde, iterations=5), al, 0)
+    plein = binary_fill_holes(al > 0.5)
+    return np.where(plein & (al < 0.5), 1.0, al)
+
+
+def cercle_ransac(pts, essais=2500, tol=2.5, graine=7):
+    """Le cercle qui passe par le plus de points du contour (le bord du pot), même quand un autre objet le touche."""
+    r = np.random.default_rng(graine); meilleur = (0, None)
+    for _ in range(essais):
+        a, b, c = pts[r.choice(len(pts), 3, replace=False)].astype(np.float64)
+        d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]))
+        if abs(d) < 1e-6:
+            continue
+        ux = ((a @ a) * (b[1] - c[1]) + (b @ b) * (c[1] - a[1]) + (c @ c) * (a[1] - b[1])) / d
+        uy = ((a @ a) * (c[0] - b[0]) + (b @ b) * (a[0] - c[0]) + (c @ c) * (b[0] - a[0])) / d
+        rr = np.hypot(a[0] - ux, a[1] - uy)
+        n = int((np.abs(np.hypot(pts[:, 0] - ux, pts[:, 1] - uy) - rr) < tol).sum())
+        if n > meilleur[0]:
+            meilleur = (n, (ux, uy, rr))
+    ux, uy, rr = meilleur[1]
+    dedans = pts[np.abs(np.hypot(pts[:, 0] - ux, pts[:, 1] - uy) - rr) < tol]
+    return cv2.fitEllipse(dedans.astype(np.float32)), dedans      # l'ellipse : la photo n'est jamais tout à fait d'aplomb
+
+
+def contour(m):
+    c, _ = cv2.findContours(m.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    return np.vstack([x[:, 0, :] for x in c])
+
+
+def disque(taille, ell, doux=1.2):
+    """L'alpha d'une ellipse pleine, bord anti-crénelé."""
+    (cx, cy), (ax, ay), ang = ell
+    H, W = taille
+    yy, xx = np.mgrid[:H, :W].astype(np.float32)
+    t = np.deg2rad(ang); x = (xx - cx) * np.cos(t) + (yy - cy) * np.sin(t); y = -(xx - cx) * np.sin(t) + (yy - cy) * np.cos(t)
+    d = np.sqrt((x / (ax / 2)) ** 2 + (y / (ay / 2)) ** 2)
+    return np.clip((1 - d) * (min(ax, ay) / 2) / doux + 0.5, 0, 1)
+
+
+def detourer(photo, mq, cote=1000, rond=False):
+    rgb = Image.open(photo).convert("RGB")
+    I = np.asarray(rgb).astype(np.float32) / 255
+    al = np.asarray(Image.open(mq).convert("L").resize(rgb.size, Image.LANCZOS)).astype(np.float32) / 255
+    al = alpha_net(al)
+    if rond:      # une vue de dessus : le bord du pot est un cercle, un couvercle posé à côté n'en fait pas partie
+        ell, _ = cercle_ransac(contour(al > 0.5))
+        al = disque(al.shape, ell)
+    I = decontaminer(I, al)
     ys, xs = np.nonzero(al > 0.05)
     m = int(0.04 * max(np.ptp(xs), np.ptp(ys)))
     x0, x1 = max(0, xs.min() - m), min(rgb.width, xs.max() + m)
     y0, y1 = max(0, ys.min() - m), min(rgb.height, ys.max() + m)
-    rgba = np.dstack([np.asarray(rgb), (al * 255 + 0.5).astype(np.uint8)])
+    rgba = np.dstack([(I * 255 + 0.5).astype(np.uint8), (al * 255 + 0.5).astype(np.uint8)])
     im = Image.fromarray(rgba, "RGBA").crop((x0, y0, x1, y1))
     im.thumbnail((cote, cote), Image.LANCZOS)
     return im
@@ -107,6 +181,108 @@ def entiere(photo, cote=1000, cadre=None):
         im = im.crop(tuple(int(round(f * (im.width if i % 2 == 0 else im.height))) for i, f in enumerate(cadre)))
     im.thumbnail((cote, cote), Image.LANCZOS)
     return im
+
+
+# ── 1 bis. le dessus de la bougie (sa photo prise d'en haut) ───────────────────────────────────────────────────────
+def vue_dessus(nom, q, cible_rose, cote=768, debug=None):
+    """Le DESSUS de la bougie, pris sur sa photo d'en haut : le disque de cire (redressé en cercle, la rose effacée par
+    inpainting : c'est la rose 3D qui la porte), la texture de la rose (projetée d'en haut sur la rose 3D), et la place
+    de la rose et des mèches. Tourné pour que la rose tombe du côté où le catalogue la met (celui des photos de face)."""
+    photo = source(f"{nom}-{q['dessus']}")
+    rgb = np.asarray(Image.open(photo).convert("RGB"))
+    al = alpha_net(np.asarray(Image.open(masque(photo)).convert("L").resize((rgb.shape[1], rgb.shape[0]), Image.LANCZOS))
+                   .astype(np.float32) / 255)
+    pot, _ = cercle_ransac(contour(al > 0.5))
+    (cx, cy), (ax, ay), _ = pot; Rp = (ax + ay) / 4
+    # le bord de la cire : le cercle le plus franc entre 60 et 94 % du pot (la paroi de verre vue d'en haut l'entoure)
+    gris = cv2.GaussianBlur(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), (5, 5), 0)
+    yy, xx = np.nonzero(cv2.Canny(gris, 25, 75))
+    d = np.hypot(xx - cx, yy - cy)
+    sel = (d > 0.6 * Rp) & (d < 0.94 * Rp)
+    cire, inl = cercle_ransac(np.stack([xx[sel], yy[sel]], 1), tol=1.8)
+    (wx, wy), (wa, wb), wang = cire; Rw = (wa + wb) / 4
+    yy, xx = np.mgrid[:rgb.shape[0], :rgb.shape[1]]
+    dans = disque(al.shape, cire) > 0.5
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(np.float32)
+    # la rose et les mèches : MESURÉES sur la grille (la rose crème sur la cire blanche, les mèches couchées de Nuit
+    # Divine, la mèche claire d'Évasion Passion échappent à un seuil) ; le contour de la rose rose, lui, se lit
+    rx, ry, Rr = q["mesures"]["rose"]; meches = q["mesures"]["meches"]
+    yy, xx = np.mgrid[:rgb.shape[0], :rgb.shape[1]]
+    pres = np.hypot(xx - rx, yy - ry) < Rr * 1.12
+    m = pres & (hsv[..., 1] > 60) if q["rose"] == "rose" else np.hypot(xx - rx, yy - ry) < Rr
+    m = binary_fill_holes(binary_closing(m, iterations=4))
+    # redresser : l'ellipse de la cire devient un cercle de rayon cote/2, puis on tourne vers la place voulue de la rose
+    t = np.deg2rad(wang); u1 = np.array([np.cos(t), np.sin(t)]); u2 = np.array([-np.sin(t), np.cos(t)]); O = np.array([cote / 2] * 2)
+    wa, wb = wa * 0.975, wb * 0.975                     # un rien en dedans : le pied de la paroi de verre reste dehors
+    src = np.float32([[wx, wy], [wx, wy] + wa / 2 * u1, [wx, wy] + wb / 2 * u2]); dst = np.float32([O, O + cote / 2 * u1, O + cote / 2 * u2])
+    E = np.vstack([cv2.getAffineTransform(src, dst), [0, 0, 1]])
+    def vers(pt):                                       # un point de la photo → le cercle redressé, NON tourné
+        return (E @ [pt[0], pt[1], 1])[:2]
+    r0 = vers((rx, ry)) - O
+    phi = np.arctan2(cible_rose[1], cible_rose[0]) - np.arctan2(r0[1], r0[0])
+    Rot = np.array([[np.cos(phi), -np.sin(phi), 0], [np.sin(phi), np.cos(phi), 0], [0, 0, 1]])
+    T = np.array([[1, 0, O[0]], [0, 1, O[1]], [0, 0, 1]]); Ti = np.array([[1, 0, -O[0]], [0, 1, -O[1]], [0, 0, 1]])
+    M = (T @ Rot @ Ti @ E)[:2]
+    plat = cv2.warpAffine(rgb, M, (cote, cote), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT)
+    mr = cv2.warpAffine(m.astype(np.uint8) * 255, M, (cote, cote), flags=cv2.INTER_NEAREST)
+    norme = lambda pt: (((M @ [pt[0], pt[1], 1]) - O) / (cote / 2)).round(4).tolist()
+    rose_c = norme((rx, ry)); echelle = (cote / 2) / ((wa + wb) / 4)
+    rose_r = round(Rr * echelle / (cote / 2), 4)
+    # la cire seule. 1) la lumière de sa pièce (l'ombre du téléphone, le côté plus sombre) est APLANIE : elle tournerait
+    # avec la bougie ; la 3D éclaire. 2) sous la rose, la cire voisine (convolution normalisée) + le grain pris en face.
+    # 3) une ombre douce là où la rose touche la cire.
+    f = plat.astype(np.float32) / 255
+    yy, xx = np.mgrid[:cote, :cote]; rc = np.hypot(xx - cote / 2, yy - cote / 2) / (cote / 2)
+    sous = binary_dilation(mr > 0, iterations=6) | (rc > 0.985)
+    w = (~sous).astype(np.float32)
+    lisse = np.dstack([gaussian_filter(f[..., k] * w, 28) for k in range(3)]) / np.maximum(gaussian_filter(w, 28), 1e-4)[..., None]
+    grain = f - np.dstack([gaussian_filter(f[..., k], 3) for k in range(3)])
+    grain = np.where(sous[..., None], 0.5 * grain[::-1, ::-1], grain) * 0.9   # sous la rose : le grain d'en face
+    grain = np.where((rc > 0.96)[..., None], grain[::-1, ::-1] * 0.6, grain)  # le bord : jamais un reste de verre
+    blanc = np.percentile(f[~sous].reshape(-1, 3), 85, axis=0)                   # la vraie couleur de sa cire, sans ombre
+    blanc = blanc * vers_creme(blanc)
+    cire_f = np.clip(blanc[None, None, :] * (1 + np.clip(grain / np.maximum(lisse, 0.05), -0.25, 0.25)), 0, 1)
+    pied = binary_dilation(mr > 0, iterations=3)                                 # l'ombre douce AUTOUR de la rose
+    ombre_rose = gaussian_filter(pied.astype(np.float32), 7) * (1 - pied)
+    cire_f *= (1 - 0.3 * np.clip(ombre_rose * 2, 0, 1))[..., None]
+    cire_f = np.where((rc > 0.985)[..., None], blanc[None, None, :] * 0.97, cire_f)
+    cire_seule = (cire_f * 255 + 0.5).astype(np.uint8)
+    # la rose : un carré autour d'elle, sur l'image redressée (même échelle, même orientation que la cire)
+    c = np.array(rose_c) * cote / 2 + O; h = int(rose_r * cote / 2 * 1.08)
+    hors = (binary_dilation(mr > 0, iterations=1) == 0).astype(np.uint8) * 255
+    plein = cv2.inpaint(plat, hors, 5, cv2.INPAINT_TELEA)
+    rose = Image.fromarray(plein).crop((int(c[0] - h), int(c[1] - h), int(c[0] + h), int(c[1] + h))).resize((512, 512), Image.LANCZOS)
+    if q.get("rose") == "creme":
+        # sa rose crème est BEIGE SABLE (photo de profil nuit-divine-02 : #afab8f à l'ombre, #bbb39e éclairée) ; vue d'en
+        # haut sous une lumière froide, elle sortait grise : on lui rend sa teinte, sa lumière vient de la 3D
+        rn = np.asarray(rose).astype(np.float32) / 255
+        rn = np.clip(rn * (np.array([0.84, 0.79, 0.67]) / np.median(rn.reshape(-1, 3), axis=0)), 0, 1)
+        rose = Image.fromarray((rn * 255 + 0.5).astype(np.uint8))
+    dos = SORTIE / nom
+    ecrire_webp(Image.fromarray(cire_seule), dos / "dessus.webp", 86)
+    ecrire_webp(rose, dos / "rose.webp", 88)
+    # le RELIEF de sa rose. Elle est MOULÉE : un bloc de cire plein, pas des pétales séparés. Un dôme qui suit le contour
+    # de la fleur (haut de 0,44 fois sa largeur, ses photos de profil), et ses pétales en bosses et en creux d'après la
+    # lumière de la photo (bords clairs en haut, creux sombres en bas) : le relief et la photo tombent pile ensemble.
+    boite = (int(c[0] - h), int(c[1] - h), int(c[0] + h), int(c[1] + h))
+    fleur = np.asarray(Image.fromarray(mr).crop(boite).resize((256, 256), Image.BILINEAR)).astype(np.float32) / 255
+    fleur = binary_fill_holes(binary_opening(gaussian_filter(fleur, 1.5) > 0.5, iterations=2))
+    dist = distance_transform_edt(fleur); dist = dist / max(dist.max(), 1.0)
+    dome = 1 - (1 - dist) ** 2.6                       # un mont : flancs à 65° environ (des pétales qui retombent), sommet rond
+    L = np.asarray(rose.resize((256, 256), Image.LANCZOS).convert("L")).astype(np.float32) / 255
+    hp = L - gaussian_filter(L, 7); hp = np.clip(hp / (hp[fleur].std() + 1e-6), -2.5, 2.5)
+    relief = gaussian_filter(np.where(fleur, np.clip(dome * (0.86 + 0.14 * hp * np.sqrt(dome)), 0, 1), 0), 1.0)
+    Image.fromarray((relief * 255 + 0.5).astype(np.uint8), "L").save(dos / "relief.png", optimize=True)
+    if debug is not None:
+        vis = rgb.copy()
+        cv2.ellipse(vis, pot, (0, 200, 255), 2); cv2.ellipse(vis, cire, (255, 0, 0), 2)
+        cv2.circle(vis, (int(rx), int(ry)), int(Rr), (0, 255, 0), 2)
+        for x_, y_ in meches:
+            cv2.circle(vis, (int(x_), int(y_)), 9, (255, 0, 255), 2)
+        debug += [Image.fromarray(vis), Image.fromarray(plat), Image.fromarray(cire_seule), rose]
+    return {"dessus": f"assets/images/produits/{nom}/dessus.webp", "rose": f"assets/images/produits/{nom}/rose.webp",
+            "relief": f"assets/images/produits/{nom}/relief.png",
+            "posRose": rose_c, "rayonRose": rose_r, "meches": [norme(mm) for mm in meches]}
 
 
 # ── 2. la cire déroulée ────────────────────────────────────────────────────────────────────────────────────────────
@@ -154,17 +330,38 @@ def derouler(nom, q):
     zone = face[:, centre, :]; lum = zone.mean(-1)
     seuil = np.percentile(lum, 70, axis=1)
     fond = np.array([np.median(zone[v][lum[v] >= seuil[v]], axis=0) for v in range(V)])
-    fond = median_filter(fond, size=(31, 1))
+    # lissée en douceur de haut en bas (un polynôme) : une ligne de texte de l'étiquette ne doit pas rayer le flanc
+    lv = np.arange(V)
+    fond = np.stack([np.polyval(np.polyfit(lv, median_filter(fond[:, k], size=31), 3), lv) for k in range(3)], -1)
+    # la DOMINANTE, ligne par ligne (13/12) : le haut de la bande reflète le ciel (Douce Vanille : bleu 251 contre
+    # rouge 222), le bas la table ; une correction unique laissait le haut lilas. Chaque ligne du fond est ramenée au
+    # blanc crème à SA luminosité : le modelé de la photo reste, la teinte du lieu part (texte et dorure suivent)
+    lumf = fond.mean(-1, keepdims=True)
+    corr = (CREME / CREME.mean())[None, :] * lumf / np.maximum(fond, 1e-3)
+    face = face * corr[:, None, :]; fond = fond * corr
     cote = 0.55 * fond + 0.45 * np.array([0.93, 0.925, 0.91]) if q["givre"] else fond
     m = np.clip((np.abs(T) - np.radians(56)) / np.radians(10), 0, 1)[..., None]
     tex = face * (1 - m) + cote[:, None, :] * m
+    # l'étiquette VIERGE (la bougie personnalisée y écrit le texte du client) : la cire vue par la fenêtre du film, sans
+    # son texte ; son modelé de haut en bas ADOUCI (45 % de l'écart gardé : la 3D éclaire déjà, l'ombre de la photo
+    # doublée salissait le bas) ; les flancs givrés identiques ; le bord du film, un fil à peine plus clair ; un grain fin
+    ref = float(np.median(lumf[: V // 2]))
+    doux = fond * ((ref + 0.45 * (lumf - ref)) / np.maximum(lumf, 1e-3))
+    cote_doux = 0.55 * doux + 0.45 * np.array([0.93, 0.925, 0.91]) if q["givre"] else doux
+    vierge = doux[:, None, :] * (1 - m) + cote_doux[:, None, :] * m
+    bord = np.abs(np.abs(T) - np.radians(54)) < np.radians(0.45)
+    vierge = vierge * (1 + 0.035 * bord[..., None]) * (1 + np.random.default_rng(3).normal(0, 0.01, (V, U, 1)))
+    ecrire_webp(Image.fromarray(np.clip(vierge * 255 + 0.5, 0, 255).astype(np.uint8)), SORTIE / nom / "cire-vierge.webp", 88)
+    fond = np.clip(fond, 0, 1)
     im = Image.fromarray(np.clip(tex * 255 + 0.5, 0, 255).astype(np.uint8))
     dossier = SORTIE / nom
     ecrire_webp(im, dossier / "cire.webp", 90)
     # la hauteur du bas de la bande sur le pot (le fond de la photo = 0, le haut de la bande = MISE["haut"])
     bas = MISE["haut"] * (q["fond"] - q["bas"]) / (q["fond"] - q["haut"])
     # la couleur de la cire (haut de la bande, derrière le film) : celle du cylindre de cire au-dessus de la bande
-    teinte = "#%02x%02x%02x" % tuple(int(v * 255 + 0.5) for v in np.median(fond[:20], axis=0))
+    # (le blanc crème, à la luminosité de la cire vue par la fenêtre : le même blanc que le dessus)
+    lum = max(0.88, float(np.median(fond[: V // 2], axis=0).mean()))   # un albédo : la 3D éclaire
+    teinte = "#%02x%02x%02x" % tuple(int(min(1, v) * 255 + 0.5) for v in CREME / CREME.mean() * lum)
     return im, round(float(bas), 4), teinte
 
 
@@ -222,30 +419,34 @@ def main():
     rapport = entete()
     print(f"✅ en-tête d'étiquette : l'encre du logo jusque sous « LES DOUCEURS D'INTÉRIEUR » · haut du logo à "
           f"{MISE['haut'] + MISE['logo_l'] * rapport:.3f} (mesuré sur les photos : 0,86 à 0,87)")
+    debug = [] if planche else None
     for nom, q in BOUGIES.items():
         photos = []
         for i in q["galerie"]:
             ph = source(f"{nom}-{i}"); mq = masque(ph)
-            im = detourer(ph, mq) if mq else entiere(ph)
+            im = detourer(ph, mq, rond=(i == q["dessus"])) if mq else entiere(ph)
             chemin = ecrire_webp(im, SORTIE / nom / f"{nom}-{i}.webp")
             photos.append(chemin.relative_to(SITE).as_posix())
             print(f"  {chemin.relative_to(ICI).as_posix()}  {im.size[0]}×{im.size[1]}  {'détourée' if mq else 'entière'}"
                   f"  {chemin.stat().st_size // 1024} Ko")
+        dessus = vue_dessus(nom, q, q["rose_vers"], debug=debug)
+        print(f"✅ {nom} · dessus : rose en {dessus['posRose']} (rayon {dessus['rayonRose']}), mèches {dessus['meches']}")
         im, bas, teinte = derouler(nom, q)
         deroules.append((nom, im))
         medias[nom] = {"photos": photos, "detourees": True,
-                       "corps": {"cire": f"assets/images/produits/{nom}/cire.webp", "bas": bas, "haut": MISE["haut"],
+                       "corps": {"cire": f"assets/images/produits/{nom}/cire.webp", "vierge": f"assets/images/produits/{nom}/cire-vierge.webp",
+                                 "bas": bas, "haut": MISE["haut"],
                                  "niveau": MISE["cire"], "teinteCire": teinte, "verre": "givre" if q["givre"] else "clair",
                                  "logo": "assets/images/entete-etiquette.webp", "logoL": MISE["logo_l"],
-                                 "logoH": round(MISE["logo_l"] * rapport, 4)}}
+                                 "logoH": round(MISE["logo_l"] * rapport, 4), "onde": q.get("onde", 0), **dessus}}
         print(f"✅ {nom} · cire déroulée {im.size[0]}×{im.size[1]} · bande de {bas} à {MISE['haut']} · cire {teinte}")
     for nom, q in COFFRET.items():
         photos = []
-        for i, cadre in q["galerie"].items():
-            ph = source(f"{q['dossier']}-{i}")
-            chemin = ecrire_webp(entiere(ph, cadre=cadre), SORTIE / nom / f"{nom}-{i}.webp")
+        for i in q["galerie"]:
+            ph = source(f"{q['dossier']}-{i}"); mq = masque(ph)
+            chemin = ecrire_webp(detourer(ph, mq), SORTIE / nom / f"{nom}-{i}.webp")
             photos.append(chemin.relative_to(SITE).as_posix())
-        medias[nom] = {"photos": photos, "detourees": False}
+        medias[nom] = {"photos": photos, "detourees": True}
         print(f"✅ {nom} · {len(photos)} photos")
     js = ("// FABRIQUÉ par `python _outils/produits.py` depuis les photos de Maryse : ne pas éditer à la main.\n"
           "export const MEDIAS = " + json.dumps(medias, ensure_ascii=False, indent=2) + ";\n")
@@ -257,6 +458,13 @@ def main():
         for _, i in deroules:
             pl.paste(i, (0, y)); y += i.height + 8
         p = ICI / "_sources" / "_travail" / "planche-cires.jpg"; pl.save(p, quality=85); print("  planche :", p)
+        cases = []
+        for im in debug:
+            im = im.copy(); im.thumbnail((330, 330)); cases.append(im)
+        pl = Image.new("RGB", (4 * 340, 3 * 340), "white")
+        for k, im in enumerate(cases):
+            pl.paste(im, ((k % 4) * 340, (k // 4) * 340))
+        p = ICI / "_sources" / "_travail" / "planche-dessus.jpg"; pl.save(p, quality=85); print("  planche :", p)
 
 
 if __name__ == "__main__":

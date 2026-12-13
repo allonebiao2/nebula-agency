@@ -1,0 +1,49 @@
+# 2026-12-13 (matin) · MARYSE : la bougie personnalisée, la 3D photoréaliste
+
+Suite de `2026-12-13-maryse-vrais-produits.md` (client 14). Tout le détail vit dans `clients/14-maryse/CONTEXT.md`
+(« FAIT le 13/12 au matin »).
+
+## Ce que Mongazi a demandé (dimanche 13/12, vers 0 h 30)
+1. « Écoute ce qu'elle dit » : un vocal de Maryse. Des clientes lui demandent des **bougies personnalisées pour un
+   événement** (soutenance, mariage, « telle occasion »), et le prix « dépend de la quantité ». Elle veut le faire.
+2. « Détour absolument bien chaque produit. »
+3. « Modélise au maximum de tes capacités. Je veux de la super 3D avec de la vraie texture, carrément photoréaliste. »
+4. Son Chrome ne marche plus (Edge oui) : à voir ensuite.
+
+## Ce qui a été fait
+- **La bougie personnalisée, sur devis** : un vrai produit de la vitrine (le pot de Douce Vanille sur une étiquette vierge
+  tirée de sa photo), une fenêtre où l'on choisit l'occasion et écrit son texte, l'étiquette qui s'écrit EN DIRECT sur la
+  bougie 3D (le canvas de l'étiquette est la texture de la bougie), une section « Votre événement, sur l'étiquette. », et
+  une demande WhatsApp à Maryse avec le nombre de bougies. **Aucun prix** : « Prix selon la quantité ».
+- **La 3D photoréaliste** : roses moulées en relief d'après sa photo du dessus, dessus de cire photographié, mèches de coton
+  blanc, flaque et braise quand elle brûle, étiquettes ramenées au blanc crème ligne par ligne, verre givré qui ne laisse
+  passer qu'une lueur rose (de dos), coffret refait d'après ses trois photos (carte « MERCI », papier de soie rouge, ruban
+  doré frisé, sachet de grains sombres).
+- **Détourages** : seuls les parfaits restent ; nuit-divine-01 (le livre au travers du verre clair) et coffret 01 et 03
+  (tenus à la main) sont retirés.
+- **Fluidité** : une page figée 3,5 s au premier passage sur la bougie personnalisée, c'était le coffret voisin qui compilait
+  ses shaders ; précompilation en tâche de fond, 133 ms.
+- **Publié** sur l'aperçu (`4afeccef`), vérifié par le contenu servi et dans un navigateur ; QC 59 verts.
+
+## Ce qui a été vérifié avant d'agir (et qui a évité une erreur)
+- J'allais rendre la rose floue derrière le logo, parce qu'un verre givré ne laisse pas voir net. **Ses photos de face
+  montrent le contraire** : le film de l'étiquette, collé, rend le dépoli transparent, et la rose s'y voit nette. Seul le
+  dos, sans film, la floute. La 3D suit ses photos, pas l'intuition.
+- Le coffret « réel » : ses trois photos sources (tenues à la main, donc hors galerie) montrent ce qu'il y a derrière les
+  pots. Elles ont servi de plan, pas d'image.
+
+## Décisions
+- La bougie personnalisée est **sur devis** tant que Maryse n'a pas donné ses prix par quantité, son minimum et son délai.
+- L'exemple « Awa & Koffi » est marqué « Exemple d'étiquette » ; il sera remplacé par une vraie bougie personnalisée d'elle
+  (avec l'accord de sa cliente).
+
+## Ce qui attend
+- Le message du dimanche 9 h à Maryse (NEBULA Suivi) : validation, prix par quantité, minimum, délai, nom du coffret,
+  Nuit Divine en verre givré, contenances, photo du coffret posé, photos des savons et parfums en « Document ».
+- Mongazi : redémarrer le PC (le Chrome bloqué est un processus que seul un redémarrage libère).
+
+## Fichiers touchés
+`clients/14-maryse/` : `CONTEXT.md`, `_outils/produits.py`, `_outils/qc.py`, `site/index.html`, `site/assets/css/app.css`,
+`site/assets/js/` (`perso.js` nouveau, `app.js`, `catalogue.js`, `scene.js`, `commande.js`, `medias.js`), images produits
+(`cire.webp`, `cire-vierge.webp`, `dessus.webp`, `rose.webp`, `relief.png`, galeries) ; `CLAUDE.md` (ligne 14) ;
+`_memoire/` (journal, EN-INSTANCE, apprentissage, leçons) ; `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`.

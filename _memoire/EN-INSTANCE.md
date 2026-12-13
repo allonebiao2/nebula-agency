@@ -14,11 +14,13 @@
 ---
 
 ## 1. À reprendre bientôt
-- 🙋 **MARYSE (client 14)** : aperçu EN LIGNE avec **ses 3 vraies bougies et son coffret en 3D** (13/12,
-  https://apercu.maryse.pages.dev ; savons et parfums encore en exemple). À obtenir d'elle : **validation des bougies 3D**, nom
-  du coffret, Nuit Divine aussi en verre givré ?, contenances et dimensions, photos des savons et parfums (en « Document »),
-  commandes personnalisées en offre « sur commande » ?. Mongazi : écouter la musique jazz lounge choisie. Puis production
-  `main`, affiche A4 + QR, **30 000 F** à encaisser. Renvoi : `clients/14-maryse/CONTEXT.md`.
+- 🙋 **MARYSE (client 14)** : aperçu EN LIGNE (https://apercu.maryse.pages.dev, 13/12 au matin) avec **ses 3 vraies bougies et
+  son coffret en 3D photoréaliste** et **la bougie personnalisée sur devis** (son vocal) ; savons et parfums encore en exemple.
+  À obtenir d'elle (message Suivi du dim. 13/12, 9 h) : **validation**, **ses prix par quantité, son minimum et son délai**
+  pour les bougies personnalisées, nom du coffret, Nuit Divine aussi en verre givré ?, contenances, photo du coffret posé sans
+  main, photos des savons et parfums (en « Document »). Puis production `main`, affiche A4 + QR, **30 000 F** à encaisser.
+  Renvoi : `clients/14-maryse/CONTEXT.md`.
+- 🙋 **Mongazi : redémarrer le PC** (13/12) : son Chrome reste bloqué (un processus que seul un redémarrage libère ; Edge marche).
 - 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).
 - 🙋 **Dany Code · historique git** : les 4 MP3 Pixabay (musique de studio, bruitages) ont été poussés par erreur dans le commit public `37e2d32`, puis retirés du suivi ; ils restent dans l'historique. Réécrire l'historique ou non : décision de Mongazi (opération destructive).
 - 🙋 **Dany Code (Dylan)** : site EN LIGNE le 02/12 (https://danycode.pages.dev, `noindex`), à lui envoyer et à faire valider. Attendus de lui : ses originaux 4K et ses clips finis, les liens Instagram, YouTube, LinkedIn, l'accord écrit des personnes photographiées, la confirmation des formats proposés (clip, pub, film d'entreprise, événement, réseaux, portrait). 🤖 Refaire `evenement-ong` en 2x IA quand le quota Hugging Face revient (`preparer.py photos evenement-ong`). Renvoi : `clients/13-dany-code/CONTEXT.md`.

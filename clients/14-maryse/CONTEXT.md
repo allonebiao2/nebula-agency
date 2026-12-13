@@ -1,15 +1,50 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
-## 🔴 REPRENDRE ICI (état du 13/12, nuit)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `56cd9f5d`,
-  `noindex`), vérifié par le contenu servi. **La production `https://maryse.pages.dev` reste VIDE** : les savons et les parfums
-  sont encore des exemples, et les modèles 3D doivent être validés par Maryse.
-- **SES VRAIES BOUGIES SONT DEDANS** (photos et textes envoyés par elle le 12/12) : **Douce Vanille 12 000 F**, **Évasion Passion
-  12 000 F**, **Nuit Divine 7 000 F**, **Coffret 3 bougies 30 600 F**. Savons (3) et parfums (3) : toujours « Exemple ».
-- **Prochaine action** : lui faire VALIDER les bougies 3D (lien de l'aperçu), obtenir les réponses de « Ce qu'il faut recevoir
-  d'elle », puis les photos des savons et des parfums. `main` seulement quand tout est réel et validé.
+## 🔴 REPRENDRE ICI (état du 13/12, matin)
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `4afeccef`,
+  `noindex`, `?v=20261213a`), vérifié par le contenu servi et dans un navigateur. **La production `https://maryse.pages.dev`
+  reste VIDE** : les savons et les parfums sont encore des exemples, et les modèles 3D doivent être validés par Maryse.
+- **SES VRAIES BOUGIES** : **Douce Vanille 12 000 F**, **Évasion Passion 12 000 F**, **Nuit Divine 7 000 F**, **Coffret 3 bougies
+  30 600 F**, en 3D photoréaliste depuis le 13/12 au matin. **+ LA BOUGIE PERSONNALISÉE** (son vocal du 12/12), **sur devis** :
+  le visiteur écrit son texte, l'étiquette s'écrit sur la bougie 3D, la demande part sur son WhatsApp. **Aucun prix affiché**.
+- **Prochaine action** : le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
+  lui faire VALIDER les bougies 3D et la bougie personnalisée, obtenir ses prix par quantité, son minimum et son délai, puis
+  les réponses de « Ce qu'il faut recevoir d'elle ». `main` seulement quand tout est réel et validé.
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+
+## ✅ FAIT le 13/12 au matin : bougie personnalisée, 3D photoréaliste · déploiement `4afeccef` sur `apercu`, QC 59 verts, `?v=20261213a`
+- **La bougie personnalisée** (son vocal du 12/12 : des clientes lui demandent des bougies personnalisées pour une soutenance,
+  un mariage…, et le prix « dépend de la quantité ») :
+  - un produit du catalogue (`bougie-personnalisee` : `perso: true`, `surDevis: true`, `prix: null`), le pot de Douce Vanille
+    sur son **étiquette vierge** (`cire-vierge.webp`, fabriquée par `produits.py` : la cire vue par le film, sans le texte) ;
+  - **`site/assets/js/perso.js`** : l'étiquette dessinée dans un canvas (occasion, texte, date, petit mot, parfum, « Made in
+    Bénin »), qui est **aussi la texture de la bougie 3D** (`corps.toile`, rafraîchie à chaque lettre par `majEtiquette()`) ;
+    un aperçu 2D du pot ; la fenêtre `dialog#perso` (occasion, texte obligatoire, petit mot, date, **nombre de bougies
+    obligatoire**, parfum, prénom, téléphone, précisions) ; un message WhatsApp à Maryse qui demande son devis ;
+  - la section **`#evenements`** « Votre événement, sur l'étiquette. » : trois étapes, « Le prix dépend du nombre de bougies »,
+    l'étiquette d'exemple (« Awa & Koffi ») s'écrit à l'or quand on arrive dessus (dessinée d'un coup si mouvement réduit) ;
+  - exclue des pastilles du héros et de la vedette ; « Personnaliser » remplace « Ajouter » dans la fiche.
+  - ⛔ **Aucun prix, minimum ni délai inventé** : la page dit « Prix selon la quantité », Maryse répond avec son devis.
+- **La 3D photoréaliste** (Mongazi : « de la super 3D avec de la vraie texture, carrément photoréaliste ») :
+  - **les roses** : un relief tiré de SA photo du dessus (`relief.png` : dôme par distance au bord, détail de la photo), sa
+    photo projetée dessus ; la rose de Nuit Divine en beige sable, mesuré sur sa photo ;
+  - **le dessus de cire** photographié (`dessus.webp`), **mèches de coton blanc**, flaque de cire et braise quand elle brûle ;
+  - **les étiquettes** : chaque ligne du fond ramenée au blanc crème à sa propre luminosité (le haut de la bande reflétait le
+    ciel, bleu 251 contre rouge 222) ;
+  - **le verre givré** : de face, la rose reste NETTE sous le film du logo (un film collé rend le dépoli transparent : ses
+    photos de face le montrent) ; de dos, elle n'est plus qu'une **lueur rose floue** (`lueurRose`, calculée dans le shader le
+    long du regard), qui rougeoie quand la bougie brûle ;
+  - **le coffret** : incliné vers le visiteur, son intérieur d'après ses trois photos : carte « MERCI » derrière Douce Vanille
+    (ses petites lignes restent illisibles, comme sur la photo), papier de soie rouge en touffes, ruban doré frisé, sachet de
+    cellophane plein de grains sombres ; ombres le long des parois.
+- **Galerie** : seulement les détourages parfaits. Retirées : nuit-divine-01 (le livre se voit au travers du verre clair),
+  coffret 01 et 03 (tenus à la main sur fond blanc, la main reste collée à la boîte).
+- **Fluidité** : tous les shaders sont compilés d'avance, en tâche de fond (`renderer.compileAsync`) : le premier passage sur
+  la bougie personnalisée figeait la page **3,5 s** (le coffret voisin compilait ses matériaux), il fait **133 ms**. 60 i/s au
+  format téléphone sur ce PC.
+- **QC 59 verts** : la bougie personnalisée de bout en bout (section, fenêtre, étiquette 3D qui change, refus d'une demande
+  incomplète, message sans aucun prix), les fichiers 3D de chaque bougie, `son.js` comparé au socle sans les fins de ligne.
 
 ## ✅ FAIT le 13/12 dans la nuit : ses vrais produits · déploiement `56cd9f5d` sur `apercu`, QC 42 verts, `?v=20261212f`
 - **Ses données, mot pour mot** (ses messages du 12/12) dans `catalogue.js` : nom, parfum, couleur (« Blanc crème »), contenant,
@@ -145,6 +180,10 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
    À lui demander : le **nom du coffret** ; **Nuit Divine existe-t-elle aussi en verre givré** (c'est le cas dans le coffret) ;
    contenance, durée de flamme, dimensions ; si les commandes personnalisées (étiquette à son nom, boîte rose) deviennent une
    offre « sur commande » (et l'accord de la cliente Sensualicia avant de montrer son étiquette) ; la bougie violette.
+   **Le coffret** : une photo posé sur une table, sans la main, sur un fond uni (les 01 et 03 sont inutilisables).
+0 bis. **Bougies personnalisées** (la page les vend SUR DEVIS) : ses prix selon la quantité (par palier ?), son minimum de
+   commande, son délai de fabrication, si le parfum et la couleur se choisissent, qui fait l'étiquette (elle ou NEBULA), une
+   photo d'une bougie personnalisée déjà faite (avec l'accord de la cliente) pour remplacer l'exemple « Awa & Koffi ».
 1. **Photos des savons et des parfums** : 6 par produit (face, dos, côté, trois-quarts un peu au-dessus, dessus, étiquette de
    près), **en « Document »** (les photos des bougies sont arrivées compressées par WhatsApp, 810 × 1080).
 2. **Par produit** : nom, prix, contenance, senteur (notes), durée de combustion (bougies), **dimensions en cm**, variantes, stock.
