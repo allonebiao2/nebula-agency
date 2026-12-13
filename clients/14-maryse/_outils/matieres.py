@@ -2,15 +2,18 @@
 """Les matières du catalogue MARYSE, CUITES en images une fois pour toutes (jamais dessinées par la page au chargement).
 
 Aucune image générée par IA : du bruit, des veines, des couleurs, calculés ici.
-    python _outils/matieres.py      → site/assets/images/marbre.webp (2048, se répète sans couture)
-                                    → site/assets/images/marbre-doux.webp (1024, fond des sections, très pâle)
-                                    + les cinq matières ci-dessous
+    python _outils/matieres.py      → site/assets/images/marbre-chocolat.webp (1024, le socle du héros, un Emperador)
+                                    + les matières ci-dessous
+    ⚡ 13/12, retour de la cliente : « beaucoup trop de blanc », « luxe chaleureux, crème, ivoire, beige chaud, caramel,
+    taupe, touches de brun chocolat et de champagne doré ». Le calacatta blanc est remplacé : le mur du héros devient un
+    ENDUIT poli (stuc.webp), le socle un marbre CHOCOLAT, les papiers passent à l'ivoire, le lin au chocolat.
     python _outils/matieres.py matieres     → seulement les cinq matières (13/12, « plus de profondeur et de textures ») :
         papier.webp  le papier de coton (cartes, fenêtres, panier, sur-mesure) : épair nuageux, fibres
         cire.webp    la cire (les mondes de couleur de la vitrine, le visuel de la fiche) : marbrures et givre de cire
         lin.webp     le lin sombre (la maison, le pied) : une toile tissée, fil dessus, fil dessous
         or.webp      l'or brossé (boutons, cachet) : des stries fines et quelques paillettes
-        grain.webp   le grain photographique (marbre des fonds, verre au PC)
+        grain.webp   le grain photographique (le mur, verre au PC)
+        stuc.webp    l'enduit poli du mur (héros, contact) : nuages de chaux et passes de lisseuse, fondu sur sa couleur
     papier, cire et lin sont des GRIS NEUTRES (128 = rien ne change), fondus sur leur couleur par le CSS :
     background-blend-mode: hard-light (au-dessous de 128 la couleur s'assombrit, au-dessus elle s'éclaire).
     Le même dessin en RGBA pesait 10 fois plus : WebP compresse son plan d'opacité sans perte.
@@ -64,24 +67,27 @@ def veine(x, y, n, kx, ky, ampl, phase, epais):
     return np.clip(1 - d / e, 0, 1) ** 1.4
 
 
-def marbre(n=2048):
+def marbre(n=2048, fond=(245, 244, 241), c_halo=(146, 143, 138), c_veine=(146, 143, 138), c_or=(181, 138, 58),
+           nuage=0.05, k_halo=0.22, torsion=1.0, epaisseur=1.0):
+    """Par défaut le calacatta blanc d'avant. Le socle (13/12) est un Emperador : fond chocolat, veines crème, filets d'or."""
     y, x = np.mgrid[0:n, 0:n] / n
-    principale = veine(x, y, n, 2, 2, 1.1, 0.0, 0.05)    # les grandes veines du calacatta
-    seconde = veine(x, y, n, 3, -1, 0.9, 1.7, 0.035)     # celles qui croisent
-    fils = veine(x, y, n, 5, 3, 1.4, 0.6, 0.018)         # les filaments
+    principale = veine(x, y, n, 2, 2, 1.1 * torsion, 0.0, 0.05 * epaisseur)    # les grandes veines
+    seconde = veine(x, y, n, 3, -1, 0.9 * torsion, 1.7, 0.035 * epaisseur)     # celles qui croisent
+    fils = veine(x, y, n, 5, 3, 1.4 * torsion, 0.6, 0.018 * epaisseur)         # les filaments
     halo = flou(principale, n / 90) * 0.55 + flou(seconde, n / 120) * 0.35   # le gris laiteux autour des veines
-    nuage = (fbm(n, 4, 6) - 0.5) * 0.05
+    nuage = (fbm(n, 4, 6) - 0.5) * nuage
     dore = np.clip((fbm(n, 2, 3) - 0.42) * 4, 0, 1)      # l'or ne court que sur une partie des grandes veines
-    fond = np.array([245, 244, 241], float) / 255        # blanc de marbre, jamais un blanc pur
-    c_gris = np.array([146, 143, 138], float) / 255
-    c_or = np.array([181, 138, 58], float) / 255
+    fond = np.array(fond, float) / 255                   # jamais un blanc ni un noir purs
+    c_halo = np.array(c_halo, float) / 255
+    c_veine = np.array(c_veine, float) / 255
+    c_or = np.array(c_or, float) / 255
     img = np.ones((n, n, 3)) * fond + nuage[..., None]
-    img = img * (1 - halo[..., None] * 0.22) + c_gris * halo[..., None] * 0.22
+    img = img * (1 - halo[..., None] * k_halo) + c_halo * halo[..., None] * k_halo
     for m, k in ((seconde, 0.55), (fils, 0.3)):
-        img = img * (1 - m[..., None] * k) + c_gris * m[..., None] * k
+        img = img * (1 - m[..., None] * k) + c_veine * m[..., None] * k
     g = principale * (1 - dore) * 0.7
     o = principale * dore * 0.95
-    img = img * (1 - g[..., None]) + c_gris * g[..., None]
+    img = img * (1 - g[..., None]) + c_veine * g[..., None]
     img = img * (1 - o[..., None]) + c_or * o[..., None]
     return np.clip(img * 255, 0, 255).astype(np.uint8)
 
@@ -188,6 +194,41 @@ def or_brosse(n=256):
     return voile(v, 0.11, 0.09, encre=(74, 50, 14))
 
 
+def hexa(c):
+    return np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
+
+
+def stuc(n=1024, base="#e2cdae", clair="#f1e3cb", ombre="#cba982"):
+    """L'ENDUIT POLI d'un mur de salon (13/12, « les douceurs d'intérieur ») : la chaux n'est jamais d'une seule teinte
+    (de grands nuages, puis de plus petits) et la lisseuse laisse des arcs un peu plus BRILLANTS, jamais plus sombres.
+    ⚠️ Pas de hard-light ici : assombrir une couleur chaude d'un gris la rend verdâtre (essayé le 13/12, le mur avait
+    l'air taché). Les ombres partent vers un CARAMEL, les lumières vers l'ivoire. Tout reste doux : il est derrière la
+    bougie et ne doit jamais attirer l'œil."""
+    from PIL import ImageDraw
+    alea = np.random.default_rng(1984)
+    grands = norme(flou_periodique(alea.random((n, n)), n / 7))
+    moyens = norme(flou_periodique(alea.random((n, n)), n / 20))
+    im = Image.new("L", (n, n), 0); d = ImageDraw.Draw(im)
+    for _ in range(150):
+        cx, cy = alea.random() * n, alea.random() * n
+        r = n * (0.06 + 0.16 * alea.random())
+        a0 = alea.random() * 360; da = 35 + alea.random() * 70
+        w = max(2, int(n * (0.025 + 0.05 * alea.random())))
+        val = int(90 + alea.random() * 165)
+        for ox in (-n, 0, n):            # dessinés aussi de l'autre côté du bord : la texture se raccorde
+            for oy in (-n, 0, n):
+                d.arc([cx - r + ox, cy - r + oy, cx + r + ox, cy + r + oy], a0, a0 + da, fill=val, width=w)
+    lustre = flou_periodique(np.asarray(im).astype(float) / 255, n / 60)
+    lustre = lustre / (lustre.max() + 1e-9)
+    fin = norme(flou_periodique(alea.random((n, n)), 0.8))
+    v = 0.62 * grands + 0.28 * moyens + 0.9 * lustre + 0.04 * fin
+    v = v - np.median(v)
+    t = np.clip(v / 2.1, -1, 1)[..., None]
+    b, c, o = hexa(base), hexa(clair), hexa(ombre)
+    rgb = np.where(t > 0, b + (c - b) * t, b + (o - b) * (-t))
+    return Image.fromarray(np.clip(np.round(rgb), 0, 255).astype(np.uint8), "RGB")
+
+
 def grain(n=128):
     alea = np.random.default_rng(64)
     v = norme(flou_periodique(alea.normal(0, 1, (n, n)), 0.45))
@@ -220,10 +261,13 @@ def cire_voile():
 
 
 def cuire_matieres():
-    # papier et lin : fondus d'avance sur LEURS couleurs (celles d'app.css) ; cire : voile ; or et grain : voiles
-    for nom, im, q in (("papier-fond", fondu(papier(), "#f5f4f2"), 82), ("papier-carte", fondu(papier(), "#fafaf8"), 82),
-                       ("lin-sombre", fondu(lin(), "#1d1712"), 84), ("cire-voile", cire_voile(), 80),
-                       ("or", or_brosse(), 80), ("grain", grain(), 100)):
+    # papier, lin et stuc : fondus d'avance sur LEURS couleurs (celles d'app.css, à changer ENSEMBLE) ; cire, or et
+    # grain : voiles. 13/12 : l'ivoire, la crème, le chocolat et le champagne de la nouvelle identité.
+    pa = papier()
+    for nom, im, q in (("papier-fond", fondu(pa, "#f3eadc"), 82), ("papier-carte", fondu(pa, "#f8f1e6"), 82),
+                       ("papier-creme", fondu(pa, "#eadac0"), 82), ("lin-sombre", fondu(lin(), "#2b1c14"), 84),
+                       ("stuc", stuc(), 80), ("stuc-champagne", stuc(1024, "#d9be97", "#ead5b2", "#bd9a6c"), 80),
+                       ("cire-voile", cire_voile(), 80), ("or", or_brosse(), 80), ("grain", grain(), 100)):
         chemin = os.path.join(OUT, nom + ".webp")
         if q == 100:
             im.save(chemin, lossless=True, method=6)
@@ -238,14 +282,9 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["matieres"]:
         os.makedirs(OUT, exist_ok=True); cuire_matieres(); sys.exit(0)
     os.makedirs(OUT, exist_ok=True)
-    m = marbre(2048)
-    im = Image.fromarray(m)
-    im.save(os.path.join(OUT, "marbre.webp"), quality=88, method=6)
-    # le fond des sections : le même marbre, adouci et pâli (il ne doit jamais gêner la lecture)
-    doux = im.resize((1024, 1024), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
-    a = np.asarray(doux).astype(float)
-    a = 245 - (245 - a) * 0.42
-    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(os.path.join(OUT, "marbre-doux.webp"), quality=82, method=6)
-    for f in ("marbre.webp", "marbre-doux.webp"):
-        print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "Ko")
+    # le socle : un Emperador (fond chocolat nuageux, veines crème, quelques filets d'or champagne)
+    m = marbre(1024, fond=(66, 44, 31), c_halo=(112, 79, 55), c_veine=(206, 180, 142), c_or=(222, 186, 122),
+               nuage=0.3, k_halo=0.42, torsion=0.62, epaisseur=0.7)
+    Image.fromarray(m).save(os.path.join(OUT, "marbre-chocolat.webp"), quality=86, method=6)
+    print("marbre-chocolat.webp", os.path.getsize(os.path.join(OUT, "marbre-chocolat.webp")) // 1024, "Ko")
     cuire_matieres()

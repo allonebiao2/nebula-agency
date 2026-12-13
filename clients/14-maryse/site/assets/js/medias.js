@@ -8,6 +8,28 @@ export const MEDIAS = {
       "assets/images/produits/douce-vanille/douce-vanille-05.webp",
       "assets/images/produits/douce-vanille/douce-vanille-06.webp"
     ],
+    "hd": [
+      {
+        "src": "assets/images/produits/douce-vanille/douce-vanille-03-hd.webp",
+        "x": 2.79
+      },
+      {
+        "src": "assets/images/produits/douce-vanille/douce-vanille-07-hd.webp",
+        "x": 2.4
+      },
+      {
+        "src": "assets/images/produits/douce-vanille/douce-vanille-01-hd.webp",
+        "x": 2.88
+      },
+      {
+        "src": "assets/images/produits/douce-vanille/douce-vanille-05-hd.webp",
+        "x": 2.22
+      },
+      {
+        "src": "assets/images/produits/douce-vanille/douce-vanille-06-hd.webp",
+        "x": 2.72
+      }
+    ],
     "detourees": true,
     "corps": {
       "cire": "assets/images/produits/douce-vanille/cire.webp",
@@ -49,6 +71,28 @@ export const MEDIAS = {
       "assets/images/produits/evasion-passion/evasion-passion-05.webp",
       "assets/images/produits/evasion-passion/evasion-passion-06.webp"
     ],
+    "hd": [
+      {
+        "src": "assets/images/produits/evasion-passion/evasion-passion-01-hd.webp",
+        "x": 2.64
+      },
+      {
+        "src": "assets/images/produits/evasion-passion/evasion-passion-03-hd.webp",
+        "x": 2.43
+      },
+      {
+        "src": "assets/images/produits/evasion-passion/evasion-passion-04-hd.webp",
+        "x": 2.66
+      },
+      {
+        "src": "assets/images/produits/evasion-passion/evasion-passion-05-hd.webp",
+        "x": 3.4
+      },
+      {
+        "src": "assets/images/produits/evasion-passion/evasion-passion-06-hd.webp",
+        "x": 3.48
+      }
+    ],
     "detourees": true,
     "corps": {
       "cire": "assets/images/produits/evasion-passion/cire.webp",
@@ -83,6 +127,17 @@ export const MEDIAS = {
       "assets/images/produits/nuit-divine/nuit-divine-03.webp",
       "assets/images/produits/nuit-divine/nuit-divine-02.webp",
       "assets/images/produits/nuit-divine/nuit-divine-04.webp"
+    ],
+    "hd": [
+      null,
+      {
+        "src": "assets/images/produits/nuit-divine/nuit-divine-02-hd.webp",
+        "x": 2.62
+      },
+      {
+        "src": "assets/images/produits/nuit-divine/nuit-divine-04-hd.webp",
+        "x": 2.25
+      }
     ],
     "detourees": true,
     "corps": {
@@ -120,6 +175,12 @@ export const MEDIAS = {
   "coffret-trois-bougies": {
     "photos": [
       "assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02.webp"
+    ],
+    "hd": [
+      {
+        "src": "assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02-hd.webp",
+        "x": 1.75
+      }
     ],
     "detourees": true
   }

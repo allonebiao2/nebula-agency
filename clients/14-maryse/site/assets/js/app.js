@@ -1,11 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213e";
-import { svgProduit } from "./dessins.js?v=20261213e";
-import { commande } from "./commande.js?v=20261213e";
-import { perso } from "./perso.js?v=20261213e";
-import { ambiance } from "./son.js?v=20261213e";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261213h";
+import { svgProduit } from "./dessins.js?v=20261213h";
+import { commande } from "./commande.js?v=20261213h";
+import { perso } from "./perso.js?v=20261213h";
+import { ambiance } from "./son.js?v=20261213h";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -22,18 +22,35 @@ const liste = () => PRODUITS.filter((p) => p.famille === etat.famille);
 const actuel = () => liste()[etat.courant];
 let scene = null;   // la 3D, chargée après le premier écran
 
-// ── le chargement : son logo en dorure monte, la mèche se consume ─────────────────────────────────────────────────────────────────────────
+// ── le chargement : son logo en dorure monte, la mèche avance avec le vrai chargement ──────────────────────────────────────────────────
+// 13/12 (« le chargement doit être parfait et bien visible ») : avant, il s'effaçait à heure fixe, souvent AVANT que
+// son logo soit arrivé (l'or montait dans un masque vide) et avant la 3D (on voyait le dessin, puis la bougie
+// remplacer le dessin). Le DÉPART est dans index.html (il n'attend pas ce module) ; ici, la mèche avance avec le vrai
+// chargement, et la sortie attend la 3D : jamais avant que le logo ait fini de monter, jamais après 7 s (un réseau lent
+// garde alors le dessin). Les durées se comptent depuis l'arrivée sur la page (performance.now), pas depuis ce script.
 (() => {
-  const ch = $("#chargement");
-  const deja = sessionStorage.getItem("maryse:vu");
-  const duree = moinsDeMouvement ? 0 : deja ? 500 : 1700;
-  sessionStorage.setItem("maryse:vu", "1");
-  setTimeout(() => ch.classList.add("fini"), duree);
+  const ch = $("#chargement"), meche = $(".ch-meche");
+  const deja = window.MARYSE_DEJA === true;
+  let vu = 0;
+  const avance = (v) => { if (v > vu) { vu = v; meche.style.setProperty("--avance", v.toFixed(3)); } };
+  avance(0.3);
+  if (document.readyState === "complete") avance(0.62); else addEventListener("load", () => avance(0.62), { once: true });
+  const min = moinsDeMouvement ? 300 : deja ? 900 : 2700, max = deja ? 4000 : 7000;
+  let fini = false;
+  const finir = () => {
+    if (fini) return; fini = true; avance(1);
+    setTimeout(() => {
+      ch.classList.add("fini");
+      $('meta[name="theme-color"]')?.setAttribute("content", "#f3eadc");
+    }, moinsDeMouvement ? 0 : 420);
+  };
+  addEventListener("maryse:3d", () => setTimeout(finir, Math.max(0, min - performance.now())), { once: true });
+  setTimeout(finir, Math.max(0, max - performance.now()));
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213e", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
-  couleur: "#7a5a1e", fond: "rgba(247,243,236,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261213h", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+  couleur: "#7d5726", fond: "rgba(246,238,226,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
 const compte = $(".btn-panier .compte");
@@ -62,15 +79,23 @@ if (MAISON.avis.length) { $("#avis").hidden = false;
 // ── le héros : les senteurs (les bougies) et la bougie dessinée en attendant la 3D ────────────────────────────────
 const bougies = PRODUITS.filter((p) => p.forme === "pot" && !p.perso);   // les senteurs du héros (ni le coffret, ni la personnalisée)
 const pastilles = $(".pastilles");
-pastilles.innerHTML = bougies.map((p) => `<button type="button" class="pastille" role="radio" aria-checked="${p === etat.vedette}" data-id="${p.id}" style="--c:${p.matiere}">
-  <i></i><span>${esc(p.nom)}<small>${esc(p.senteur)}</small></span></button>`).join("");
+// 13/12 : chaque pastille montre SA bougie (sa vraie photo détourée) sur la couleur de sa senteur. Avant : la couleur de
+// la cire, la même pour les trois, donc trois carrés crème identiques qui ne disaient rien.
+pastilles.innerHTML = bougies.map((p) => `<button type="button" class="pastille" role="radio" aria-checked="${p === etat.vedette}" data-id="${p.id}" style="--c:${p.teinte}">
+  <i>${p.photos?.[0] ? `<img src="${esc(p.photos[0])}" alt="" decoding="async" fetchpriority="low">` : ""}</i><span>${esc(p.nom)}<small>${esc(p.senteur)}</small></span></button>`).join("");
 pastilles.addEventListener("click", (e) => {
   const b = e.target.closest(".pastille"); if (!b) return;
-  etat.vedette = PRODUITS.find((p) => p.id === b.dataset.id);
-  $$(".pastille", pastilles).forEach((x) => x.setAttribute("aria-checked", x === b));
+  changerVedette(PRODUITS.find((p) => p.id === b.dataset.id));
   if (etat.famille === "bougies") choisir(liste().indexOf(etat.vedette), { silence: true });
-  peindreNotes(); dessin2dHeros();
 });
+// la bougie du héros change : ses notes, son dessin et la senteur cochée suivent TOUJOURS (le 13/12, Nuit Divine
+// s'affichait au héros avec les notes de Douce Vanille : la vitrine changeait la vedette sans le dire)
+function changerVedette(p) {
+  if (!p || p === etat.vedette) return;
+  etat.vedette = p;
+  $$(".pastille", pastilles).forEach((x) => x.setAttribute("aria-checked", x.dataset.id === p.id));
+  peindreNotes(); dessin2dHeros();
+}
 let flamme2d = false;
 function dessin2dHeros() { $(".produit-2d").innerHTML = svgProduit(etat.vedette, { flamme: flamme2d }); }
 dessin2dHeros();
@@ -84,33 +109,37 @@ function peindreNotes() {
 peindreNotes();
 
 // ── la vitrine : le monde de couleur de chaque produit (les bulles qui s'étendent, comme FOLIA) ─────────────────────
-document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="bulles">${"<circle r='0'/>".repeat(7)}</clipPath><clipPath id="entree">${"<circle r='0'/>".repeat(7)}</clipPath></defs></svg>`);
-const cerclesBulles = $$("#bulles circle"), cerclesEntree = $$("#entree circle");
 const GRAINES = [[0, 0, 1], [-0.32, -0.22, 0.55], [0.3, -0.28, 0.6], [-0.36, 0.26, 0.5], [0.34, 0.3, 0.58], [0.05, -0.42, 0.45], [-0.05, 0.44, 0.48]];
-function bulles(cercles, k) {
+// ⚡ FLUIDITÉ (13/12) : les sept bulles sont UN chemin CSS (clip-path: path()), posé sur un calque à part. Avant, un
+// clipPath SVG dont on bougeait les cercles faisait repeindre tout le mur (texte flou compris) à chaque image.
+function bulles(el, k) {
   const L = innerWidth, H = innerHeight, m = Math.min(L, H), R = Math.hypot(L, H) * 0.95;
   const cx = L / 2, cy = H * (L < 760 ? 0.46 : 0.47);
-  cercles.forEach((c, i) => {
-    const [ox, oy, s] = GRAINES[i], d = i * 0.07, kk = etape(d, d + 0.62, k);
-    c.setAttribute("cx", cx + ox * m); c.setAttribute("cy", cy + oy * m);
-    c.setAttribute("r", (i === 0 ? kk * R : kk * m * 0.42 * s * (1 + k * 1.6)).toFixed(1));
+  let d = "";
+  GRAINES.forEach(([ox, oy, s], i) => {
+    const dd = i * 0.07, kk = etape(dd, dd + 0.62, k);
+    const r = i === 0 ? kk * R : kk * m * 0.42 * s * (1 + k * 1.6);
+    if (r < 0.5) return;
+    const x = cx + ox * m, y = cy + oy * m, rr = r.toFixed(1), dr = (2 * r).toFixed(1);
+    d += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${rr} ${rr} 0 1 0 ${dr} 0a${rr} ${rr} 0 1 0 -${dr} 0Z`;
   });
+  el.style.clipPath = `path("${d || "M0 0"}")`;
 }
 const monde = $(".monde"), base = $(".monde-base"), neuf = $(".monde-neuf");
 function remplir(couche, p) {
-  const rang = Array(7).fill(p.nom.toUpperCase()).join(" · ");
+  const rang = Array(5).fill(p.nom.toUpperCase()).join(" · ");
   couche.style.setProperty("--teinte", p.teinte);
   couche.style.color = p.profond;
-  couche.innerHTML = `<div class="rangs">${Array.from({ length: 11 }, () => `<div class="rang">${esc(rang)}</div>`).join("")}</div>`;
+  couche.innerHTML = `<div class="rangs">${Array.from({ length: 3 }, () => `<div class="rang">${esc(rang)}</div>`).join("")}</div>`;
 }
 let changement = null;   // { debut } pendant que les bulles s'étendent
 function mondeVers(p, anime) {
-  document.documentElement.style.setProperty("--profond", p.profond);
-  document.documentElement.style.setProperty("--teinte", p.teinte);
+  // sur la vitrine seule : posées sur la racine, ces variables recalculaient le style de TOUTE la page à chaque produit
+  // (la fiche détail reçoit sa teinte à l'ouverture)
+  $("#vitrine").style.setProperty("--profond", p.profond);
   etat.teinte = p.teinte;   // la 3D y fond les produits voisins (la brume du lointain)
-  if (!anime || moinsDeMouvement) { remplir(base, p); neuf.innerHTML = ""; bulles(cerclesBulles, 0); changement = null; return; }
-  remplir(neuf, p); bulles(cerclesBulles, 0); changement = { debut: performance.now(), p };
+  if (!anime || moinsDeMouvement) { remplir(base, p); neuf.innerHTML = ""; bulles(neuf, 0); changement = null; return; }
+  remplir(neuf, p); bulles(neuf, 0); changement = { debut: performance.now(), p };
 }
 
 // ── la fiche courte, les points, les étiquettes ────────────────────────────────────────────────────────────────
@@ -140,7 +169,7 @@ function choisir(i, { silence = false } = {}) {
   etat.courant = i; etat.rotation = 0; vitesse = 0;
   peindreFiche(); mondeVers(actuel(), etat.t > 0.95);
   if (!silence) son.jouer("page");
-  if (actuel().forme === "pot" && !actuel().perso && etat.t > 0.5) etat.vedette = actuel();
+  if (actuel().forme === "pot" && !actuel().perso && etat.t > 0.5) changerVedette(actuel());
 }
 function famille(f, { aller = true } = {}) {
   if (f !== etat.famille) { etat.famille = f; etat.courant = 0; etat.rotation = 0; peindreFiche(); mondeVers(actuel(), etat.t > 0.95); son.jouer("page"); }
@@ -211,7 +240,10 @@ function ouvrirDetails(p) {
 function peindreGalerie(p, i) {
   const vis = $(".det-visuel");
   if (!p.photos?.length) { vis.innerHTML = svgProduit(p, { flamme: p.forme !== "savon" && p.forme !== "flacon" }); return; }
-  vis.innerHTML = `<img class="det-photo${p.detourees ? "" : " entiere"}" src="${esc(p.photos[i])}" alt="${esc(p.nom)}, photo ${i + 1} sur ${p.photos.length}">` +
+  // la version haute définition (photos_hd.py, 1 400 px) aux écrans denses seulement : un iPhone demande 3 pixels par point
+  const hd = p.hd?.[i];
+  vis.innerHTML = `<img class="det-photo${p.detourees ? "" : " entiere"}" src="${esc(p.photos[i])}"` +
+    (hd ? ` srcset="${esc(p.photos[i])} 1x, ${esc(hd.src)} ${hd.x}x"` : "") + ` alt="${esc(p.nom)}, photo ${i + 1} sur ${p.photos.length}">` +
     (p.photos.length > 1 ? `<div class="det-vignettes" role="tablist" aria-label="Photos">${p.photos.map((f, k) =>
       `<button type="button" role="tab" aria-selected="${k === i}" aria-label="Photo ${k + 1}" data-i="${k}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join("")}</div>` : "");
 }
@@ -233,15 +265,18 @@ $$(".piliers li, .cachet").forEach((x) => vu.observe(x));
 const toileEl = $("#scene");
 // (scene : déclarée en haut, la bougie personnalisée la prévient dès le départ)
 function webgl() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+// la 3D prévient le chargement qu'il peut s'effacer (prête, ou impossible : on ne fait jamais attendre pour rien)
+const prevenir = () => dispatchEvent(new Event("maryse:3d"));
 async function chargerScene() {
-  if (!webgl()) return;
+  if (!webgl()) return prevenir();
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261213e");
+    const { creerScene } = await import("./scene.js?v=20261213h");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");
   } catch (e) { console.warn("3D indisponible, les dessins restent", e); }
+  prevenir();
 }
 if (document.readyState === "complete") setTimeout(chargerScene, 60); else addEventListener("load", () => setTimeout(chargerScene, 60));
 addEventListener("resize", () => { scene?.taille(toileEl.clientWidth, toileEl.clientHeight); cle = "";
@@ -270,6 +305,8 @@ let murLisse = 0, murVu = null;   // le mur du nom glisse d'un trentième de sa 
 // ── LA boucle ────────────────────────────────────────────────────────────────────────────────────────────────────
 const herosEl = $("#heros"), vitrineEl = $("#vitrine"), geant = $(".geant"), glisser = $(".glisser"), aide = $(".aide-360");
 const accroche = $(".verre-accroche"), senteurs = $(".verre-senteurs");
+const geantNet = $(".geant .net"), geantRelief = $(".geant .relief"), geantFlou = $(".geant .flou"), fondMur = $(".fond-mur");
+let aideVue = "", compteurVu = 0;
 let avant = performance.now(), dejaAllume = false, compteur = null, ipsMoy = 60, cle = "", clipEntree = false;
 if (MESURE) { compteur = document.createElement("div"); compteur.style.cssText = "position:fixed;right:8px;bottom:8px;z-index:200;font:12px monospace;background:#201913;color:#f7f3ec;padding:6px 8px;border-radius:8px"; document.body.appendChild(compteur); }
 
@@ -293,8 +330,13 @@ function boucle(maintenant) {
     geant.style.transform = `translate3d(0, ${(-etat.p * 6 - etat.t * 18).toFixed(2)}vh, 0)`;
     const telG = innerWidth < 760;   // au téléphone, le grand nom laisse le haut de l'écran aux notes
     geant.style.opacity = ((1 - etape(0.05, 0.6, etat.t)) * (telG ? 1 - 0.9 * etape(0.12, 0.28, etat.p) : 1)).toFixed(3);
+    // LA MISE AU POINT (13/12) : elle passe du grand nom à la bougie, comme un objectif. Le nom devient flou (deux
+    // calques peints une seule fois, dont on ne change que l'opacité) et le dessin de l'enduit s'efface dans le beige
+    const mp = etape(0.03, 0.3, etat.p);
+    geantNet.style.opacity = geantRelief.style.opacity = (1 - etape(0.4, 1, mp)).toFixed(3); geantFlou.style.opacity = etape(0, 0.6, mp).toFixed(3);
+    fondMur.style.opacity = (1 - 0.62 * mp).toFixed(3);
     monde.style.opacity = etat.t > 0.01 ? 1 : 0;
-    if (etat.t < 0.999) { if (!clipEntree) { monde.style.clipPath = "url(#entree)"; clipEntree = true; } bulles(cerclesEntree, etape(0.08, 0.95, etat.t)); }
+    if (etat.t < 0.999) { bulles(monde, etape(0.08, 0.95, etat.t)); clipEntree = true; }
     else if (clipEntree) { monde.style.clipPath = ""; clipEntree = false; }
     // les panneaux laissent la scène aux notes (puis à la vitrine)
     const hors = Math.max(etape(0.13, 0.26, etat.p), etape(0.0, 0.35, etat.t));
@@ -306,12 +348,12 @@ function boucle(maintenant) {
     glisser.style.opacity = (1 - etape(0.02, 0.12, etat.p)).toFixed(3);
   }
   murLisse += (etat.courant - murLisse) * (1 - Math.exp(-dt * 7.5));
-  const murNeuf = moinsDeMouvement ? 0 : -murLisse * 3.2;
+  const murNeuf = moinsDeMouvement ? 0 : -murLisse * 5.5;
   if (murVu === null || Math.abs(murNeuf - murVu) > 0.004) { murVu = murNeuf; monde.style.setProperty("--mur", murNeuf.toFixed(3) + "%"); }
   if (changement) {
     const k = clamp((maintenant - changement.debut) / 800);
-    bulles(cerclesBulles, k);
-    if (k >= 1) { remplir(base, changement.p); neuf.innerHTML = ""; bulles(cerclesBulles, 0); changement = null; }
+    bulles(neuf, k);
+    if (k >= 1) { remplir(base, changement.p); neuf.innerHTML = ""; bulles(neuf, 0); changement = null; }
   }
   // le doigt lâché : l'élan, puis l'étiquette revient face à soi
   if (!etat.prise) {
@@ -324,18 +366,23 @@ function boucle(maintenant) {
     boite = etat.t > 0.9 ? r.boite : null;
     // les notes du héros
     const cadreHaut = rh.top > 0 ? rh.top : Math.min(0, rh.bottom - vh), Lv = innerWidth;
-    notesMes.forEach(({ e: n, l }, i) => {
+    notesMes.forEach((m, i) => {
       const s = r.notes[i]; if (!s) return;
+      const n = m.e, l = m.l;
       const vis = s.a * (1 - etape(0, 0.12, etat.t));   // l'étiquette part avant son dessin : jamais d'étiquettes empilées
-      n.style.opacity = vis.toFixed(3);
+      const op = vis.toFixed(2);
+      if (op !== m.op) { n.style.opacity = op; m.op = op; }
       if (vis < 0.01) return;
+      // la pastille se pose AU BORD du dessin doré (s.r = son rayon à l'écran) : le 13/12 elle le recouvrait à moitié
+      const d = s.r + 3, aDroite = s.x + d - 4.5, aGauche = s.x - d - l + 4.5;
       let gauche = s.cote === "gauche";
-      let x = gauche ? s.x + 24 - l : s.x - 24;
-      if (gauche && x < 8 && s.x - 24 + l < Lv - 8) { gauche = false; x = s.x - 24; }
-      else if (!gauche && x + l > Lv - 8 && s.x + 24 - l > 8) { gauche = true; x = s.x + 24 - l; }
+      let x = gauche ? aGauche : aDroite;
+      if (gauche && x < 8 && aDroite + l < Lv - 8) { gauche = false; x = aDroite; }
+      else if (!gauche && x + l > Lv - 8 && aGauche > 8) { gauche = true; x = aGauche; }
       x = clamp(x, 8, Lv - 8 - l);
-      n.style.flexDirection = gauche ? "row-reverse" : "row";
-      n.style.transform = `translate3d(${x.toFixed(1)}px, ${(s.y - 14 - cadreHaut).toFixed(1)}px, 0)`;
+      if (gauche !== m.g) { n.style.flexDirection = gauche ? "row-reverse" : "row"; m.g = gauche; }
+      const tr = `translate3d(${x.toFixed(1)}px, ${(s.y - 14 - cadreHaut).toFixed(1)}px, 0)`;
+      if (tr !== m.tr) { n.style.transform = tr; m.tr = tr; }
     });
     // les étiquettes du produit du centre
     const montrer = etat.t > 0.92 && !changement && r.etiquettes.length;
@@ -345,16 +392,19 @@ function boucle(maintenant) {
       if (!a) return;
       const gauche = m.e.classList.contains("gauche");
       const x = clamp(gauche ? a.x - m.l + 4 : a.x - 4, 6, Lv2 - 6 - m.l);
-      m.e.style.transform = `translate3d(${x.toFixed(1)}px, ${(a.y - m.h / 2 - rv.top).toFixed(1)}px, 0)`;
+      const tr = `translate3d(${x.toFixed(1)}px, ${(a.y - m.h / 2 - rv.top).toFixed(1)}px, 0)`;
+      if (tr !== m.tr) { m.e.style.transform = tr; m.tr = tr; }
     });
   }
-  aide.style.opacity = etat.t > 0.92 && scene && !changement ? 0.85 : 0;
+  const aideOp = etat.t > 0.92 && scene && !changement ? "0.85" : "0";
+  if (aideOp !== aideVue) { aide.style.opacity = aideOp; aideVue = aideOp; }
 
-  if (compteur) { ipsMoy += (1 / Math.max(dt, 0.001) - ipsMoy) * 0.05; compteur.textContent = `${ipsMoy.toFixed(0)} i/s · finesse ${scene ? scene.ratio.toFixed(2) : "2D"} · p ${etat.p.toFixed(2)} · t ${etat.t.toFixed(2)}`; }
+  if (compteur) ipsMoy += (1 / Math.max(dt, 0.001) - ipsMoy) * 0.05;
+  if (compteur && maintenant - compteurVu > 250) { compteurVu = maintenant; compteur.textContent = `${ipsMoy.toFixed(0)} i/s · finesse ${scene ? scene.ratio.toFixed(2) : "2D"} · p ${etat.p.toFixed(2)} · t ${etat.t.toFixed(2)}`; }
   requestAnimationFrame(boucle);
 }
 
 // ── le départ ────────────────────────────────────────────────────────────────────────────────────────────────────
 peindreFiche(); mondeVers(actuel(), false);
 requestAnimationFrame(boucle);
-window.__maryse = { etat, cmd, choisir, famille, PRODUITS, pers, get scene() { return scene; } };
+window.__maryse = { etat, cmd, choisir, famille, PRODUITS, pers, get scene() { return scene; }, get boite() { return boite; } };

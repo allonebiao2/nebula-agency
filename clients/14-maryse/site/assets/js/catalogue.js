@@ -6,7 +6,7 @@
 // ⛔ Jamais un prix inventé : `prix: null` affiche « Prix sur demande » et le message le dit.
 // ⛔ Aucune photo générée présentée comme un produit de Maryse.
 
-import { MEDIAS } from "./medias.js?v=20261213e";
+import { MEDIAS } from "./medias.js?v=20261213h";
 
 export const MAISON = {
   nom: "MARYSE",
@@ -40,26 +40,26 @@ export const PRODUITS = [
     phrase: "Laisse la douceur t'envelopper et réchauffer ton cœur.", prix: 12000,
     verre: "givre", couvercle: true, rose: "#ea6f95", posRose: [-0.05, -0.42], meches: [[-0.3, 0.12], [0.3, 0.16]],
     icones: ["gousse", "goutte", "pot"],
-    teinte: "#f1e4c6", profond: "#8a6a2c", matiere: "#f4ecdc" },
+    teinte: "#dcc095", profond: "#6e4a20", matiere: "#f4ecdc" },
   { id: "evasion-passion", famille: "bougies", forme: "pot", exemple: false,
     nom: "Évasion Passion", senteur: "Fruits de passion", couleur: "Blanc crème", contenant: "Verre givré avec couvercle en bois",
     phrase: "Évade-toi, respire et savoure l'instant présent.", prix: 12000,
     verre: "givre", couvercle: true, rose: "#f07ca3", posRose: [0.26, -0.36], meches: [[-0.2, 0.2]],
     icones: ["passion", "goutte", "pot"],
-    teinte: "#f5d8de", profond: "#8e3a52", matiere: "#f4ecdc" },
+    teinte: "#dcb5a0", profond: "#73392b", matiere: "#f4ecdc" },
   { id: "nuit-divine", famille: "bougies", forme: "pot", exemple: false,
     nom: "Nuit Divine", senteur: "Lavande", couleur: "Blanc crème", contenant: "Verre transparent",
     phrase: "Que la nuit t'enveloppe de douceur et t'offre un sommeil paisible.", prix: 7000,
     verre: "clair", couvercle: false, rose: "#d6ccad", posRose: [0.28, -0.36], meches: [[-0.32, 0.1], [0.04, 0.34]],
     icones: ["lavande", "goutte", "pot"],
-    teinte: "#e7e1f0", profond: "#5b4a7a", matiere: "#f4ecdc" },
+    teinte: "#cbb8ae", profond: "#523e48", matiere: "#f4ecdc" },
   // Le COFFRET : ses trois bougies en verre givré avec couvercle en bois, dans une boîte blanche (photos et prix du 12/12).
   // ⚠️ Pas de nom donné par Maryse : nom descriptif en attendant le sien.
   { id: "coffret-trois-bougies", famille: "bougies", forme: "coffret", exemple: false,
     trio: ["douce-vanille", "evasion-passion", "nuit-divine"], verresCoffret: "givre",
     nom: "Coffret 3 bougies", senteur: "Vanille, fruits de passion, lavande",
     phrase: "Trois bougies, une pour chaque humeur.", prix: 30600,
-    teinte: "#ece6dc", profond: "#6b5a3a", matiere: "#f4ecdc" },
+    teinte: "#d2b78e", profond: "#664624", matiere: "#f4ecdc" },
   // La bougie PERSONNALISÉE (son vocal du 12/12 : « personnalisé pour telle occasion, pour une soutenance, pour un
   // mariage… ça dépend de la quantité ») : le pot de sa Douce Vanille, l'étiquette écrite avec le texte du client
   // (perso.js, sur son étiquette vierge). ⛔ Le prix dépend du nombre de bougies : Maryse le donne, jamais la page.
@@ -67,31 +67,31 @@ export const PRODUITS = [
     nom: "Bougie personnalisée", senteur: "Vanille, fruits de passion ou lavande", couleur: "Blanc crème",
     contenant: "Verre givré avec couvercle en bois", phrase: "Mariage, soutenance, anniversaire : votre texte sur l'étiquette.",
     prix: null, surDevis: true, verre: "givre", couvercle: true, rose: "#ea6f95",
-    icones: ["fleur", "goutte", "pot"], teinte: "#efe6d6", profond: "#7a5a1e", matiere: "#f4ecdc" },
+    icones: ["fleur", "goutte", "pot"], teinte: "#dfc9a6", profond: "#6c4a24", matiere: "#f4ecdc" },
   { id: "savon-rose", famille: "savons", forme: "savon", exemple: true,
     nom: "Rose poudrée", senteur: "Rose et lait", contenance: "120 g", dims: { h: 3, l: 9 },
     notes: { tete: "Pétale de rose", coeur: "Lait", fond: "Musc" },
-    prix: null, teinte: "#f3d2d3", profond: "#8e3f4b", matiere: "#f1c9cc" },
+    prix: null, teinte: "#dcb4a7", profond: "#723834", matiere: "#f1c9cc" },
   { id: "savon-lavande", famille: "savons", forme: "savon", exemple: true,
     nom: "Lavande douce", senteur: "Lavande et karité", contenance: "120 g", dims: { h: 3, l: 9 },
     notes: { tete: "Lavande", coeur: "Karité", fond: "Bois blanc" },
-    prix: null, teinte: "#ddd4ec", profond: "#5b4a86", matiere: "#d3c7ea" },
+    prix: null, teinte: "#c8b9bd", profond: "#503e4e", matiere: "#d3c7ea" },
   { id: "savon-coco", famille: "savons", forme: "savon", exemple: true,
     nom: "Coco lacté", senteur: "Coco et vanille", contenance: "120 g", dims: { h: 3, l: 9 },
     notes: { tete: "Coco", coeur: "Lait", fond: "Vanille" },
-    prix: null, teinte: "#efe9dd", profond: "#6b5a3e", matiere: "#f6f1e6" },
+    prix: null, teinte: "#dccdb6", profond: "#5f4a32", matiere: "#f6f1e6" },
   { id: "parfum-jasmin", famille: "parfums", forme: "flacon", exemple: true,
     nom: "Jasmin blanc", senteur: "Jasmin et musc", contenance: "50 ml", dims: { h: 11, l: 6 },
     notes: { tete: "Poire", coeur: "Jasmin", fond: "Musc blanc" },
-    prix: null, teinte: "#f2eedc", profond: "#6e6330", matiere: "#f4e6b0" },
+    prix: null, teinte: "#d9cba3", profond: "#5d5228", matiere: "#f4e6b0" },
   { id: "parfum-ambre", famille: "parfums", forme: "flacon", exemple: true,
     nom: "Ambre d'or", senteur: "Ambre et épices", contenance: "50 ml", dims: { h: 11, l: 6 },
     notes: { tete: "Safran", coeur: "Rose", fond: "Ambre" },
-    prix: null, teinte: "#f0d8b0", profond: "#8a5418", matiere: "#d99a3e" },
+    prix: null, teinte: "#dbb986", profond: "#714416", matiere: "#d99a3e" },
   { id: "parfum-musc", famille: "parfums", forme: "flacon", exemple: true,
     nom: "Musc poudré", senteur: "Musc et iris", contenance: "50 ml", dims: { h: 11, l: 6 },
     notes: { tete: "Aldéhydes", coeur: "Iris", fond: "Musc" },
-    prix: null, teinte: "#eadde4", profond: "#71455e", matiere: "#f0d9e2" },
+    prix: null, teinte: "#d1b8b8", profond: "#613c4a", matiere: "#f0d9e2" },
 ];
 
 // Le produit du héros (la bougie qui s'allume) : la première bougie en pot.

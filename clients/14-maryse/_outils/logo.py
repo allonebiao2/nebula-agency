@@ -104,3 +104,27 @@ ligne = Image.new("RGBA", (fl.width + ecart + nom.width, max(fl.height, nom.heig
 ligne.alpha_composite(fl, (0, 0))
 ligne.alpha_composite(nom, (fl.width + ecart, ligne.height - nom.height))
 ecrire(ligne, "logo-ligne.webp")
+
+
+# ── les MASQUES de la dorure, en haute définition (13/12, « le chargement doit être parfait et bien visible ») ──
+# L'original ne fait que 1536 px : « Maryse » y tient en 481 px, et l'iPhone en affichait 2,4 fois plus, donc flou.
+# On ne garde que la FORME (l'alpha) : agrandie par Lanczos, puis son bord est resserré par une courbe en S, comme une
+# vectorisation. Les déliés (plus pâles que 0,5) gardent leur trace. La couleur, elle, vient de l'or du CSS.
+def masque_hd(im, k):
+    a = Image.fromarray(np.asarray(im)[..., 3])
+    grand = np.asarray(a.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)).astype(np.float32) / 255
+    s = np.clip((grand - 0.16) / (0.74 - 0.16), 0, 1)
+    s = s * s * (3 - 2 * s)
+    out = np.zeros((grand.shape[0], grand.shape[1], 4), np.uint8)
+    out[..., 3] = np.round(s * 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
+
+
+# ⚠️ Le logo complet garde ses petites lettres : à 400 px de seuil, sans_debris effaçait les « I » de « BOUGIES
+# BIEN-ÊTRE » et l'apostrophe de « D'INTÉRIEUR » (vu le 13/12). Seul le grain du JPEG part (moins de 20 px).
+# k : assez pour un iPhone (3 pixels par point) à la taille affichée, pas plus (le chargement est le premier écran).
+for source, nom, k in ((sans_debris(coupe(371, 200, 1138, 679), aire_min=20), "logo-complet-masque.webp", 1.3),
+                       (sans_debris(img.crop((514, 194, 995, 536))), "logo-barre-masque.webp", 1.6)):
+    m = masque_hd(source, k)
+    m.save(OUT / nom, "WEBP", quality=50, alpha_quality=72, method=6)
+    print(f"{nom:24s} {m.width}×{m.height}  {(OUT / nom).stat().st_size // 1024} Ko")

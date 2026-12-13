@@ -3122,3 +3122,58 @@ Pour satisfaire le détecteur de design, le cachet s'est dévoilé par un `clip-
 surveille IntersectionObserver. Chrome compte ce clip-path : intersection nulle, l'élément ne se dévoile jamais. La
 retouche était faite APRÈS le QC et les photos, elle est partie en ligne sans avoir été ni contrôlée ni regardée. Le
 masquage va sur un enfant, et toute retouche, même « pour le détecteur », repasse le QC et se regarde.
+
+### 2026-12-13 · Une matière faite pour un mélange CSS est grise sur iPhone (MARYSE)
+Les matières (papier, lin, cire) étaient des textures grises neutres posées par `background-blend-mode: hard-light`. Sur
+l'iPhone de Mongazi le mélange n'était pas appliqué : chargement et catalogue gris, « on voit rien ». Chrome sur PC et
+même le WebKit de Playwright l'appliquaient : aucun contrôle ne l'aurait vu. Une matière qui doit se voir ne dépend jamais
+d'un mode de mélange : on la CUIT (opaque sur sa couleur fixe, voile RGBA sur une couleur variable), et le QC refuse tout
+`background-blend-mode`. Une capture du téléphone du client vaut plus que tous les navigateurs du PC.
+
+### 2026-12-13 · Précompiler « en tâche de fond » ne suffit pas : ATTENDRE avant de montrer la 3D (MARYSE)
+Correction de la leçon du matin : `compileAsync` lancé dans `requestIdleCallback` arrivait APRÈS la première image, qui
+compilait tout d'un coup (4,4 s de page figée au chargement, le dessin 2D déjà caché). On attend `compileAsync` et on envoie
+les textures (`initTexture`) AVANT de remplacer le dessin par la 3D. Safari sur iPhone compile en parallèle
+(`KHR_parallel_shader_compile`) : l'attente ne bloque rien. Mesurer les tâches longues (`PerformanceObserver` « longtask »).
+
+### 2026-12-13 · Une IA d'agrandissement RÉÉCRIT les petites lettres d'une étiquette (MARYSE)
+Real-ESRGAN ×4 sur ses photos : « DOUCE VANILLE » net et juste, mais « BOUGIES BIEN-ÊTRE » devenu « BOUHIES », en
+lettres nettes et fausses. La rétro-projection (forcer l'image réduite à redonner la photo) fait des doubles contours sans
+rien corriger. Ce qui marche : agrandir ×2 (Lanczos) AVANT l'IA, qui voit alors des lettres assez grosses pour les affiner
+sans les inventer (`clients/14-maryse/_outils/photos_hd.py`). Toute photo produit agrandie se regarde à 200 % sur la plus
+petite ligne de texte, contre la version fidèle. Modèle local, sans quota : `general x4v3`, ONNX officiel de Qualcomm.
+⚠️ Même avec le ×2 préalable, 1 photo sur 14 est sortie réécrite (« HOUGIES » sur Nuit Divine 03, le soir) : retirée.
+Le ×2 réduit le risque, il ne le supprime pas : le regard à 200 % reste obligatoire, photo par photo.
+
+### 2026-12-13 · Un chargement se voit TOUT DE SUITE ou il ne sert à rien (MARYSE)
+Vidéo du chargement : écran blanc puis logo qui attendait `app.js`. Trois causes, trois règles. (1) Le style et le script
+du chargement vivent DANS la page (en-tête) ; la feuille principale est appelée APRÈS lui, dans le corps : une feuille du
+corps ne retient que ce qui la suit. (2) Un masque CSS (`mask-image`) se charge en mode CORS : son préchargement porte
+`crossorigin`, et on le décode avec `new Image()` + `crossOrigin = "anonymous"`, sinon il est téléchargé deux fois.
+(3) On anime transform et opacity seulement (le compositeur les joue même si la 3D occupe le processeur). Et on MESURE
+dans la page (MutationObserver + `performance.now()`) : un script de test qui attend `goto` ne voit le logo qu'à la fin
+de l'analyse de la page et croit qu'il démarre à 6,6 s quand il démarre à 1,0 s.
+
+### 2026-12-13 · Une texture three.js pas encore arrivée se peint NOIRE (MARYSE)
+La rose de la bougie s'affichait noire une seconde après le chargement : la 3D se déclarait prête avant ses images.
+On attend leurs promesses (plafond de 6 s, sinon un réseau lent bloque tout) AVANT `compileAsync` et le remplacement du
+dessin 2D.
+
+### 2026-12-13 · Teinter une matière chaude : jamais par `hard-light` (MARYSE)
+Un enduit beige fait d'une texture grise fondue en `hard-light` sortait taché de vert-de-gris et répétitif. On calcule
+la matière directement dans sa couleur (lerp vers une teinte claire ou une ombre selon le relief) : `matieres.py stuc()`.
+
+### 2026-12-13 · Contrôles qui mentent, et comment les rendre vrais (MARYSE)
+- `node --check fichier.js` sur un MODULE n'a pas vu un `const r` déclaré deux fois (la 3D ne se chargeait plus) :
+  vérifier une copie en `.mjs`.
+- Avec un `srcset` en densité (« 2.8x »), `naturalWidth` rend la largeur DIVISÉE par la densité : pour prouver la HD,
+  relire `currentSrc` dans une `new Image()`.
+- Un contrôle de photo de fiche ouvrait un SAVON, qui n'a pas de photo : un contrôle se place sur un cas qui a la donnée.
+- Une capture a montré les étiquettes de la vitrine SANS la bougie. Contrôle ajouté : l'écart de détail (écart-type des
+  gris) du cœur du produit contre un mur nu (17,5 contre 5,3, seuil 10). « Rien d'erreur » ne prouve pas qu'on dessine.
+- `scroll-snap-type: y mandatory` aimante aussi `scrollTo()` (Chrome et WebKit) : les outils de capture coupent
+  l'aimantation, et le QC s'en sert pour prouver que chaque défilement retombe sur la fin d'une animation.
+
+### 2026-12-13 · Nettoyer un masque de logo efface ses petites lettres (MARYSE)
+`sans_debris(aire_min=400)` retirait les « I » de « BOUGIES BIEN-ÊTRE » et l'apostrophe de « D'INTÉRIEUR » : un trait
+fin est une petite tache. Seuil bas (20) et regarder le masque rendu, lettre par lettre.

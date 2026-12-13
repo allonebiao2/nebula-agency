@@ -1,22 +1,37 @@
-/* MARYSE · le catalogue. Une maison de senteurs, c'est une flamme qui réveille un parfum.
-   Blanc de marbre, encre chaude, or vieilli (jamais #fff ni #000). Gloock pour la voix, Albert Sans pour le texte.
+/* MARYSE · le catalogue. « Les douceurs d'intérieur » (sa signature) : une flamme qui réchauffe une pièce.
+   LUXE CHALEUREUX (13/12, retour de la cliente : « beaucoup trop de blanc », « plus chaleureux, élégant, captivant ») :
+   ivoire, crème, beige chaud, caramel, taupe, touches de chocolat et de champagne doré. Pas un site sombre : des
+   sections qui ALTERNENT (mur beige, vitrine à la couleur du produit, maison chocolat, sur-mesure crème, contact
+   champagne, pied chocolat). Jamais #fff ni #000. Gloock pour la voix, Albert Sans pour le texte.
    ⛔ Aucune animation infinie sous un backdrop-filter · jamais de transform sur un ancêtre d'un élément fixe ou collant. */
 
 @font-face { font-family: "Gloock"; src: url("../fonts/gloock.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Albert Sans"; src: url("../fonts/albert-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
-  --papier: #f5f4f2; --papier-2: #ebe9e5; --encre: #201913; --encre-2: #4b4036; --encre-3: #6a5d50;
-  --or: #b58a3c; --or-vif: #d4ab5a; --or-texte: #7a5a1e; --or-clair: #e3c47f;
-  --verre: rgba(250, 250, 248, .62); --verre-bord: rgba(181, 138, 60, .28);
-  --teinte: #efe1c3; --profond: #8a6a2c;
+  /* ⚠️ papier, carte, crème, lin, stuc : les mêmes couleurs que _outils/matieres.py (les images y sont fondues d'avance) */
+  --papier: #f3eadc; --papier-2: #e9dcc6; --carte: #f8f1e6; --creme: #eadac0; --beige: #e2cdae; --champagne: #d9be97;
+  --chocolat: #2b1c14; --nuit: #1f140d;
+  --encre: #2b1d14; --encre-2: #57432f; --encre-3: #6a5644;
+  --or: #b98d4a; --or-vif: #d6b06a; --or-texte: #7d5726; --or-fonce: #6b4520; --or-clair: #e8cd96;
+  --verre: rgba(248, 241, 230, .66); --verre-bord: rgba(185, 141, 74, .3);
+  --teinte: #e6cfa9; --profond: #7a5426;
   --display: "Gloock", "Didot", "Bodoni 72", Georgia, serif;
   --texte: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --barre: 64px;
   --douce: cubic-bezier(.22, .8, .26, 1);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--barre); }
+/* ⚡ CHAQUE GLISSÉ FINIT SUR UNE ÉTAPE ENTIÈRE (13/12, Mongazi : « que chaque scroll tombe sur la fin d'une animation ») :
+   le titre · la bougie allumée et ses trois notes · la vitrine · puis la suite, une seule zone plus haute que l'écran, où
+   rien n'aimante (on y lit librement). ⚠️ Pas de scroll-padding sur la racine : il décalait chaque arrêt de la hauteur de
+   la barre (la vitrine s'arrêtait à 92 %). Les ancres gardent leur marge par scroll-margin. */
+html { -webkit-text-size-adjust: 100%; scroll-snap-type: y mandatory; }
+#heros, #vitrine, .cran { scroll-snap-align: start; scroll-snap-stop: always; }
+.cran { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.cran-notes { top: 88vh; }   /* 0,8 du parcours du héros (110vh) : la bougie brûle, ses trois notes sont sorties */
+.suite { scroll-snap-align: start; }
+.suite > section { scroll-margin-top: var(--barre); }
 body { margin: 0; background: var(--papier); color: var(--encre); font: 16px/1.55 var(--texte); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
@@ -33,51 +48,38 @@ em { font-style: normal; color: var(--or-texte); }
   transition: transform .25s var(--douce), box-shadow .25s, background-color .25s; -webkit-tap-highlight-color: transparent; }
 .bouton svg { width: 20px; height: 20px; }
 /* l'or BROSSÉ (or.webp : stries et paillettes) sur le dégradé, l'arête claire en haut, l'ombre de contact sous le bouton */
-.bouton-or { color: var(--encre); background: url("../images/or.webp") 0 0 / 128px, linear-gradient(135deg, #e2c27c 0%, #c79b47 45%, #b0832f 100%);
+.bouton-or { color: var(--encre); background: url("../images/or.webp") 0 0 / 128px, linear-gradient(135deg, #ecd39c 0%, #cfa25b 45%, #b0823e 100%);
   box-shadow: 0 1px 2px rgba(32, 25, 19, .22), 0 10px 22px -12px rgba(32, 25, 19, .5), inset 0 1px 0 rgba(255, 246, 220, .75), inset 0 -2px 4px rgba(96, 64, 18, .2); }
 .bouton-or:hover { transform: translateY(-2px); box-shadow: 0 2px 3px rgba(32, 25, 19, .18), 0 16px 28px -14px rgba(32, 25, 19, .55), inset 0 1px 0 rgba(255, 246, 220, .75), inset 0 -2px 4px rgba(96, 64, 18, .2); }
 .bouton-or:active { transform: translateY(0) scale(.98); }
-.bouton-ligne { color: var(--encre); background: rgba(250, 250, 248, .5); box-shadow: inset 0 0 0 1.2px rgba(32, 25, 19, .55), 0 8px 16px -12px rgba(32, 25, 19, .35); }
-.bouton-ligne:hover { background: rgba(252, 248, 241, .9); }
+.bouton-ligne { color: var(--encre); background: rgba(250, 244, 234, .55); box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .55), 0 8px 16px -12px rgba(43, 29, 20, .35); }
+.bouton-ligne:hover { background: rgba(252, 247, 238, .92); }
 .bouton-large { width: 100%; }
 
-/* ── chargement : la fumée écrit MARYSE ─────────────────────────────────── */
-#chargement { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; align-content: center; gap: 18px;
-  background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); transition: opacity .7s var(--douce), visibility 0s .7s; }
-#chargement.fini { opacity: 0; visibility: hidden; pointer-events: none; }
-/* SA DORURE, partagée par le chargement et « Commander » : la forme vient de son logo (masque), la matière de l'or brossé
+/* ── le chargement : son style est DANS index.html (<style> de l'en-tête), pas ici. 13/12 : app.css est appelé APRÈS
+   le chargement, dans le corps : il ne retient plus le premier affichage (avant, un écran blanc jusqu'à lui). ── */
+/* SA DORURE (le cachet de « Commander ») : la forme vient de son logo (masque), la matière de l'or brossé
    posé sur un dégradé ; le premier calque est un reflet, rangé hors du logo tant qu'il ne passe pas */
 .dorure { display: block; width: 100%; height: 100%;
-  -webkit-mask: url("../images/logo-barre.webp") center / contain no-repeat; mask: url("../images/logo-barre.webp") center / contain no-repeat;
+  -webkit-mask: url("../images/logo-barre-masque.webp") center / contain no-repeat; mask: url("../images/logo-barre-masque.webp") center / contain no-repeat;
   background: linear-gradient(105deg, rgba(255, 249, 232, 0) 40%, rgba(255, 249, 232, .8) 50%, rgba(255, 249, 232, 0) 60%) 130% 0 / 260% 100% no-repeat,
     url("../images/or.webp") 0 0 / 96px, linear-gradient(172deg, #e9c681 0%, #c8975a 48%, #996a2d 100%); }
-/* au chargement, son logo MONTE comme une flamme qu'on allume, puis le reflet le traverse */
-.ch-logo { width: min(56vw, 270px); aspect-ratio: 481 / 342;
-  filter: drop-shadow(0 1px 1px rgba(32, 25, 19, .28)) drop-shadow(0 12px 16px rgba(32, 25, 19, .14)); }
-.ch-logo .dorure { clip-path: inset(100% 0 0 0); animation: ch-monte 1.05s var(--douce) .05s forwards, ch-reflet 1.3s cubic-bezier(.4, 0, .2, 1) .75s forwards; }
-@keyframes ch-monte { to { clip-path: inset(0 0 0 0); } }
-@keyframes ch-reflet { to { background-position: -30% 0, 0 0, 0 0; } }
-.ch-meche { position: relative; width: 140px; height: 1px; background: rgba(122, 90, 30, .25); }
-.ch-meche i { position: absolute; left: 0; top: -9px; width: 7px; height: 11px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: linear-gradient(#f6d58a, #c98a2c); animation: ch-meche 1.5s var(--douce) forwards; }
-@keyframes ch-meche { to { left: calc(100% - 7px); } }
-
 /* ── la barre ──────────────────────────────────────────────────────────── */
 .barre { position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: var(--barre); display: flex; align-items: center;
   justify-content: space-between; gap: 12px; padding: 0 clamp(14px, 3vw, 36px); padding-top: env(safe-area-inset-top);
-  background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); border-bottom: 1px solid rgba(181, 138, 60, .18);
-  box-shadow: 0 12px 26px -24px rgba(32, 25, 19, .5); }
+  background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); border-bottom: 1px solid rgba(185, 141, 74, .24);
+  box-shadow: 0 12px 26px -24px rgba(43, 28, 20, .55); }
 .marque { display: flex; align-items: center; text-decoration: none; min-height: 44px; }
 .marque img { display: block; width: auto; }
 .marque-mot { height: 34px; }
 .marque .marque-m { display: none; height: 36px; }
 .btn-panier { flex-shrink: 0; }
-.onglets { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(32, 25, 19, .05); }
+.onglets { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(43, 29, 20, .07); }
 .onglets button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
   font: 600 14px/1 var(--texte); letter-spacing: .02em; color: var(--encre-2); transition: background-color .25s, color .25s; }
-.onglets button[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
+.onglets button[aria-pressed="true"] { background: var(--chocolat); color: var(--papier); }
 .btn-panier { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 0; display: grid; place-items: center;
-  cursor: pointer; background: transparent; box-shadow: inset 0 0 0 1.2px rgba(32, 25, 19, .3); }
+  cursor: pointer; background: transparent; box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .32); }
 .btn-panier svg { width: 22px; height: 22px; }
 .btn-panier .compte { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
   background: var(--or); color: var(--encre); font: 700 11px/20px var(--texte); text-align: center; }
@@ -87,56 +89,79 @@ em { font-style: normal; color: var(--or-texte); }
 /* ── le voyage : trois calques collants (fond, scène 3D, contenu) ───────── */
 #voyage { position: relative; isolation: isolate; }
 .fond, #scene { position: sticky; top: 0; height: 100vh; width: 100%; margin-bottom: -100vh; display: block; }
-.fond { z-index: 0; overflow: hidden; }
-#scene { z-index: 1; pointer-events: none; opacity: 0; transition: opacity .9s var(--douce); }
+.fond { z-index: 0; overflow: hidden; background: var(--beige); }
+/* le passage du dessin d'attente à la 3D : court (13/12). Lent, on voyait deux bougies l'une dans l'autre. D'ordinaire il a
+   lieu SOUS le chargement ; on ne le voit que sur un réseau lent, quand le chargement a dû s'effacer avant la 3D. */
+#scene { z-index: 1; pointer-events: none; opacity: 0; transition: opacity .45s ease-out; }
 #scene.pret { opacity: 1; }
 #heros, #vitrine { position: relative; z-index: 2; }
 
-.fond-marbre { position: absolute; inset: 0; background: url("../images/grain.webp") 0 0 / 64px, url("../images/marbre-doux.webp") center / 900px repeat, var(--papier); }
+/* le mur est un ENDUIT poli (stuc.webp, cuit par matieres.py) ; la MISE AU POINT (app.js) baisse son opacité : le
+   dessin de la chaux s'efface dans le beige, comme un fond qui sort de la netteté (un seul calque, rien n'est redessiné) */
+.fond-mur { position: absolute; inset: 0; background: url("../images/stuc.webp") center / 1100px repeat; will-change: opacity; }
+/* la lumière : la bougie éclaire le mur derrière elle, la fenêtre à gauche, les coins et le sol restent dans l'ombre
+   chaude (le RELIEF que la cliente demandait). Le grain est sur la pellicule, par-dessus tout. */
 .fond-lumiere { position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 125% 95% at 50% 52%, rgba(32, 25, 19, 0) 60%, rgba(32, 25, 19, .11) 100%),
-    radial-gradient(ellipse 60% 55% at 50% 58%, rgba(255, 254, 251, .95), rgba(255, 254, 251, 0) 70%),
-    linear-gradient(105deg, rgba(255, 241, 214, .42) 0%, rgba(255, 241, 214, 0) 28%, rgba(255, 245, 228, .28) 40%, rgba(255, 245, 228, 0) 55%),
-    linear-gradient(180deg, rgba(245, 244, 242, 0) 55%, rgba(218, 213, 205, .5) 100%); }
-.geant { position: absolute; left: 0; right: 0; top: calc(var(--barre) + 2vh); display: flex; justify-content: center; pointer-events: none;
+    url("../images/grain.webp") 0 0 / 64px,
+    radial-gradient(ellipse 50% 40% at 50% 37%, rgba(255, 241, 214, .66), rgba(255, 241, 214, 0) 72%),
+    linear-gradient(105deg, rgba(255, 236, 204, .34) 0%, rgba(255, 236, 204, 0) 30%),
+    radial-gradient(ellipse 112% 92% at 50% 46%, rgba(58, 36, 22, 0) 40%, rgba(58, 36, 22, .44) 100%),
+    linear-gradient(180deg, rgba(43, 28, 20, 0) 52%, rgba(74, 48, 30, .36) 100%); }
+.geant { position: absolute; left: 0; right: 0; top: calc(var(--barre) + 2vh); display: grid; justify-items: center; pointer-events: none;
   will-change: transform, opacity; }
-.geant span { font: clamp(96px, 23vw, 400px)/.86 var(--display); letter-spacing: .02em; white-space: nowrap;
-  color: #a98138; }
+.geant span { grid-area: 1 / 1; font: clamp(96px, 23vw, 400px)/.86 var(--display); letter-spacing: .02em; white-space: nowrap;
+  will-change: opacity; }
+/* son nom en FEUILLE D'OR posée sur l'enduit : l'or brossé dans les lettres (background-clip), et dessous un relief
+   (l'ombre portée chaude, une arête claire) peint par un calque à part : avec background-clip, une text-shadow
+   passerait PAR-DESSUS l'or */
+.geant .relief { color: transparent; text-shadow: 0 .018em .03em rgba(74, 46, 24, .38), 0 -.004em 0 rgba(255, 246, 226, .55); }
+/* ⛔ pas de dégradé dans les lettres (le détecteur de design le relève comme un tic de site fait par IA, règle du 12/12) :
+   un or PLEIN, et le brossé de la feuille par-dessus ; le volume vient du calque .relief */
+.geant .net { color: transparent; background: url("../images/or.webp") 0 0 / 150px, #b4853f;
+  -webkit-background-clip: text; background-clip: text; }
+/* le même nom, flou (peint une seule fois) : il remplace le net quand la mise au point passe à la bougie */
+.geant .flou { color: transparent; text-shadow: 0 0 .045em rgba(190, 146, 80, .88); opacity: 0; }
 
-.monde { position: absolute; inset: 0; opacity: 0; }
+.monde { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
 /* le monde de couleur est une CIRE (cire-voile.webp : marbrures et givre en voile transparent), le nom y est GRAVÉ (arête claire
    dessous, ombre dessus), et ce mur du fond glisse moins vite que les produits (--mur, posé par app.js) */
 .monde-couche { position: absolute; inset: 0; overflow: hidden; font: clamp(54px, 9.5vh, 120px)/1 var(--display);
   background: url("../images/grain.webp") 0 0 / 64px, url("../images/cire-voile.webp") center / 560px, var(--teinte); }
-.monde-couche .rangs { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .08em;
+.monde-couche .rangs { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: .9em;
   transform: translate3d(var(--mur, 0%), 0, 0); will-change: transform; }
-.monde-couche .rang { opacity: .5; text-shadow: 0 .02em 0 rgba(255, 255, 255, .55), 0 -.014em 0 rgba(32, 25, 19, .22); }
-.monde-neuf { clip-path: url(#bulles); }
+/* le nom est sur le mur du FOND : flou comme à grande ouverture (peint une seule fois, le mur bouge en bloc).
+   13/12 (la cliente : « les écritures derrière les bocaux font un peu chargé, plus discrètes, plus de place aux
+   produits ») : trois rangées au lieu de onze, ton sur ton, à peine lisibles ; celle du milieu un peu plus présente. */
+.monde-couche { will-change: transform; }
+/* l'écriture derrière le pot : une empreinte dans le mur, pas un titre (la cliente, 13/12 : « plus discrètes pour laisser
+   davantage de place aux photos et aux produits ») */
+.monde-couche .rang { opacity: .06; -webkit-text-fill-color: transparent; text-shadow: 0 0 .11em currentColor; }
+.monde-couche .rang:nth-child(2) { opacity: .1; }
 .monde-couche .rang { white-space: nowrap; letter-spacing: .04em; text-transform: uppercase; }
 .monde-couche .rang:nth-child(odd) { transform: translateX(-12%); }
 .monde-couche .rang:nth-child(even) { transform: translateX(-38%); }
 /* la lumière du studio : la flaque claire derrière le produit, le sol qui s'assombrit vers le bas, les bords dans l'ombre */
 .monde-couche::after { content: ""; position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 46% 42% at 50% 47%, var(--halo, rgba(255, 255, 253, .86)), transparent 74%),
-    linear-gradient(180deg, rgba(32, 25, 19, 0) 62%, rgba(32, 25, 19, .06) 80%, rgba(32, 25, 19, .13) 100%),
-    radial-gradient(ellipse 125% 90% at 50% 46%, rgba(32, 25, 19, 0) 56%, rgba(32, 25, 19, .15) 100%); }
+    radial-gradient(ellipse 46% 34% at 50% 30%, rgba(255, 244, 222, .34), transparent 74%),
+    linear-gradient(180deg, rgba(43, 28, 20, 0) 56%, rgba(43, 28, 20, .14) 80%, rgba(43, 28, 20, .3) 100%),
+    radial-gradient(ellipse 100% 82% at 50% 46%, rgba(43, 28, 20, 0) 36%, rgba(43, 28, 20, .46) 100%); }
 .ombre-2d { position: absolute; left: 50%; top: 66%; width: 300px; height: 40px; margin-left: -150px; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(60, 40, 20, .28), transparent); opacity: 0; }
 
 /* ── le héros ──────────────────────────────────────────────────────────── */
 #heros { height: 210vh; }
 .heros-cadre { position: sticky; top: 0; height: 100vh; }
-.produit-2d { position: absolute; left: 50%; top: 52%; width: min(34vh, 52vw); transform: translate(-50%, -50%); transition: opacity .8s; }
+.produit-2d { position: absolute; left: 50%; top: 52%; width: min(34vh, 52vw); transform: translate(-50%, -50%); transition: opacity .4s ease-in; }
 .produit-2d svg, .produits-2d svg { width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(60, 40, 20, .18)); }
 .cache-2d .produit-2d, .cache-2d .produits-2d { opacity: 0; pointer-events: none; }
 
 /* au téléphone, les panneaux sont des CARTES de papier de coton (opaques : la scène bouge dessous et un flou coûterait
    cher), avec une épaisseur : l'arête claire en haut, l'ombre de contact serrée, puis l'ombre portée large */
-.verre { background: url("../images/papier-carte.webp") 0 0 / 512px, #fafaf8; border: 1px solid var(--verre-bord); border-radius: 26px;
-  box-shadow: 0 1px 2px rgba(32, 25, 19, .1), 0 12px 24px -18px rgba(32, 25, 19, .28), 0 30px 60px -36px rgba(32, 25, 19, .38),
-    inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -1px 0 rgba(32, 25, 19, .05); }
+.verre { background: url("../images/papier-carte.webp") 0 0 / 512px, var(--carte); border: 1px solid var(--verre-bord); border-radius: 26px;
+  box-shadow: 0 1px 2px rgba(43, 28, 20, .12), 0 12px 24px -18px rgba(43, 28, 20, .32), 0 30px 60px -36px rgba(43, 28, 20, .42),
+    inset 0 1px 0 rgba(255, 252, 245, .85), inset 0 -1px 0 rgba(43, 28, 20, .05); }
 .verre-accroche { position: absolute; left: clamp(16px, 4.5vw, 72px); top: 50%; transform: translateY(-20%); width: min(380px, 31vw);
   padding: 26px 26px 24px; display: grid; gap: 12px; }
 .verre-accroche h1 { font: clamp(26px, 2.5vw, 36px)/1.08 var(--display); color: var(--encre); }
@@ -146,31 +171,35 @@ em { font-style: normal; color: var(--or-texte); }
   padding: 20px; display: grid; gap: 12px; }
 .pastilles { display: grid; gap: 8px; }
 .pastille { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px 6px 6px; border-radius: 16px; cursor: pointer;
-  border: 1px solid transparent; background: rgba(255, 255, 255, .35); text-align: left; font: 600 14px/1.2 var(--texte); color: var(--encre);
+  border: 1px solid transparent; background: rgba(255, 250, 242, .4); text-align: left; font: 600 14px/1.2 var(--texte); color: var(--encre);
   transition: border-color .25s, background-color .25s; }
 .pastille i { width: 36px; height: 36px; flex: none; border-radius: 12px; background: url("../images/cire-voile.webp") center / 140px, var(--c);
-  box-shadow: inset 0 0 0 1px rgba(32, 25, 19, .12), inset 0 -8px 12px rgba(255, 255, 255, .45); }
+  box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .14), inset 0 -8px 12px rgba(255, 250, 240, .45); }
+.pastille i { display: grid; place-items: center; overflow: hidden; }
+.pastille i img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(43, 28, 20, .3)); }
 .pastille small { display: block; font-weight: 400; font-size: 12.5px; color: var(--encre-3); }
-.pastille[aria-checked="true"] { border-color: var(--or); background: rgba(255, 255, 255, .78); }
+.pastille[aria-checked="true"] { border-color: var(--or); background: rgba(255, 250, 242, .86); }
 
 .notes { position: absolute; inset: 0; pointer-events: none; }
 .note { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; opacity: 0; will-change: transform, opacity; }
-.note b { width: 9px; height: 9px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 2.5px #f5f4f2, 0 1px 4px rgba(32, 25, 19, .4); flex: none; }
-.note span { padding: 7px 12px; border-radius: 999px; background: rgba(32, 25, 19, .86); color: var(--papier); font: 500 12.5px/1.2 var(--texte); white-space: nowrap;
+.note b { width: 9px; height: 9px; border-radius: 50%; background: var(--or-vif); box-shadow: 0 0 0 2.5px var(--papier), 0 1px 4px rgba(43, 28, 20, .45); flex: none; }
+.note span { padding: 7px 12px; border-radius: 999px; background: rgba(43, 29, 20, .88); color: var(--papier); font: 500 12.5px/1.2 var(--texte); white-space: nowrap;
   box-shadow: 0 8px 18px -10px rgba(20, 16, 12, .6), inset 0 1px 0 rgba(255, 255, 255, .12); }
 .note span em { color: var(--or-clair); font-style: normal; margin-right: 6px; letter-spacing: .14em; text-transform: uppercase; font-size: 10.5px; font-weight: 600; }
 
 .glisser { position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-  display: flex; align-items: center; gap: 10px; font: 600 11.5px/1 var(--texte); letter-spacing: .2em; text-transform: uppercase; color: var(--or-texte);
-  transition: opacity .4s; }
-.glisser span { width: 1px; height: 26px; background: linear-gradient(var(--or), transparent); animation: glisser 1.8s ease-in-out infinite; }
+  display: flex; align-items: center; gap: 10px; font: 600 11.5px/1 var(--texte); letter-spacing: .2em; text-transform: uppercase;
+  /* elle est posée SUR le socle de marbre chocolat (13/12 : en or foncé, on ne la voyait plus) */
+  color: var(--or-clair); text-shadow: 0 1px 2px rgba(31, 20, 13, .55); transition: opacity .4s; }
+.glisser span { width: 1px; height: 26px; background: linear-gradient(var(--or-clair), transparent); animation: glisser 1.8s ease-in-out infinite; }
+.insecable { white-space: nowrap; }
 @keyframes glisser { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
 
 /* ── la vitrine ───────────────────────────────────────────────────────── */
 #vitrine { height: 100vh; overflow: hidden; }
 .vitrine-titre { position: absolute; left: 50%; top: calc(var(--barre) + 16px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
   text-align: center; display: grid; gap: 4px; padding: 10px 22px 11px; border-radius: 999px; background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier);
-  box-shadow: 0 1px 2px rgba(32, 25, 19, .1), 0 10px 26px -18px rgba(32, 25, 19, .45), inset 0 1px 0 rgba(255, 255, 255, .8); pointer-events: none; }
+  box-shadow: 0 1px 2px rgba(43, 28, 20, .12), 0 10px 26px -18px rgba(43, 28, 20, .5), inset 0 1px 0 rgba(255, 252, 245, .8); pointer-events: none; }
 .vitrine-titre .sur { color: var(--profond); }
 .vitrine-titre .phrase { font: clamp(20px, 2vw, 28px)/1.15 var(--display); color: var(--encre); }
 .prise { position: absolute; inset: var(--barre) 0 0 0; touch-action: pan-y; cursor: grab; }
@@ -179,24 +208,24 @@ em { font-style: normal; color: var(--or-texte); }
 
 .etiquettes { position: absolute; inset: 0; pointer-events: none; }
 .etiquette { position: absolute; left: 0; top: 0; display: flex; align-items: center; opacity: 0; transition: opacity .45s; will-change: transform; }
-.etiquette b { width: 10px; height: 10px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 2.5px #f5f4f2, 0 1px 4px rgba(32, 25, 19, .4); flex: none; }
-.etiquette i { height: 1px; width: var(--trait, 46px); background: rgba(32, 25, 19, .55); flex: none; }
-.etiquette span { padding: 7px 12px; border-radius: 12px; background: rgba(32, 25, 19, .86); color: var(--papier); font: 500 12.5px/1.25 var(--texte); max-width: 190px;
+.etiquette b { width: 10px; height: 10px; border-radius: 50%; background: var(--or-vif); box-shadow: 0 0 0 2.5px var(--papier), 0 1px 4px rgba(43, 28, 20, .45); flex: none; }
+.etiquette i { height: 1px; width: var(--trait, 46px); background: rgba(43, 29, 20, .6); flex: none; }
+.etiquette span { padding: 7px 12px; border-radius: 12px; background: rgba(43, 29, 20, .88); color: var(--papier); font: 500 12.5px/1.25 var(--texte); max-width: 190px;
   box-shadow: 0 8px 18px -10px rgba(20, 16, 12, .6), inset 0 1px 0 rgba(255, 255, 255, .12); }
 .etiquette span em { display: block; color: var(--or-clair); font-style: normal; letter-spacing: .14em; text-transform: uppercase; font-size: 10px; font-weight: 600; margin-bottom: 2px; }
 .etiquette.gauche { flex-direction: row-reverse; }
 .etiquette.vue { opacity: 1; }
 
 .fleche { position: absolute; top: 46%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; border: 0; cursor: pointer;
-  display: grid; place-items: center; background: rgba(250, 250, 248, .72); color: var(--encre); box-shadow: inset 0 0 0 1px rgba(32, 25, 19, .2), 0 10px 24px -14px rgba(32, 25, 19, .4);
+  display: grid; place-items: center; background: rgba(248, 241, 230, .8); color: var(--encre); box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .2), 0 10px 24px -14px rgba(43, 28, 20, .45);
   transition: transform .2s var(--douce), background-color .2s; }
 .fleche svg { width: 22px; height: 22px; }
-.fleche:hover { background: rgba(250, 250, 248, .95); transform: scale(1.06); }
+.fleche:hover { background: rgba(250, 244, 234, .96); transform: scale(1.06); }
 .fleche-prec { left: clamp(10px, 3vw, 48px); }
 .fleche-suiv { right: clamp(10px, 3vw, 48px); }
 .aide-360 { position: absolute; left: 50%; top: 70%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; white-space: nowrap;
   font: 600 11px/1 var(--texte); letter-spacing: .18em; text-transform: uppercase; color: var(--encre-2); pointer-events: none; transition: opacity .5s;
-  padding: 8px 14px; border-radius: 999px; background: rgba(245, 244, 242, .9); }
+  padding: 8px 14px; border-radius: 999px; background: rgba(246, 238, 226, .92); }
 .aide-360 svg { width: 16px; height: 16px; }
 
 .fiche { position: absolute; left: clamp(16px, 4.5vw, 72px); bottom: calc(clamp(16px, 4vh, 48px) + env(safe-area-inset-bottom)); width: min(400px, 32vw);
@@ -212,72 +241,78 @@ em { font-style: normal; color: var(--or-texte); }
   padding: 5px 9px; border-radius: 999px; }
 .points { display: flex; justify-content: center; gap: 6px; padding-top: 6px; }
 .points button { width: 28px; height: 28px; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
-.points button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgba(32, 25, 19, .25); transition: width .3s var(--douce), background-color .3s; }
-.points button[aria-selected="true"]::before { width: 22px; border-radius: 4px; background: var(--encre); }
+.points button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgba(43, 29, 20, .26); transition: width .3s var(--douce), background-color .3s; }
+.points button[aria-selected="true"]::before { width: 22px; border-radius: 4px; background: var(--chocolat); }
 
 /* ── la maison (sombre) ─────────────────────────────────────────────── */
-/* le sombre est une toile de LIN (lin-sombre.webp, déjà fondue dans sa couleur), jamais un aplat */
-.sombre { background: url("../images/lin-sombre.webp") 0 0 / 192px, #1d1712; color: #f3ece0; }
+/* le sombre est une toile de LIN couleur CHOCOLAT (lin-sombre.webp, déjà fondue dans sa couleur), jamais un aplat */
+.sombre { background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); color: #f5ecdd; }
 .sombre .sur { color: var(--or-clair); }
 .sombre em { color: var(--or-clair); }
 #maison { position: relative; z-index: 3; padding: 88px 22px; overflow: hidden; isolation: isolate;
   box-shadow: inset 0 26px 40px -30px rgba(0, 0, 0, .7), inset 0 -26px 40px -30px rgba(0, 0, 0, .7); }
 /* la lumière d'une bougie posée hors champ, en haut à gauche : elle glisse moins vite que le texte (--prof, app.js) */
 #maison::before { content: ""; position: absolute; z-index: -1; inset: -25% -10%; pointer-events: none;
-  background: radial-gradient(ellipse 55% 45% at 18% 26%, rgba(240, 200, 140, .13), rgba(240, 200, 140, 0) 70%),
-    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .35) 100%);
+  background: radial-gradient(ellipse 55% 45% at 18% 26%, rgba(240, 196, 130, .18), rgba(240, 196, 130, 0) 70%),
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(16, 9, 5, 0) 55%, rgba(16, 9, 5, .4) 100%);
   transform: translate3d(0, var(--prof, 0px), 0); }
 @media (min-width: 760px) { #maison { padding: 120px 56px; } }
 @media (min-width: 1200px) { #maison { padding: 160px 96px; } }
 .maison-cadre { max-width: 1120px; margin: 0 auto; display: grid; gap: 22px; }
 .maison-cadre h2 { font: clamp(36px, 5.4vw, 76px)/1.02 var(--display); max-width: 14ch; }
-.maison-texte { max-width: 60ch; color: #d8cdbd; font-size: 17px; }
+.maison-texte { max-width: 60ch; color: #dccdb8; font-size: 17px; }
 .piliers { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 40px); }
-.piliers li { display: grid; gap: 10px; padding-top: 22px; border-top: 1px solid rgba(227, 196, 127, .25); }
+.piliers li { display: grid; gap: 10px; padding-top: 22px; border-top: 1px solid rgba(232, 205, 150, .26); }
 .piliers svg { width: 56px; height: 56px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45)); }
 .piliers .trace { fill: none; stroke: var(--or-clair); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1.6s var(--douce); }
 .piliers li.vu .trace { stroke-dashoffset: 0; }
 .piliers li:nth-child(2) .trace { transition-delay: .2s; } .piliers li:nth-child(3) .trace { transition-delay: .4s; }
-.piliers h3 { font: 23px/1.15 var(--display); color: #f7f0e4; }
-.piliers p { color: #cbbfae; font-size: 15px; }
+.piliers h3 { font: 23px/1.15 var(--display); color: #f8efe1; }
+.piliers p { color: #cdbca6; font-size: 15px; }
 
 /* ── avis, contact, pied ──────────────────────────────────────────── */
 .cadre { max-width: 1120px; margin: 0 auto; padding: clamp(72px, 11vw, 140px) clamp(20px, 6vw, 96px); }
 #avis, #contact { position: relative; z-index: 3; background: var(--papier); }
-#contact { background: url("../images/grain.webp") 0 0 / 64px, url("../images/marbre-doux.webp") center / 900px repeat, var(--papier); text-align: center;
-  box-shadow: inset 0 22px 34px -30px rgba(32, 25, 19, .35); }
+#contact { background: url("../images/grain.webp") 0 0 / 64px, radial-gradient(ellipse 60% 48% at 50% 30%, rgba(255, 240, 210, .4), rgba(255, 240, 210, 0) 70%),
+    url("../images/stuc-champagne.webp") center / 1100px repeat, var(--champagne); text-align: center;
+  box-shadow: inset 0 22px 34px -30px rgba(43, 28, 20, .4); }
+#contact em { color: var(--or-fonce); }
 .contact-cadre { display: grid; justify-items: center; gap: 18px; }
 .contact-cadre h2 { font: clamp(34px, 5vw, 68px)/1.04 var(--display); }
 .contact-texte { max-width: 52ch; color: var(--encre-2); font-size: 17px; }
 .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
-.contact-lieu { font: 600 12px/1 var(--texte); letter-spacing: .2em; text-transform: uppercase; color: var(--encre-3); margin-top: 6px; }
-/* SON LOGO (la flamme et « Maryse », logo-barre.webp) en DORURE à chaud : la forme vient du logo (masque), la matière de
+.contact-lieu { font: 600 12px/1 var(--texte); letter-spacing: .2em; text-transform: uppercase; color: var(--encre-2); margin-top: 6px; }
+#contact .sur { color: var(--or-fonce); }
+/* SON LOGO (la flamme et « Maryse », logo-barre-masque.webp) en DORURE à chaud : la forme vient du logo (masque), la matière de
    l'or brossé posé sur un dégradé, le relief de l'ombre du parent (un filtre sur le parent suit la forme masquée).
    Il se dévoile en cercle puis un reflet le traverse UNE fois. Jamais tourné : un logo reste droit.
    ⛔ Le cercle est posé sur le span, JAMAIS sur .cachet : Chrome compte le clip-path de l'élément observé, un cercle vide
    y donne une intersection nulle, et l'élément ne se dévoile jamais (arrivé le 13/12). */
-.cachet { width: clamp(150px, 36vw, 190px); aspect-ratio: 481 / 342; margin-bottom: 4px; translate: 0 var(--prof, 0px);
-  filter: drop-shadow(0 1px 1px rgba(32, 25, 19, .3)) drop-shadow(0 10px 12px rgba(32, 25, 19, .16));
+/* sur l'enduit champagne, l'or clair se perdait : le cachet prend un or BRONZE, plus profond (même dessin) */
+.cachet .dorure { background: linear-gradient(105deg, rgba(255, 249, 232, 0) 40%, rgba(255, 249, 232, .75) 50%, rgba(255, 249, 232, 0) 60%) 130% 0 / 260% 100% no-repeat,
+    url("../images/or.webp") 0 0 / 96px, linear-gradient(172deg, #d9ac62 0%, #a8773a 50%, #75501f 100%); }
+.cachet { width: clamp(150px, 36vw, 190px); aspect-ratio: 770 / 547; margin-bottom: 4px; translate: 0 var(--prof, 0px);
+  filter: drop-shadow(0 1px 0 rgba(255, 244, 222, .55)) drop-shadow(0 1px 1px rgba(43, 28, 20, .35)) drop-shadow(0 10px 12px rgba(43, 28, 20, .18));
   transform: scale(1.12); transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
 .cachet span { clip-path: circle(0% at 50% 50%);
   transition: clip-path .7s cubic-bezier(.16, 1, .3, 1), background-position 1.6s .35s cubic-bezier(.4, 0, .2, 1); }
 .cachet.vu { transform: scale(1); }
 .cachet.vu span { clip-path: circle(100% at 50% 50%); background-position: -30% 0, 0 0, 0 0; }
 .reseaux { display: flex; gap: 10px; }
-.pied { position: relative; z-index: 3; background: url("../images/lin-sombre.webp") 0 0 / 192px, #1d1712;
-  box-shadow: inset 0 24px 36px -28px rgba(0, 0, 0, .7); color: #cbbfae; text-align: center; padding: 48px 20px calc(48px + env(safe-area-inset-bottom)); display: grid; gap: 8px; font-size: 14px; }
+.pied { position: relative; z-index: 3; background: linear-gradient(rgba(20, 12, 7, .38), rgba(20, 12, 7, .38)), url("../images/lin-sombre.webp") 0 0 / 192px, var(--nuit);
+  box-shadow: inset 0 24px 36px -28px rgba(0, 0, 0, .7); color: #cdbca6; text-align: center; padding: 48px 20px calc(48px + env(safe-area-inset-bottom)); display: grid; gap: 8px; font-size: 14px; }
 .pied-marque { display: block; width: min(250px, 62vw); height: auto; margin: 0 auto 10px; }
 .pied-credit a { color: var(--or-clair); }
 
 /* ── la fiche détail ──────────────────────────────────────────────── */
 #details { width: min(920px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 28px;
   background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); color: var(--encre);
-  box-shadow: 0 2px 6px rgba(20, 16, 12, .12), 0 40px 90px -30px rgba(20, 16, 12, .5), inset 0 1px 0 rgba(255, 255, 255, .7); }
-#details::backdrop { background: rgba(29, 23, 18, .55); backdrop-filter: blur(4px); }
+  box-shadow: 0 2px 6px rgba(31, 20, 13, .14), 0 40px 90px -30px rgba(31, 20, 13, .55), inset 0 1px 0 rgba(255, 252, 245, .7); }
+#details::backdrop { background: rgba(31, 20, 13, .58); backdrop-filter: blur(4px); }
 .det-cadre { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
 .det-fermer { position: absolute; top: 12px; right: 12px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
-  display: grid; place-items: center; background: rgba(252, 248, 241, .85); box-shadow: inset 0 0 0 1px rgba(32, 25, 19, .15); }
+  display: grid; place-items: center; background: rgba(250, 244, 234, .88); box-shadow: inset 0 0 0 1px rgba(43, 29, 20, .16); }
 .det-fermer svg { width: 20px; height: 20px; }
 /* le visuel est une ALCÔVE de cire à la couleur du produit : l'ombre du haut et du bas la creuse */
 .det-visuel { background: url("../images/grain.webp") 0 0 / 64px, url("../images/cire-voile.webp") center / 480px, var(--teinte);
@@ -308,7 +343,7 @@ em { font-style: normal; color: var(--or-texte); }
 /* ── le panier ───────────────────────────────────────────────────── */
 .panier { position: fixed; inset: 0; z-index: 80; }
 .panier[hidden] { display: none; }
-.panier-voile { position: absolute; inset: 0; background: rgba(29, 23, 18, .45); opacity: 0; transition: opacity .35s; }
+.panier-voile { position: absolute; inset: 0; background: rgba(31, 20, 13, .5); opacity: 0; transition: opacity .35s; }
 .panier.ouvert .panier-voile { opacity: 1; }
 .panier-feuille { position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); display: flex; flex-direction: column;
   transform: translateX(100%); transition: transform .45s var(--douce); box-shadow: -30px 0 60px -30px rgba(20, 16, 12, .4); }
@@ -333,8 +368,8 @@ em { font-style: normal; color: var(--or-texte); }
 .panier-fiche { display: grid; gap: 12px; padding-top: 6px; border-top: 1px solid rgba(181, 138, 60, .2); }
 .panier-fiche label { display: grid; gap: 6px; font: 600 13.5px/1.2 var(--texte); color: var(--encre-2); }
 .panier-fiche label .l b { color: var(--or-texte); font-weight: 600; }
-.panier-fiche input, .panier-fiche textarea { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(32, 25, 19, .22);
-  background: #fdfdfc; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(32, 25, 19, .07); }
+.panier-fiche input, .panier-fiche textarea { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(43, 29, 20, .24);
+  background: #fdf9f2; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(32, 25, 19, .07); }
 .panier-fiche textarea { padding: 12px 14px; resize: vertical; }
 .panier-fiche input[aria-invalid="true"] { border: 2px solid #a3402c; }
 .panier-fiche .case { display: flex; align-items: center; gap: 10px; font-weight: 500; min-height: 44px; }
@@ -395,8 +430,10 @@ em { font-style: normal; color: var(--or-texte); }
 @media (max-width: 360px) { .onglets button { padding: 0 9px; font-size: 12.5px; } }
 
 /* ── sur mesure : la bougie personnalisée (son vocal du 12/12) ─────── */
-#evenements { position: relative; z-index: 3; background: linear-gradient(180deg, rgba(250, 245, 236, .7) 0%, rgba(250, 245, 236, 0) 65%),
-  url("../images/grain.webp") 0 0 / 64px, url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); }
+/* la CRÈME, entre le chocolat de la maison et le champagne du contact */
+#evenements { position: relative; z-index: 3; background: radial-gradient(ellipse 60% 70% at 78% 40%, rgba(255, 244, 224, .55), rgba(255, 244, 224, 0) 70%),
+  url("../images/grain.webp") 0 0 / 64px, url("../images/papier-creme.webp") 0 0 / 512px, var(--creme);
+  box-shadow: inset 0 26px 40px -30px rgba(31, 20, 13, .45); }
 .evenements-cadre { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
 .evenements-texte { display: grid; gap: 16px; justify-items: start; }
 .evenements-texte h2 { font: clamp(34px, 4.4vw, 58px)/1.02 var(--display); }
@@ -404,19 +441,19 @@ em { font-style: normal; color: var(--or-texte); }
 .evenements-etapes { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 10px; }
 .evenements-etapes li { display: flex; gap: 12px; align-items: center; color: var(--encre-2); }
 .evenements-etapes b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-  font: 600 13px/1 var(--texte); color: var(--or-texte); background: #fbf8f2; box-shadow: inset 0 0 0 1.2px var(--or), 0 4px 8px -4px rgba(32, 25, 19, .3); }
+  font: 600 13px/1 var(--texte); color: var(--or-texte); background: #fbf5ea; box-shadow: inset 0 0 0 1.2px var(--or), 0 4px 8px -4px rgba(43, 28, 20, .32); }
 .evenements-prix { font: 600 14px/1.3 var(--texte); color: var(--or-texte); }
 .evenements-visuel { margin: 0; display: grid; justify-items: center; gap: 10px; translate: 0 var(--prof, 0px); }
-.evenements-visuel figcaption { font: 600 11px/1 var(--texte); letter-spacing: .18em; text-transform: uppercase; color: var(--encre-3); }
+.evenements-visuel figcaption { font: 600 11px/1 var(--texte); letter-spacing: .18em; text-transform: uppercase; color: var(--encre-2); }
 .evenements-pot, .perso-pot { display: block; width: min(100%, 380px); height: auto; aspect-ratio: 780 / 900;
   filter: drop-shadow(0 4px 5px rgba(60, 40, 20, .16)) drop-shadow(0 26px 30px rgba(60, 40, 20, .2)); }
 
 #perso { width: min(1000px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: 28px;
   background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier); color: var(--encre);
-  box-shadow: 0 2px 6px rgba(20, 16, 12, .12), 0 40px 90px -30px rgba(20, 16, 12, .5), inset 0 1px 0 rgba(255, 255, 255, .7); }
-#perso::backdrop { background: rgba(29, 23, 18, .55); backdrop-filter: blur(4px); }
+  box-shadow: 0 2px 6px rgba(31, 20, 13, .14), 0 40px 90px -30px rgba(31, 20, 13, .55), inset 0 1px 0 rgba(255, 252, 245, .7); }
+#perso::backdrop { background: rgba(31, 20, 13, .58); backdrop-filter: blur(4px); }
 .perso-cadre { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; }
-.perso-visuel { background: url("../images/cire-voile.webp") center / 480px, radial-gradient(circle at 50% 38%, #fbf7ef 0%, #efe6d6 100%);
+.perso-visuel { background: url("../images/cire-voile.webp") center / 480px, radial-gradient(circle at 50% 38%, #f8efe0 0%, #e4cfae 100%);
   box-shadow: inset -30px 0 44px -40px rgba(32, 25, 19, .3); display: grid; place-items: center; align-content: center;
   gap: 12px; padding: 28px; }
 .perso-note { font-size: 12.5px; color: var(--encre-3); text-align: center; max-width: 26em; }
@@ -426,7 +463,7 @@ em { font-style: normal; color: var(--or-texte); }
 .perso-fiche label small { font-weight: 400; color: var(--encre-3); }
 .perso-fiche label .l b { color: var(--or-texte); font-weight: 600; }
 .perso-fiche input:not([type="radio"]), .perso-fiche textarea, .perso-fiche select { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 14px;
-  border: 1px solid rgba(32, 25, 19, .22); background: #fdfdfc; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(32, 25, 19, .07); }
+  border: 1px solid rgba(43, 29, 20, .24); background: #fdf9f2; color: var(--encre); font: 16px/1.3 var(--texte); box-shadow: inset 0 1px 2px rgba(43, 29, 20, .07); }
 .perso-fiche textarea { padding: 12px 14px; resize: vertical; }
 .perso-fiche [aria-invalid="true"] { border: 2px solid #a3402c; }
 .perso-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -435,8 +472,8 @@ em { font-style: normal; color: var(--or-texte); }
 .perso-occasions label { display: block; position: relative; }
 .perso-occasions input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .perso-occasions span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; font: 600 14px/1 var(--texte);
-  color: var(--encre-2); background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1.2px rgba(32, 25, 19, .25); transition: background-color .2s, color .2s; }
-.perso-occasions input:checked + span { background: var(--encre); color: var(--papier); box-shadow: none; }
+  color: var(--encre-2); background: rgba(255, 250, 242, .6); box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .26); transition: background-color .2s, color .2s; }
+.perso-occasions input:checked + span { background: var(--chocolat); color: var(--papier); box-shadow: none; }
 .perso-occasions input:focus-visible + span { outline: 2px solid var(--or); outline-offset: 3px; }
 .perso-prix { font: 600 14px/1.35 var(--texte); color: var(--or-texte); }
 .perso-erreur { color: #8f3322; font-size: 14px; min-height: 1em; }

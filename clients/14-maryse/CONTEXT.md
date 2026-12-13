@@ -1,13 +1,17 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
-## 🔴 REPRENDRE ICI (état du 13/12, après-midi)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `97aff36e`,
-  `noindex`, `?v=20261213c`), vérifié par le contenu servi et dans un navigateur. **La production `https://maryse.pages.dev`
+## 🔴 REPRENDRE ICI (état du 13/12, soir)
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `a2d53bc5`,
+  `noindex`, `?v=20261213h`), vérifié par le contenu servi, dans Chrome et dans le moteur de Safari. QC **77 verts**,
+  détecteur de design à **0**.
+- **NOUVELLE IDENTITÉ « LUXE CHALEUREUX »** (13/12 au soir, retour écrit de la cliente) et **sa vraie signature « Les
+  douceurs d'intérieur »** (plus jamais « Maison de senteurs ») : voir la section « FAIT le 13/12 au soir » juste dessous. **La production `https://maryse.pages.dev`
   reste VIDE** : les savons et les parfums sont encore des exemples, et les modèles 3D doivent être validés par Maryse.
 - **SES VRAIES BOUGIES** : **Douce Vanille 12 000 F**, **Évasion Passion 12 000 F**, **Nuit Divine 7 000 F**, **Coffret 3 bougies
   30 600 F**, en 3D photoréaliste depuis le 13/12 au matin. **+ LA BOUGIE PERSONNALISÉE** (son vocal du 12/12), **sur devis** :
   le visiteur écrit son texte, l'étiquette s'écrit sur la bougie 3D, la demande part sur son WhatsApp. **Aucun prix affiché**.
-- **Prochaine action** : le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
+- **Prochaine action** : lui montrer la nouvelle identité (luxe chaleureux, « Les douceurs d'intérieur ») et lui demander
+  si l'effet est celui qu'elle voulait ; puis le message du dimanche 13/12 à 9 h (NEBULA Suivi, `nebula-apercus/prospects-jour/envois-2026-12-13-maryse.json`) :
   lui faire VALIDER les bougies 3D et la bougie personnalisée, obtenir ses prix par quantité, son minimum et son délai, puis
   les réponses de « Ce qu'il faut recevoir d'elle ». `main` seulement quand tout est réel et validé.
 - **SON LOGO à la place du « M »** dans « Commander » (13/12, Mongazi : « Le M n'est plus censé être là mais plutôt le logo
@@ -17,6 +21,40 @@
 - **Affiche A4 + QR prête** (13/12) : `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production.
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+
+## ✅ FAIT le 13/12 au soir : identité « luxe chaleureux », arrêt sur chaque étape, chargement · déploiement `a2d53bc5`, `?v=20261213h`
+Récit complet : `_memoire/conversations/2026-12-13-maryse-identite-luxe-chaleureux.md`.
+- **Son retour** (relayé par Mongazi) : trop de blanc, pas assez de relief ; un « effet waouh » ; crème, ivoire, beige chaud,
+  caramel, taupe, touches de brun chocolat et de champagne doré ; écritures derrière les bocaux plus discrètes ; des
+  contrastes, pas un site sombre ; **« Les douceurs d'intérieur » remplace « Maison de senteurs »**.
+- **Sections** : mur du héros en **enduit poli** (`stuc.webp`) · socle en **marbre chocolat** (`marbre-chocolat.webp`) · vitrine
+  à la teinte du produit · « La maison » en lin chocolat · sur-mesure crème (`papier-creme.webp`) · contact champagne
+  (`stuc-champagne.webp`, cachet bronze) · pied chocolat nuit. Tout est fait par le code : `python _outils/matieres.py`
+  (le marbre) et `python _outils/matieres.py matieres` (les autres).
+- **Jetons** : papier `#f3eadc` · carte `#f8f1e6` · crème `#eadac0` · beige `#e2cdae` · champagne `#d9be97` · chocolat
+  `#2b1c14` · nuit `#1f140d` · encre `#2b1d14` / `#57432f` / `#6a5644` · or `#b98d4a`, or vif `#d6b06a`, or texte `#7d5726`,
+  or foncé `#6b4520`, or clair `#e8cd96`.
+- **Contrastes mesurés** (texte fin) : encre-3 sur papier 5,8 · sur crème 5,0 · sur beige 4,5 · ⛔ sur champagne 3,9 ;
+  or-texte sur papier 5,4 · crème 4,7 · ⛔ beige 4,2 · ⛔ champagne 3,6 ; or-foncé sur beige 5,4, sur champagne 4,7 ; encre-2
+  sur champagne 5,2. Sur le chocolat : or clair 10,6, `#dccdb8` 10,5, `#cdbca6` 8,9. **Sur le champagne : or foncé et
+  encre-2 seulement.**
+- **MARYSE** au héros : **or PLEIN** `#b4853f` + le brossé de `or.webp` (⛔ jamais de dégradé dans les lettres : le
+  détecteur le relève comme un tic d'IA), relief sur un calque à part (`.relief`), mise au point qui le floute.
+- **Écritures derrière les bocaux** : 3 rangées (au lieu de 11), opacité 0,06 et 0,1, floues : une empreinte, pas un titre.
+- **Arrêt sur chaque étape** (Mongazi : « chaque scroll tombe sur la fin d'une animation ») : `scroll-snap-type: y
+  mandatory`, crans `scroll-snap-stop: always` sur le héros, la vitrine et `.cran-notes` (88vh = la bougie allumée, ses
+  notes sorties). La suite se lit librement. ⚠️ `scrollTo()` est aimanté lui aussi : les outils de capture coupent
+  l'aimantation (`voir.py`), et le QC s'en sert pour prouver les arrêts.
+- **Chargement** : son style et son script sont DANS `index.html` (en-tête) ; `app.css` est appelé après lui, dans le corps.
+  Fond chocolat, son logo COMPLET en dorure (`logo-complet-masque.webp`, préchargé en `crossorigin`), un reflet, la
+  mèche, sortie en éclosion de lumière. Mesuré dans la page en ligne : **logo lancé à 0,7 s (Safari), 1,0 s (Chrome)**.
+  La 3D attend ses images (6 s au plus) : plus de rose noire.
+- **Notes du héros au téléphone** : rapproché ramené à 4 % (10 % sur PC), notes redescendues : les trois sont lisibles.
+- **Photos HD** : 13 sur 14 gardées, **Nuit Divine 03 retirée** (« BOUGIES » réécrit « HOUGIES »).
+- **Contrôles ajoutés** : arrêts sur étape, photo HD d'une bougie en vrais pixels, **la vitrine DESSINE le produit** (écart
+  de détail du cœur contre le mur nu), le chargement démarre son logo et se retire. ⚠️ Le détecteur porte deux exceptions
+  écrites dans `index.html` (le crème voulu par elle, `.fond` sans texte).
+- ⏳ L'affiche A4 et `og.jpg` gardent l'ancien blanc : à refaire aux nouvelles couleurs avant la mise en production.
 
 ## ✅ FAIT le 13/12 : SON logo à la place du « M » · déploiement `97aff36e`, `?v=20261213c`
 - Le cachet doré « M » (une lettre inventée en attendant son logo) devient **son logo** : la flamme et « Maryse »
@@ -164,7 +202,8 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 
 ## Ce qui est construit (12/12)
 - **La phrase** : une maison de senteurs, c'est une **flamme** qui réveille un parfum.
-- **Palette et typo** : blanc de marbre `#f5f4f2` (jamais #fff), encre `#201913`, or uni `#a98138` ; Gloock (la voix) +
+- ⚠️ **Palette remplacée le 13/12 au soir** par le « luxe chaleureux » qu'elle a demandé (voir plus haut) ; la typo reste.
+- **Palette et typo (12/12)** : blanc de marbre `#f5f4f2` (jamais #fff), encre `#201913`, or uni `#a98138` ; Gloock (la voix) +
   **Albert Sans** (le texte). ⛔ Ni crème (`#f7f3ec`) ni Instrument Sans ni texte en dégradé ni halo coloré : le contrôle de
   design (`impeccable detect site/index.html`) les relève comme tics de sites faits par IA ; il est à 0 depuis le 12/12.
 - **Chargement** : la fumée écrit MARYSE (SVG, turbulence qui s'apaise), une mèche avance. 1,7 s la première fois, 0,5 s ensuite.
@@ -190,7 +229,8 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 
 ## Publier, contrôler (depuis `clients/14-maryse/`)
 - Serveur : `python _outils/servir.py 8796` (tâche de fond) · planches : `python _outils/voir.py 390|1440 <dossier>` (à REGARDER)
-- **QC** : `python _outils/qc.py` → **40 verts** attendus (fichiers, son au standard, version unique, WhatsApp, glissé, fiche
+- **QC** : `python _outils/qc.py` → **77 verts** attendus (13/12 au soir ; détecteur :
+  `sh ../../.claude/skills/impeccable/scripts/impeccable detect site/index.html` → 0) (fichiers, son au standard, version unique, WhatsApp, glissé, fiche
   complète, débordements, cibles tactiles, console, 404). Un navigateur à la fois (PC de 8 Go).
 - **Musique** (si `site/assets/son/musique.mp3` manque) : `python _outils/musique.py` (depuis `_sources/son/`).
 - **Publier** : `python _outils/distribuer.py` puis

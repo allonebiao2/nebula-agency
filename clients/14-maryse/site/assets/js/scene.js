@@ -129,7 +129,7 @@ function fenetreEtiquette(haut) {   // l'opacité du verre givré au-dessus de l
 function environnement(renderer) {
   const pm = new THREE.PMREMGenerator(renderer);
   const s = new THREE.Scene();
-  s.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xeeece8, side: THREE.BackSide })));
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(12, 12, 12), new THREE.MeshBasicMaterial({ color: 0xeadcc6, side: THREE.BackSide })));   // un salon chaud (13/12)
   const panneau = (l, h, pos, couleur, force) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(l, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(couleur).multiplyScalar(force), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m);
@@ -185,7 +185,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
   scene.environment = environnement(renderer);
   // la brume du lointain (13/12) : dans la vitrine, les produits voisins se fondent dans la couleur du monde ; au héros
   // elle est repoussée loin derrière tout. Posée AVANT la compilation : tous les matériaux la connaissent d'avance.
-  scene.fog = new THREE.Fog(0xf5f4f2, 400, 500);
+  scene.fog = new THREE.Fog(0xe2cdae, 400, 500);   // le beige du mur (13/12)
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 80);
   const soleil = new THREE.DirectionalLight(0xffe0b4, 1.7); soleil.position.set(-3.5, 4.5, 3); scene.add(soleil);
   const contre = new THREE.DirectionalLight(0xfff3e2, 0.7); contre.position.set(3, 2.5, -2.5); scene.add(contre);
@@ -195,20 +195,40 @@ export async function creerScene({ canvas, produits, faible = false }) {
   const or = new THREE.MeshStandardMaterial({ color: 0xd2a856, metalness: 1, roughness: 0.24, envMapIntensity: 1.3 });
   const verre = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.26,
     clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.8, depthWrite: false, side: THREE.FrontSide });
-  const ombreTex = degrade([[0, "rgba(58,38,18,.62)"], [0.5, "rgba(58,38,18,.2)"], [1, "rgba(58,38,18,0)"]]);
+  const ombreTex = degrade([[0, "rgba(52,32,16,.74)"], [0.5, "rgba(52,32,16,.26)"], [1, "rgba(52,32,16,0)"]]);
+  // L'OMBRE SUR LE FOND (13/12, « bien séparer les produits de l'arrière-plan ») : chaque produit porte une grande ombre
+  // douce sur le mur du fond, derrière lui et décalée vers la droite (la lumière vient d'en haut à gauche). Le fond est la
+  // page : cette tache, dessinée par la scène, le fonce là où le produit le cache. Plus loin que lui, elle bouge moins
+  // vite quand la caméra tourne ou qu'on glisse : c'est elle qui creuse l'espace. Un sprite : presque rien à dessiner.
+  const ombreMurTex = degrade([[0, "rgba(46,28,14,.6)"], [0.42, "rgba(46,28,14,.3)"], [1, "rgba(46,28,14,0)"]]);
+  function ombreMur(l, h, x, y, z, force) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ombreMurTex, transparent: true, depthWrite: false, fog: false, opacity: force }));
+    s.scale.set(l, h, 1); s.position.set(x, y, z); s.renderOrder = -3; s.userData.force = force; return s;
+  }
   const haloTex = degrade([[0, "rgba(255,214,140,1)"], [0.25, "rgba(255,180,90,.45)"], [1, "rgba(255,160,60,0)"]]);
   const flaqueTex = degrade([[0, "rgba(255,226,170,1)"], [0.45, "rgba(255,190,110,.5)"], [1, "rgba(255,170,80,0)"]]);
   const contactTex = degrade([[0, "rgba(40,28,16,.6)"], [0.8, "rgba(40,28,16,.46)"], [0.9, "rgba(40,28,16,.14)"], [1, "rgba(40,28,16,0)"]]);
-  const marbreTex = new THREE.TextureLoader().load("assets/images/marbre.webp");
+  // 13/12 : un Emperador CHOCOLAT (veines crème, filets d'or) : la bougie claire s'en détache, le blanc a disparu
+  let marbreOk; const marbrePret = new Promise((ok) => { marbreOk = ok; });
+  const marbreTex = new THREE.TextureLoader().load("assets/images/marbre-chocolat.webp", () => marbreOk(), undefined, () => marbreOk());
   marbreTex.colorSpace = THREE.SRGBColorSpace; marbreTex.wrapS = marbreTex.wrapT = THREE.RepeatWrapping; marbreTex.repeat.set(2, 0.6); marbreTex.anisotropy = aniso;
 
   // ── le socle de marbre du héros ─────────────────────────────────────────────────────────────────────────────────────
   const socle = new THREE.Group();
   const pierreMat = new THREE.MeshStandardMaterial({ map: marbreTex, roughness: 0.3, metalness: 0, transparent: true });
-  const pierre = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.85, 1.1, 128), pierreMat); pierre.position.y = -0.55;
+  // le flanc du socle s'arrondit et fonce vers le bas (il se posait à plat sur le fond, du même blanc que lui)
+  const pierreCote = pierreMat.clone();
+  pierreCote.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>
+      float nvS = clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0);
+      diffuseColor.rgb *= mix(0.6, 1.0, smoothstep(0.0, 0.9, vMapUv.y / 0.6)) * mix(0.74, 1.0, pow(nvS, 0.55));`);
+  };
+  pierreCote.customProgramCacheKey = () => "socle-flanc";
+  const pierre = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.85, 1.1, 128), [pierreCote, pierreMat, pierreMat]); pierre.position.y = -0.55;
   const anneauMat = or.clone(); anneauMat.transparent = true;
   const anneau = new THREE.Mesh(new THREE.TorusGeometry(0.822, 0.012, 12, 192), anneauMat); anneau.rotation.x = Math.PI / 2;
-  socle.add(pierre, anneau); scene.add(socle);
+  const ombreSocle = ombreMur(3.1, 2.3, 0.3, -0.42, -1.35, 0.62);
+  socle.add(pierre, anneau, ombreSocle); scene.add(socle);
 
   // ── les produits ───────────────────────────────────────────────────────────────────────────────────────────────────
   function contact(r, force = 1) {      // l'ombre serrée là où le verre touche la table : c'est elle qui pose l'objet
@@ -228,11 +248,33 @@ export async function creerScene({ canvas, produits, faible = false }) {
     out.setAttribute("position", new THREE.BufferAttribute(pos, 3)); out.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
     out.setIndex(new THREE.BufferAttribute(idx, 1)); return out;
   }
+  // LE RELIEF DU POT (13/12, « énormément plus de profondeur ») : la photo de l'étiquette s'éclaire elle-même (émissive),
+  // ce qui l'aplatissait. Sa lumière propre baisse maintenant vers les bords du cylindre : le pot s'arrondit et se détache
+  // du fond clair. Le PIED (pied = true, sous le film des pots givrés) lit la bordure basse de la photo dans un niveau de
+  // mipmap très réduit (un flou horizontal qui ne coûte rien) et fonce vers la table.
+  function arrondir(mat, pied = false) {
+    mat.onBeforeCompile = (sh) => {
+      const rond = `totalEmissiveRadiance *= mix(0.3, 1.0, pow(clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), 0.75));`;
+      let f = sh.fragmentShader;
+      if (pied) {
+        f = f.replace("#include <map_fragment>", `diffuseColor *= texture2D(map, vec2(vMapUv.x, 0.012), 5.0) * vec4(vec3(mix(0.74, 1.0, smoothstep(0.0, 1.0, vMapUv.y))), 1.0);`)
+          .replace("#include <emissivemap_fragment>", `totalEmissiveRadiance *= texture2D(emissiveMap, vec2(vEmissiveMapUv.x, 0.012), 5.0).rgb * mix(0.6, 1.0, vEmissiveMapUv.y);
+          ${rond}`);
+      } else f = f.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+          ${rond}`);
+      sh.fragmentShader = f;
+    };
+    mat.customProgramCacheKey = () => (pied ? "pot-pied" : "pot-bande");
+    return mat;
+  }
   function fresnel(mat, a0, a1, puiss = 2.6) {   // le verre : presque invisible de face, laiteux et brillant sur les bords
     mat.onBeforeCompile = (sh) => {
+      // ⚠️ le dernier pixel du contour s'efface (sa largeur est mesurée par fwidth) : sans MSAA, le bord d'un verre plus fin
+      // qu'un pixel se dessinait en POINTILLÉS (vu sur l'iPhone le 13/12, autour de Nuit Divine)
       sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>",
-        `float frs = pow(1.0 - clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0), ${puiss.toFixed(2)});
-        diffuseColor.a = clamp(diffuseColor.a * mix(${a0.toFixed(3)}, ${a1.toFixed(3)}, frs), 0.0, 1.0);
+        `float nvF = clamp(abs(dot(normalize(normal), normalize(vViewPosition))), 0.0, 1.0);
+        float frs = pow(1.0 - nvF, ${puiss.toFixed(2)});
+        diffuseColor.a = clamp(diffuseColor.a * mix(${a0.toFixed(3)}, ${a1.toFixed(3)}, frs), 0.0, 1.0) * smoothstep(0.0, max(fwidth(nvF) * 1.6, 0.0001), nvF);
         #include <opaque_fragment>`);
     };
     mat.customProgramCacheKey = () => `fresnel-${a0}-${a1}-${puiss}`;
@@ -291,9 +333,14 @@ export async function creerScene({ canvas, produits, faible = false }) {
   // son logo, la cire, sa rose et ses mèches. Le pot fait 1 de haut ; givré = droit, clair = gobelet évasé.
   const chargeur = new THREE.TextureLoader();
   const IMAGES = {};
+  // ⚡ 13/12 : chaque image est ATTENDUE avant que la 3D se dise prête (voir la fin de creerScene). Une texture dont
+  // l'image n'est pas encore arrivée se peint NOIRE : la rose de Douce Vanille sortait brûlée une seconde, juste après
+  // le chargement, puis devenait rose d'un coup.
+  const ATTENTES = [marbrePret];
   function image(url, repete = null) {
     if (IMAGES[url]) return IMAGES[url];
-    const t = chargeur.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+    let arrivee; ATTENTES.push(new Promise((ok) => { arrivee = ok; }));
+    const t = chargeur.load(url, () => arrivee(), undefined, () => arrivee()); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
     if (repete) { t.wrapS = THREE.RepeatWrapping; t.repeat.set(repete[0], repete[1]); }
     return (IMAGES[url] = t);
   }
@@ -428,14 +475,21 @@ export async function creerScene({ canvas, produits, faible = false }) {
     const lueurs = [];
     // la photo déroulée (sa cire derrière le film imprimé) : sur le verre s'il est givré, sur la cire s'il est clair.
     // Le film brille (vernis sur sa largeur), le verre givré autour reste mat.
+    // ⛔ la texture est PARTAGÉE (la même photo habille le pot et sa miniature du coffret, en verre givré) : on ne touche
+    // JAMAIS à son repeat/offset. Le 13/12, le coffret réécrivait celui de Nuit Divine (verre clair) : le bas de son
+    // étiquette s'étirait en rayures verticales. La photo couvre [bas, haut] ; sous elle, le pied givré (arrondir).
     const cireTex = c.toile ? toileTex(c.toile) : image(c.cire);
-    const base = givre ? 0 : c.bas;
-    cireTex.repeat.set(1, (c.haut - base) / (c.haut - c.bas)); cireTex.offset.set(0, -(c.bas - base) / (c.haut - c.bas));
-    const bandeMat = new THREE.MeshPhysicalMaterial({ map: cireTex, emissiveMap: cireTex, emissive: BLANC.clone(), emissiveIntensity: 0.3,
-      roughness: givre ? 0.5 : 0.62, envMapIntensity: 0.55, ...(givre ? { clearcoat: 1, clearcoatMap: filmTex, clearcoatRoughness: 0.12 } : {}) });
+    const bandeMat = arrondir(new THREE.MeshPhysicalMaterial({ map: cireTex, emissiveMap: cireTex, emissive: BLANC.clone(), emissiveIntensity: 0.3,
+      roughness: givre ? 0.5 : 0.62, envMapIntensity: 0.55, ...(givre ? { clearcoat: 1, clearcoatMap: filmTex, clearcoatRoughness: 0.12 } : {}) }));
     lueurs.push({ m: bandeMat, i0: 0.3, i1: 0.6 });
-    const bande = new THREE.Mesh(tour(base, c.haut, givre ? rExt : (h) => rInt(h) - 0.003), bandeMat);
+    const bande = new THREE.Mesh(tour(c.bas, c.haut, givre ? rExt : (h) => rInt(h) - 0.003), bandeMat);
     g.add(bande);
+    if (givre && c.bas > 0.002) {
+      const piedMat = arrondir(new THREE.MeshPhysicalMaterial({ map: cireTex, emissiveMap: cireTex, emissive: BLANC.clone(), emissiveIntensity: 0.3,
+        roughness: 0.55, envMapIntensity: 0.55 }), true);
+      lueurs.push({ m: piedMat, i0: 0.3, i1: 0.6 });
+      g.add(new THREE.Mesh(tour(0, c.bas + 0.0005, rExt, 8), piedMat));
+    }
     // la cire au-dessus de la photo
     const cireMat = new THREE.MeshStandardMaterial({ color: c.teinteCire, roughness: 0.8, emissive: LUEUR.clone(), emissiveIntensity: 0 });
     lueurs.push({ m: cireMat, i0: 0, i1: 0.3 });
@@ -493,10 +547,13 @@ export async function creerScene({ canvas, produits, faible = false }) {
       g.add(dos, face, levre);
     } else {
       // le gobelet clair : un seul tour fermé (paroi, bord, paroi intérieure, fond épais), Fresnel franc
+      // la lèvre est ARRONDIE (un demi-cercle de l'épaisseur du verre) : à plat, vue presque de profil, elle faisait moins
+      // d'un pixel de haut et se dessinait en pointillés
+      const rl = (rExt(1) - rInt(1)) / 2, hl = 1 - rl;
       const pts = [[0, 0], [rExt(0) - 0.02, 0], [rExt(0.02), 0.02]];
-      for (let i = 1; i <= 16; i++) { const h = 0.02 + 0.98 * i / 16; pts.push([rExt(h), h]); }
-      pts.push([rInt(1) + 0.004, 1], [rInt(1), 0.99]);
-      for (let i = 16; i >= 0; i--) { const h = c.bas + (0.99 - c.bas) * i / 16; pts.push([rInt(h), h]); }
+      for (let i = 1; i <= 16; i++) { const h = 0.02 + (hl - 0.02) * i / 16; pts.push([rExt(h), h]); }
+      for (let i = 1; i < 8; i++) { const a = (i / 8) * Math.PI; pts.push([rInt(1) + rl + Math.cos(a) * rl, hl + Math.sin(a) * rl]); }
+      for (let i = 16; i >= 0; i--) { const h = c.bas + (hl - c.bas) * i / 16; pts.push([rInt(h), h]); }
       pts.push([0, c.bas]);
       const verreMat = fresnel(verre.clone(), 0.62, 4.2); verreMat.opacity = 0.17;
       const gob = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), 128), verreMat); gob.renderOrder = 2;
@@ -720,6 +777,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
     const corps = p.forme === "savon" ? savon(p) : p.forme === "flacon" ? flacon(p) : p.forme === "coffret" ? coffret(p) : pot(p);
     const racine = new THREE.Group();
     racine.add(ombre(corps.userData.rayon * (p.forme === "savon" ? 1.3 : p.forme === "coffret" ? 1.25 : 1.15)), corps);
+    const hautO = corps.userData.hauteur || 1;
+    racine.add(ombreMur(corps.userData.rayon * 3.4, hautO * 1.85, corps.userData.rayon * 0.42, hautO * 0.44, -1.1, 0.92));
     if (corps.userData.rayonBase) racine.add(contact(corps.userData.rayonBase, corps.userData.verreClair ? 0.45 : 1));
     racine.scale.setScalar(0.0001); racine.visible = false; scene.add(racine);
     return { p, racine, corps, pose: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, rotation: 0, force: 0 };
@@ -753,17 +812,23 @@ export async function creerScene({ canvas, produits, faible = false }) {
     L = l; H = h;
     ratioMax = Math.max(1, Math.min(PLAFOND, Math.sqrt(PIXELS_4K / Math.max(1, l * h))));
     if (ratio > ratioMax) { ratio = ratioMax; renderer.setPixelRatio(ratio); }
-    renderer.setSize(l, h, false); camera.aspect = l / h; camera.updateProjectionMatrix();
+    renderer.setSize(l, h, false); camera.aspect = l / h;
+    // ⚡ PROFONDEUR (13/12) : l'angle de vue s'ouvre (26° avant, un téléobjectif qui écrase tout) ; le cadrage calcule la
+    // distance, donc la caméra se RAPPROCHE pour garder la même taille de produit et la perspective creuse la scène
+    camera.fov = l < h ? 38 : 31; tanF = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    camera.updateProjectionMatrix();
   }
-  const tanF = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  let tanF = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   function cadrer(etat) {
     const mobile = L < 760;
     const t = etat.t, p = etat.p;
-    const hH = 2.5, hW = mobile ? 2.0 : 2.7;
+    const hH = 2.5, hW = mobile ? 1.8 : 2.7;   // 13/12 : 2,0 avant, la bougie paraissait petite sur son socle
     const vH = 2.6, vW = mobile ? 2.35 : 4.3;
     const Hv = lerp(hH, vH, t), Wv = lerp(hW, vW, t);
     let dist = Math.max(Hv / (2 * tanF), Wv / (2 * tanF * camera.aspect));
-    dist *= 1 - 0.1 * etape(0.25, 1, p) * (1 - t);
+    // le rapproché quand la bougie s'allume : moindre au téléphone, où la bougie est déjà grande (13/12 : à 10 %, la
+    // première note passait sous la barre du haut)
+    dist *= 1 - (mobile ? 0.04 : 0.1) * etape(0.25, 1, p) * (1 - t);
     const cibleY = lerp(0.48, 0.5, t);
     const angle = (1 - t) * (0.32 * etape(0, 1, p) - 0.1);
     camera.position.set(Math.sin(angle) * dist, cibleY + dist * lerp(0.13, 0.08, t), Math.cos(angle) * dist);
@@ -836,7 +901,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
   voileLumiere({ n: 6, z0: 0.38, z1: 0.62, t0: 0.07, t1: 0.15, a0: 0.12, a1: 0.24, doux: 0.5, lisere: 0.35, couleur: [238, 205, 140], graine: 47,
     horsCentre: 0.38, ordre: 10 });
   let glisseLisse = 0, teinteVue = null;
-  const teinteCible = new THREE.Color(0xf5f4f2);
+  const teinteCible = new THREE.Color(0xe2cdae);
 
   // ── les poses : héros (sur le socle) → vitrine (le carrousel) ──────────────────────────────────────────────────────
   const CACHE = { x: 0, y: -0.25, z: 0, s: 0, ry: 0 };
@@ -911,7 +976,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
 
     // le socle descend quand la vitrine arrive
     socle.position.y = -t * 0.9; socle.visible = t < 0.5;
-    pierreMat.opacity = anneauMat.opacity = 1 - etape(0.0, 0.4, t);
+    pierreMat.opacity = pierreCote.opacity = anneauMat.opacity = 1 - etape(0.0, 0.4, t);
+    ombreSocle.material.opacity = ombreSocle.userData.force * (1 - etape(0.0, 0.4, t));
 
     // les flammes, sur chaque mèche de la bougie qui brûle
     const vacille = 0.88 + Math.sin(temps * 17) * 0.06 + Math.sin(temps * 29) * 0.04;
@@ -942,7 +1008,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
     // les notes qui s'échappent du pot (héros seulement)
     const sorties = [];
     const mobile = L < 760;
-    const buts = mobile ? [[-0.3, 1.86, 0.3], [0.32, 1.56, 0.2], [-0.28, 1.27, 0.45]] : [[-1.05, 0.86, 0.3], [1.05, 0.6, 0.2], [-0.95, 0.3, 0.45]];
+    const buts = mobile ? [[-0.42, 1.69, 0.3], [0.44, 1.44, 0.2], [-0.4, 1.2, 0.42]] : [[-1.05, 0.86, 0.3], [1.05, 0.6, 0.2], [-0.95, 0.3, 0.45]];
     notes.forEach((s, i) => {
       const a = etape(0.2 + i * 0.12, 0.42 + i * 0.12, p) * (1 - etape(0.0, 0.45, t));
       const tour = (1 - a) * 2.4 + temps * 0.25;
@@ -950,7 +1016,9 @@ export async function creerScene({ canvas, produits, faible = false }) {
       const ang = Math.atan2(buts[i][2], buts[i][0]) + (1 - a) * 2.2;
       s.position.set(Math.cos(ang) * r + Math.sin(tour + i) * 0.03, lerp(0.88, buts[i][1], a) + Math.sin(temps * 1.3 + i * 2) * 0.03, Math.sin(ang) * r);
       s.material.opacity = a; s.scale.setScalar(lerp(0.1, mobile ? 0.3 : 0.42, a)); s.visible = a > 0.01;
-      const e = ecran(s.position); sorties.push({ x: e.x, y: e.y, a, cote: s.position.x < 0 ? "gauche" : "droite" });
+      // le rayon de l'icône À L'ÉCRAN : la pastille du texte se pose au bord, jamais dessus
+      const e = ecran(s.position), rEcran = s.scale.x * 0.5 * 0.8 * H / (2 * tanF * Math.max(0.1, camera.position.distanceTo(s.position)));
+      sorties.push({ x: e.x, y: e.y, a, r: rEcran, cote: s.position.x < 0 ? "gauche" : "droite" });
     });
 
     // les étiquettes du produit du centre (vitrine) et sa boîte (pour savoir si le doigt le prend)
@@ -972,7 +1040,7 @@ export async function creerScene({ canvas, produits, faible = false }) {
       u.uTemps.value = MOINS ? 0 : temps;
       u.uGlisse.value = -glisseLisse * pasN * tv;
       u.uOrbite.value = -angleCam / (tanF * camera.aspect) * 0.5;
-      u.uDist.value = distCam; u.uAspect.value = camera.aspect; u.uPx.value = H * ratio; u.uForce.value = forces[i];
+      u.uDist.value = distCam; u.uAspect.value = camera.aspect; u.uTanF.value = tanF; u.uPx.value = H * ratio; u.uForce.value = forces[i];
     });
     if (etat.teinte && etat.teinte !== teinteVue) { teinteVue = etat.teinte; teinteCible.set(etat.teinte); }
     scene.fog.color.lerp(teinteCible, 1 - Math.exp(-dt * 5));
@@ -1019,6 +1087,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
   // on ne voyait plus rien (« Le chargement est bizarre on voit rien »). compileAsync laisse la page vivre là où le
   // navigateur compile en parallèle (KHR_parallel_shader_compile) ; ailleurs, l'attente a lieu pendant que le dessin 2D
   // est encore là. Les produits cachés sont compilés aussi : le premier passage sur l'un d'eux ne fige plus la page.
+  // ses images d'abord (jamais plus de 6 s : un réseau lent garde le dessin 2D, puis la 3D arrive complète)
+  await Promise.race([Promise.all(ATTENTES), new Promise((ok) => setTimeout(ok, 6000))]);
   try { await renderer.compileAsync(scene, camera); } catch (e) { /* la première image compilera */ }
   scene.traverse((o) => {
     const m = o.material; if (!m) return;

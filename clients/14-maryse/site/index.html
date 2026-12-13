@@ -4,23 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MARYSE · Bougies, savons et parfums de bien-être · Cotonou</title>
-<meta name="description" content="MARYSE, maison de senteurs à Cotonou : bougies parfumées de bien-être, savons décoratifs et parfums. Voir les produits en 3D et commander sur WhatsApp.">
+<meta name="description" content="MARYSE, les douceurs d'intérieur, à Cotonou : bougies parfumées de bien-être, savons décoratifs et parfums. Voir les produits en 3D et commander sur WhatsApp.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f5f4f2">
+<meta name="theme-color" content="#1f140d">
 <link rel="canonical" href="https://maryse.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://apercu.maryse.pages.dev/">
 <meta property="og:title" content="MARYSE · Bougies, savons et parfums de bien-être">
-<meta property="og:description" content="Maison de senteurs à Cotonou. Voir chaque produit en 3D et commander sur WhatsApp.">
+<meta property="og:description" content="Les douceurs d'intérieur, à Cotonou. Voir chaque produit en 3D et commander sur WhatsApp.">
 <meta property="og:image" content="https://apercu.maryse.pages.dev/assets/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/images/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+<!-- le chargement montre SON logo : le masque et l'or arrivent avant tout le reste (13/12, « bien visible ») -->
+<link rel="preload" href="assets/images/logo-complet-masque.webp" as="image" type="image/webp" fetchpriority="high" crossorigin>
+<link rel="preload" href="assets/images/or.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="assets/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/app.css?v=20261213e">
+<style>
+/* LE CHARGEMENT, PEINT DÈS LES PREMIERS OCTETS (13/12, « le chargement doit être parfait et bien visible »).
+   Son style est ICI, et app.css n'est appelé qu'APRÈS lui, dans le corps : une feuille de style du corps ne retient que
+   ce qui la suit (Chrome, Safari, Firefox). Avant : un écran BLANC jusqu'à app.css, puis un logo qui attendait app.js et
+   tous ses modules. Tout ce qui bouge ici est transform ou opacity : le compositeur l'anime seul, même quand la 3D
+   occupe le processeur (la montée en clip-path d'avant saccadait). */
+#chargement { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; align-content: center; gap: 30px;
+  background: url("assets/images/grain.webp") 0 0 / 64px, radial-gradient(ellipse 75% 58% at 50% 44%, #3b281c 0%, #26190f 60%, #160d08 100%), #1f140d;
+  transition: opacity .85s cubic-bezier(.22, .8, .26, 1) .3s, visibility 0s 1.15s; }
+#chargement.fini { opacity: 0; visibility: hidden; pointer-events: none; }
+/* la sortie est une LUMIÈRE : la flamme réchauffe la pièce (un petit disque peint une fois, que le compositeur agrandit) */
+#chargement::after { content: ""; position: absolute; left: 50%; top: 44%; width: 12vmax; height: 12vmax; margin: -6vmax 0 0 -6vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 236, 196, .95), rgba(242, 208, 152, .6) 45%, rgba(226, 205, 174, 0) 100%);
+  opacity: 0; transform: scale(.3); will-change: transform, opacity; pointer-events: none; }
+#chargement.fini::after { animation: ch-eclot 1.1s cubic-bezier(.3, 0, .2, 1) forwards; }
+@keyframes ch-eclot { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(16); } }
+/* SON logo COMPLET (la flamme, Maryse, « Les douceurs d'intérieur », « Bougies bien-être ») en dorure champagne :
+   il MONTE comme une flamme qu'on allume, dès que son masque est décodé (.pret, posé par le script ci-dessous) */
+#chargement .ch-logo { position: relative; width: min(80vw, 430px); aspect-ratio: 1014 / 640; opacity: 0; transform: translateY(18px) scale(.965); }
+#chargement.pret .ch-logo { animation: ch-monte 1.4s cubic-bezier(.22, .8, .26, 1) forwards; }
+#chargement.deja .ch-logo { animation: none; opacity: 1; transform: none; }
+@keyframes ch-monte { to { opacity: 1; transform: none; } }
+#chargement .ch-logo::before { content: ""; position: absolute; inset: -30% -18%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(214, 160, 82, .26), rgba(214, 160, 82, 0)); }
+#chargement .dorure { position: relative; display: block; width: 100%; height: 100%; overflow: hidden;
+  -webkit-mask: url("assets/images/logo-complet-masque.webp") center / contain no-repeat; mask: url("assets/images/logo-complet-masque.webp") center / contain no-repeat;
+  background: url("assets/images/or.webp") 0 0 / 110px, linear-gradient(176deg, #f7e5bb 0%, #e3c184 40%, #c49553 75%, #a87a3f 100%); }
+/* le reflet : une bande de lumière qui traverse le logo UNE fois (elle glisse, rien n'est repeint) */
+#chargement .dorure::after { content: ""; position: absolute; inset: 0; transform: translateX(-115%);
+  background: linear-gradient(105deg, rgba(255, 250, 236, 0) 36%, rgba(255, 250, 236, .92) 50%, rgba(255, 250, 236, 0) 64%); }
+#chargement.pret .dorure::after { animation: ch-reflet 1.5s cubic-bezier(.4, 0, .2, 1) .85s forwards; }
+#chargement.deja .dorure::after { animation-delay: .1s; animation-duration: 1s; }
+@keyframes ch-reflet { to { transform: translateX(115%); } }
+/* la mèche : la flamme avance avec le VRAI chargement (--avance, app.js), le fil se dore derrière elle */
+#chargement .ch-meche { position: relative; width: 168px; height: 1px; background: rgba(232, 205, 150, .2); --avance: 0; }
+#chargement .ch-meche::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(232, 205, 150, .3), #e8cd96);
+  transform-origin: 0 50%; transform: scaleX(var(--avance)); transition: transform .9s cubic-bezier(.22, .8, .26, 1); }
+#chargement .ch-meche i { position: absolute; left: 0; top: -10px; width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: linear-gradient(#fff0c8, #e8a94a);
+  transform: translateX(calc(var(--avance) * 160px)); transition: transform .9s cubic-bezier(.22, .8, .26, 1); }
+@media (prefers-reduced-motion: reduce) {
+  #chargement .ch-logo { animation: none !important; opacity: 1; transform: none; }
+  #chargement .dorure::after, #chargement::after { display: none; }
+}
+</style>
+<script>
+// Le chargement PART TOUT DE SUITE : dès que le masque de son logo est décodé (préchargé plus haut, en mode CORS comme
+// le masque CSS), sans attendre app.js. Un filet de 1,2 s ne retient jamais le logo sur un réseau lent.
+(function () {
+  var deja = false;
+  try { deja = !!sessionStorage.getItem("maryse:vu"); sessionStorage.setItem("maryse:vu", "1"); } catch (e) {}
+  window.MARYSE_DEJA = deja;
+  var m = new Image(); m.crossOrigin = "anonymous"; m.src = "assets/images/logo-complet-masque.webp";
+  function pret() {
+    var c = document.getElementById("chargement");
+    if (!c) { document.addEventListener("DOMContentLoaded", pret, { once: true }); return; }
+    if (deja) c.classList.add("deja");
+    c.classList.add("pret");
+  }
+  (m.decode ? m.decode() : Promise.resolve()).then(pret, pret);
+  setTimeout(pret, 1200);
+})();
+</script>
+<!-- impeccable-disable cream-palette -- la cliente a demandé par écrit le 13/12 « des tons crème, ivoire, beige chaud,
+     caramel, taupe et quelques touches de brun chocolat et de champagne doré » : le crème est SON choix, pas un réflexe -->
+<!-- impeccable-disable cramped-padding -- seul relevé : .fond, le décor fixe du héros (enduit, lumières), sans aucun texte ;
+     l'exception par ligne n'est pas lue sur une analyse HTML, d'où celle-ci pour le fichier -->
 </head>
 <body>
 
@@ -28,7 +97,8 @@
   <div class="ch-logo"><i class="dorure"></i></div>
   <div class="ch-meche"><i></i></div>
 </div>
-</div>
+<!-- la feuille de style APRÈS le chargement : elle ne retient plus son premier affichage (voir le <style> de l'en-tête) -->
+<link rel="stylesheet" href="assets/css/app.css?v=20261213h">
 
 <header class="barre">
   <a class="marque" href="#heros" aria-label="MARYSE, retour en haut"><img class="marque-mot" src="assets/images/logo-ligne.webp" alt="" width="629" height="171"><img class="marque-m" src="assets/images/embleme.webp" alt="" width="117" height="172"></a>
@@ -46,9 +116,9 @@
 <main>
   <div id="voyage">
     <div class="fond" aria-hidden="true">
-      <div class="fond-marbre"></div>
+      <div class="fond-mur"></div>
       <div class="fond-lumiere"></div>
-      <div class="geant"><span>MARYSE</span></div>
+      <div class="geant"><span class="relief">MARYSE</span><span class="net">MARYSE</span><span class="flou">MARYSE</span></div>
       <div class="monde">
         <div class="monde-couche monde-base"></div>
         <div class="monde-couche monde-neuf"></div>
@@ -59,11 +129,12 @@
     <canvas id="scene" aria-hidden="true"></canvas>
 
     <section id="heros" aria-label="MARYSE">
+      <i class="cran cran-notes" aria-hidden="true"></i>
       <div class="heros-cadre">
         <div class="produit-2d" aria-hidden="true"></div>
         <div class="verre verre-accroche">
-          <p class="sur">Maison de senteurs · Cotonou</p>
-          <h1>Bougies, savons <br>et parfums de bien-être</h1>
+          <p class="sur">Les douceurs d'intérieur · Cotonou</p>
+          <h1>Bougies, savons <br>et parfums de <span class="insecable">bien-être</span></h1>
           <p class="sous">Pour se faire plaisir, ou pour offrir.</p>
           <a class="bouton bouton-or" href="#vitrine" data-aller="vitrine">Voir les produits <span aria-hidden="true">→</span></a>
         </div>
@@ -106,6 +177,7 @@
     </section>
   </div>
 
+  <div class="suite">
   <section id="maison" class="sombre" aria-labelledby="maison-titre" data-profondeur="-0.12">
     <div class="maison-cadre">
       <p class="sur">La maison</p>
@@ -166,9 +238,10 @@
 
   <footer class="pied">
     <img class="pied-marque" src="assets/images/logo-complet.webp" alt="Maryse, les douceurs d'intérieur, bougies bien-être" width="780" height="492" loading="lazy">
-    <p>Bougies, savons et parfums de bien-être · Cotonou</p>
+    <p>Bougies, savons et parfums de <span class="insecable">bien-être</span> · Cotonou</p>
     <p class="pied-credit">Réalisé par <a href="https://www.nebula-agency.online" target="_blank" rel="noopener">NEBULA Agency</a></p>
   </footer>
+  </div>
 </main>
 
 <dialog id="details" aria-labelledby="det-nom">
@@ -254,6 +327,6 @@
   </aside>
 </div>
 
-<script type="module" src="assets/js/app.js?v=20261213e"></script>
+<script type="module" src="assets/js/app.js?v=20261213h"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from PIL import Image, ImageStat
 
 sys.stdout.reconfigure(encoding="utf-8")
 ICI = Path(__file__).resolve().parent.parent
@@ -89,14 +90,34 @@ with sync_playwright() as pw:
         except Exception:
             pret = None
         verif("la 3D est prête", pret is not None, "pas prête en 25 s")
-        time.sleep(1.8)
-        verif("le chargement s'est retiré", page.evaluate("document.querySelector('#chargement').classList.contains('fini')"))
+        # 13/12 : le chargement attend SON logo puis la 3D (jamais plus de 6,5 s) ; il doit donc se retirer peu après
+        try:
+            page.wait_for_selector("#chargement.fini", state="attached", timeout=8000); retire = True
+        except Exception:
+            retire = False
+        verif("le chargement s'est retiré (la 3D prête, ou 6,5 s au plus)", retire)
+        verif("le chargement a démarré son logo (masque décodé)", page.evaluate("document.querySelector('#chargement').classList.contains('pret')"))
+        time.sleep(1.4)
+        # 13/12 : chaque défilement s'arrête sur la FIN d'une animation (Mongazi : « il faut que chaque scroll tombe sur la
+        # fin d'une animation »). Un défilement programmé est aimanté comme un geste : on vise ENTRE deux étapes, on doit
+        # retomber pile sur l'une d'elles, l'animation finie.
+        def arret(vise):
+            page.evaluate(f"window.scrollTo(0, Math.round({vise} * innerHeight))"); time.sleep(1.4)
+            return page.evaluate("""({ y: +(scrollY / innerHeight).toFixed(3), p: +__maryse.etat.p.toFixed(3), t: +__maryse.etat.t.toFixed(3),
+              vitrine: +(document.querySelector('#vitrine').offsetTop / innerHeight).toFixed(3) })""")
+        a = arret(0.6)
+        verif("arrêt sur étape : à mi-chemin du héros, on tombe sur la bougie allumée, ses notes sorties",
+              abs(a["y"] - 0.88) < 0.01 and a["p"] >= 0.79, str(a))
+        a = arret(a["vitrine"] - 0.35)
+        verif("arrêt sur étape : juste avant la vitrine, on tombe sur la vitrine arrivée",
+              abs(a["y"] - a["vitrine"]) < 0.01 and a["t"] > 0.98, str(a))
+        page.evaluate("window.scrollTo(0, 0)"); time.sleep(1.4)
         # 13/12 : Safari (iPhone) n'appliquait pas background-blend-mode, les matières grises couvraient tout le catalogue
         melanges = page.evaluate("""[...document.querySelectorAll('*')].filter((e) => getComputedStyle(e).backgroundBlendMode
           .split(',').some((m) => m.trim() !== 'normal')).map((e) => e.id || e.className).slice(0, 5)""")
         verif("aucun mélange de fond (background-blend-mode) : Safari ne l'applique pas", not melanges, str(melanges))
         masque = page.evaluate("(() => { const st = getComputedStyle(document.querySelector('#chargement .dorure')); return st.maskImage || st.webkitMaskImage; })()")
-        verif("le chargement montre SON logo en dorure", "logo-barre" in masque, masque[:80])
+        verif("le chargement montre SON logo en dorure", "logo-complet-masque" in masque, masque[:80])
         deb = page.evaluate("document.scrollingElement.scrollWidth - innerWidth")
         verif("aucun débordement horizontal", deb <= 0, f"{deb} px")
         # les cibles tactiles visibles
@@ -105,6 +126,33 @@ with sync_playwright() as pw:
             return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && r.bottom > 0 && r.top < innerHeight && (r.width < 40 || r.height < 38);
           }).map(b => (b.className || b.textContent).toString().slice(0, 30) + ' ' + Math.round(b.getBoundingClientRect().width) + 'x' + Math.round(b.getBoundingClientRect().height))""")
         verif("cibles tactiles assez grandes (héros)", not petites, ", ".join(petites))
+        # 13/12 : ses photos en haute définition aux écrans denses (le téléphone du contrôle a 2 pixels par point).
+        # Sur une BOUGIE : les savons sont encore des exemples, sans photo, donc sans fiche photographique.
+        page.click(".onglets button[data-famille=bougies]"); time.sleep(2.2)
+        # 13/12 : une fois, ses étiquettes flottaient dans la vitrine SANS la bougie. Le cœur du produit doit être dessiné :
+        # bien plus de détail (cire, étiquette, rose) que le mur d'enduit autour
+        b = page.evaluate("__maryse.boite")
+        def ecart(x, y, r):
+            png = page.screenshot(clip={"x": max(0, x - r), "y": max(0, y - r), "width": 2 * r, "height": 2 * r})
+            return ImageStat.Stat(Image.open(io.BytesIO(png)).convert("L")).stddev[0]
+        if b:
+            r = max(24, int(b["r"] * 0.45)); coeur = ecart(b["x"], b["y"], r)
+            mur = ecart(L * 0.5, H * 0.66, r) if tel else ecart(L * 0.25, H * 0.45, r)   # du mur nu : ni étiquette, ni flèche
+        verif("la vitrine DESSINE le produit (pas seulement ses étiquettes)", bool(b) and coeur > max(10, 1.6 * mur),
+              f"cœur {coeur:.1f} · mur {mur:.1f}" if b else "pas de cadre du produit")
+        page.click("#fiche-details"); time.sleep(0.5)
+        try:
+            page.wait_for_function("document.querySelector('#details .det-photo')?.complete", timeout=6000)
+        except Exception:
+            pass
+        # ⚠️ avec un srcset en « 2.8x », naturalWidth rend la largeur DIVISÉE par la densité : on relit le fichier choisi
+        ph = page.evaluate("""(async () => { const i = document.querySelector('#details .det-photo'); if (!i) return null;
+          const v = new Image(); v.src = i.currentSrc; await v.decode();
+          return { src: i.currentSrc.split('/').pop(), large: v.naturalWidth, srcset: !!i.getAttribute('srcset') }; })()""")
+        verif("photo de la fiche : HD (≥ 1 000 px) au téléphone, légère au PC",
+              bool(ph) and ph["srcset"] and (("-hd.webp" in ph["src"] and ph["large"] >= 1000) if tel else "-hd.webp" not in ph["src"]), str(ph))
+        page.click("#details .det-fermer"); time.sleep(0.5)
+        verif("la fiche détail se ferme", not page.evaluate("document.querySelector('#details').open"))
         # la vitrine par l'onglet
         page.click(".onglets button[data-famille=savons]"); time.sleep(2.2)
         e = page.evaluate("({ f: __maryse.etat.famille, t: __maryse.etat.t, nom: document.querySelector('#fiche-nom').textContent })")

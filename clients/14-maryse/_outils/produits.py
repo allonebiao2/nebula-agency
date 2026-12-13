@@ -175,6 +175,18 @@ def detourer(photo, mq, cote=1000, rond=False):
     return im
 
 
+def hd_medias(photos):
+    """Les versions haute définition des photos de fiche, faites par `photos_hd.py` (13/12) : {"hd": [{src, x} | None]}.
+    `x` = combien de fois plus de pixels que la version légère (le `srcset` de la fiche)."""
+    hd = []
+    for rel in photos:
+        std = SITE / rel
+        h = std.with_name(std.stem + "-hd.webp")
+        hd.append({"src": h.relative_to(SITE).as_posix(), "x": round(Image.open(h).width / Image.open(std).width, 2)}
+                  if h.exists() else None)
+    return {"hd": hd} if any(hd) else {}
+
+
 def entiere(photo, cote=1000, cadre=None):
     im = Image.open(photo).convert("RGB")
     if cadre:
@@ -433,7 +445,7 @@ def main():
         print(f"✅ {nom} · dessus : rose en {dessus['posRose']} (rayon {dessus['rayonRose']}), mèches {dessus['meches']}")
         im, bas, teinte = derouler(nom, q)
         deroules.append((nom, im))
-        medias[nom] = {"photos": photos, "detourees": True,
+        medias[nom] = {"photos": photos, **hd_medias(photos), "detourees": True,
                        "corps": {"cire": f"assets/images/produits/{nom}/cire.webp", "vierge": f"assets/images/produits/{nom}/cire-vierge.webp",
                                  "bas": bas, "haut": MISE["haut"],
                                  "niveau": MISE["cire"], "teinteCire": teinte, "verre": "givre" if q["givre"] else "clair",
@@ -446,7 +458,7 @@ def main():
             ph = source(f"{q['dossier']}-{i}"); mq = masque(ph)
             chemin = ecrire_webp(detourer(ph, mq), SORTIE / nom / f"{nom}-{i}.webp")
             photos.append(chemin.relative_to(SITE).as_posix())
-        medias[nom] = {"photos": photos, "detourees": True}
+        medias[nom] = {"photos": photos, **hd_medias(photos), "detourees": True}
         print(f"✅ {nom} · {len(photos)} photos")
     js = ("// FABRIQUÉ par `python _outils/produits.py` depuis les photos de Maryse : ne pas éditer à la main.\n"
           "export const MEDIAS = " + json.dumps(medias, ensure_ascii=False, indent=2) + ";\n")

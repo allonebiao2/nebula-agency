@@ -24,6 +24,12 @@ with sync_playwright() as pw:
     page.on("console", lambda m: erreurs.append(f"[{m.type}] {m.text}") if m.type in ("error", "warning") else None)
     page.on("pageerror", lambda e: erreurs.append(f"[pageerror] {e}"))
     page.goto(URL, wait_until="load")
+    # le chargement (13/12, « parfait et bien visible ») : juste après l'arrivée, puis le logo monté
+    page.screenshot(path=os.path.join(OUT, f"{LARG}-00-chargement-a.png")); time.sleep(1.3)
+    page.screenshot(path=os.path.join(OUT, f"{LARG}-00-chargement-b.png"))
+    # ⚠️ le défilement s'arrête sur chaque étape (scroll-snap) : sans ceci, scrollTo() serait AIMANTÉ et on ne
+    # photographierait jamais les états intermédiaires
+    page.add_style_tag(content="html{scroll-snap-type:none!important}")
     try:
         page.wait_for_selector("#scene.pret", timeout=25000); print("3D prête")
     except Exception:
@@ -51,6 +57,7 @@ with sync_playwright() as pw:
     page.click("#det-ajouter"); vue("10-panier", 1.0)
     page.keyboard.press("Escape"); time.sleep(0.6)
     page.evaluate("document.querySelector('#maison').scrollIntoView()"); vue("11-maison", 1.6)
+    page.evaluate("document.querySelector('#evenements').scrollIntoView()"); vue("11b-evenements", 1.4)
     page.evaluate("document.querySelector('#contact').scrollIntoView()"); vue("12-contact", 1.4)
     print("\n".join(erreurs) or "aucune erreur")
     nav.close()
