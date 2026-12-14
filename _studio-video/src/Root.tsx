@@ -24,6 +24,7 @@ import {DUREE as MINUIT_DUREE, FPS as MINUIT_FPS, HAUTEUR as MINUIT_H, LARGEUR a
 import {Tiktok2011} from './tiktok-20-11/Tiktok';
 import {DUREE as TK2011_DUREE, FPS as TK2011_FPS, HAUTEUR as TK2011_H, LARGEUR as TK2011_L} from './tiktok-20-11/donnees';
 import {PubEcranNebula169Film, PubEcranNebulaTikTokPiece} from './pub-ecran-nebula/PubEcran';
+import {Viral as TiktokHillaryViral, DUREE as TKHV_DUREE, FPS as TKHV_FPS, L as TKHV_L, H as TKHV_H} from './tiktok-hillary/Viral';
 import {DUREE as PUBECRAN_DUREE, ECRAN as PUBECRAN_169, FPS as PUBECRAN_FPS, TIKTOK as PUBECRAN_916} from './pub-ecran-nebula/donnees';
 
 /** TikTok : vertical plein cadre, 1080x1920. */
@@ -70,6 +71,10 @@ export const Racine: React.FC = () => (
 		{/* Le TikTok du 20/11/2026 : les deux statuts du jour (le conseil, puis la leçon) en vidéo,
 		    sans voix, texte animé et bruitages. Rendu à UN onglet : `npm run rendu:tiktok1120`. */}
 		<Composition id="tiktok-2026-11-20" component={Tiktok2011} durationInFrames={TK2011_DUREE} fps={TK2011_FPS} width={TK2011_L} height={TK2011_H} />
+		{/* TIKTOK VIRAL du salon d'Hillary (2026-12-14) : le téléphone sur le miroir, la plongée, « 1/3 2/3 3/3 ».
+		    Son à part : `python _outils/tiktok_hillary_son.py`. Rendu à UN onglet :
+		    `node _outils/rendu_morceaux.mjs tiktok-hillary-viral 150 1 public/tiktok-hillary/mix-viral.wav`. */}
+		<Composition id="tiktok-hillary-viral" component={TiktokHillaryViral} durationInFrames={TKHV_DUREE} fps={TKHV_FPS} width={TKHV_L} height={TKHV_H} />
 
 		{/* La pub « écran filmé, motion design » (21/11/2026) : le film 16:9, puis le même film sur un moniteur dans
 		    une pièce sombre, en 9:16. Tout le minutage vient de `pub-ecran-nebula/minutage.json` (`_outils/caler_voix.py`). */}
