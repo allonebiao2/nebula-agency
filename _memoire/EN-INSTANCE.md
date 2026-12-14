@@ -9,11 +9,12 @@
 >
 > 🙋 attend une réponse ou un geste de Mongazi · 🤖 Claude peut le faire · 🕰️ plus tard, exprès
 >
-> Dernière mise à jour : **2026-12-12**.
+> Dernière mise à jour : **2026-12-14**.
 
 ---
 
 ## 1. À reprendre bientôt
+- 🙋 **Pub-teaser NEBULA « C'EST TON SALON, ÇA ? »** (14/12, scénario validé, 27 s TikTok, le vrai salon 3D d'Hillary révélé à 18 s) : attend l'accord écrit d'Hillary et le choix « elle à l'image ou visage caché » ; Mongazi reprend dans une autre discussion. Renvoi : `_memoire/videos-pub/projets/03-c-est-ton-salon.md`.
 - 🙋 **MARYSE (client 14)** : aperçu EN LIGNE (https://apercu.maryse.pages.dev) avec **ses 3 vraies bougies et son coffret en
   3D photoréaliste** et **la bougie personnalisée sur devis** (son vocal) ; savons et parfums encore en exemple. **13/12 au
   soir : son retour écrit appliqué point par point (seconde passe, 16 demandes)** : caramel, taupe, crème, plus de blanc,
