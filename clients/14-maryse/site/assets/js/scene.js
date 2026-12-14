@@ -166,18 +166,22 @@ export async function creerScene({ canvas, produits, faible = false }) {
 
   // ⚡ DÉFINITION « 4K » ET 60 i/s (13/12, Mongazi : « Les images doivent être en 4k », « plus de 60 images par seconde ») :
   // on dessine à la définition NATIVE de l'écran (jusqu'à 3 pixels par point), et un écran à gros pixels est SURÉCHANTILLONNÉ
-  // jusqu'à 2 (un écran 1080p dessiné en 4K, plus net qu'un MSAA), le tout plafonné au nombre de pixels d'un écran 4K.
-  // C'est la définition qui cède, jamais la fluidité. ⛔ Pas de MSAA : sur la carte Intel de ce PC il coûtait 35 % des
-  // images (vitrine à 35-38 i/s au format PC), comme dans LE MONDE (30 → 55 i/s en le coupant).
+  // jusqu'à 2 (un écran 1080p dessiné en 4K), le tout plafonné au nombre de pixels d'un écran 4K.
+  // C'est la définition qui cède, jamais la fluidité.
+  // ⚡ ANTICRÉNELAGE RALLUMÉ (14/12, Mongazi : « Corrige les escaliers ») : sans MSAA, dès que la finesse tombait à 1
+  // (tout écran d'ordinateur à pixels normaux, et ce PC dès le démarrage), le bord du couvercle et le bas du pot faisaient
+  // des marches d'escalier. Le coût d'avant (35 % des images) venait du MSAA AJOUTÉ au suréchantillonnage ; à finesse 1,
+  // mesuré sur la carte Intel de ce PC au format PC : 60 → 52 i/s. Au téléphone (carte graphique à tuiles), il est presque
+  // gratuit. Et la finesse peut maintenant redescendre sans que les bords se crénellent.
   const DPR = Math.min(window.devicePixelRatio || 1, 3);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;      // Khronos PBR Neutral : la tonalité des photos de produits
   renderer.toneMappingExposure = 1.0;
   const PIXELS_4K = 3840 * 2160, PLAFOND = Math.max(DPR, 2);
   let ratioMax = PLAFOND;
-  let ratio = faible ? Math.min(DPR, 2) : Math.max(DPR, 1.5);   // un appareil modeste part bas et monte s'il tient
+  let ratio = faible ? Math.min(DPR, 2) : Math.max(DPR, 1);     // le MSAA lisse déjà : on part à la définition native et on monte s'il tient
   renderer.setPixelRatio(ratio);
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 

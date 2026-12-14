@@ -6,7 +6,7 @@
 // ⛔ Jamais un prix inventé : `prix: null` affiche « Prix sur demande » et le message le dit.
 // ⛔ Aucune photo générée présentée comme un produit de Maryse.
 
-import { MEDIAS } from "./medias.js?v=20261213i";
+import { MEDIAS } from "./medias.js?v=20261214a";
 
 export const MAISON = {
   nom: "MARYSE",
