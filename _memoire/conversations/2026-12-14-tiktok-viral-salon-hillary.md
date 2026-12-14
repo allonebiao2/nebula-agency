@@ -88,8 +88,20 @@ qui retiendra n'importe qui […] dynamique à chaque instant […] jusqu'à la 
   - `…-sans-musique.mp4`, l'image réutilisée telle quelle avec le son des bruitages seuls, sans nouveau rendu ;
   - `…-couverture.jpg` (l'image à 1,75 s : l'accroche entière) ;
   - `…-telephone.mp4`, deux copies de 21 Mo, parce que l'envoi sur le téléphone refuse plus de 30 Mo.
-- **La légende proposée pour TikTok** : « Tu as déjà visité une boutique depuis ton lit ? 👀 Le salon d'Hillary M. Styl, à
-  Cotonou, en 3D. Écris « 3D » en commentaire si tu veux le même pour ta boutique. #cotonou #benin #couture #mode
-  #pourtoi ». Chaque « 3D » en commentaire est un prospect, à qui Mongazi répond en message.
+- **La légende DÉFINITIVE pour TikTok** (donnée à Mongazi le 14/12, passée par l'entonnoir 10 → 5 → 3 → 1) :
+  « Tu as déjà visité une boutique depuis ton lit ? 👀 / Le salon de couture d'Hillary M. Styl, à Cotonou, se visite
+  en 3D. Tu entres, tu touches une robe, tu commandes sur WhatsApp. / Tu veux ta boutique en 3D aussi ? Écris « 3D »
+  en commentaire, je te réponds. 👇 / #cotonou #benin #couturiere #modeafricaine #boutique3d ».
+  - Première ligne : une question à laquelle on répond en commentaire (finalistes écartés : « Cette boutique ne ferme
+    jamais », qui répétait l'accroche de la vidéo, et « Ici, c'est la boutique qui vient chez toi », qui n'appelle
+    aucune réponse).
+  - Hashtags : 2 pour la ville, 2 pour la couture (les couturières de Cotonou sont les acheteuses les plus probables
+    d'un salon en 3D), 1 pour la 3D. Écartés : `#pourtoi` et `#viral` (ne disent rien du sujet), `#229` (que des
+    chiffres), `#couture` (tutoriels de couture de France).
+  - ⚠️ **TikTok n'accepte que 5 hashtags par publication depuis août 2025** (message « Maximum 5 hashtags ») :
+    en mettre toujours 5, choisis.
+  - Facebook : remplacer « Écris « 3D » en commentaire » par le numéro WhatsApp, Facebook freine les publications qui
+    demandent un mot précis en commentaire.
+  - Chaque « 3D » en commentaire est un prospect : Mongazi répond à chacun.
 - ⚠️ **Leçon PC** : un rendu Remotion en arrière-plan meurt si la mémoire libre passe sous 2 Go environ pendant que la
   session est en pause. Fermer Chrome AVANT de lancer, et rendre à UN onglet.
