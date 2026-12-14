@@ -14,6 +14,7 @@
 ---
 
 ## 1. À reprendre bientôt
+- 🙋 **Olivia · WE ARE EVERYONE** (14/12, proche de Mongazi, mode unisexe et sur mesure) : **boutique 3D d'habits « réaliste à 1000 % »** ; direction : sa vraie boutique filmée en splat (jour et soir) + chaque pièce filmée en faisant le tour ; **10 questions posées, en attente de ses réponses** (dont : payant ou offert), puis liste à apporter + prompts ChatGPT. Dossier PRIVÉ `nebula-apercus/we-are-everyone/CONTEXT.md` · travail n° 14 de `TRAVAUX.md`.
 - 🙋 **Pub-teaser NEBULA « C'EST TON SALON, ÇA ? »** (14/12, scénario validé, 27 s TikTok, le vrai salon 3D d'Hillary révélé à 18 s) : attend l'accord écrit d'Hillary et le choix « elle à l'image ou visage caché » ; Mongazi reprend dans une autre discussion. Renvoi : `_memoire/videos-pub/projets/03-c-est-ton-salon.md`.
 - 🙋 **MARYSE (client 14)** : aperçu EN LIGNE (https://apercu.maryse.pages.dev) avec **ses 3 vraies bougies et son coffret en
   3D photoréaliste** et **la bougie personnalisée sur devis** (son vocal) ; savons et parfums encore en exemple. **13/12 au

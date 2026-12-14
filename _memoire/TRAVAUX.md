@@ -59,6 +59,7 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
 | 13 | Catalogue digital 3D au défilement, bougies, savons et parfums : un modèle 3D par produit, blanc et or, commande WhatsApp | Maryse | bougies et coffret RÉELS en 3D depuis le 13/12 (aperçu) : sa validation, le nom du coffret, Nuit Divine en verre givré ?, contenances ; photos des savons et parfums (6 par produit, en Document) | le plus vite possible |
+| 14 | Boutique 3D d'habits ultra réaliste : sa vraie boutique filmée (jour et soir), chaque pièce filmée en faisant le tour, stock et heures réels, vente poussée au maximum | Olivia · WE ARE EVERYONE | ses réponses aux 10 questions du 14/12, puis ses photos et vidéos | le plus vite possible |
 
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
