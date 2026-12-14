@@ -3,9 +3,12 @@
 n'en sortent pas). Ajoute `_headers` et `404.html` (sans elle, Cloudflare Pages sert l'accueil en 200 pour toute adresse).
     python _outils/distribuer.py
     puis : wrangler pages deploy _dist --project-name maryse --branch apercu|main --commit-dirty=true
+⚡ Refait d'abord functions/_savoir.json (ce que la fonction serveur de la conseillère sait du catalogue) : wrangler
+   publie le dossier functions/ avec _dist, la conseillère ne parle donc jamais d'un catalogue périmé.
 """
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -29,13 +32,15 @@ ENTETES = """/*
 PAGE_404 = """<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page introuvable · MARYSE</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/images/favicon-192.png" type="image/png">
 <style>@font-face{font-family:Gloock;src:url(/assets/fonts/gloock.woff2) format("woff2")}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f4f2;color:#201913;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
-h1{font:clamp(44px,9vw,96px)/1 Gloock,Georgia,serif;letter-spacing:.18em;color:#9a7430;margin:0 0 12px}
-a{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,#e2c27c,#b0832f);color:#201913;text-decoration:none;font-weight:600}</style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#ebdec5;color:#2b1d14;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}
+h1{font:clamp(44px,9vw,96px)/1 Gloock,Georgia,serif;letter-spacing:.18em;color:#7d5726;margin:0 0 12px}
+a{display:inline-block;margin-top:20px;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,#ecd39c,#cfa25b 45%,#b0823e);color:#2b1d14;text-decoration:none;font-weight:600}</style>
 </head><body><div><h1>MARYSE</h1><p>Cette page n'existe pas, mais les senteurs sont toutes là.</p><a href="/">Voir les produits</a></div></body></html>
 """
 
 if __name__ == "__main__":
+    if subprocess.call([sys.executable, str(ICI / "_outils" / "savoir.py")]):
+        sys.exit("⛔ le savoir de la conseillère n'a pas pu être extrait du catalogue")
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(SITE, DIST)

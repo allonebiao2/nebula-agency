@@ -1,0 +1,9 @@
+# Configuration Cloudflare Pages du projet `maryse` (14/12/2026, la conseillère).
+# ⚠️ Ce fichier fait foi pour les liaisons du projet : `wrangler pages deploy _dist` le lit depuis ce dossier.
+name = "maryse"
+pages_build_output_dir = "./_dist"
+compatibility_date = "2025-03-01"
+
+# Workers AI par liaison : aucune clé à garder, la fonction `functions/api/conseillere.js` l'appelle par env.AI.
+[ai]
+binding = "AI"

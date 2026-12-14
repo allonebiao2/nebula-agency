@@ -98,7 +98,7 @@
   <div class="ch-meche"><i></i></div>
 </div>
 <!-- la feuille de style APRÈS le chargement : elle ne retient plus son premier affichage (voir le <style> de l'en-tête) -->
-<link rel="stylesheet" href="assets/css/app.css?v=20261214a">
+<link rel="stylesheet" href="assets/css/app.css?v=20261214g">
 
 <header class="barre">
   <a class="marque" href="#heros" aria-label="MARYSE, retour en haut"><img class="marque-mot" src="assets/images/logo-ligne.webp" alt="" width="629" height="171"><img class="marque-m" src="assets/images/embleme.webp" alt="" width="117" height="172"></a>
@@ -107,10 +107,14 @@
     <button type="button" data-famille="savons">Savons</button>
     <button type="button" data-famille="parfums">Parfums</button>
   </nav>
-  <button type="button" class="btn-panier" aria-label="Ma commande">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11.2a1.6 1.6 0 0 1-1.6 1.4H8.6A1.6 1.6 0 0 1 7 19.2L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <span class="compte" hidden>0</span>
-  </button>
+  <div class="barre-droite">
+    <button type="button" class="btn-conseil" aria-label="La conseillère MARYSE : une question ? Elle vous répond tout de suite" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6v7.6a2.6 2.6 0 0 1-2.6 2.6h-5.9l-4.2 3.5c-.5.4-1.3 0-1.3-.6v-2.9A2.6 2.6 0 0 1 4 13.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.4c1.7 1.6 2.6 3 2.6 4.3a2.6 2.6 0 0 1-5.2 0c0-.9.4-1.7 1.1-2.5.1.8.5 1.2 1 1.3-.1-1.1.1-2 .5-3.1Z" fill="currentColor"/></svg><span class="btn-conseil-mot">Une question ?</span></button>
+    <p class="conseil-bulle" hidden><button type="button" class="ouvrir" data-conseil>Une question sur une bougie, un cadeau, une commande ? <b>Je vous conseille.</b></button><button type="button" class="fermer-bulle" aria-label="Fermer l'invitation">×</button></p>
+    <button type="button" class="btn-panier" aria-label="Ma commande">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11.2a1.6 1.6 0 0 1-1.6 1.4H8.6A1.6 1.6 0 0 1 7 19.2L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="compte" hidden>0</span>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -230,6 +234,7 @@
       <p class="contact-texte">Choisissez vos produits, remplissez votre fiche, et votre commande part toute prête sur le WhatsApp de Maryse.</p>
       <div class="contact-actions">
         <a class="bouton bouton-or" id="contact-wa" target="_blank" rel="noopener">Écrire à Maryse sur WhatsApp</a>
+        <button type="button" class="bouton bouton-ligne" data-conseil>Poser une question à la conseillère</button>
         <button type="button" class="bouton bouton-ligne" data-aller="vitrine">Voir les produits</button>
       </div>
       <p class="contact-lieu">Cotonou, Bénin</p>
@@ -263,6 +268,7 @@
         </div>
         <button type="button" class="bouton bouton-or" id="det-ajouter">Ajouter à ma commande</button>
       </div>
+      <button type="button" class="det-question" id="det-question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6v7.6a2.6 2.6 0 0 1-2.6 2.6h-5.9l-4.2 3.5c-.5.4-1.3 0-1.3-.6v-2.9A2.6 2.6 0 0 1 4 13.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.4c1.7 1.6 2.6 3 2.6 4.3a2.6 2.6 0 0 1-5.2 0c0-.9.4-1.7 1.1-2.5.1.8.5 1.2 1 1.3-.1-1.1.1-2 .5-3.1Z" fill="currentColor"/></svg>Une question sur ce produit ?</button>
       <p class="exemple" id="det-exemple" hidden>Produit d'exemple : les photos, le nom et le prix de Maryse arrivent.</p>
     </div>
   </div>
@@ -329,6 +335,6 @@
   </aside>
 </div>
 
-<script type="module" src="assets/js/app.js?v=20261214a"></script>
+<script type="module" src="assets/js/app.js?v=20261214g"></script>
 </body>
 </html>

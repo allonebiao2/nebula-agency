@@ -569,3 +569,130 @@ em { font-style: normal; color: var(--or-texte); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ── LA CONSEILLÈRE (14/12) ───────────────────────────────────────────────────────────────────────────────────────
+   Son bouton vit dans la BARRE du haut (une bande de bord opaque : rien de flottant ne recouvre le texte). La feuille
+   s'ouvre en bas au téléphone (au-dessus du clavier grâce à --cs-clavier), en carte sous la barre à l'ordinateur.
+   ⛔ Pas de backdrop-filter dans la feuille : les trois points qui écrivent s'animent en boucle pendant l'attente. */
+.barre-droite { position: relative; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.btn-conseil { flex-shrink: 0; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 13px; border: 0;
+  border-radius: 999px; cursor: pointer; background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); color: var(--or-clair);
+  font: 600 14px/1.3 var(--texte); letter-spacing: .01em; -webkit-tap-highlight-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(232, 205, 150, .26), 0 10px 20px -14px rgba(20, 12, 7, .8); transition: transform .25s var(--douce); }
+.btn-conseil svg { width: 23px; height: 23px; flex: none; }
+.btn-conseil:hover { transform: translateY(-1px); }
+.btn-conseil:focus-visible, .cs-feuille :focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.conseil-bulle { position: absolute; z-index: 2; top: calc(100% + 10px); right: 56px; width: max-content; max-width: 230px; margin: 0;
+  padding: 11px 42px 11px 15px; border-radius: 16px 4px 16px 16px; background: var(--ivoire); color: var(--encre);
+  font: 500 14px/1.35 var(--texte); box-shadow: inset 0 0 0 1px rgba(185, 141, 74, .4), 0 16px 30px -16px rgba(20, 12, 7, .6);
+  opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .35s var(--douce); pointer-events: none; }
+.conseil-bulle.vue { opacity: 1; transform: none; pointer-events: auto; }
+.conseil-bulle b { font-weight: 700; }
+.conseil-bulle button { position: absolute; top: 0; right: 0; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none;
+  color: var(--encre-2); font: 400 20px/1.3 var(--texte); cursor: pointer; }
+.conseil-bulle .ouvrir { all: unset; cursor: pointer; }
+
+.conseil { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.conseil[hidden] { display: none; }
+.cs-voile { position: absolute; inset: 0; background: rgba(31, 20, 13, .44); opacity: 0; transition: opacity .35s; pointer-events: auto; }
+.conseil.vue .cs-voile { opacity: 1; }
+.cs-feuille { position: absolute; left: 0; right: 0; bottom: var(--cs-clavier, 0px); display: flex; flex-direction: column;
+  height: min(84dvh, 700px); max-height: calc(100dvh - var(--cs-clavier, 0px) - 10px); pointer-events: auto; overflow: hidden;
+  background: url("../images/papier-carte.webp") 0 0 / 512px, var(--carte); color: var(--encre);
+  border-radius: 24px 24px 0 0; box-shadow: 0 -20px 44px -20px rgba(20, 12, 7, .6);
+  transform: translateY(104%); transition: transform .42s var(--douce); }
+.conseil.vue .cs-feuille { transform: none; }
+html.conseil-ouvert { overflow: hidden; }
+.cs-tete { display: flex; align-items: center; gap: 12px; padding: 14px 12px 14px 16px; color: var(--ivoire); flex: none;
+  background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); border-bottom: 1px solid rgba(232, 205, 150, .22); }
+.cs-embleme { width: 40px; height: 40px; flex: none; padding: 6px 10px; box-sizing: border-box; border-radius: 50%; object-fit: contain;
+  background: rgba(232, 205, 150, .1); box-shadow: inset 0 0 0 1px rgba(232, 205, 150, .32); }
+.cs-titres { min-width: 0; }
+.cs-tete h2 { margin: 0; font: 400 20px/1.1 var(--display); color: var(--ivoire); }
+.cs-tete p { margin: 3px 0 0; font: 500 12.5px/1.3 var(--texte); color: #d8c7ad; }
+.cs-fermer { position: relative; flex: none; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(244, 234, 217, .1); box-shadow: inset 0 0 0 1px rgba(232, 205, 150, .3); }
+.cs-fermer::before, .cs-fermer::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1.6px; border-radius: 2px;
+  background: var(--ivoire); transform: translate(-50%, -50%) rotate(45deg); }
+.cs-fermer::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.cs-fil { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 14px 10px; display: flex;
+  flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: rgba(185, 141, 74, .5) transparent; }
+.cs-fil:focus { outline: none; }
+.cs-msg { max-width: 90%; padding: 11px 14px; border-radius: 18px; animation: cs-entre .32s var(--douce) both; }
+.cs-msg p { margin: 0; font: 15px/1.5 var(--texte); }
+.cs-conseil { align-self: flex-start; background: rgba(247, 238, 222, .94); color: var(--encre); border-bottom-left-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(185, 141, 74, .28), 0 6px 14px -12px rgba(43, 29, 20, .45); }
+.cs-client { align-self: flex-end; background: var(--caramel); color: var(--ivoire); border-bottom-right-radius: 6px; }
+@keyframes cs-entre { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.cs-ecrit { display: inline-flex; gap: 5px; padding: 15px 16px; }
+.cs-ecrit i { width: 7px; height: 7px; border-radius: 50%; background: var(--or); animation: cs-point 1.05s 15 ease-in-out; }  /* 15 tours ≈ le délai de 15 s de la requête */
+.cs-ecrit i:nth-child(2) { animation-delay: .15s; } .cs-ecrit i:nth-child(3) { animation-delay: .3s; }
+@keyframes cs-point { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.cs-cartes { display: grid; gap: 8px; margin-top: 11px; }
+.cs-carte { display: grid; grid-template-columns: 56px 1fr; align-items: center; column-gap: 12px; padding: 8px 10px 10px 8px;
+  border-radius: 15px; background: var(--ivoire); box-shadow: inset 0 0 0 1px rgba(185, 141, 74, .32); }
+.cs-carte img, .cs-sans-photo { width: 56px; height: 56px; border-radius: 11px; object-fit: contain;
+  background: radial-gradient(circle at 50% 38%, #fbf4e6, #e7d4b4); }
+.cs-carte-texte { display: grid; gap: 3px; min-width: 0; }
+.cs-carte b { font: 400 17px/1.15 var(--display); color: var(--encre); }
+.cs-carte span { font: 600 13.5px/1.3 var(--texte); color: var(--or-texte); }
+.cs-carte-actions { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 9px; }
+.cs-mini { flex: 1; min-height: 42px; border: 0; border-radius: 999px; cursor: pointer; font: 600 14px/1.3 var(--texte);
+  background: rgba(244, 233, 213, .7); color: var(--encre); box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .4); }
+.cs-mini.cs-or, .cs-action-or { color: var(--encre); background: url("../images/or.webp") 0 0 / 128px, linear-gradient(135deg, #ecd39c 0%, #cfa25b 45%, #b0823e 100%);
+  box-shadow: 0 1px 2px rgba(32, 25, 19, .2), inset 0 1px 0 rgba(255, 246, 220, .75), inset 0 -2px 4px rgba(96, 64, 18, .2); }
+.cs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.cs-action { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 0; border-radius: 999px;
+  cursor: pointer; text-decoration: none; font: 600 14px/1.3 var(--texte); color: var(--ivoire);
+  background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); }
+.cs-action svg { width: 19px; height: 19px; }
+.cs-choix { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; animation: cs-entre .32s .08s var(--douce) both; }
+.cs-choix button { min-height: 40px; padding: 0 15px; border: 0; border-radius: 999px; cursor: pointer; font: 500 14px/1.3 var(--texte);
+  color: var(--encre); background: rgba(244, 233, 213, .92); box-shadow: inset 0 0 0 1.2px rgba(185, 141, 74, .55); text-align: left; }
+.cs-choix button:hover, .cs-mini:hover { background-color: #fbf3e5; }
+.cs-saisie { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px 8px; border-top: 1px solid rgba(185, 141, 74, .26);
+  background: rgba(242, 231, 211, .97); }
+.cs-saisie textarea { flex: 1; min-width: 0; resize: none; min-height: 46px; max-height: 120px; padding: 12px 16px; box-sizing: border-box;
+  border: 0; border-radius: 23px; background: #f8efe0; color: var(--encre); font: 16px/1.4 var(--texte);
+  box-shadow: inset 0 0 0 1.2px rgba(43, 29, 20, .22); }
+.cs-saisie textarea::placeholder { color: var(--encre-3); }
+.cs-saisie textarea:focus { outline: none; box-shadow: inset 0 0 0 1.6px var(--or); }
+.cs-envoyer { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  color: var(--or-clair); background: url("../images/lin-sombre.webp") 0 0 / 192px, var(--chocolat); transition: opacity .2s; }
+.cs-envoyer svg { width: 22px; height: 22px; }
+.cs-envoyer:disabled { opacity: .4; cursor: default; }
+.cs-note { flex: none; margin: 0; padding: 0 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(242, 231, 211, .97);
+  font: 12px/1.35 var(--texte); color: var(--encre-3); text-align: center; }
+.cs-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.det-question { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 44px; padding: 0; border: 0;
+  background: none; cursor: pointer; font: 600 14.5px/1.3 var(--texte); color: var(--or-texte); text-decoration: underline;
+  text-underline-offset: 4px; text-decoration-color: rgba(125, 87, 38, .45); }
+.det-question svg { width: 20px; height: 20px; flex: none; }
+
+@media (min-width: 761px) {
+  /* à GAUCHE du bouton du son (fixe, 46 px, à 14 px du bord, même hauteur) : à 36 px du bord, il mordait le coin de la carte */
+  .conseil { inset: auto; top: calc(var(--barre) + 12px + env(safe-area-inset-top)); right: 72px;
+    width: 410px; height: min(680px, calc(100vh - var(--barre) - 28px)); z-index: 55; }
+  .cs-voile { display: none; }
+  .cs-feuille { inset: 0; height: auto; max-height: none; border-radius: 22px; opacity: 0; transform: translateY(-10px) scale(.98);
+    transform-origin: 85% 0; transition: transform .32s var(--douce), opacity .25s;
+    box-shadow: 0 34px 64px -30px rgba(20, 12, 7, .65), inset 0 0 0 1px rgba(185, 141, 74, .3); }
+  .conseil.vue .cs-feuille { opacity: 1; transform: none; }
+  html.conseil-ouvert { overflow: visible; }
+}
+@media (max-width: 760px) {
+  .barre { gap: 8px; }
+  .barre-droite { gap: 8px; }
+  .btn-conseil { width: 44px; height: 44px; padding: 0; justify-content: center; }
+  .btn-conseil .btn-conseil-mot { display: none; }
+  .btn-panier { width: 44px; height: 44px; }
+  .onglets button { padding: 0 10px; }
+  .conseil-bulle { right: 52px; }
+}
+@media (max-width: 380px) {
+  .barre { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .barre-droite { gap: 6px; }
+  .btn-conseil, .btn-panier { width: 42px; height: 42px; }
+  .onglets { gap: 2px; padding: 3px; }
+  .onglets button { padding: 0 8px; font-size: 12.5px; }
+}

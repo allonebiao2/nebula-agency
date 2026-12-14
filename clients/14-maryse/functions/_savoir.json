@@ -1,0 +1,165 @@
+{
+ "maison": {
+  "nom": "MARYSE",
+  "ville": "Cotonou",
+  "whatsapp": "2290166364444",
+  "description": "MARYSE est une marque dédiée au bien-être, aux senteurs et à l'art de vivre : des bougies parfumées, des savons décoratifs et des parfums soigneusement sélectionnés et conditionnés, pour se faire plaisir ou pour offrir."
+ },
+ "produits": [
+  {
+   "id": "douce-vanille",
+   "famille": "bougies",
+   "forme": "pot",
+   "exemple": false,
+   "nom": "Douce Vanille",
+   "senteur": "Vanille",
+   "couleur": "Blanc crème",
+   "contenant": "Verre givré avec couvercle en bois",
+   "phrase": "Laisse la douceur t'envelopper et réchauffer ton cœur.",
+   "prix": 12000
+  },
+  {
+   "id": "evasion-passion",
+   "famille": "bougies",
+   "forme": "pot",
+   "exemple": false,
+   "nom": "Évasion Passion",
+   "senteur": "Fruits de passion",
+   "couleur": "Blanc crème",
+   "contenant": "Verre givré avec couvercle en bois",
+   "phrase": "Évade-toi, respire et savoure l'instant présent.",
+   "prix": 12000
+  },
+  {
+   "id": "nuit-divine",
+   "famille": "bougies",
+   "forme": "pot",
+   "exemple": false,
+   "nom": "Nuit Divine",
+   "senteur": "Lavande",
+   "couleur": "Blanc crème",
+   "contenant": "Verre transparent",
+   "phrase": "Que la nuit t'enveloppe de douceur et t'offre un sommeil paisible.",
+   "prix": 7000
+  },
+  {
+   "id": "coffret-trois-bougies",
+   "famille": "bougies",
+   "forme": "coffret",
+   "exemple": false,
+   "nom": "Coffret 3 bougies",
+   "senteur": "Vanille, fruits de passion, lavande",
+   "phrase": "Trois bougies, une pour chaque humeur.",
+   "prix": 30600,
+   "trio": [
+    "douce-vanille",
+    "evasion-passion",
+    "nuit-divine"
+   ]
+  },
+  {
+   "id": "bougie-personnalisee",
+   "famille": "bougies",
+   "forme": "pot",
+   "exemple": false,
+   "perso": true,
+   "surDevis": true,
+   "nom": "Bougie personnalisée",
+   "senteur": "Vanille, fruits de passion ou lavande",
+   "couleur": "Blanc crème",
+   "contenant": "Verre givré avec couvercle en bois",
+   "phrase": "Mariage, soutenance, anniversaire : votre texte sur l'étiquette.",
+   "prix": null
+  },
+  {
+   "id": "savon-rose",
+   "famille": "savons",
+   "forme": "savon",
+   "exemple": true,
+   "nom": "Rose poudrée",
+   "senteur": "Rose et lait",
+   "contenance": "120 g",
+   "prix": null,
+   "notes": {
+    "tete": "Pétale de rose",
+    "coeur": "Lait",
+    "fond": "Musc"
+   }
+  },
+  {
+   "id": "savon-lavande",
+   "famille": "savons",
+   "forme": "savon",
+   "exemple": true,
+   "nom": "Lavande douce",
+   "senteur": "Lavande et karité",
+   "contenance": "120 g",
+   "prix": null,
+   "notes": {
+    "tete": "Lavande",
+    "coeur": "Karité",
+    "fond": "Bois blanc"
+   }
+  },
+  {
+   "id": "savon-coco",
+   "famille": "savons",
+   "forme": "savon",
+   "exemple": true,
+   "nom": "Coco lacté",
+   "senteur": "Coco et vanille",
+   "contenance": "120 g",
+   "prix": null,
+   "notes": {
+    "tete": "Coco",
+    "coeur": "Lait",
+    "fond": "Vanille"
+   }
+  },
+  {
+   "id": "parfum-jasmin",
+   "famille": "parfums",
+   "forme": "flacon",
+   "exemple": true,
+   "nom": "Jasmin blanc",
+   "senteur": "Jasmin et musc",
+   "contenance": "50 ml",
+   "prix": null,
+   "notes": {
+    "tete": "Poire",
+    "coeur": "Jasmin",
+    "fond": "Musc blanc"
+   }
+  },
+  {
+   "id": "parfum-ambre",
+   "famille": "parfums",
+   "forme": "flacon",
+   "exemple": true,
+   "nom": "Ambre d'or",
+   "senteur": "Ambre et épices",
+   "contenance": "50 ml",
+   "prix": null,
+   "notes": {
+    "tete": "Safran",
+    "coeur": "Rose",
+    "fond": "Ambre"
+   }
+  },
+  {
+   "id": "parfum-musc",
+   "famille": "parfums",
+   "forme": "flacon",
+   "exemple": true,
+   "nom": "Musc poudré",
+   "senteur": "Musc et iris",
+   "contenance": "50 ml",
+   "prix": null,
+   "notes": {
+    "tete": "Aldéhydes",
+    "coeur": "Iris",
+    "fond": "Musc"
+   }
+  }
+ ]
+}

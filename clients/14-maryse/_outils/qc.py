@@ -4,6 +4,9 @@
     python _outils/qc.py               (téléphone 390 puis PC 1440, un seul navigateur)
 ⚠️ Un QC vert ne suffit pas : regarder aussi les planches (`python _outils/voir.py 390|1440`)."""
 import hashlib
+from urllib.parse import unquote
+import shutil
+import tempfile
 import io
 import os
 import json
@@ -34,7 +37,8 @@ def verif(nom, cond, detail=""):
 print("Fichiers")
 html = (SITE / "index.html").read_text(encoding="utf-8")
 app = (SITE / "assets/js/app.js").read_text(encoding="utf-8")
-versions = set(re.findall(r"\?v=(\d{8}[a-z])", html + app + (SITE / "assets/js/commande.js").read_text(encoding="utf-8")))
+versions = set(re.findall(r"\?v=(\d{8}[a-z])", html + app + "".join((SITE / f"assets/js/{n}.js").read_text(encoding="utf-8")
+                                                                    for n in ("commande", "conseillere"))))
 verif("une seule version ?v= partout", len(versions) == 1, str(versions))
 md5 = lambda p: hashlib.md5(Path(p).read_bytes().replace(b"\r\n", b"\n")).hexdigest()   # les fins de ligne (CRLF de git sous Windows) ne comptent pas
 verif("son.js = celui du socle, au caractère près", md5(SITE / "assets/js/son.js") == md5(SOCLE / "son.js"))
@@ -70,6 +74,33 @@ exemples = "exemple: true" in cat
 verif("image de partage : l'aperçu tant qu'il y a des exemples, l'adresse définitive ensuite",
       ("apercu.maryse.pages.dev/assets/images/og.jpg" in html) if exemples else ('content="https://maryse.pages.dev/assets/images/og.jpg"' in html and "apercu." not in html))
 verif("aucun tiret cadratin dans les textes de la page", "—" not in re.sub(r"<script.*?</script>", "", html, flags=re.S))
+
+# ── la conseillère (14/12) : ce que sait le serveur, et son garde-fou ─────────────────────────────────────────────────
+print("\nConseillère")
+sys.path.insert(0, str(ICI / "_outils"))
+import savoir  # noqa: E402  (l'extracteur du catalogue, le même que distribuer.py)
+fichier_savoir = ICI / "functions" / "_savoir.json"
+verif("functions/_savoir.json = le catalogue d'aujourd'hui (refait par distribuer.py)",
+      fichier_savoir.exists() and json.loads(fichier_savoir.read_text(encoding="utf-8")) == savoir.extraire())
+fonction = (ICI / "functions/api/conseillere.js").read_text(encoding="utf-8")
+verif("la fonction serveur importe conseil.js SANS ?v= (l'empaqueteur ne le résoudrait pas)",
+      'from "../../site/assets/js/conseil.js"' in fonction and 'from "../_savoir.json"' in fonction)
+verif("la fonction serveur passe chaque réponse au garde-fou avant de la rendre", "garder(" in fonction and "reponseSure(" in fonction)
+toml = (ICI / "wrangler.toml").read_text(encoding="utf-8")
+verif("wrangler.toml : la liaison Workers AI (aucune clé à garder)", re.search(r'\[ai\]\s*binding\s*=\s*"AI"', toml) is not None)
+invisibles = [f.name for f in [*(ICI / "functions").rglob("*.js"), *(SITE / "assets/js").glob("*.js")]
+              if re.search("[\u2028\u2029]", f.read_text(encoding="utf-8"))]
+verif("aucun séparateur de ligne invisible (U+2028, U+2029) écrit tel quel dans le JavaScript : l'empaqueteur refuse la fonction",
+      not invisibles, ", ".join(invisibles))
+verif("aucune clé ni jeton dans la fonction serveur", not re.search(r"(sk_live|Bearer\s+[A-Za-z0-9]|api[_-]?key\s*[:=])", fonction, re.I))
+with tempfile.TemporaryDirectory() as d:
+    shutil.copy(SITE / "assets/js/conseil.js", Path(d) / "conseil.mjs")
+    r = subprocess.run(["node", str(ICI / "_outils/qc_conseil.mjs"), str(Path(d) / "conseil.mjs"), str(fichier_savoir)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+lignes = [l.split("|", 2) for l in r.stdout.splitlines() if l.startswith(("OK|", "KO|"))]
+verif("le banc de la conseillère tourne (node _outils/qc_conseil.mjs)", r.returncode == 0 and len(lignes) >= 8, (r.stderr or r.stdout)[-200:])
+for etat, nom, detail in lignes:
+    verif(nom, etat == "OK", detail)
 
 # ── 2. la page, au téléphone puis au PC ───────────────────────────────────────────────────────────────────────────
 with sync_playwright() as pw:
@@ -223,10 +254,106 @@ with sync_playwright() as pw:
         c = page.evaluate("""(() => { const c = document.querySelector('.cachet'), st = getComputedStyle(c.querySelector('span'));
           return { vu: c.classList.contains('vu'), texte: c.textContent.trim(), masque: st.maskImage || st.webkitMaskImage }; })()""")
         verif("« Commander » montre SON logo (pas un « M ») et il se dévoile", c["vu"] and not c["texte"] and "logo-barre" in c["masque"], str(c))
+        # ── la conseillère (14/12) ──
+        # Le serveur local n'a pas la fonction /api/conseillere : le contrôle joue son rôle, une vraie réponse puis une
+        # réponse vide qui oblige le repli écrit d'avance (sans quoi la requête finirait en 404 dans « aucun fichier manquant »).
+        jouees = [{"texte": "Pour offrir, Douce Vanille plaît à tout le monde : 12 000 F.", "produits": ["douce-vanille"],
+                   "actions": ["whatsapp"], "choix": [], "source": "ia"}, {}]
+        envoyes = []
+        def serveur(route):
+            envoyes.append(route.request.post_data_json)
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(jouees.pop(0) if jouees else {}))
+        page.route("**/api/conseillere", serveur)
+        page.evaluate("window.scrollTo(0, 0)"); time.sleep(1.2)
+        derniere = "(() => { const m = [...document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)')].pop(); return m ? { n: document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length, texte: m.querySelector('p').textContent, cartes: m.querySelectorAll('.cs-carte').length, wa: m.querySelector('a[data-wa]')?.href || '' } : { n: 0 }; })()"
+        t_ouv = time.time(); page.click(".btn-conseil")
+        try:   # (PC chargé : jusqu'à 15 s ; le temps réel s'affiche plus bas)
+            page.wait_for_selector("#conseil.vue .cs-msg.cs-conseil:not(.cs-ecrit)", timeout=15000); ouverte = True
+        except Exception:
+            ouverte = False
+        t_ouv = time.time() - t_ouv
+        verif("la conseillère s'ouvre depuis l'en-tête, avec son accueil et ses choix",
+              ouverte and page.locator("#conseil .cs-choix button").count() >= 4)
+        time.sleep(0.5)
+        fe = page.evaluate("(() => { const r = document.querySelector('#conseil .cs-feuille').getBoundingClientRect(); return { g: Math.round(r.left), d: Math.round(r.right), h: Math.round(r.top), b: Math.round(r.bottom), L: innerWidth, H: innerHeight }; })()")
+        verif("la feuille de la conseillère tient dans l'écran", fe["g"] >= 0 and fe["d"] <= fe["L"] and fe["h"] >= 0 and fe["b"] <= fe["H"], str(fe))
+        sv = page.evaluate("""(() => { const a = document.querySelector('#conseil .cs-feuille').getBoundingClientRect(), s = document.querySelector('.nb-son');
+          if (!s) return null; const b = s.getBoundingClientRect();
+          return { chevauche: !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top),
+                   voile: getComputedStyle(document.querySelector('#conseil .cs-voile')).display !== 'none' }; })()""")
+        verif("le bouton du son ne mord pas la conseillère (au téléphone, son voile le couvre)", sv is None or not sv["chevauche"] or sv["voile"], str(sv))
+        if tel:
+            images = "__maryse.scene ? __maryse.scene.renderer.info.render.frame : -1"
+            f0 = page.evaluate(images); time.sleep(1.0); f1 = page.evaluate(images)
+            verif("au téléphone, la 3D se repose tant que la conseillère est ouverte (discussion fluide)", f0 >= 0 and f1 == f0, f"{f0} → {f1}")
+        page.click("#conseil .cs-choix button[data-choix=cadeau]")
+        page.wait_for_function("document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length >= 2", timeout=4000)
+        m = page.evaluate(derniere)
+        verif("le chemin « Offrir un cadeau » répond avec des fiches produit", m["cartes"] >= 1, str(m))
+        avant = page.evaluate("__maryse.cmd.nombre()")
+        page.locator("#conseil .cs-carte [data-ajouter]").last.click(); time.sleep(0.7)
+        verif("« Ajouter » depuis la conseillère met la bougie dans la commande", page.evaluate("__maryse.cmd.nombre()") == avant + 1)
+        n = page.evaluate(derniere)["n"]
+        page.fill("#cs-champ", "Je cherche un cadeau pour ma mère"); page.click("#conseil .cs-envoyer")
+        page.wait_for_function(f"document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length > {n}", timeout=6000)
+        m = page.evaluate(derniere)
+        verif("une question libre passe par le serveur, sa réponse s'affiche avec la fiche", "Douce Vanille" in m["texte"] and m["cartes"] == 1, str(m))
+        verif("la question part avec l'historique", bool(envoyes) and envoyes[0].get("question") == "Je cherche un cadeau pour ma mère"
+              and isinstance(envoyes[0].get("historique"), list) and len(envoyes[0]["historique"]) >= 2, str(envoyes[:1])[:160])
+        verif("« Écrire à Maryse » va sur SON WhatsApp, la question déjà écrite",
+              m["wa"].startswith(f"https://wa.me/{NUMERO}?text=") and "cadeau pour ma m" in unquote(m["wa"]), m["wa"][:90])
+        page.fill("#cs-champ", "Vous livrez à Calavi ?"); page.click("#conseil .cs-envoyer")
+        page.wait_for_function(f"document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length > {n + 1}", timeout=6000)
+        m = page.evaluate(derniere)
+        verif("sans réponse du serveur, elle répond quand même (réponses écrites d'avance)", "WhatsApp" in m["texte"], str(m))
+        # un total : calculé par la page (exact, sans réseau ni IA), puis tout mis dans la commande d'un geste
+        n_av, avant, n = len(envoyes), page.evaluate("__maryse.cmd.nombre()"), page.evaluate(derniere)["n"]
+        page.fill("#cs-champ", "2 Nuit Divine et 1 Douce Vanille, ça fait combien ?"); page.click("#conseil .cs-envoyer")
+        page.wait_for_function(f"document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length > {n}", timeout=6000)
+        m = page.evaluate(derniere)
+        verif("un total est calculé par la page, exact (26 000 F), sans appeler le serveur", "26 000 F" in m["texte"] and len(envoyes) == n_av, str(m)[:160])
+        page.click("#conseil [data-tout]"); time.sleep(0.7)
+        verif("« Tout mettre dans ma commande » ajoute les quantités demandées (3 bougies)", page.evaluate("__maryse.cmd.nombre()") == avant + 3,
+              f"{avant} → {page.evaluate('__maryse.cmd.nombre()')}")
+        page.keyboard.press("Escape")
+        try:   # la feuille se cache 420 ms après Échap : un PC chargé retarde la minuterie, on attend la condition
+            page.wait_for_function("document.querySelector('#conseil').hidden && !document.documentElement.classList.contains('conseil-ouvert')", timeout=4000); ferme = True
+        except Exception:
+            ferme = False
+        verif("Échap ferme la conseillère", ferme)
+        # « Une question sur ce produit ? » dans la fiche détail : la conseillère s'ouvre sur CE produit
+        # (la vitrine est restée sur la bougie personnalisée, dont « Détails » ouvre la demande : on revient à une vraie bougie)
+        page.click(".onglets button[data-famille=bougies]"); page.evaluate("__maryse.choisir(0)"); time.sleep(2.2)
+        page.click("#fiche-details"); time.sleep(0.5)
+        nom = page.text_content("#det-nom")
+        page.click("#det-question")
+        try:
+            page.wait_for_function("document.querySelector('#conseil.vue') && [...document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)')].pop().textContent.includes('Que voulez-vous savoir sur')", timeout=5000); sur = True
+        except Exception:
+            sur = False
+        m = page.evaluate(derniere)
+        verif("« Une question sur ce produit ? » ouvre la conseillère sur ce produit",
+              sur and not page.evaluate("document.querySelector('#details').open") and (nom or "").strip() in m.get("texte", ""), f"{nom} · {m}")
+        page.keyboard.press("Escape"); time.sleep(0.6)
+        page.unroute("**/api/conseillere")
+        # l'en-tête serré (petits téléphones) : marque, onglets, conseillère et commande côte à côte, sans chevauchement.
+        # Chargée DIRECTEMENT à cette largeur, comme sur un vrai téléphone : passer de 390 à 360 sans recharger fait dézoomer
+        # l'émulateur un instant (382 px mesurés), ce qu'aucun visiteur ne vit (la rotation 844 → 390 revient bien à 390).
+        if tel:
+            for l in (360, 375):
+                c2 = nav.new_context(viewport={"width": l, "height": 780}, device_scale_factor=2, is_mobile=True, has_touch=True)
+                p2 = c2.new_page(); p2.goto(URL, wait_until="load"); time.sleep(1.0)
+                e = p2.evaluate("""(() => { const r = [...document.querySelector('.barre').children].filter((x) => x.offsetWidth)
+                    .map((x) => { const b = x.getBoundingClientRect(); return [x.className, Math.round(b.left), Math.round(b.right)]; });
+                  return { r, L: innerWidth, debord: document.scrollingElement.scrollWidth - innerWidth }; })()""")
+                c2.close()
+                chev = [f"{a[0]}/{b[0]}" for a, b in zip(e["r"], e["r"][1:]) if a[2] > b[1]]
+                verif(f"en-tête à {l} px : rien ne se chevauche ni ne sort de l'écran",
+                      e["L"] == l and not chev and e["r"][-1][2] <= l and e["debord"] <= 0, str(e))
         verif("aucune erreur dans la console", not erreurs, " | ".join(erreurs[:3]))
         verif("aucun fichier manquant", not manquants, " | ".join(manquants[:3]))
         if pret is not None:
-            print(f"     3D prête en {pret:.1f} s (serveur local)")
+            print(f"     3D prête en {pret:.1f} s (serveur local) · conseillère ouverte en {t_ouv:.1f} s")
         ctx.close()
     nav.close()
 

@@ -1,11 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261214a";
-import { svgProduit } from "./dessins.js?v=20261214a";
-import { commande } from "./commande.js?v=20261214a";
-import { perso } from "./perso.js?v=20261214a";
-import { ambiance } from "./son.js?v=20261214a";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261214g";
+import { svgProduit } from "./dessins.js?v=20261214g";
+import { commande } from "./commande.js?v=20261214g";
+import { perso } from "./perso.js?v=20261214g";
+import { ambiance } from "./son.js?v=20261214g";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -44,7 +44,7 @@ let scene = null;   // la 3D, chargée après le premier écran
       $('meta[name="theme-color"]')?.setAttribute("content", "#ebdec5");
       // L'ARRIVÉE (13/12 au soir, la cliente : « un véritable effet waouh dès qu'on arrive sur le site ») : la bougie
       // s'allume seule, sa lueur réchauffe le mur, puis sa lumière passe une fois sur la feuille d'or de son nom (app.css)
-      setTimeout(() => { document.body.classList.add("arrive"); etat.allumee = true; }, moinsDeMouvement ? 0 : 480);
+      setTimeout(() => { document.body.classList.add("arrive"); etat.allumee = true; dispatchEvent(new Event("maryse:arrive")); }, moinsDeMouvement ? 0 : 480);
     }, moinsDeMouvement ? 0 : 420);
   };
   addEventListener("maryse:3d", () => setTimeout(finir, Math.max(0, min - performance.now())), { once: true });
@@ -52,7 +52,7 @@ let scene = null;   // la 3D, chargée après le premier écran
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261214a", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261214g", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7d5726", fond: "rgba(240,227,204,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -185,19 +185,20 @@ $(".fleche-suiv").addEventListener("click", () => choisir(etat.courant + 1));
 $("#fiche-ajouter").addEventListener("click", () => (actuel().perso ? pers?.ouvrir() : ajouterAuPanier(actuel())));
 $("#fiche-details").addEventListener("click", () => (actuel().perso ? pers?.ouvrir() : ouvrirDetails(actuel())));
 // « Personnaliser ma bougie » (section Sur mesure) : la vitrine se met sur la bougie personnalisée, la fenêtre s'ouvre
-document.querySelectorAll("[data-perso]").forEach((b) => b.addEventListener("click", () => {
+function ouvrirPerso() {
   if (!PERSO) return;
   if (etat.famille !== "bougies") famille("bougies", { aller: false });
   choisir(liste().indexOf(PERSO), { silence: true });
   pers?.ouvrir();
-}));
+}
+document.querySelectorAll("[data-perso]").forEach((b) => b.addEventListener("click", ouvrirPerso));
 $$("[data-aller='vitrine']").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); allerVitrine(); }));
 function allerVitrine() {
   const v = $("#vitrine"); const y = v.getBoundingClientRect().top + scrollY;
   scrollTo({ top: y, behavior: moinsDeMouvement ? "auto" : "smooth" });
 }
 addEventListener("keydown", (e) => {
-  if (etat.t < 0.9 || e.target.closest("input,textarea,dialog") || !$("#panier").hidden) return;
+  if (etat.t < 0.9 || e.target.closest("input,textarea,dialog,#conseil") || !$("#panier").hidden) return;
   if (e.key === "ArrowLeft") choisir(etat.courant - 1); else if (e.key === "ArrowRight") choisir(etat.courant + 1);
 });
 
@@ -261,6 +262,54 @@ det.addEventListener("click", (e) => {
 });
 $("#det-ajouter").addEventListener("click", () => { ajouterAuPanier(detP, detQ); det.close(); cmd.ouvrir(); });
 
+// ── LA CONSEILLÈRE (14/12, Mongazi : « la conseillère sur le catalogue, ultra adaptée et optimisée pour la vente, elle
+// pourra répondre à absolument tout concernant Maryse et son activité ») ──────────────────────────────────────────
+// Chargée au premier appel, ou en silence quand la page est calme (la première réponse est alors immédiate). Son savoir
+// et son garde-fou : conseil.js ; sa fenêtre : conseillere.js ; l'IA : functions/api/conseillere.js.
+let conseil = null, conseilCharge = null;
+const chargerConseil = () => conseilCharge ||= import("./conseillere.js?v=20261214g").then(({ conseillere }) => {
+  conseil = conseillere({
+    maison: MAISON, produits: PRODUITS, prix: prixTexte, son,
+    photo: (p) => (p.photos || PRODUITS.find((x) => x.id === p.modele)?.photos || [])[0] || null,
+    voir: (id) => {
+      const p = PRODUITS.find((x) => x.id === id); if (!p) return;
+      if (etat.famille !== p.famille) famille(p.famille, { aller: false });
+      choisir(liste().indexOf(p), { silence: true }); allerVitrine();
+    },
+    ajouter: (id, q = 1) => { const p = PRODUITS.find((x) => x.id === id); if (p) ajouterAuPanier(p, q); },
+    personnaliser: ouvrirPerso,
+    ouvrirCommande: () => cmd.ouvrir(),
+    nombre: () => cmd.nombre(),
+    regarde: () => (etat.t > 0.5 ? actuel()?.id || null : null),
+  });
+  $$(".btn-conseil").forEach((b) => b.setAttribute("aria-controls", "conseil"));
+  return conseil;
+}).catch((e) => { conseilCharge = null; throw e; });
+async function ouvrirConseil(opts) { cacherBulle(true); (await chargerConseil()).ouvrir(opts); }
+$$(".btn-conseil, [data-conseil]").forEach((b) => b.addEventListener("click", () => ouvrirConseil()));
+$("#det-question").addEventListener("click", () => { const id = detP?.id; det.close(); ouvrirConseil({ produit: id }); });
+// la bulle d'invitation : une fois par visite, au héros seulement, jamais par-dessus la vitrine
+const bulleC = $(".conseil-bulle");
+let bulleMinuteur = 0;
+function cacherBulle(pourToujours) {
+  clearTimeout(bulleMinuteur);
+  if (pourToujours) { try { sessionStorage.setItem("maryse-conseil-vu", "1"); } catch { /* navigation privée */ } }
+  if (!bulleC || bulleC.hidden) return;
+  bulleC.classList.remove("vue"); setTimeout(() => { bulleC.hidden = true; }, 380);
+}
+bulleC?.querySelector(".fermer-bulle").addEventListener("click", () => cacherBulle(true));
+addEventListener("scroll", () => { if (bulleC && !bulleC.hidden && scrollY > innerHeight * 0.25) cacherBulle(false); }, { passive: true });
+addEventListener("maryse:arrive", () => {
+  (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => chargerConseil().catch(() => {}), { timeout: 8000 });
+  let dejaVue = false; try { dejaVue = !!sessionStorage.getItem("maryse-conseil-vu"); } catch { /* idem */ }
+  if (dejaVue || !bulleC) return;
+  bulleMinuteur = setTimeout(() => {
+    if (conseil?.ouverte || scrollY > innerHeight * 0.25) return;
+    bulleC.hidden = false; void bulleC.offsetWidth; bulleC.classList.add("vue");
+    bulleMinuteur = setTimeout(() => cacherBulle(false), 9000);
+  }, moinsDeMouvement ? 2500 : 6500);
+}, { once: true });
+
 // ── les apparitions des sections ────────────────────────────────────────────────────────────────────────────────
 const vu = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("vu"); vu.unobserve(e.target); } }), { threshold: 0.3 });
 $$(".piliers li, .cachet").forEach((x) => vu.observe(x));
@@ -275,7 +324,7 @@ async function chargerScene() {
   if (!webgl()) return prevenir();
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261214a");
+    const { creerScene } = await import("./scene.js?v=20261214g");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");
@@ -365,7 +414,8 @@ function boucle(maintenant) {
     else if (maintenant - dernierToucher > 2500) { const front = Math.round(etat.rotation / (Math.PI * 2)) * Math.PI * 2; etat.rotation += (front - etat.rotation) * (1 - Math.exp(-dt * 2.5)); }
   }
 
-  if (scene && visible) {
+  // au téléphone, la conseillère couvre l'écran (feuille et voile) : la 3D se repose, la discussion reste fluide
+  if (scene && visible && !(conseil?.ouverte && innerWidth < 761)) {
     const r = scene.rendre(dt, etat);
     boite = etat.t > 0.9 ? r.boite : null;
     // les notes du héros

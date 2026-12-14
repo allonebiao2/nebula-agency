@@ -3,8 +3,8 @@
 // Les prix viennent du catalogue ; un prix absent s'écrit « prix à confirmer », jamais deviné.
 // Le panier et la fiche restent dans le navigateur du visiteur (une commodité, jamais une vérité).
 
-import { svgProduit } from "./dessins.js?v=20261214a";
-import { courtDe } from "./catalogue.js?v=20261214a";
+import { svgProduit } from "./dessins.js?v=20261214g";
+import { courtDe } from "./catalogue.js?v=20261214g";
 
 const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
