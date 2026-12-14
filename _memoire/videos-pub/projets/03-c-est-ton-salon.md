@@ -28,7 +28,7 @@ image reprend la première pour que la vidéo boucle.
 | 4 à 9 s | Le téléphone passe de main en main (clientes, apprentie), chacune réagit. | Compteur qui grimpe **1 · 4 · 12**, un « pop » à chaque fois |
 | 9 à 13 s | Une demi-seconde : une robe magenta qui bascule face/dos, puis coupe net. | **ATTENDS LA FIN** |
 | 13 à 18 s · émotion | La musique s'arrête. Hillary prend le téléphone, sourit. | « C'est… chez moi. » · la cliente : « Je veux la robe que j'ai vue dedans. » |
-| 18 à 23 s · révélation | Plein écran : **salon-hillary.pages.dev** (on entre, les robes, le bouton WhatsApp), les messages tombent. | Un « ding » par message, de plus en plus vite |
+| 18 à 23 s · révélation | Plein écran : **salon-hillary.pages.dev** (on entre, les robes, le bouton WhatsApp), les messages tombent : de préférence de **vrais messages reçus par Hillary** (prénoms cachés, avec son accord) ; sinon les questions du premier jet, adaptées à ses robes : « Je veux l'Émeraude », « Vous livrez à Calavi ? » (chez Maman Rosine : « Je veux le bleu »). | Un « ding » par message, de plus en plus vite |
 | 23 à 27 s | Logo NEBULA ; la dernière image reprend le visage éclairé du début (boucle). | **Ta boutique, comme personne ne l'a jamais vue.** · « Écris-nous. » |
 
 ## Règles qui tiennent

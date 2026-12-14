@@ -103,5 +103,12 @@ qui retiendra n'importe qui […] dynamique à chaque instant […] jusqu'à la 
   - Facebook : remplacer « Écris « 3D » en commentaire » par le numéro WhatsApp, Facebook freine les publications qui
     demandent un mot précis en commentaire.
   - Chaque « 3D » en commentaire est un prospect : Mongazi répond à chacun.
+- ✅ **PUBLIÉ par Mongazi le 14/12**, avec cette légende.
+  - Réponse type à un « 3D » : « Merci 🙏 Écris-moi sur WhatsApp : le numéro est à la fin de la vidéo 👆 ». À
+    « C'est combien ? » : « Ça dépend de ta boutique. Écris-moi sur WhatsApp : le numéro est à la fin de la vidéo 👆 ».
+    Finalistes écartés : « Tu vends quoi ? » (retarde le passage sur WhatsApp, où l'on vend) et « Envoie-moi une photo
+    de ta boutique » (trop d'effort, et promet un aperçu à chacun). Aucun numéro dans les commentaires : on renvoie à la
+    fin de la vidéo, ce qui la fait revoir jusqu'au bout.
+  - ⏳ À 24 h : capture des statistiques (vues, durée moyenne, % jusqu'au bout) pour régler la vidéo suivante.
 - ⚠️ **Leçon PC** : un rendu Remotion en arrière-plan meurt si la mémoire libre passe sous 2 Go environ pendant que la
   session est en pause. Fermer Chrome AVANT de lancer, et rendre à UN onglet.
