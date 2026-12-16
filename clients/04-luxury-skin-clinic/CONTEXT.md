@@ -953,3 +953,24 @@ cabinet d'harmonisation ; chaque lieu ne se propose pas lui-même. ⚠️ **DEUX
 (salon d'Hillary) et `UNIVERS` dans la boutique INA (dépôt privé) : un lieu de plus = les deux à mettre à jour. Le salon
 d'Hillary propose désormais l'univers quand on ressort sur son trottoir (+ repère « Autres boutiques NEBULA ») : QC 78/78,
 déploiement salon `41315cf7`, boutique `a731356e`.
+
+## 2026-12-16 · LA BOUTIQUE 3D RÉPARÉE AU TÉLÉPHONE (déploiement `f7522211`)
+Mongazi, sur iPhone ET Android : « bloquée au chargement », « écran noir après Entrer », « saccades très fortes ».
+Causes trouvées dans la boutique (`nebula-apercus/_socle/essais/boutique-ina/index.html`, commit `8740960`) :
+- **aucune reprise après perte de la carte graphique** (pas de `webglcontextlost`) → écran noir pour toujours ;
+- **trois attentes sans fin** au chargement (34 produits en `Promise.all` sans `catch`, `gestion.onLoad`, la cuisson) :
+  un seul fichier qui cale en 3G et le flacon restait figé ;
+- **téléphone rendu trop lourd** : plancher densité × 0,67 (2x forcé sur iPhone), jusqu'à 3x, allègement des matières
+  réservé aux cartes Intel ; et à chaque rayon, **toutes** les étiquettes 2 048 px de la zone chargées dans la même seconde ;
+- **les textures n'allaient à la carte graphique qu'à leur première apparition** : « Entrer » gelait l'onglet.
+Corrigé : produits à 2 essais de 25 s, attente tant que ça avance (20 s sans progrès = on ouvre), cuisson 20 s,
+compilation 30 s · filet visible après 45 s figées (« Ouvrir la version légère » / « Voir les produits ») · perte de
+contexte → la page se rallume en **version légère** (`?leger=1`, gardée pour la session) · téléphone : plancher 1,5
+(1,25 en mouvement), 2x au plus, sans vernis ni ombres douces d'emblée, tout l'allègement derrière le flacon s'il dépasse
+20 ms · étiquettes de zone une par une, aucune à 4 Go ou moins ni en léger · textures envoyées pendant le chargement.
+Mesuré (banc 390 × 844 densité 3 et 1440, Intel HD 5500) : **gel après Entrer 4,9 s → 0,66 s**, prête 26 → 18 s (PC) ;
+produit coupé + image bloquée : **s'ouvre en 43 s** (avant : jamais) ; perte forcée : **rallumée en léger en 8 s, 60 i/s**.
+Site (`salon3d/moteur.js`, commit `63e2911`) : perte de contexte → la 3D se retire, la page normale reste. QC verts :
+hall 23 + 24, INA 28, clinique 98, cabinet 18. ⚠️ Modules 3D en `no-cache` : `moteur.js` part sans bump de version.
+⏳ **Mongazi teste sur SON iPhone et un Android** : `luxuryclub229.com/boutique-3d/?mesure` (le compteur dit téléphone,
+LÉGER, mémoire, contexte perdu) et le hall. Détail : `_memoire/conversations/2026-12-16-luxury-reparation-teaser.md`.

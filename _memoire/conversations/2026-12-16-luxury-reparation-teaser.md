@@ -1,0 +1,28 @@
+# 2026-12-16 · Luxury réparée au téléphone, puis le teaser TikTok de la boutique INA
+
+## La demande (mots de Mongazi, résumés)
+L'univers Luxury « bug sérieusement et ne s'allume plus », surtout l'immersion virtuelle : le corriger, car il veut un
+teaser TikTok ultra dynamique. Le dernier (Hillary) n'a fait que ~500 vues, une autre vidéo plus de 15 000 : analyser
+les vidéos de NEBULA et du domaine, viser 1 000 abonnés, vague par vague, voix ElevenLabs, d'après une vidéo de référence
+qu'il enverra, à décortiquer entièrement. Plan : `C:\Users\USER\.claude\plans\l-univers-de-l-uxury-bug-vectorized-puffin-of-62f49822-e2f4-4b8c-b05f-d17b927ec7f5.md`.
+Ses réponses : panne sur **iPhone et Android** (bloquée au chargement, écran noir après Entrer, saccades) · teaser sur
+**la boutique INA** · voix **sur son compte ElevenLabs dans Chrome** (je demande avant chaque téléchargement).
+
+## Le TikTok de NEBULA (@nebula__agency, 113 abonnés, TikTok Studio lu le 16/12)
+| Vidéo | Vues | Moyenne | Jusqu'au bout | Abonnés |
+|---|---|---|---|---|
+| Boutique INA, **enregistrement brut de l'écran de son iPhone** (12/12, 30 s) | 16 000 | 16,9 s (56 %) | 18,7 % | +82 |
+| Mon montage Hillary « téléphone sur miroir » (14/12, 28 s) | 435 | 9,4 s (34 %) | 8,1 % | +1 |
+| Dany Code « Ceci n'est pas un jeu vidéo » (02/12) | 1 441 | | | |
+| « Tu mérites même mieux » (12/08, 11 s) | 2 327 | | | |
+| Mes montages des 20 et 21/11 | 290 à 377 | | | |
+La 16 000 : 96 % « Pour toi », recherches « boutique virtuelle », « site en forme de boutique ». Public : Bénin 46 %,
+18-34 ans 92 %, hommes 58 %. **Leçon : la preuve brute dès la 1re seconde** (vrai téléphone, vraie adresse, vraie
+boutique 3D, texte TikTok simple, question en légende). Mes montages abstraits perdent les gens à 0:02.
+
+## Vague 1 · la réparation (faite, en ligne `f7522211`, en attente du test de Mongazi sur ses téléphones)
+Tout le détail : `clients/04-luxury-skin-clinic/CONTEXT.md` § 2026-12-16. Commits `8740960` (nebula-apercus) et `63e2911`.
+Banc : `scratchpad/banc_tel.py <dossier> normal|panne|perte|pc` (téléphone émulé 390 × 844 densité 3).
+
+## Suite (plan) : vague 2 analyse du domaine · vague 3 décorticage de SA référence · vague 4 script + voix · vague 5
+images (son iPhone + `video.py`) et montage `_studio-video/src/tiktok-ina/` · vague 6 publication et chiffres à 24 h.
