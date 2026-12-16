@@ -10,6 +10,11 @@
   dessous. ⏳ **À lui faire confirmer** : Évasion Passion existe-t-elle en verre transparent à 7 000 F, et Nuit Divine en
   verre givré à 12 000 F ? (elle n'a cité que la Douce Vanille ; « chaque cliente découvre les deux possibilités » laisse
   penser que oui, et la Nuit Divine givrée est déjà dans son coffret).
+- **SON NOM DE DOMAINE (16/12, Mongazi : « je veux pouvoir prendre un nom de domaine pour maryse avec hostinger »)** :
+  **rien d'acheté**. Conseil **`marysebougies.com`** (libre au registre le 16/12), autre choix proposé
+  `lesdouceursdinterieur.com`. **30 000 F l'achat et le branchement, puis 20 000 F par an.** Le message qui lui demande
+  son choix est dans « À envoyer » (`nebula-apercus/prospects-jour/envois-2026-12-16-maryse-domaine.json`). Détail :
+  section « LE NOM DE DOMAINE » juste dessous.
 - **LA CONSEILLÈRE (14/12, demande de Mongazi : « ultra adaptée et optimisée pour la vente », « répondre à absolument tout
   concernant Maryse »)** : bouton « Une question ? » dans l'en-tête, elle conseille, donne les prix, calcule les totaux et met
   tout dans la commande. Détail dans « FAIT le 14/12 » juste dessous. **Les escaliers de la 3D sont corrigés** (anticrénelage).
@@ -34,9 +39,11 @@
 - **PROFONDEUR ET MATIÈRES dans tout le catalogue** (13/12 après-midi, demande de Mongazi) : voir la section du même nom
   plus bas. Cinq matières procédurales (`python _outils/matieres.py matieres`), trois voiles de lumière et une brume en 3D.
 - **Affiche A4 + QR prête, AUX NOUVELLES COULEURS** (13/12 au soir : crème, lin chocolat, son nom en or net) :
-  `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production (le QR mène à `maryse.pages.dev`).
+  `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production (le QR mène à `maryse.pages.dev` : à refaire
+  avec son nom de domaine si elle le prend).
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
-  · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+  · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications) · nom de domaine proposé le 16/12 :
+  30 000 F puis 20 000 F par an, si elle accepte.
 
 ## ✅ FAIT le 16/12 : LES DEUX VERRES · déploiement `9a60802f`, `?v=20261216e`, QC 157 verts
 **Son message** (WhatsApp, transmis par Mongazi) : « si une cliente explique qu'elle a passé une journée fatigante et qu'elle
@@ -78,6 +85,26 @@ d'autres parfums. »
   verre) ; QC navigateur : « Choisir » ouvre la fiche sur ses deux verres, le transparent coché donne 7 000 F et entre dans
   la commande avec son verre, le message WhatsApp le dit, la fiche de la conseillère a deux « Ajouter », le bouton
   « Transparent » d'un total met les 3 bougies en verre transparent.
+
+## ⏳ LE NOM DE DOMAINE (16/12) · rien d'acheté, en attente de son choix
+Récit complet : `_memoire/conversations/2026-12-16-maryse-nom-de-domaine.md`. Technique :
+`_memoire/apprentissages/2026-12-16-choisir-et-verifier-un-nom-de-domaine.md`.
+
+- **Vérifiés au registre le 16/12 (RDAP Verisign)** : libres `marysebougies.com`, `lesdouceursdinterieur.com`,
+  `maryse-bougies.com`, `bougiesmaryse.com`, `lesdouceursdemaryse.com`, `marysecotonou.com` ; pris `maryse.com` et
+  `douceursdinterieur.com`. À revérifier au moment de payer.
+- **Le conseil : `marysebougies.com`.** Court, son nom et son métier dans l'adresse : un peu mieux pour Google, et la même
+  paire « Maryse + bougies » partout aide les IA à la citer. `lesdouceursdinterieur.com` : expression courante de la déco,
+  déjà prise ailleurs en `douceursdinterieur.com`, longue, apostrophe perdue. Le nom pèse peu : la fiche Google, les avis,
+  le site ouvert aux moteurs et le même nom partout pèsent bien plus.
+- **Prix** : 30 000 F l'achat et le branchement, puis 20 000 F par an (règle de Mongazi, jamais offert).
+- **Achat** : Mongazi, sur son compte Hostinger (1 an, renouvellement automatique, aucune option, clic du mail de
+  vérification). **Zone** : Cloudflare, plan Free, supprimer les lignes importées vers la page d'attente de Hostinger,
+  serveurs de noms recopiés dans Hostinger. Puis *Custom domains* du projet `maryse` (racine + `www`), `robots.txt` géré à
+  couper, SPF et DMARC. Nos jetons n'ont pas `Zone · DNS`.
+- **Le jour de la mise en ligne (`main`)** : retirer le `noindex`, mettre le nom dans `canonical` (aujourd'hui
+  `maryse.pages.dev`), `og:url` (aujourd'hui `apercu.maryse.pages.dev`), `og:image`, JSON-LD, sitemap, `robots.txt`, et
+  **refaire l'affiche A4 et son QR** (`python _outils/affiche.py`, le QR mène aujourd'hui à `maryse.pages.dev`).
 
 ## ✅ FAIT le 14/12 : les escaliers, puis LA CONSEILLÈRE · déploiement `eb5202b9`, `?v=20261214g`, QC 131 verts
 **Les escaliers** (Mongazi : « Corrige les escaliers ») : le MSAA était coupé (`antialias: false`) et la finesse adaptative
@@ -404,7 +431,8 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 1. **Photos des savons et des parfums** : 6 par produit (face, dos, côté, trois-quarts un peu au-dessus, dessus, étiquette de
    près), **en « Document »** (les photos des bougies sont arrivées compressées par WhatsApp, 810 × 1080).
 2. **Par produit** : nom, prix, contenance, senteur (notes), durée de combustion (bougies), **dimensions en cm**, variantes, stock.
-3. **Logo** haute définition · liens TikTok / Instagram / Facebook · adresse ou point de retrait (Google Maps) · livraison.
+3. **Son choix de nom de domaine** (`marysebougies.com` conseillé) et son accord sur 30 000 F puis 20 000 F par an ·
+   **Logo** haute définition · liens TikTok / Instagram / Facebook · adresse ou point de retrait (Google Maps) · livraison.
 4. Avis réels (captures, avec accord) · **coffrets** : oui ou non (Mongazi lui a demandé le 12/12).
 5. ✅ **Affiche A4 + QR FAITE le 13/12** (`python _outils/affiche.py`, serveur 8796 lancé ; `--sans-3d` réutilise la scène
    déjà rendue) : `assets/docs/Affiche_MARYSE_A4.pdf` (+ `.png`, `qr-maryse.png/.svg`). Le haut est la VRAIE scène 3D du héros

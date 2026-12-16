@@ -23,7 +23,9 @@
   refaites aux nouvelles couleurs. **Lui demander si c'est l'effet voulu.** À obtenir d'elle (message Suivi du dim. 13/12,
   9 h) : **validation**, **ses prix par quantité, son minimum et son délai** pour les bougies personnalisées, nom du coffret,
   Nuit Divine aussi en verre givré ?, contenances, photo du coffret posé sans main, photos des savons et parfums (en
-  « Document »). Puis : production `main` (repasser `og:image` sur maryse.pages.dev), envoi de l'affiche, **30 000 F**.
+  « Document »). **16/12 : son nom de domaine proposé** (`marysebougies.com` conseillé, 30 000 F puis 20 000 F par an,
+  rien d'acheté, message dans « À envoyer »). Puis : production `main` (repasser `og:image`, `og:url` et `canonical` sur
+  son domaine, ou sur maryse.pages.dev sans domaine), affiche et QR refaits, envoi de l'affiche, **30 000 F**.
   Renvoi : `clients/14-maryse/CONTEXT.md`.
 - 🙋 **Mongazi : redémarrer le PC** (13/12) : son Chrome reste bloqué (un processus que seul un redémarrage libère ; Edge marche).
 - 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).
