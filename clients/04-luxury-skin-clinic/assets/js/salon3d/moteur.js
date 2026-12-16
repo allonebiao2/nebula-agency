@@ -72,6 +72,10 @@ export async function lancer({ racine, monde, surStation = null, surMouvement = 
     racine.classList.add("s3d-sans");
     return null;
   }
+  // (16/12, Mongazi : « écran noir » sur iPhone et Android) un téléphone qui reprend la mémoire de sa carte graphique : la
+  // scène se retire et la page normale reste entière (comme sans WebGL), au lieu d'un grand rectangle noir pour toujours
+  let perdu = false;
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); perdu = true; racine.classList.add("s3d-sans"); console.warn("[salon3d] contexte perdu : page sans 3D"); });
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -317,7 +321,7 @@ export async function lancer({ racine, monde, surStation = null, surMouvement = 
 
   function boucle(maintenant) {
     raf = 0;
-    if (!visible) return;
+    if (!visible || perdu) return;
     raf = requestAnimationFrame(boucle);
     // le menu recouvre la page : on ne dessine rien (menu.js pose la classe)
     if (document.documentElement.classList.contains("lm-ouvert")) { horloge = maintenant; sale = true; return; }
