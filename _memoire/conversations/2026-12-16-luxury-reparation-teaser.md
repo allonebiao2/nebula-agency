@@ -26,3 +26,18 @@ Banc : `scratchpad/banc_tel.py <dossier> normal|panne|perte|pc` (téléphone ém
 
 ## Suite (plan) : vague 2 analyse du domaine · vague 3 décorticage de SA référence · vague 4 script + voix · vague 5
 images (son iPhone + `video.py`) et montage `_studio-video/src/tiktok-ina/` · vague 6 publication et chiffres à 24 h.
+
+## Vague 2 · faite (16/12 soir) : `_knowledge/videos/2026-12-16-tiktok-nebula-ce-qui-marche.md`
+- La 16 000 s'ouvre sur **un visage + « Attends 2 secondes, regarde ce que ce Béninois a créé »**, écran noir, puis
+  l'écran brut de la boutique. Décrochage à 0:01 sur nos trois vidéos mesurées.
+- Domaine : toutes les vidéos à plus de 100 000 vues font **7 à 17 s** (veanglobal 1,3 M en 13 s, meera 1 M en 7 s,
+  skript 383 K en 8 s). NEBULA sort 1re sur « boutique virtuelle 3d ».
+
+## Vague 3 · en attente de la vidéo de référence de Mongazi (rien dans `_partage/` le 16/12)
+
+## Vague 4 · script fait, voix générée (pas encore téléchargée)
+- Script et entonnoir : `_studio-video/src/tiktok-ina/SCRIPT.md` (accroche : « Attends deux secondes. Cette boutique
+  tient dans ton téléphone. », fin : « Écris BOUTIQUE »).
+- ElevenLabs (son compte, 9 632 crédits avant) : Alimata, Eleven v4, stabilité 0,5, similarité 0,75 (le v4 n'a pas
+  de réglage de vitesse), 313 caractères, **2 versions de 15 s**. L'ancien texte de l'éditeur (MA LETTRE À…) est
+  sauvegardé dans `_studio-video/src/tiktok-ina/_ancien-texte-elevenlabs-malettre.txt`.
