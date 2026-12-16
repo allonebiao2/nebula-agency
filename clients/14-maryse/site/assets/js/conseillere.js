@@ -6,7 +6,9 @@
 // passe à Maryse sur WhatsApp, la question déjà écrite.
 // ⛔ Elle se présente comme une assistante virtuelle et ne prend jamais la commande : c'est Maryse qui la confirme.
 // ⛔ Aucun élément `position: fixed` à l'intérieur de la feuille (elle bouge par `transform`).
-import { CHOIX, accueil, chemin, fiche, repondreLocal, passerLaMain, direct } from "./conseil.js?v=20261214g";
+// LES VERRES (16/12, Maryse) : la fiche d'un parfum montre TOUJOURS ses verres, chacun avec son prix et son « Ajouter »
+// (« douce-vanille@clair » met le verre transparent en avant) ; un total sans verre choisi a un bouton par verre.
+import { CHOIX, accueil, chemin, fiche, repondreLocal, passerLaMain, direct, plusieursVerres, enVerres, fmtPrix } from "./conseil.js?v=20261216e";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ICONE_ENVOI = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -40,6 +42,11 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
   const moins = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const histo = [];
   let ouverte = false, attente = false, derniere = "", rappel = null, minuterieFermeture = 0;
+  let sujet = null;      // le parfum dont on parle (le dernier montré seul) : « trop cher », « d'autres parfums » partent de lui
+  const contexte = () => ({ produit: sujet || regarde() });
+  const bas = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+  // « douce-vanille » ou « douce-vanille@clair » (le verre à mettre en avant)
+  const lire = (x) => { const [id, v] = String(x).split("@"); return P[id] && !P[id].exemple ? { p: P[id], v: v || null } : null; };
 
   // ── le clavier du téléphone : la feuille remonte au-dessus de lui ────────────────────────────────────────────
   const vv = window.visualViewport;
@@ -57,9 +64,22 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
     b.className = `cs-msg cs-${de}`; b.innerHTML = html;
     fil.appendChild(b); enBas(); return b;
   }
-  const texteHtml = (t) => esc(t).replace(/\n+/g, "<br>");
-  function carte(p) {
+  // « 36 000 F » ne se coupe jamais en fin de ligne (16/12 : « 36 / 000 F » au téléphone) : espaces insécables à l'affichage
+  const texteHtml = (t) => esc(t).replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(\d) F\b/g, "$1\u00a0F").replace(/\n+/g, "<br>");
+  function carte(p, choisi = null) {
     const ph = photo(p);
+    if (plusieursVerres(p)) {
+      // ses verres, l'un sous l'autre : le nom du verre, son prix, son « Ajouter » (Maryse : la cliente choisit selon son budget)
+      const n = p.formats.length;
+      return `<div class="cs-carte cs-carte-verres">
+      ${ph ? `<img src="${esc(ph)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="cs-sans-photo" aria-hidden="true"></span>`}
+      <div class="cs-carte-texte"><b>${esc(p.nom)}</b><span>Même parfum, ${n === 2 ? "deux" : n} verres</span></div>
+      <button type="button" class="cs-voir" data-voir="${esc(p.id)}">Voir</button>
+      <div class="cs-verres">${p.formats.map((f) => `<div class="cs-verre${choisi === f.verre ? " choisi" : ""}">
+        <span><small>${esc(f.bref)}</small><b>${esc(fmtPrix(f.prix))}</b></span>
+        <button type="button" class="cs-mini${!choisi || choisi === f.verre ? " cs-or" : ""}" data-ajouter="${esc(p.id)}" data-verre="${esc(f.verre)}" aria-label="Ajouter ${esc(p.nom)}, ${esc(f.court)}">Ajouter</button></div>`).join("")}</div>
+    </div>`;
+    }
     const action = p.perso || p.surDevis
       ? `<button type="button" class="cs-mini cs-or" data-perso>Personnaliser</button>`
       : `<button type="button" class="cs-mini cs-or" data-ajouter="${esc(p.id)}">Ajouter</button>`;
@@ -80,12 +100,16 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
     return "";
   }
   function repondre(r) {
-    const cartes = (r.produits || []).map((id) => P[id]).filter((p) => p && !p.exemple);
+    const cartes = (r.produits || []).map(lire).filter(Boolean);
+    if (cartes.length === 1) sujet = cartes[0].p.id;
     const actions = [...new Set(r.actions || [])].map(action).filter(Boolean);
     const tout = (r.ajouts || []).filter((a) => P[a.id] && !P[a.id].exemple);   // un total calculé : tout d'un geste
     if (tout.length) actions.unshift(`<button type="button" class="cs-action cs-action-or" data-tout="${esc(JSON.stringify(tout))}">Tout mettre dans ma commande</button>`);
+    // un total sans verre choisi : un bouton par verre, chacun avec son total (le parfum est le même)
+    const options = (r.options || []).filter((o) => (o.ajouts || []).every((a) => P[a.id] && !P[a.id].exemple));
+    if (options.length) actions.unshift(...options.map((o) => `<button type="button" class="cs-action cs-action-or" data-tout="${esc(JSON.stringify(o.ajouts))}">${esc(o.bref)} · ${esc(fmtPrix(o.total))}</button>`));
     bulle("conseil", `<p>${texteHtml(r.texte)}</p>`
-      + (cartes.length ? `<div class="cs-cartes">${cartes.map(carte).join("")}</div>` : "")
+      + (cartes.length ? `<div class="cs-cartes">${cartes.map((c) => carte(c.p, c.v)).join("")}</div>` : "")
       + (actions.length ? `<div class="cs-actions">${actions.join("")}</div>` : ""));
     const choix = (r.choix || []).filter((c) => CHOIX[c]);
     if (choix.length) {
@@ -119,7 +143,7 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
       clearTimeout(arret);
       if (rep.ok) { const d = await rep.json(); if (d && d.texte) r = d; }
     } catch { /* hors ligne, fonction absente (aperçu local) ou trop lente : les réponses écrites d'avance */ }
-    if (!r) r = repondreLocal(q, produits) || passerLaMain();
+    if (!r) r = repondreLocal(q, produits, contexte()) || passerLaMain();
     ecriture(false); attente = false; ajuster();
     repondre(r); son?.jouer("page");
   }
@@ -129,7 +153,8 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
     histo.push({ de: "client", texte: libelle });
     derniere = libelle;
     attente = true; ecriture(true);
-    setTimeout(() => { ecriture(false); attente = false; repondre(chemin(id, produits)); son?.jouer("page"); }, moins ? 0 : 420);
+    const ctx = contexte();
+    setTimeout(() => { ecriture(false); attente = false; repondre(chemin(id, produits, ctx)); son?.jouer("page"); }, moins ? 0 : 420);
   }
 
   // ── ouvrir, fermer ──────────────────────────────────────────────────────────────────────────────────────────
@@ -146,9 +171,12 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
     if (!fil.children.length) repondre(accueil());
     if (produit && P[produit] && !P[produit].exemple) {
       const p = P[produit];
-      bulle("conseil", `<p>${esc(`Que voulez-vous savoir sur ${p.nom} ? Posez votre question, ou choisissez :`)}</p>`);
+      sujet = p.id;
+      // ses verres d'abord, avec leurs prix (Maryse, 16/12)
+      const verres = plusieursVerres(p) ? ` Elle existe ${enVerres(p)}, avec le même parfum.` : "";
+      bulle("conseil", `<p>${esc(`Que voulez-vous savoir sur ${p.nom} ?${verres} Posez votre question, ou choisissez :`)}</p>`);
       const c = document.createElement("div"); c.className = "cs-choix";
-      c.innerHTML = `<button type="button" data-fiche="${esc(p.id)}">Sa senteur et son prix</button><button type="button" data-choix="cadeau">${esc(CHOIX.cadeau)}</button><button type="button" data-choix="commander">${esc(CHOIX.commander)}</button>`;
+      c.innerHTML = `<button type="button" data-fiche="${esc(p.id)}">${plusieursVerres(p) ? "Sa senteur et ses verres" : "Sa senteur et son prix"}</button>${plusieursVerres(p) ? `<button type="button" data-choix="cher">Un petit budget</button>` : ""}<button type="button" data-choix="cadeau">${esc(CHOIX.cadeau)}</button><button type="button" data-choix="commander">${esc(CHOIX.commander)}</button>`;
       fil.appendChild(c); enBas();
     }
     if (question) demander(question);
@@ -182,16 +210,19 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
     if (t.dataset.voir) { voir(t.dataset.voir); if (tactile || innerWidth < 761) fermer(); return; }
     if (t.dataset.ajouter) {
       const p = P[t.dataset.ajouter]; if (!p) return;
-      ajouter(p.id);
-      return repondre({ texte: `C'est fait : ${p.nom} est dans votre commande. Ouvrez « Ma commande » quand vous voulez : elle part toute prête sur le WhatsApp de Maryse.`,
+      const f = (p.formats || []).find((x) => x.verre === t.dataset.verre) || null;
+      ajouter(p.id, 1, f ? f.verre : null);
+      return repondre({ texte: `C'est fait : ${p.nom}${f ? ` en ${bas(f.nom)}` : ""} est dans votre commande. Ouvrez « Ma commande » quand vous voulez : elle part toute prête sur le WhatsApp de Maryse.`,
         produits: [], actions: ["commande"], choix: ["cadeau", "livraison"] });
     }
     if (t.dataset.tout) {
       let liste = []; try { liste = JSON.parse(t.dataset.tout).filter((a) => P[a.id]); } catch { return; }
       if (!liste.length) return;
-      liste.forEach((a) => ajouter(a.id, Math.max(1, Math.min(10, a.q | 0))));
-      t.disabled = true; t.textContent = "C'est dans votre commande";
-      const noms = liste.map((a) => `${a.q} ${P[a.id].nom}`);
+      liste.forEach((a) => ajouter(a.id, Math.max(1, Math.min(10, a.q | 0)), a.v || null));
+      t.closest(".cs-actions")?.querySelectorAll("[data-tout]").forEach((b) => { b.disabled = true; });   // un seul choix
+      t.textContent = "C'est dans votre commande";
+      const verre = (a) => (P[a.id].formats || []).find((x) => x.verre === a.v);
+      const noms = liste.map((a) => `${a.q} ${P[a.id].nom}${verre(a) ? ` en ${bas(verre(a).nom)}` : ""}`);
       return repondre({ texte: `C'est fait : ${noms.length > 1 ? `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}` : noms[0]}, dans votre commande. Ouvrez « Ma commande » quand vous voulez : elle part toute prête sur le WhatsApp de Maryse.`,
         produits: [], actions: ["commande"], choix: ["cadeau", "livraison"] });
     }

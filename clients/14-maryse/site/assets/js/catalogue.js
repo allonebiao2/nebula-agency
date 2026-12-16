@@ -6,7 +6,7 @@
 // ⛔ Jamais un prix inventé : `prix: null` affiche « Prix sur demande » et le message le dit.
 // ⛔ Aucune photo générée présentée comme un produit de Maryse.
 
-import { MEDIAS } from "./medias.js?v=20261214g";
+import { MEDIAS } from "./medias.js?v=20261216e";
 
 export const MAISON = {
   nom: "MARYSE",
@@ -27,6 +27,20 @@ export const FAMILLES = [
   { id: "parfums", nom: "Parfums", phrase: "Une goutte, et l'air change" },
 ];
 
+// LES DEUX VERRES (message de Maryse du 16/12/2026) : « le verre givré avec couvercle en bois à 12 000 F et le verre
+// transparent à 7 000 F. […] Les deux contiennent le même parfum et offrent la même expérience ainsi que les mêmes effets
+// recherchés. La différence se situe essentiellement au niveau du contenant et de la présentation. »
+// Chaque parfum se vend dans les deux : `formats` donne, PAR PARFUM, le prix de chaque verre (toujours givré d'abord,
+// l'ordre de son message), et `verre` dit lequel ses photos montrent. Un parfum à un autre prix = sa propre liste.
+// ⚠️ À lui faire confirmer : Évasion Passion en verre transparent (7 000 F) et Nuit Divine en verre givré (12 000 F,
+// le verre de son coffret) découlent de sa règle « plusieurs gammes de prix pour un même parfum », pas d'une photo.
+export const VERRES = {
+  givre: { nom: "Verre givré avec couvercle en bois", court: "verre givré, couvercle en bois", bref: "Givré, couvercle en bois" },
+  clair: { nom: "Verre transparent", court: "verre transparent", bref: "Transparent" },
+};
+const DEUX_VERRES = [{ verre: "givre", prix: 12000 }, { verre: "clair", prix: 7000 }];
+export const MEME_PARFUM = "Même parfum, même expérience, mêmes effets : seuls le contenant et la présentation changent.";
+
 // `teinte` = la couleur de la senteur (le fond du produit dans la vitrine) ; `profond` = la même, assez sombre pour
 // porter le motif du nom et rester lisible ; `matiere` = la couleur de la cire, du savon ou du jus.
 export const PRODUITS = [
@@ -37,19 +51,19 @@ export const PRODUITS = [
   // Les photos détourées et le corps déroulé (« le tour ») viennent de medias.js, fabriqué par _outils/produits.py.
   { id: "douce-vanille", famille: "bougies", forme: "pot", exemple: false,
     nom: "Douce Vanille", senteur: "Vanille", couleur: "Blanc crème", contenant: "Verre givré avec couvercle en bois",
-    phrase: "Laisse la douceur t'envelopper et réchauffer ton cœur.", prix: 12000,
+    phrase: "Laisse la douceur t'envelopper et réchauffer ton cœur.", formats: DEUX_VERRES,
     verre: "givre", couvercle: true, rose: "#ea6f95", posRose: [-0.05, -0.42], meches: [[-0.3, 0.12], [0.3, 0.16]],
     icones: ["gousse", "goutte", "pot"],
     teinte: "#dcc095", profond: "#6e4a20", matiere: "#f4ecdc" },
   { id: "evasion-passion", famille: "bougies", forme: "pot", exemple: false,
     nom: "Évasion Passion", senteur: "Fruits de passion", couleur: "Blanc crème", contenant: "Verre givré avec couvercle en bois",
-    phrase: "Évade-toi, respire et savoure l'instant présent.", prix: 12000,
+    phrase: "Évade-toi, respire et savoure l'instant présent.", formats: DEUX_VERRES,
     verre: "givre", couvercle: true, rose: "#f07ca3", posRose: [0.26, -0.36], meches: [[-0.2, 0.2]],
     icones: ["passion", "goutte", "pot"],
     teinte: "#dcb5a0", profond: "#73392b", matiere: "#f4ecdc" },
   { id: "nuit-divine", famille: "bougies", forme: "pot", exemple: false,
     nom: "Nuit Divine", senteur: "Lavande", couleur: "Blanc crème", contenant: "Verre transparent",
-    phrase: "Que la nuit t'enveloppe de douceur et t'offre un sommeil paisible.", prix: 7000,
+    phrase: "Que la nuit t'enveloppe de douceur et t'offre un sommeil paisible.", formats: DEUX_VERRES,
     verre: "clair", couvercle: false, rose: "#d6ccad", posRose: [0.28, -0.36], meches: [[-0.32, 0.1], [0.04, 0.34]],
     icones: ["lavande", "goutte", "pot"],
     teinte: "#cbb8ae", profond: "#523e48", matiere: "#f4ecdc" },
@@ -97,7 +111,18 @@ export const PRODUITS = [
 // Le produit du héros (la bougie qui s'allume) : la première bougie en pot.
 export const VEDETTE = PRODUITS.find((p) => p.forme === "pot");
 
-export const prixTexte = (p) => (p.surDevis ? "Prix selon la quantité" : p.prix == null ? "Prix sur demande" : p.prix.toLocaleString("fr-FR").replace(/ | /g, " ") + " F");
+// les verres d'un parfum, complets (nom, prix) ; `prix` reste celui du verre de ses photos (le héros, les anciens paniers)
+PRODUITS.filter((p) => p.formats).forEach((p) => {
+  p.formats = p.formats.map((f) => ({ ...f, ...VERRES[f.verre] }));
+  p.prix = (p.formats.find((f) => f.verre === p.verre) || p.formats[0]).prix;
+});
+export const plusieursVerres = (p) => (p.formats || []).length > 1;
+export const formatDe = (p, v) => (p.formats || []).find((f) => f.verre === v) || null;
+export const prixDe = (p, v) => formatDe(p, v)?.prix ?? p.prix;
+export const montant = (n) => n.toLocaleString("fr-FR").replace(/[\u00a0\u202f]/g, " ") + " F";
+// « Dès 7 000 F » : un parfum a plusieurs prix (un par verre), le plus doux d'abord
+export const prixTexte = (p) => (p.surDevis ? "Prix selon la quantité" : p.prix == null ? "Prix sur demande"
+  : plusieursVerres(p) ? `Dès ${montant(Math.min(...p.formats.map((f) => f.prix)))}` : montant(p.prix));
 
 // Les bougies d'un coffret, dans l'ordre où il les range.
 export const contenu = (p) => (p.trio || []).map((id) => PRODUITS.find((x) => x.id === id)).filter(Boolean);
@@ -117,13 +142,14 @@ export function notesDe(p) {
   if (p.trio) return contenu(p).map((b) => ["Bougie", b.nom]);
   if (p.perso) return [["Occasion", "La vôtre"], ["Texte", "Le vôtre"], ["Parfum", "Au choix"]];
   if (p.notes) return NOMS_NOTES.map(([k, n]) => [n, p.notes[k]]);
-  return [["Parfum", p.senteur], ["Couleur", p.couleur], ["Verre", p.verre === "givre" ? "Givré" : "Transparent"]];
+  return [["Parfum", p.senteur], ["Couleur", p.couleur], ["Verre", plusieursVerres(p) ? "Givré ou transparent" : p.verre === "givre" ? "Givré" : "Transparent"]];
 }
 // les deux étiquettes posées sur le produit, dans la vitrine
 export function etiquettesDe(p) {
   if (p.trio) return [["Coffret", `${contenu(p).length} bougies`], ["Verres", "Givrés, couvercles en bois"]];
   if (p.perso) return [["Sur mesure", "Votre texte sur l'étiquette"], ["Parfum", "Vanille, passion ou lavande"]];
   if (p.exemple) return [["Senteur", p.senteur], [p.duree ? "Contenance · flamme" : "Contenance", p.duree ? `${p.contenance} · ${p.duree}` : p.contenance]];
+  if (plusieursVerres(p)) return [["Parfum", p.senteur], ["Deux verres", "Givré ou transparent"]];
   return [["Parfum", p.senteur], ["Verre", p.contenant.replace(/^Verre /, "")]];
 }
 // la ligne sous le nom (fiche courte)
@@ -131,14 +157,15 @@ export function ligneDe(p) {
   if (p.trio) return contenu(p).map((b) => b.nom).join(" · ");
   if (p.perso) return "Mariage, soutenance, anniversaire, baptême…";
   if (p.exemple) return `${p.senteur} · ${p.contenance}`;
-  return `Parfum ${bas(p.senteur)} · ${bas(p.contenant)}`;
+  return `Parfum ${bas(p.senteur)} · ${plusieursVerres(p) ? "verre givré ou transparent" : bas(p.contenant)}`;
 }
-// ce qui suit le nom dans le panier et le message WhatsApp
-export function courtDe(p) {
+// ce qui suit le nom dans le panier et le message WhatsApp (`v` = le verre choisi)
+export function courtDe(p, v = null) {
   if (p.trio) return `${contenu(p).length} bougies`;
   if (p.perso) return "sur mesure";
   if (p.exemple) return p.contenance;
-  return `${bas(p.senteur)}, ${bas(p.contenant)}`;
+  const f = formatDe(p, v || p.verre);
+  return `${bas(p.senteur)}, ${f ? f.court : bas(p.contenant)}`;
 }
 // les informations de la fiche détail (en plus des notes)
 export function infosDe(p) {
@@ -148,5 +175,7 @@ export function infosDe(p) {
     const dims = p.dims ? (p.dims.d ? `${p.dims.h} cm de haut · ${p.dims.d} cm de diamètre` : `${p.dims.h} × ${p.dims.l} cm`) : null;
     return [["Contenance", p.contenance], ["Durée de flamme", p.duree], ["Dimensions", dims]].filter(([, x]) => x);
   }
+  // les deux verres se choisissent dans la fiche (son sélecteur) : ici, le verre que montrent les photos
+  if (plusieursVerres(p)) return [["En photo", VERRES[p.verre]?.nom || p.contenant], ["Fabrication", "Au Bénin"]];
   return [["Contenant", p.contenant], ["Fabrication", "Au Bénin"]];
 }

@@ -7,7 +7,7 @@
 // réponse sûre écrite d'avance. Si l'IA ne répond pas, la page répond avec ses réponses écrites d'avance.
 // ⚠️ Mistral Small d'abord (le plus rapide et le moins cher, mesuré le 14/12 : 1,1 s), Llama 3.3 70B en secours.
 import CATALOGUE from "../_savoir.json";
-import { consigne, garder, reponseSure, citer, actionsDe, direct } from "../../site/assets/js/conseil.js";
+import { consigne, garder, reponseSure, citer, actionsDe, direct, completer } from "../../site/assets/js/conseil.js";
 
 const MODELES = ["@cf/mistralai/mistral-small-3.1-24b-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
 const LIMITE = { questions: 30, fenetre: 10 * 60 * 1000 };      // par adresse, au mieux (mémoire de l'instance)
@@ -47,9 +47,11 @@ export async function onRequestPost({ request, env }) {
         console.log(JSON.stringify({ bloque: verdict.raison, modele, question, brut }));
         return json({ ...reponseSure(verdict.raison, CATALOGUE.produits), source: "garde" });
       }
-      const cites = citer(verdict.texte, CATALOGUE.produits);
-      return json({ texte: verdict.texte, produits: cites.length ? cites : citer(question, CATALOGUE.produits), actions: actionsDe(verdict.texte),
-        choix: [], source: "ia" });
+      // un parfum nommé sans tous ses verres : le code ajoute la phrase de ses verres (Maryse, 16/12), depuis le catalogue
+      const texte = completer(verdict.texte, CATALOGUE.produits);
+      const cites = citer(texte, CATALOGUE.produits);
+      return json({ texte, produits: cites.length ? cites : citer(question, CATALOGUE.produits), actions: actionsDe(texte),
+        choix: cites.length === 1 ? ["autres", "commander"] : [], source: "ia" });   // ses verres d'abord, les autres parfums ensuite
     } catch (e) {
       console.log(JSON.stringify({ echec: modele, message: String((e && e.message) || e).slice(0, 200) }));
     }

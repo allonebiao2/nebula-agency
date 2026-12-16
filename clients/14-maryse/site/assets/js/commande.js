@@ -2,9 +2,11 @@
 // emballage cadeau et petit mot), puis UN seul message WhatsApp qui récapitule tout. Rien n'est payé sur la page.
 // Les prix viennent du catalogue ; un prix absent s'écrit « prix à confirmer », jamais deviné.
 // Le panier et la fiche restent dans le navigateur du visiteur (une commodité, jamais une vérité).
+// LES VERRES (16/12) : une ligne = un produit ET son verre (`v`) ; Douce Vanille givrée et transparente font deux lignes,
+// chacune à son prix. Un ancien panier sans verre prend celui des photos.
 
-import { svgProduit } from "./dessins.js?v=20261214g";
-import { courtDe } from "./catalogue.js?v=20261214g";
+import { svgProduit } from "./dessins.js?v=20261216e";
+import { courtDe, plusieursVerres, formatDe, prixDe } from "./catalogue.js?v=20261216e";
 
 const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -17,7 +19,13 @@ export function commande({ maison, produits, son = null, surChangement = () => {
   const mot = form.querySelector(".mot");
   const parId = Object.fromEntries(produits.map((p) => [p.id, p]));
   let lignes = [];
-  try { lignes = JSON.parse(localStorage.getItem(CLE) || "[]").filter((l) => parId[l.id] && l.q > 0); } catch (e) { lignes = []; }
+  // le verre d'une ligne : celui demandé s'il existe, sinon celui des photos ; aucun pour un produit à un seul prix
+  const verre = (p, v) => (plusieursVerres(p) ? (formatDe(p, v) ? v : p.verre) : null);
+  const prixLigne = (l) => { const p = parId[l.id]; return p.prix == null ? null : prixDe(p, l.v); };
+  try {
+    lignes = JSON.parse(localStorage.getItem(CLE) || "[]").filter((l) => parId[l.id] && l.q > 0)
+      .map((l) => ({ id: l.id, v: verre(parId[l.id], l.v), q: l.q }));
+  } catch (e) { lignes = []; }
   try { const f = JSON.parse(localStorage.getItem(CLE_FICHE) || "{}"); ["prenom", "tel", "adresse"].forEach((n) => { if (f[n]) form.elements[n].value = f[n]; }); } catch (e) { /* rien */ }
   const dateMin = new Date(); form.elements.date.min = dateMin.toISOString().slice(0, 10);
 
@@ -25,15 +33,15 @@ export function commande({ maison, produits, son = null, surChangement = () => {
   const nombre = () => lignes.reduce((a, l) => a + l.q, 0);
 
   function peindre() {
-    liste.innerHTML = lignes.map((l) => {
-      const p = parId[l.id];
-      return `<li data-id="${p.id}"><span class="vignette" style="--c:${p.teinte}">${svgProduit(p)}</span>
-        <div><b>${esc(p.nom)}</b><small>${esc(courtDe(p))} · ${p.prix == null ? "prix sur demande" : fmt(p.prix * l.q) + " F"}</small></div>
-        <div class="qte" role="group" aria-label="Quantité de ${esc(p.nom)}"><button type="button" data-moins aria-label="Moins">−</button><output>${l.q}</output><button type="button" data-plus aria-label="Plus">+</button></div></li>`;
+    liste.innerHTML = lignes.map((l, i) => {
+      const p = parId[l.id], px = prixLigne(l);
+      return `<li data-i="${i}"><span class="vignette" style="--c:${p.teinte}">${svgProduit(p)}</span>
+        <div><b>${esc(p.nom)}</b><small>${esc(courtDe(p, l.v))} · ${px == null ? "prix sur demande" : fmt(px * l.q) + " F"}</small></div>
+        <div class="qte" role="group" aria-label="Quantité de ${esc(p.nom)}${l.v ? `, ${esc(formatDe(p, l.v).court)}` : ""}"><button type="button" data-moins aria-label="Moins">−</button><output>${l.q}</output><button type="button" data-plus aria-label="Plus">+</button></div></li>`;
     }).join("");
     vide.hidden = lignes.length > 0;
-    const connus = lignes.filter((l) => parId[l.id].prix != null);
-    const somme = connus.reduce((a, l) => a + parId[l.id].prix * l.q, 0);
+    const connus = lignes.filter((l) => prixLigne(l) != null);
+    const somme = connus.reduce((a, l) => a + prixLigne(l) * l.q, 0);
     total.hidden = !lignes.length;
     total.textContent = !lignes.length ? "" : connus.length === lignes.length ? `Total : ${fmt(somme)} F`
       : connus.length ? `Sous-total connu : ${fmt(somme)} F · le reste sur demande` : "Prix confirmés par Maryse sur WhatsApp";
@@ -42,7 +50,7 @@ export function commande({ maison, produits, son = null, surChangement = () => {
 
   liste.addEventListener("click", (e) => {
     const li = e.target.closest("li"); if (!li) return;
-    const l = lignes.find((x) => x.id === li.dataset.id); if (!l) return;
+    const l = lignes[+li.dataset.i]; if (!l) return;
     if (e.target.closest("[data-plus]")) l.q = Math.min(99, l.q + 1);
     else if (e.target.closest("[data-moins]")) l.q -= 1;
     else return;
@@ -53,9 +61,9 @@ export function commande({ maison, produits, son = null, surChangement = () => {
     const L = ["Bonjour Maryse 🌸", "", "Je souhaite commander :"];
     let somme = 0, tousConnus = true;
     lignes.forEach((l) => {
-      const p = parId[l.id];
-      if (p.prix == null) { tousConnus = false; L.push(`• ${l.q} × ${p.nom} (${courtDe(p)}) : prix à confirmer`); }
-      else { somme += p.prix * l.q; L.push(`• ${l.q} × ${p.nom} (${courtDe(p)}) : ${fmt(p.prix * l.q)} F`); }
+      const p = parId[l.id], px = prixLigne(l);
+      if (px == null) { tousConnus = false; L.push(`• ${l.q} × ${p.nom} (${courtDe(p, l.v)}) : prix à confirmer`); }
+      else { somme += px * l.q; L.push(`• ${l.q} × ${p.nom} (${courtDe(p, l.v)}) : ${fmt(px * l.q)} F`); }
     });
     L.push(tousConnus ? `Total : ${fmt(somme)} F` : somme ? `Sous-total connu : ${fmt(somme)} F (le reste à confirmer)` : "Pouvez-vous me confirmer les prix ?");
     L.push("", `Prénom : ${f.prenom}`, `Téléphone : ${f.tel}`, `Livraison : ${f.adresse}`);
@@ -109,9 +117,11 @@ export function commande({ maison, produits, son = null, surChangement = () => {
   racine.addEventListener("click", (e) => { if (e.target.closest("[data-fermer]")) fermer(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !racine.hidden) fermer(); });
 
-  function ajouter(id, q = 1) {
-    const l = lignes.find((x) => x.id === id);
-    if (l) l.q = Math.min(99, l.q + q); else lignes.push({ id, q });
+  function ajouter(id, q = 1, v = null) {
+    const p = parId[id]; if (!p) return;
+    v = verre(p, v);
+    const l = lignes.find((x) => x.id === id && x.v === v);
+    if (l) l.q = Math.min(99, l.q + q); else lignes.push({ id, v, q });
     garder(); peindre();
   }
 

@@ -186,6 +186,21 @@ with sync_playwright() as pw:
               bool(ph) and ph["srcset"] and (("-hd.webp" in ph["src"] and ph["large"] >= 1000) if tel else "-hd.webp" not in ph["src"]), str(ph))
         page.click("#details .det-fermer"); time.sleep(0.5)
         verif("la fiche détail se ferme", not page.evaluate("document.querySelector('#details').open"))
+        # 16/12 · LES DEUX VERRES (message de Maryse) : un parfum a deux prix, « Choisir » ouvre sa fiche sur le choix du verre
+        fv = page.evaluate("({ b: document.querySelector('#fiche-ajouter').textContent, prix: document.querySelector('#fiche-prix').textContent, nom: document.querySelector('#fiche-nom').textContent })")
+        verif("un parfum se « Choisir » et montre son premier prix (« Dès 7 000 F »)", fv["b"] == "Choisir" and fv["prix"] == "Dès 7 000 F", str(fv))
+        page.click("#fiche-ajouter"); time.sleep(0.6)
+        v = page.evaluate("""({ open: document.querySelector('#details').open, n: document.querySelectorAll('#det-verres input[name=verre]').length,
+          coche: document.querySelector('#det-verres input:checked')?.value, prix: document.querySelector('#det-prix').textContent,
+          note: document.querySelector('.det-verres-note').textContent, focus: document.activeElement?.name || '' })""")
+        verif("« Choisir » ouvre la fiche sur ses deux verres (celui des photos coché, son prix, « même parfum »)",
+              v["open"] and v["n"] == 2 and v["coche"] == "givre" and v["prix"] == "12 000 F" and "Même parfum" in v["note"] and v["focus"] == "verre", str(v))
+        page.click("#det-verres label:has(input[value=clair])"); time.sleep(0.3)
+        verif("le verre transparent coché, la fiche dit 7 000 F", page.text_content("#det-prix") == "7 000 F", page.text_content("#det-prix"))
+        page.click("#det-ajouter"); time.sleep(0.8)
+        lg = page.evaluate("__maryse.cmd.lignes()")
+        verif("« Ajouter » met CE verre dans la commande", any(l["id"] == "douce-vanille" and l.get("v") == "clair" for l in lg), str(lg))
+        page.keyboard.press("Escape"); time.sleep(0.7)
         # la vitrine par l'onglet
         page.click(".onglets button[data-famille=savons]"); time.sleep(2.2)
         e = page.evaluate("({ f: __maryse.etat.famille, t: __maryse.etat.t, nom: document.querySelector('#fiche-nom').textContent })")
@@ -220,6 +235,7 @@ with sync_playwright() as pw:
         verif("le message porte produit, prénom, téléphone, adresse, cadeau et mot",
               all(k in texte for k in ("Je souhaite commander", "Prénom : Afi", "Téléphone : 01 97 00 00 00", "Livraison : Fidjrossè", "Emballage cadeau : oui", "Joyeux anniversaire")), texte[:120])
         verif("un prix absent s'écrit « à confirmer », jamais deviné", "prix à confirmer" in texte or "F" in texte)
+        verif("le message dit le verre choisi et son prix (16/12)", "Douce Vanille (vanille, verre transparent) : 7 000 F" in texte, texte[:200])
         page.keyboard.press("Escape"); time.sleep(0.5)
         # ── la bougie personnalisée (son vocal du 12/12) ──
         page.evaluate("document.querySelector('#evenements').scrollIntoView()"); time.sleep(4.0)
@@ -265,7 +281,7 @@ with sync_playwright() as pw:
             route.fulfill(status=200, content_type="application/json", body=json.dumps(jouees.pop(0) if jouees else {}))
         page.route("**/api/conseillere", serveur)
         page.evaluate("window.scrollTo(0, 0)"); time.sleep(1.2)
-        derniere = "(() => { const m = [...document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)')].pop(); return m ? { n: document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length, texte: m.querySelector('p').textContent, cartes: m.querySelectorAll('.cs-carte').length, wa: m.querySelector('a[data-wa]')?.href || '' } : { n: 0 }; })()"
+        derniere = "(() => { const m = [...document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)')].pop(); return m ? { n: document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length, texte: m.querySelector('p').textContent.replace(/\u00a0/g, ' '), cartes: m.querySelectorAll('.cs-carte').length, verres: m.querySelectorAll('.cs-verre').length, tout: m.querySelectorAll('[data-tout]').length, wa: m.querySelector('a[data-wa]')?.href || '' } : { n: 0 }; })()"
         t_ouv = time.time(); page.click(".btn-conseil")
         try:   # (PC chargé : jusqu'à 15 s ; le temps réel s'affiche plus bas)
             page.wait_for_selector("#conseil.vue .cs-msg.cs-conseil:not(.cs-ecrit)", timeout=15000); ouverte = True
@@ -298,6 +314,7 @@ with sync_playwright() as pw:
         page.wait_for_function(f"document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length > {n}", timeout=6000)
         m = page.evaluate(derniere)
         verif("une question libre passe par le serveur, sa réponse s'affiche avec la fiche", "Douce Vanille" in m["texte"] and m["cartes"] == 1, str(m))
+        verif("la fiche d'un parfum montre SES DEUX VERRES, chacun avec son « Ajouter » (16/12)", m["verres"] == 2, str(m))
         verif("la question part avec l'historique", bool(envoyes) and envoyes[0].get("question") == "Je cherche un cadeau pour ma mère"
               and isinstance(envoyes[0].get("historique"), list) and len(envoyes[0]["historique"]) >= 2, str(envoyes[:1])[:160])
         verif("« Écrire à Maryse » va sur SON WhatsApp, la question déjà écrite",
@@ -311,10 +328,12 @@ with sync_playwright() as pw:
         page.fill("#cs-champ", "2 Nuit Divine et 1 Douce Vanille, ça fait combien ?"); page.click("#conseil .cs-envoyer")
         page.wait_for_function(f"document.querySelectorAll('#conseil .cs-msg.cs-conseil:not(.cs-ecrit)').length > {n}", timeout=6000)
         m = page.evaluate(derniere)
-        verif("un total est calculé par la page, exact (26 000 F), sans appeler le serveur", "26 000 F" in m["texte"] and len(envoyes) == n_av, str(m)[:160])
-        page.click("#conseil [data-tout]"); time.sleep(0.7)
-        verif("« Tout mettre dans ma commande » ajoute les quantités demandées (3 bougies)", page.evaluate("__maryse.cmd.nombre()") == avant + 3,
-              f"{avant} → {page.evaluate('__maryse.cmd.nombre()')}")
+        verif("un total est calculé par la page, un par verre (36 000 F givré, 21 000 F transparent), sans appeler le serveur",
+              "36 000 F" in m["texte"] and "21 000 F" in m["texte"] and m["tout"] == 2 and len(envoyes) == n_av, str(m)[:200])
+        page.locator("#conseil .cs-msg.cs-conseil [data-tout]").last.click(); time.sleep(0.7)
+        lg = page.evaluate("__maryse.cmd.lignes()")
+        verif("le bouton « Transparent » met les 3 bougies dans la commande, en verre transparent", page.evaluate("__maryse.cmd.nombre()") == avant + 3
+              and any(l["id"] == "nuit-divine" and l.get("v") == "clair" and l["q"] >= 2 for l in lg), f"{avant} → {lg}")
         page.keyboard.press("Escape")
         try:   # la feuille se cache 420 ms après Échap : un PC chargé retarde la minuterie, on attend la condition
             page.wait_for_function("document.querySelector('#conseil').hidden && !document.documentElement.classList.contains('conseil-ouvert')", timeout=4000); ferme = True

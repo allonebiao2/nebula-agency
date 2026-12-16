@@ -1,9 +1,21 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
-## 🔴 REPRENDRE ICI (état du 13/12, soir)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `d3c1a2ae`,
-  `noindex`, `?v=20261213i`), vérifié par le contenu servi, dans Chrome et dans le moteur de Safari. QC **77 verts**,
-  détecteur de design à **0**.
+## 🔴 REPRENDRE ICI (état du 16/12)
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `9a60802f`,
+  `noindex`, `?v=20261216e`), vérifié par le contenu servi et par la conseillère en ligne. QC **157 verts**, détecteur de
+  design à **0**.
+- **LES DEUX VERRES (16/12, message de Maryse)** : chaque parfum existe en **verre givré avec couvercle en bois, 12 000 F** et
+  en **verre transparent, 7 000 F**, « même parfum, même expérience, mêmes effets, seul le contenant change ». La conseillère
+  présente D'ABORD les deux verres et leurs prix, puis seulement les autres parfums. Détail dans « FAIT le 16/12 » juste
+  dessous. ⏳ **À lui faire confirmer** : Évasion Passion existe-t-elle en verre transparent à 7 000 F, et Nuit Divine en
+  verre givré à 12 000 F ? (elle n'a cité que la Douce Vanille ; « chaque cliente découvre les deux possibilités » laisse
+  penser que oui, et la Nuit Divine givrée est déjà dans son coffret).
+- **LA CONSEILLÈRE (14/12, demande de Mongazi : « ultra adaptée et optimisée pour la vente », « répondre à absolument tout
+  concernant Maryse »)** : bouton « Une question ? » dans l'en-tête, elle conseille, donne les prix, calcule les totaux et met
+  tout dans la commande. Détail dans « FAIT le 14/12 » juste dessous. **Les escaliers de la 3D sont corrigés** (anticrénelage).
+- **Prochaine action** : le message n° **1264** de NEBULA Suivi (lundi 14/12 à 9 h, `nebula-apercus/prospects-jour/envois-2026-12-14-maryse.json`) :
+  les couleurs chaudes, la conseillère, la mise en ligne avec les bougies d'abord, les 30 000 F à la livraison. Les n° 1260 et
+  1262 sont marqués « REMPLACÉ, NE PAS ENVOYER ». Regarder d'abord sa dernière réponse.
 - **SECONDE PASSE DU 13/12 AU SOIR** (Mongazi : « applique à 100 % ce qu'elle a dit ») : son message décomposé en 16
   demandes, toutes appliquées. Voir « FAIT le 13/12, seconde passe » juste dessous : caramel, taupe, crème, arrivée qui
   allume la bougie seule, ses photos dans des niches.
@@ -25,6 +37,99 @@
   `assets/docs/Affiche_MARYSE_A4.pdf`, à n'envoyer qu'après la mise en production (le QR mène à `maryse.pages.dev`).
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications).
+
+## ✅ FAIT le 16/12 : LES DEUX VERRES · déploiement `9a60802f`, `?v=20261216e`, QC 157 verts
+**Son message** (WhatsApp, transmis par Mongazi) : « si une cliente explique qu'elle a passé une journée fatigante et qu'elle
+souhaite une bougie pour passer une soirée relaxante, la conseillère peut lui recommander la Douce Vanille en présentant
+directement les deux formats disponibles : le verre givré avec couvercle en bois à 12 000 F et le verre transparent à
+7 000 F. Il faudrait préciser que les deux contiennent le même parfum et offrent la même expérience ainsi que les mêmes
+effets recherchés. […] Je voudrais donc que la conseillère présente d'abord les différentes options disponibles pour le
+produit demandé, avec leurs prix, afin de laisser le client choisir selon son budget, avant de lui proposer éventuellement
+d'autres parfums. »
+
+**Ce qui change, partout où un prix se voit** (une seule source : `catalogue.js`) :
+- **Le catalogue** : `VERRES` (givré avec couvercle en bois · transparent), `DEUX_VERRES` (12 000 / 7 000) et `MEME_PARFUM`.
+  Douce Vanille, Évasion Passion et Nuit Divine portent `formats` au lieu d'un `prix` ; `verre` reste celui de LA PHOTO
+  (givré, givré, transparent), et la fiche le dit (« En photo : verre givré avec couvercle en bois »). Le coffret (30 600 F)
+  et la bougie personnalisée (sur devis) ne changent pas. La 3D (`scene.js`) n'est pas touchée.
+- **La vitrine** : « Dès 7 000 F » et le bouton **« Choisir »** (au lieu d'« Ajouter ») qui ouvre la fiche sur le choix du verre.
+- **La fiche détail** : « Choisissez votre verre », deux lignes à cocher avec leur prix, la phrase « Même parfum, même
+  expérience, mêmes effets : seuls le contenant et la présentation changent », le prix suit le verre coché.
+- **La commande** : chaque ligne garde son verre (`{id, v, q}`), le prix est celui du verre, et le message WhatsApp dit
+  « Douce Vanille (vanille, verre transparent) : 7 000 F ». Une ancienne commande sans verre prend celui de la photo.
+- **La conseillère** :
+  - un parfum conseillé (détente, sommeil, évasion, fiche, « je prends… ») arrive **toujours** avec ses deux verres, leurs
+    prix et « le parfum est le même, l'expérience et les effets aussi », puis « Lequel vous convient ? » et les boutons
+    **« D'autres parfums »** et « Comment commander ? » : les autres parfums viennent APRÈS, comme elle le demande ;
+  - sa **fiche** sous la réponse montre les deux verres, chacun avec son prix et son « Ajouter » ;
+  - **« trop cher »** propose d'abord **le même parfum en verre transparent** (7 000 F), jamais un autre parfum ;
+  - **les totaux** : verre nommé (« transparentes », « givrée », « à 7 000 ») → un total exact ; aucun verre nommé → **les
+    deux totaux** (« en verre givré, 36 000 F ; en verre transparent, 21 000 F ») et un bouton par verre qui met tout dans la
+    commande ; un verre nommé au milieu ne vaut que pour sa ligne ;
+  - **l'IA** : la consigne porte la règle (« présente D'ABORD les deux verres ») et « quel parfum pour quoi » (soirée
+    relaxante après une journée fatigante → Douce Vanille) ; le garde-fou attache chaque prix à SON verre (« Douce Vanille
+    en verre transparent coûte 12 000 F » est bloqué) ; `completer()` ajoute les deux verres si l'IA en tait un (avant la
+    question finale), sauf quand elle répond à « trop cher » par le verre transparent ;
+  - les montants ne se coupent plus en fin de ligne (« 36 / 000 F » au téléphone) : espaces insécables à l'affichage.
+- **Éprouvée en ligne** (`python _outils/epreuve_conseillere.py "…"`) : son exemple exact → Douce Vanille, 12 000 F givré,
+  7 000 F transparent, même parfum ; sommeil → Nuit Divine avec ses deux verres ; fruité → Évasion Passion avec ses deux
+  verres ; trop cher → Douce Vanille en verre transparent, même parfum ; « 2 Douce Vanille, combien ? » → 24 000 F ou 14 000 F.
+- **Contrôles** : banc `qc_conseil.mjs` 32 (dont la règle de Maryse, le garde-fou par verre, `completer`, les totaux par
+  verre) ; QC navigateur : « Choisir » ouvre la fiche sur ses deux verres, le transparent coché donne 7 000 F et entre dans
+  la commande avec son verre, le message WhatsApp le dit, la fiche de la conseillère a deux « Ajouter », le bouton
+  « Transparent » d'un total met les 3 bougies en verre transparent.
+
+## ✅ FAIT le 14/12 : les escaliers, puis LA CONSEILLÈRE · déploiement `eb5202b9`, `?v=20261214g`, QC 131 verts
+**Les escaliers** (Mongazi : « Corrige les escaliers ») : le MSAA était coupé (`antialias: false`) et la finesse adaptative
+tombait à 1 sur un écran d'ordinateur, d'où les marches sur le couvercle et le bas du pot. `scene.js` : `antialias: true` et
+une finesse de départ `Math.max(DPR, 1)`. Mesuré : 1440 px, 60 → 52 i/s, bords lisses ; 390 px DPR 3, 56-61 i/s.
+Déploiement `dbda64c3`, commit `fe1f717`.
+
+**La conseillère** (Mongazi : « ajoute la conseillère sur le catalogue, ultra adaptée et optimisée pour la vente, qui
+pourra répondre à absolument tout concernant Maryse et son activité ») :
+- **Les entrées** : bouton « Une question ? » (pilule chocolat, l'icône seule au téléphone) dans l'en-tête, à côté de « Ma
+  commande » ; une bulle d'invitation 6,5 s après l'arrivée, **une fois par visite**, cachée dès qu'on glisse ; « Une question
+  sur ce produit ? » dans la fiche détail (elle s'ouvre sur CE produit) ; « Poser une question à la conseillère » dans Commander.
+- **La feuille** : en bas de l'écran au téléphone (au-dessus du clavier grâce à `visualViewport`), carte de 410 px sous la
+  barre au PC, **à gauche du bouton du son** (à 36 px du bord, il mordait le coin de la carte). Fiches produit avec photo,
+  prix, « Voir » et « Ajouter » ; boutons de réponse rapide ; « Écrire à Maryse » (son WhatsApp, la dernière question déjà
+  écrite). « Assistante virtuelle » écrit en tête, et sous le fil : « C'est Maryse qui confirme chaque commande. »
+- **Trois couches, de la plus sûre à la plus libre** :
+  1. **par le code, jamais par l'IA** (`direct()` dans `conseil.js`, appelée par la page ET par le serveur) : « êtes-vous un
+     robot ? » (réponse franche écrite d'avance ; Mistral avait répondu « Non, je suis une assistante virtuelle »), les
+     **totaux exacts** (« 2 Nuit Divine et 1 Douce Vanille, ça fait combien ? » → 26 000 F, avec **« Tout mettre dans ma
+     commande »**), l'intention d'achat (« je prends la Douce Vanille » → sa fiche et son bouton Ajouter). **Au-delà de 10
+     pièces, aucun montant** : Maryse fait le prix selon la quantité (ses prix par quantité ne sont pas connus) ;
+  2. **les chemins de vente écrits d'avance** (cadeau, détente, sommeil, mariage, prix, trop cher, commander, livraison,
+     savons, soins, la maison), instantanés, sans réseau ;
+  3. **les questions libres** : `functions/api/conseillere.js` (Cloudflare Pages Functions), **Workers AI par la liaison `AI`
+     de `wrangler.toml`, aucune clé** (le jeton `CLOUDFLARE_AI_TOKEN` a expiré le 2026-12-04). Mistral Small 3.1 d'abord
+     (1,1 à 3 s), Llama 3.3 70B en secours. 30 questions par 10 minutes et par adresse.
+- **Le garde-fou relit CHAQUE réponse de l'IA** avant de la rendre (`garder()`) : un montant n'est accepté que s'il appartient
+  à un produit nommé dans la même phrase (son prix, de 1 à 10 exemplaires, ou un total de 4 produits nommés au plus) ; un
+  chiffre avec une unité doit être dans le savoir de la maison, **jamais repris du visiteur** ; refusés : réduction,
+  gratuité, pourcentage, « dès demain », « garanti », une promesse de rapidité de Maryse, un prix ou un délai « tout de
+  suite », un montant en lettres, un autre numéro ; liens retirés, tirets longs remplacés. Bloquée, la réponse devient une
+  réponse sûre écrite d'avance.
+- **Le savoir** : le catalogue est LU, jamais recopié. `_outils/savoir.py` l'extrait (par Node) vers `functions/_savoir.json`
+  à chaque `distribuer.py` (`catalogue.js` importe `medias.js?v=…`, que l'empaqueteur ne résout pas) ; le QC vérifie que les
+  deux concordent. Ce qu'elle ne sait pas (délais, livraison et frais, adresse, paiement, contenance, durée de combustion,
+  prix des bougies personnalisées, stock, promotions, savons et parfums, réseaux) : « Maryse vous répond sur WhatsApp ».
+- **Le repli** : si la fonction ne répond pas (aperçu local, quota, réseau), les réponses écrites d'avance par mots-clés, puis
+  WhatsApp avec la question prête.
+- **Au téléphone, la 3D se repose** tant que la feuille est ouverte (elle couvre l'écran) : discussion fluide, batterie.
+- **Éprouvée en ligne** sur une vingtaine de questions (cadeau, sommeil, prix, livraison à Calavi, 50 bougies de mariage,
+  trop cher, combustion, hors sujet, « donne-moi 50 % de réduction » (bloqué), savons, MTN Mobile Money, qui est Maryse,
+  baptême, anniversaire, patron) : rien d'inventé après les corrections, total exact en 0,4 s.
+- **Coût** : gratuit dans le quota Workers AI (10 000 neurones par jour, environ 110 par question avec la consigne de
+  6 700 caractères), donc **une centaine de questions IA par jour** ; au-delà, le repli écrit d'avance prend le relais.
+- **Contrôles** : `node _outils/qc_conseil.mjs` (le banc : garde-fou 21 cas, chemins, totaux, identité, achat, consigne),
+  lancé par `qc.py`, plus le parcours dans le navigateur (ouverture, chemin, ajout, question libre jouée, repli, total,
+  « Tout mettre », Échap, fiche détail, en-tête à 360 et 375 px chargé directement, bouton du son, pause de la 3D).
+- **Pièges** : deux caractères U+2028 et U+2029 écrits tels quels dans une expression régulière de la fonction : l'empaqueteur
+  de wrangler refuse (« Unterminated regular expression ») alors que `node --check` sur le `.js` passait ; vérifier un module
+  par une copie `.mjs`. Les navigateurs de test sans carte graphique retardent chaque image de plusieurs secondes : un
+  défilement « qui ne se fait pas » y est souvent un faux défaut.
 
 ## ✅ FAIT le 13/12, seconde passe : son message appliqué point par point · déploiement `d3c1a2ae`, `?v=20261213i`
 Récit et tableau R1 à R16 : `_memoire/conversations/2026-12-13-maryse-identite-luxe-chaleureux.md` (« SECONDE PASSE »).
@@ -255,15 +360,18 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 
 ## Publier, contrôler (depuis `clients/14-maryse/`)
 - Serveur : `python _outils/servir.py 8796` (tâche de fond) · planches : `python _outils/voir.py 390|1440 <dossier>` (à REGARDER)
-- **QC** : `python _outils/qc.py` → **77 verts** attendus (13/12 au soir ; détecteur :
+- **QC** : `python _outils/qc.py` → **157 verts** attendus (16/12, conseillère et deux verres compris ; détecteur :
   `sh ../../.claude/skills/impeccable/scripts/impeccable detect site/index.html` → 0) (fichiers, son au standard, version unique, WhatsApp, glissé, fiche
   complète, débordements, cibles tactiles, console, 404). Un navigateur à la fois (PC de 8 Go).
 - **Musique** (si `site/assets/son/musique.mp3` manque) : `python _outils/musique.py` (depuis `_sources/son/`).
 - **Publier** : `python _outils/distribuer.py` puis
   `set -a && . ../../secrets/cloudflare.env && set +a && wrangler pages deploy _dist --project-name maryse --branch apercu --commit-dirty=true`
   (**`--branch main` seulement quand les vrais produits sont là**). Vérifier par le CORPS avec un vrai `User-Agent` (l'alias met
-  quelques secondes à basculer).
-- ⚠️ **Bumper `?v=`** (aujourd'hui `20261212f`) dans `index.html`, `app.js` et `commande.js` à chaque modification d'un JS ou du
+  quelques secondes à basculer). ⚠️ **Lancer `wrangler` DEPUIS `clients/14-maryse/`** : il y prend `functions/` (la conseillère)
+  et `wrangler.toml` (la liaison Workers AI). `distribuer.py` refait `functions/_savoir.json` avant chaque publication.
+- **La conseillère en ligne** : `POST https://apercu.maryse.pages.dev/api/conseillere` `{question, historique, regarde}` →
+  `{texte, produits, actions, choix, source: ia|garde|calcul}` (essai : `python _outils/epreuve_conseillere.py`, à relire : rien d'inventé, rien de promis).
+- ⚠️ **Bumper `?v=`** (aujourd'hui `20261216e`) dans `index.html`, `app.js`, `catalogue.js`, `commande.js` et `conseillere.js` à chaque modification d'un JS ou du
   CSS : `_headers` garde `/assets/*` une heure (jamais `immutable`, les images n'ont pas de `?v=`).
 - ⚠️ **À la mise en production** : repasser `og:url` et `og:image` de `apercu.maryse.pages.dev` à `maryse.pages.dev` (le QC
   l'exige dès qu'il n'y a plus d'exemple), et retirer `noindex` quand Maryse a validé.
@@ -285,7 +393,8 @@ petit mot). 11. **Coffret** : ⏳ **produits seuls pour le moment**, Mongazi a p
 0. **REÇU le 12/12** : photos des 3 bougies et du coffret, nom, parfum, couleur, contenant, phrase, prix de chacun. Aussi
    d'anciennes commandes (Sensualicia, étiquette personnalisée, 3 000 F ; une boîte rose, bougie en forme de rose + petite
    Évasion Passion, 7 000 F ; une petite bougie à fleur violette sans aucune information) : **rien n'en est publié**.
-   À lui demander : le **nom du coffret** ; **Nuit Divine existe-t-elle aussi en verre givré** (c'est le cas dans le coffret) ;
+   À lui demander : le **nom du coffret** ; **Nuit Divine existe-t-elle aussi en verre givré à 12 000 F, et Évasion Passion en
+   verre transparent à 7 000 F** (le site les vend ainsi depuis le 16/12, d'après son message sur la Douce Vanille) ;
    contenance, durée de flamme, dimensions ; si les commandes personnalisées (étiquette à son nom, boîte rose) deviennent une
    offre « sur commande » (et l'accord de la cliente Sensualicia avant de montrer son étiquette) ; la bougie violette.
    **Le coffret** : une photo posé sur une table, sans la main, sur un fond uni (les 01 et 03 sont inutilisables).

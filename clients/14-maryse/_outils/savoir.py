@@ -20,7 +20,8 @@ ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = os.path.join(ICI, "site", "assets", "js")
 SORTIE = os.path.join(ICI, "functions", "_savoir.json")
 CHAMPS = ["id", "famille", "forme", "exemple", "perso", "surDevis", "nom", "senteur", "couleur", "contenant", "contenance",
-          "phrase", "prix", "trio", "notes"]
+          "phrase", "prix", "trio", "notes",
+          "verre", "formats"]      # les deux verres d'un parfum (16/12) : la conseillère les présente toujours
 
 EXTRACTEUR = """
 import { MAISON, PRODUITS } from "./catalogue.mjs";

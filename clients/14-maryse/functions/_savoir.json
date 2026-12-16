@@ -16,7 +16,24 @@
    "couleur": "Blanc crème",
    "contenant": "Verre givré avec couvercle en bois",
    "phrase": "Laisse la douceur t'envelopper et réchauffer ton cœur.",
-   "prix": 12000
+   "prix": 12000,
+   "verre": "givre",
+   "formats": [
+    {
+     "verre": "givre",
+     "prix": 12000,
+     "nom": "Verre givré avec couvercle en bois",
+     "court": "verre givré, couvercle en bois",
+     "bref": "Givré, couvercle en bois"
+    },
+    {
+     "verre": "clair",
+     "prix": 7000,
+     "nom": "Verre transparent",
+     "court": "verre transparent",
+     "bref": "Transparent"
+    }
+   ]
   },
   {
    "id": "evasion-passion",
@@ -28,7 +45,24 @@
    "couleur": "Blanc crème",
    "contenant": "Verre givré avec couvercle en bois",
    "phrase": "Évade-toi, respire et savoure l'instant présent.",
-   "prix": 12000
+   "prix": 12000,
+   "verre": "givre",
+   "formats": [
+    {
+     "verre": "givre",
+     "prix": 12000,
+     "nom": "Verre givré avec couvercle en bois",
+     "court": "verre givré, couvercle en bois",
+     "bref": "Givré, couvercle en bois"
+    },
+    {
+     "verre": "clair",
+     "prix": 7000,
+     "nom": "Verre transparent",
+     "court": "verre transparent",
+     "bref": "Transparent"
+    }
+   ]
   },
   {
    "id": "nuit-divine",
@@ -40,7 +74,24 @@
    "couleur": "Blanc crème",
    "contenant": "Verre transparent",
    "phrase": "Que la nuit t'enveloppe de douceur et t'offre un sommeil paisible.",
-   "prix": 7000
+   "prix": 7000,
+   "verre": "clair",
+   "formats": [
+    {
+     "verre": "givre",
+     "prix": 12000,
+     "nom": "Verre givré avec couvercle en bois",
+     "court": "verre givré, couvercle en bois",
+     "bref": "Givré, couvercle en bois"
+    },
+    {
+     "verre": "clair",
+     "prix": 7000,
+     "nom": "Verre transparent",
+     "court": "verre transparent",
+     "bref": "Transparent"
+    }
+   ]
   },
   {
    "id": "coffret-trois-bougies",
@@ -69,7 +120,8 @@
    "couleur": "Blanc crème",
    "contenant": "Verre givré avec couvercle en bois",
    "phrase": "Mariage, soutenance, anniversaire : votre texte sur l'étiquette.",
-   "prix": null
+   "prix": null,
+   "verre": "givre"
   },
   {
    "id": "savon-rose",

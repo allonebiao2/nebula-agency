@@ -1,11 +1,11 @@
 // MARYSE · le chef d'orchestre : le défilement (le héros, puis la vitrine), le glissé, la rotation au doigt, la fiche,
 // la commande, le son. UNE seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe } from "./catalogue.js?v=20261214g";
-import { svgProduit } from "./dessins.js?v=20261214g";
-import { commande } from "./commande.js?v=20261214g";
-import { perso } from "./perso.js?v=20261214g";
-import { ambiance } from "./son.js?v=20261214g";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe, plusieursVerres, prixDe, montant, MEME_PARFUM } from "./catalogue.js?v=20261216e";
+import { svgProduit } from "./dessins.js?v=20261216e";
+import { commande } from "./commande.js?v=20261216e";
+import { perso } from "./perso.js?v=20261216e";
+import { ambiance } from "./son.js?v=20261216e";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -52,7 +52,7 @@ let scene = null;   // la 3D, chargée après le premier écran
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261214g", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261216e", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7d5726", fond: "rgba(240,227,204,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -63,8 +63,8 @@ const PERSO = PRODUITS.find((p) => p.perso);
 const pers = PERSO ? perso({ maison: MAISON, produit: PERSO, son, surEtiquette: () => scene?.majEtiquette?.() }) : null;
 if (PERSO && pers) PERSO.corps = { ...PERSO.corps, toile: pers.toile };
 $(".btn-panier").addEventListener("click", () => cmd.ouvrir());
-function ajouterAuPanier(p, q = 1) {
-  cmd.ajouter(p.id, q); son.jouer("cristal");
+function ajouterAuPanier(p, q = 1, v = null) {      // `v` : le verre choisi (16/12), sinon celui des photos
+  cmd.ajouter(p.id, q, v); son.jouer("cristal");
   const b = $(".btn-panier"); b.classList.remove("secousse"); void b.offsetWidth; b.classList.add("secousse");
 }
 
@@ -156,7 +156,8 @@ function peindreFiche() {
   // sous le nom, la phrase de SON étiquette (ses mots) ; les exemples gardent leur ligne (13/12 au soir)
   fiche.nom.textContent = p.nom; fiche.senteur.textContent = p.phrase && !p.exemple ? p.phrase : ligneDe(p);
   fiche.prix.textContent = prixTexte(p); fiche.exemple.hidden = !p.exemple;
-  $("#fiche-ajouter").textContent = p.perso ? "Personnaliser" : "Ajouter";
+  // un parfum a deux verres (16/12) : « Choisir » ouvre sa fiche sur le choix du verre, jamais un verre imposé
+  $("#fiche-ajouter").textContent = p.perso ? "Personnaliser" : plusieursVerres(p) ? "Choisir" : "Ajouter";
   points.innerHTML = liste().map((x, i) => `<button type="button" role="tab" aria-selected="${i === etat.courant}" aria-label="${esc(x.nom)}" data-i="${i}"></button>`).join("");
   const fam = FAMILLES.find((f) => f.id === etat.famille);
   $("#vitrine-famille").textContent = fam.nom; $("#vitrine-phrase").textContent = fam.phrase;
@@ -182,7 +183,8 @@ function famille(f, { aller = true } = {}) {
 $$(".onglets button").forEach((b) => b.addEventListener("click", () => famille(b.dataset.famille)));
 $(".fleche-prec").addEventListener("click", () => choisir(etat.courant - 1));
 $(".fleche-suiv").addEventListener("click", () => choisir(etat.courant + 1));
-$("#fiche-ajouter").addEventListener("click", () => (actuel().perso ? pers?.ouvrir() : ajouterAuPanier(actuel())));
+$("#fiche-ajouter").addEventListener("click", () => (actuel().perso ? pers?.ouvrir()
+  : plusieursVerres(actuel()) ? ouvrirDetails(actuel(), { choisir: true }) : ajouterAuPanier(actuel())));
 $("#fiche-details").addEventListener("click", () => (actuel().perso ? pers?.ouvrir() : ouvrirDetails(actuel())));
 // « Personnaliser ma bougie » (section Sur mesure) : la vitrine se met sur la bougie personnalisée, la fenêtre s'ouvre
 function ouvrirPerso() {
@@ -229,18 +231,34 @@ prise.addEventListener("pointerup", lacher); prise.addEventListener("pointercanc
 
 // ── la fiche détail ─────────────────────────────────────────────────────────────────────────────────────────────
 const det = $("#details");
-let detP = null, detQ = 1;
-function ouvrirDetails(p) {
-  detP = p; detQ = 1;
+let detP = null, detQ = 1, detV = null;
+function ouvrirDetails(p, { choisir = false } = {}) {
+  detP = p; detQ = 1; detV = plusieursVerres(p) ? p.verre : null;
   $(".det-visuel").style.setProperty("--teinte", p.teinte);   // la couleur seule : la cire et les ombres de l'alcôve restent
   peindreGalerie(p, 0);
   $("#det-famille").textContent = (p.forme === "coffret" ? "Coffret" : NOM_FAMILLE[p.famille]); $("#det-nom").textContent = p.nom; $("#det-senteur").textContent = p.phrase || p.senteur;
   $("#det-notes").innerHTML = notesDe(p).map(([n, x]) => `<div><small>${esc(n)}</small><span>${esc(x)}</span></div>`).join("");
   $("#det-infos").innerHTML = infosDe(p)
     .map(([t, x]) => `<dt>${t}</dt><dd>${esc(x)}</dd>`).join("");
-  $("#det-prix").textContent = prixTexte(p); $("#det-qte").textContent = 1; $("#det-exemple").hidden = !p.exemple;
+  $("#det-qte").textContent = 1; $("#det-exemple").hidden = !p.exemple;
+  peindreVerres();
   det.showModal();
+  if (choisir) $("#det-verres input:checked")?.focus();
 }
+// LE CHOIX DU VERRE (message de Maryse, 16/12) : ses deux verres, leurs prix, et « même parfum, même expérience »
+const verresEl = $("#det-verres");
+function peindreVerres() {
+  const p = detP, plusieurs = plusieursVerres(p);
+  verresEl.hidden = !plusieurs;
+  $(".det-verres-liste", verresEl).innerHTML = !plusieurs ? "" : p.formats.map((f) => `<label class="det-verre">
+    <input type="radio" name="verre" value="${f.verre}"${f.verre === detV ? " checked" : ""}><span>${esc(f.nom)}</span><b>${montant(f.prix)}</b></label>`).join("");
+  $(".det-verres-note", verresEl).textContent = plusieurs ? MEME_PARFUM : "";
+  $("#det-prix").textContent = plusieurs ? montant(prixDe(p, detV)) : prixTexte(p);
+}
+verresEl.addEventListener("change", (e) => {
+  if (e.target.name !== "verre") return;
+  detV = e.target.value; $("#det-prix").textContent = montant(prixDe(detP, detV)); son.jouer("page");
+});
 // la galerie : ses vraies photos détourées (une grande, les vignettes dessous) ; sinon le dessin d'attente
 function peindreGalerie(p, i) {
   const vis = $(".det-visuel");
@@ -260,14 +278,14 @@ det.addEventListener("click", (e) => {
   if (e.target === det || e.target.closest(".det-fermer")) det.close();
   const q = e.target.closest("[data-qte]"); if (q) { detQ = clamp(detQ + +q.dataset.qte, 1, 99); $("#det-qte").textContent = detQ; }
 });
-$("#det-ajouter").addEventListener("click", () => { ajouterAuPanier(detP, detQ); det.close(); cmd.ouvrir(); });
+$("#det-ajouter").addEventListener("click", () => { ajouterAuPanier(detP, detQ, detV); det.close(); cmd.ouvrir(); });
 
 // ── LA CONSEILLÈRE (14/12, Mongazi : « la conseillère sur le catalogue, ultra adaptée et optimisée pour la vente, elle
 // pourra répondre à absolument tout concernant Maryse et son activité ») ──────────────────────────────────────────
 // Chargée au premier appel, ou en silence quand la page est calme (la première réponse est alors immédiate). Son savoir
 // et son garde-fou : conseil.js ; sa fenêtre : conseillere.js ; l'IA : functions/api/conseillere.js.
 let conseil = null, conseilCharge = null;
-const chargerConseil = () => conseilCharge ||= import("./conseillere.js?v=20261214g").then(({ conseillere }) => {
+const chargerConseil = () => conseilCharge ||= import("./conseillere.js?v=20261216e").then(({ conseillere }) => {
   conseil = conseillere({
     maison: MAISON, produits: PRODUITS, prix: prixTexte, son,
     photo: (p) => (p.photos || PRODUITS.find((x) => x.id === p.modele)?.photos || [])[0] || null,
@@ -276,7 +294,7 @@ const chargerConseil = () => conseilCharge ||= import("./conseillere.js?v=202612
       if (etat.famille !== p.famille) famille(p.famille, { aller: false });
       choisir(liste().indexOf(p), { silence: true }); allerVitrine();
     },
-    ajouter: (id, q = 1) => { const p = PRODUITS.find((x) => x.id === id); if (p) ajouterAuPanier(p, q); },
+    ajouter: (id, q = 1, v = null) => { const p = PRODUITS.find((x) => x.id === id); if (p) ajouterAuPanier(p, q, v); },
     personnaliser: ouvrirPerso,
     ouvrirCommande: () => cmd.ouvrir(),
     nombre: () => cmd.nombre(),
@@ -324,7 +342,7 @@ async function chargerScene() {
   if (!webgl()) return prevenir();
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261214g");
+    const { creerScene } = await import("./scene.js?v=20261216e");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");
