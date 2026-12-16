@@ -41,3 +41,13 @@ images (son iPhone + `video.py`) et montage `_studio-video/src/tiktok-ina/` · v
 - ElevenLabs (son compte, 9 632 crédits avant) : Alimata, Eleven v4, stabilité 0,5, similarité 0,75 (le v4 n'a pas
   de réglage de vitesse), 313 caractères, **2 versions de 15 s**. L'ancien texte de l'éditeur (MA LETTRE À…) est
   sauvegardé dans `_studio-video/src/tiktok-ina/_ancien-texte-elevenlabs-malettre.txt`.
+
+## Vague 4 bis · le teaser devient émotionnel (demande de Mongazi, 16/12 soir)
+« je veux que ce soit émotionnel, les gens doivent pouvoir se reconnaître ou se rappeler… scotchés jusqu'à la fin…
+leur donner envie de vivre l'expérience et d'en faire ».
+- Analyse TikTok : « maman africaine au marché » 1,3 M / 969 K / 681 K / 398 K ; « prix en inbox » 245 K ; prix affiché
+  1,5 M et 211 K. Concept retenu : **« Ne touche à rien ! » → « Ici, touche à tout. »** (boucle ouverte à 0:00,
+  fermée à la fin, la vidéo reboucle). Tout dans `_studio-video/src/tiktok-ina/SCRIPT.md` (v2).
+- Voix régénérée (415 caractères, 2 versions de 26 s brutes). Les deux versions de la v1 restent dans l'historique.
+- En attente de Mongazi : accord pour télécharger, le plan Flow du souvenir, ses enregistrements d'écran au lit, sa
+  vidéo de référence.
