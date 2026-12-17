@@ -33,6 +33,20 @@ PUB = STUDIO / "public" / "tiktok-ina-b"
 SRC = STUDIO / "src" / "tiktok-ina-b"
 SR = 48000
 FPS = 30
+# LE MIXAGE SE RÈGLE EN SONIE, LA VOIX FAIT RÉFÉRENCE (17/12 : « j'arrive pas à entendre ce que dit la fille ») :
+# normalisées en crête, la musique amapiano (très compressée) sonnait aussi fort que la voix sous la parole.
+VOIX_LUFS = -16.0        # la voix, après égalisation, nivellement par phrase et compression
+MUSIQUE_LUFS = -22.0     # la musique pleine : 6 LU sous la voix ; elle descend encore de DUCK_MUSIQUE quand la voix parle
+DUCK_MUSIQUE = 6.0       # sous la parole, les GRAVES de la musique (< 250 Hz : la basse, l'énergie) ne baissent que de 6 dB…
+DUCK_MUSIQUE_VOIX = 14.0 # … et tout ce qui sonne dans la bande de la voix baisse de 14 dB (ducking en deux bandes)
+COUPURE_GRAVES = 250.0
+DUCK_SOUFFLES = 10.0     # tout bruitage qui sonne dans la bande de la parole (souffles, fouets, vitre, clics, MAIS AUSSI
+                         # cloches, succès, bulles : mesuré, les « ding » de « manque juste un rayon » la couvraient)
+DUCK_ACCENTS = 3.0       # seuls les coups sourds (graves) passent presque entiers : ils ne masquent pas les syllabes
+ACCENTS = {"impact", "sac"}  # la porte et le saut, larges, ont rejoint les souffles (mesuré : ils couvraient « Entre » et « Moi »)
+VOIX_FILTRE = "highpass=f=85,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.1:g=3.5"
+MUSIQUE_FILTRE = "highpass=f=35,equalizer=f=1100:t=q:w=1.2:g=-2.5,equalizer=f=2600:t=q:w=1.0:g=-5"
+COMPRESSEUR = "acompressor=threshold=-24dB:ratio=3:attack=5:release=120:makeup=1"
 MUSIQUE_DROP = 17.5  # « Unlock Me » (kontraa) : la basse entre à 17,52 s, posée sur « Moi, je reste »
 
 # ---------- 1. le texte : une ligne = une page de la boîte de dialogue ; mot{clé} = un événement ----------
@@ -177,6 +191,79 @@ def norm(x, pic_db=-3.0):
 
 def db(v):
     return 10 ** (v / 20)
+
+
+def filtrer(x, filtre):
+    """Passe un signal stéréo dans une chaîne de filtres ffmpeg, sans décalage (filtres causals)."""
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", filtre,
+                        "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], input=x.astype(np.float32).tobytes(),
+                       capture_output=True, check=True)
+    y = np.frombuffer(r.stdout, np.float32).reshape(-1, 2).copy()
+    return y[: len(x)] if len(y) >= len(x) else np.concatenate([y, np.zeros((len(x) - len(y), 2), np.float32)])
+
+
+def lufs(x):
+    """Sonie intégrée (LUFS), mesurée par ffmpeg (EBU R128)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128",
+                        "-f", "null", "-"], input=x.astype(np.float32).tobytes(), capture_output=True)
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr.decode("utf-8", "replace"))[-1])
+
+
+def niveler(x, pages, bas=-4.0, haut=9.0):
+    """Chaque phrase au même niveau (le chuchotement remonte) : un gain par page de dialogue, fondus de 80 ms.
+    Le niveau d'une page ne compte que ses instants parlés (trames de 20 ms à moins de 30 dB de sa plus forte)."""
+    niveaux = []
+    w = int(0.02 * SR)
+    for pg in pages:
+        seg = x[int(pg[0]["d"] * SR): int(pg[-1]["f"] * SR)].mean(1)
+        n = len(seg) // w
+        if n < 3:
+            niveaux.append(None)
+            continue
+        p = (seg[: n * w].reshape(n, w) ** 2).mean(1)
+        actif = p[p > p.max() * 1e-3]
+        niveaux.append(10 * np.log10(actif.mean() + 1e-12))
+    ref = float(np.median([v for v in niveaux if v is not None]))
+    gains = [float(np.clip(ref - v, bas, haut)) if v is not None else 0.0 for v in niveaux]
+    tx, gy = [0.0], [gains[0]]
+    for k in range(len(pages) - 1):
+        m = (pages[k][-1]["f"] + pages[k + 1][0]["d"]) / 2
+        tx += [m - 0.04, m + 0.04]
+        gy += [gains[k], gains[k + 1]]
+    tx.append(len(x) / SR)
+    gy.append(gains[-1])
+    g = np.interp(np.arange(len(x)) / SR, tx, gy)
+    return (x * db(g)[:, None]).astype(np.float32), gains
+
+
+def separer_graves(x, fc=COUPURE_GRAVES, large=60.0):
+    """Coupe un signal en graves + reste, sans phase (FFT) : graves + reste = le signal exact."""
+    X = np.fft.rfft(x, axis=0)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    gain = np.clip((fc + large - f) / (2 * large), 0, 1)
+    gain = 0.5 - 0.5 * np.cos(np.pi * gain)
+    graves = np.fft.irfft(X * gain[:, None], n=len(x), axis=0).astype(np.float32)
+    return graves, (x - graves).astype(np.float32)
+
+
+def clarte(voix, fond):
+    """L'écart voix / fond dans la bande de la parole (300-4 000 Hz), par fenêtres de 50 ms, là où la voix parle.
+    Renvoie la médiane, les 10 % les pires (dB) et la part des instants sous +6 dB."""
+    v, b = voix.mean(1), fond.mean(1)
+    w = int(0.05 * SR)
+    n = min(len(v), len(b)) // w
+    fen = np.hanning(w)
+    V = np.fft.rfft(v[: n * w].reshape(n, w) * fen, axis=1)
+    B = np.fft.rfft(b[: n * w].reshape(n, w) * fen, axis=1)
+    fq = np.fft.rfftfreq(w, 1 / SR)
+    k = (fq >= 300) & (fq <= 4000)
+    ev = (np.abs(V[:, k]) ** 2).sum(1)
+    eb = (np.abs(B[:, k]) ** 2).sum(1) + 1e-12
+    parle = ev > np.percentile(ev, 95) * 10 ** (-25 / 10)
+    r = 10 * np.log10(ev[parle] / eb[parle])
+    temps = (np.nonzero(parle)[0] + 0.5) * w / SR
+    pires = sorted({round(float(x), 1) for x in temps[r < 3]})
+    return float(np.median(r)), float(np.percentile(r, 10)), float(100 * np.mean(r < 6)), pires
 
 
 # ---------- 2. les bruitages synthétisés (tous les nôtres) ----------
@@ -365,9 +452,9 @@ def construire():
     sfx("bulle2", E["ou"] + 0.05, -6)                      # le curseur sur OUI
     sfx("bulle", E["ou"] + 0.32, -4)
     for k, c in enumerate(["ou", "telephone", "cotonou", "benin", "partout"]):
-        sfx("souffle_monte", E[c] - 0.25 + (0.35 if c == "ou" else 0), -7 + k * 0.6)
+        sfx("souffle_monte", E[c] - 0.25 + (0.35 if c == "ou" else 0), -12 + k * 0.6)
     sfx("etoiles", E["partout"] + 0.2, -6)
-    sfx("descente", E["partout_f"] + 0.25, -3)
+    sfx("descente", E["partout_f"] + 0.25, -7)
     sfx("porte", E["entre"] - 0.05, -6)
     sfx("swish", E["tourne"], -7)
     sfx("succes", E["panier"] + 0.05, -5)
@@ -381,7 +468,7 @@ def construire():
     sfx("pop", E["vends"], -8)
     for k in range(8):
         sfx("clic", E["boutique"] - 0.2 + k * 0.07, -12)
-    sfx("succes", E["commentaire"], -9)
+    sfx("succes", E["commentaire_f"] + 0.03, -9)          # après le mot, plus dessus
     sfx("souffle_vite", E["souviens"], -8)
     sfx("paillettes", E["souviens_f"] + 0.1, -9)
     # ULTRA DYNAMIQUE (17/12) : un fouet à chaque coupe floue, un coup sourd à chaque secousse de caméra,
@@ -403,7 +490,7 @@ def construire():
 
     # ---------- 4. le mixage ----------
     N = int(duree * SR) + SR
-    pistes = {k: np.zeros((N, 2), np.float32) for k in ("voix", "musique", "sfx")}
+    pistes = {k: np.zeros((N, 2), np.float32) for k in ("voix", "musique", "sfx", "souffles")}
 
     def poser(piste, x, t, g=0.0):
         i = int(t * SR)
@@ -412,15 +499,35 @@ def construire():
         x = x[: N - i]
         pistes[piste][i:i + len(x)] += x * db(g)
 
-    poser("voix", norm(lire(PUB / "voix-pot.mp3", "highpass=f=70"), -1.0), 0.0)
+    # ---------- la VOIX D'ABORD ----------
+    # mesuré le 17/12 avant ce réglage : Whisper retrouvait 94 % des mots dans la voix seule, 80 % dans le mixage
+    voix = lire(PUB / "voix-pot.mp3", VOIX_FILTRE)
+    voix, gains = niveler(voix, pages)
+    voix = filtrer(voix, COMPRESSEUR)
+    voix = voix * db(VOIX_LUFS - lufs(voix))
+    print("phrases remontées ou baissées (dB) :", " ".join(f"{g:+.1f}" for g in gains))
+    poser("voix", voix, 0.0)
     for nom, t, g in SFX:
-        poser("sfx", S[nom], t, g)
+        poser("sfx" if nom in ACCENTS else "souffles", S[nom], t, g)
+    # quand la voix parle (attaque 15 ms, relâche 280 ms) : 1 pendant la parole, 0 dans les vrais silences
+    v = np.abs(pistes["voix"]).max(1)
+    a, r = np.exp(-1 / (0.015 * SR)), np.exp(-1 / (0.28 * SR))
+    e = np.empty_like(v)
+    s = 0.0
+    for i in range(0, N, 32):
+        x = v[i]
+        s = (1 - a ** 32) * x + a ** 32 * s if x > s else r ** 32 * s
+        e[i:i + 32] = s
+    parle = np.clip(e / 0.06, 0, 1)
+    pistes["souffles"] *= db(-DUCK_SOUFFLES * parle)[:, None]
+    pistes["sfx"] *= db(-DUCK_ACCENTS * parle)[:, None]
     mus = PUB / "musique.mp3"
     if mus.exists():
-        m = norm(lire(mus), -1.0)
+        m = lire(mus, MUSIQUE_FILTRE)
         debut = max(0.0, (MUSIQUE_DROP or 0.0) - E["moi1"]) if MUSIQUE_DROP else 0.0
-        m = m[int(debut * SR):]
-        poser("musique", m, 0.0, -2)
+        m = m[int(debut * SR):][:N]
+        m = m * db(MUSIQUE_LUFS - lufs(m[: int(duree * SR)]))
+        poser("musique", m, 0.0)
         # la musique respire : plus bas pendant l'émotion, elle s'arrête net sur « pouf »
         g = np.ones(N, np.float32)
         t = np.arange(N) / SR
@@ -428,18 +535,16 @@ def construire():
         g *= np.interp(t, [E["cousins2"] - 0.3, E["cousins2"], E["vends"] - 0.2, E["vends"]], [1, 0.45, 0.45, 1])
         g *= np.interp(t, [duree - 0.5, duree], [1, 0])
         pistes["musique"] *= g[:, None]
-        # sous la voix (attaque 15 ms, relâche 280 ms)
-        v = np.abs(pistes["voix"]).max(1)
-        a, r = np.exp(-1 / (0.015 * SR)), np.exp(-1 / (0.28 * SR))
-        e = np.empty_like(v)
-        s = 0.0
-        for i in range(0, N, 32):
-            x = v[i]
-            s = (1 - a ** 32) * x + a ** 32 * s if x > s else r ** 32 * s
-            e[i:i + 32] = s
-        duck = 1 - 0.62 * np.clip(e / 0.25, 0, 1)
-        pistes["musique"] *= duck[:, None]
-    mix = pistes["voix"] + pistes["musique"] * db(-2) + pistes["sfx"] * db(-2)
+        graves, reste = separer_graves(pistes["musique"])
+        pistes["musique"] = graves * db(-DUCK_MUSIQUE * parle)[:, None] + reste * db(-DUCK_MUSIQUE_VOIX * parle)[:, None]
+    fond = pistes["musique"] + (pistes["sfx"] + pistes["souffles"]) * db(-2)
+    med, p10, sous, pires = clarte(pistes["voix"], fond)
+    print(f"clarté de la voix : médiane {med:+.1f} dB, 10 % les pires {p10:+.1f} dB, {sous:.0f} % des instants sous +6 dB")
+    print("instants sous +3 dB (s) :", " ".join(f"{x:.1f}" for x in pires[:60]))
+    _, _, _, pm = clarte(pistes["voix"], pistes["musique"])
+    _, _, _, pb = clarte(pistes["voix"], (pistes["sfx"] + pistes["souffles"]) * db(-2))
+    print("  dont la musique seule :", " ".join(f"{x:.1f}" for x in pm[:40]), "· les bruitages seuls :", " ".join(f"{x:.1f}" for x in pb[:40]))
+    mix = pistes["voix"] + fond
     mix = mix[: int(duree * SR)]
     brut = PUB / "_mix-brut.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", str(brut)],

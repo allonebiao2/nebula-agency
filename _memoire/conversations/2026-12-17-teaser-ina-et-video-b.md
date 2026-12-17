@@ -63,3 +63,20 @@ Suite du 16/12 (`2026-12-16-luxury-reparation-teaser.md`).
 - **Un zoom infini se calcule dans un espace commun** : chaque étage est placé dans le suivant par une ancre et un
   rapport d'échelle, la caméra avance en `u = log(échelle)` (vitesse perçue constante) et on ne peint que l'étage qui
   couvre l'écran et ceux qu'il contient.
+
+## Après-midi du 17/12 : la voix de B, l'algorithme, les réglages de publication
+- **La voix de B ne s'entendait pas** (Mongazi : « j'arrive pas à entendre ce que dit la fille »). Cause : voix et
+  musique normalisées en crête. Mixage refait « voix d'abord », réglé en sonie, ducking en deux bandes, bruitages
+  aigus baissés sous la parole. Whisper : 80 % des mots retrouvés avant, **93 %** après (voix seule 94 %). Son remonté
+  sur la vidéo sans nouveau rendu, `out/tiktok-ina-pot.mp4` renvoyé à Mongazi (l'ancienne :
+  `out/tiktok-ina-pot-avant-voix.mp4`). Technique : `_memoire/apprentissages/2026-12-17-mixage-voix-devant.md`.
+- **Recherche sur l'algorithme TikTok** dans son Chrome (Support, Newsroom, Règles de la communauté, aide TikTok Ads,
+  Buffer, Hootsuite, fuite « Algo 101 ») : **`_knowledge/tiktok/ALGORITHME.md`**, avec la méthode NEBULA en 17 points.
+- **Deux réglages exigés par TikTok** découverts en lisant ses règles, notés dans les deux `SCRIPT.md` : « Contenu
+  généré par IA » (nos voix ElevenLabs) et « Divulgation du contenu commercial → Votre marque ». TikTok écrit que ni
+  l'un ni l'autre ne réduit la diffusion ; sans eux, la vidéo peut être retirée ou sortie de « Pour toi ».
+- ⚠️ **Conflit à trancher par Mongazi** : sa consigne « la pub ne dit pas qu'elle est faite avec l'IA » contre
+  l'étiquette IA exigée par TikTok pour une voix ou une image IA réaliste.
+- Question de Mongazi : la vidéo qui a pris (16 000 vues) était postée le **samedi 12/12 à 14 h 53**. B : ce soir
+  **19 h 30** ; A : samedi vers 14 h.
+- ⏳ Reste : il publie B ce soir (rien n'est publié par nous), relevé des chiffres à 24 h (vendredi 19 h 30).

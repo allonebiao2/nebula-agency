@@ -185,6 +185,7 @@ Commentaire épinglé : « La boutique : luxuryclub229.com · Tu as un commerce 
 Publication : **« Répondre avec une vidéo » sous le commentaire**, vers 22 h 30.
 
 ## 4. Ce qui reste vrai, et à vérifier avant publication
+**Réglages avant de publier** (« Plus d'options », recherche du 17/12, `_knowledge/tiktok/ALGORITHME.md`) : **« Contenu généré par IA » activé** (les voix sont faites par ElevenLabs : TikTok exige l'étiquette pour un son IA réaliste et écrit qu'elle « n'affecte pas la distribution ») · **« Divulgation du contenu commercial » → « Votre marque »** (on vend notre service : non signalée, la vidéo peut sortir de « Pour toi » ; activée, « aucune incidence » sur la recommandation).
 - Le chrono affiché est celui de l'enregistrement réel ; aucun chiffre n'est écrit avant.
 - La mission est vraie si Mongazi commande vraiment le cadeau (conseillé : sa mère tient un institut de beauté) ;
   sinon la voix dit « je pourrais l'offrir » et rien n'est envoyé.

@@ -170,6 +170,9 @@ Entre. Tourne-moi. Panier. Et le message WhatsApp s'écrit tout seul.
 Légende : « Un statut, ça dure 24 h. Lui, il reste 😌 Boutique 3D à Cotonou · luxuryclub229.com · Tu vends quelque
 chose ? Écris BOUTIQUE 👇 » · 4 hashtags au plus : #boutiquevirtuelle #cotonou #benin #statutwhatsapp.
 Publier **un autre jour que A** (pas le même soir) : on compare les deux paris, longue histoire contre boucle courte.
+**Réglages avant de publier** (« Plus d'options », recherche du 17/12, `_knowledge/tiktok/ALGORITHME.md`) : **« Contenu généré par IA » activé** (la voix est faite par ElevenLabs : TikTok exige l'étiquette pour un son IA réaliste et écrit qu'elle « n'affecte pas la distribution ») · **« Divulgation du contenu commercial » → « Votre marque »** (on vend notre service : non signalée, la vidéo peut sortir de « Pour toi » ; activée, « aucune incidence » sur la recommandation).
+**Heure** : jeudi 17/12 à 19 h 30 (abonnés actifs le soir) ; A plutôt samedi vers 14 h.
+**Le son, refait le 17/12** (Mongazi : « j'arrive pas à entendre ce que dit la fille ») : mixage réglé en sonie, voix d'abord. Mots retrouvés par Whisper : voix seule 94 %, ancien mixage 80 %, nouveau 93 %.
 
 ## 7. Ce qui reste à faire
 1. La musique : une piste Pixabay afro ou amapiano **sans Content ID** ; noter son crédit dans
