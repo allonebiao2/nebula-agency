@@ -974,3 +974,13 @@ Site (`salon3d/moteur.js`, commit `63e2911`) : perte de contexte → la 3D se re
 hall 23 + 24, INA 28, clinique 98, cabinet 18. ⚠️ Modules 3D en `no-cache` : `moteur.js` part sans bump de version.
 ⏳ **Mongazi teste sur SON iPhone et un Android** : `luxuryclub229.com/boutique-3d/?mesure` (le compteur dit téléphone,
 LÉGER, mémoire, contexte perdu) et le hall. Détail : `_memoire/conversations/2026-12-16-luxury-reparation-teaser.md`.
+
+## 2026-12-17 · LA BOUTIQUE 3D INA DANS NOS VIDÉOS TIKTOK
+- Deux vidéos du compte **@nebula__agency** montrent la boutique 3D INA (luxuryclub229.com) : A « Le test de minuit »
+  (75 s) et B « Le pot qui reste » (31 s, un pot de baume qui parle). Ce sont des vidéos de NEBULA, pas des livrables du
+  client. Aucune image générée d'un produit INA, aucune vraie personne à l'image.
+- B est prévue le 17/12 à 19 h 30, A le samedi 19/12 vers 14 h (Mongazi les publie lui-même).
+- La première vidéo brute de la boutique (12/12, 16 000 vues, +82 abonnés) a montré que la boutique attire : si la
+  boutique change de façon visible, prévenir avant de refaire une vidéo. Sources :
+  `_studio-video/src/tiktok-ina/SCRIPT.md`, `_studio-video/src/tiktok-ina-b/SCRIPT.md`,
+  `_memoire/conversations/2026-12-17-teaser-ina-et-video-b.md`.

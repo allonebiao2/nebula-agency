@@ -3200,3 +3200,14 @@ défile (captures, QC, images de partage) injecte `html{scroll-snap-type:none!im
 Avant de poser ses photos dans un décor, les regarder ENSEMBLE sur la couleur du décor (planche) : les vues de face
 d'Évasion Passion avaient un verre givré bleuté, celles de Douce Vanille un verre crème. Le même produit peut avoir des
 photos chaudes et froides selon la lumière de la prise de vue.
+
+### 2026-12-17 · Une voix mixée en crête disparaît sous une musique compressée (TikTok INA, vidéo B)
+Voix et musique normalisées à -1 dBFS chacune : l'amapiano, très compressée, sonnait aussi fort que la voix, et Mongazi
+n'entendait pas la fille. Régler en sonie (voix -16 LUFS, musique -22), baisser la musique sous la parole en deux bandes
+(graves -6 dB, reste -14 dB), et **mesurer par transcription** (Whisper : 80 % puis 93 % des mots). À l'oreille on se
+trompe : quand on connaît le texte, on l'entend toujours. Détail : `_memoire/apprentissages/2026-12-17-mixage-voix-devant.md`.
+
+### 2026-12-17 · TikTok exige deux réglages qu'on ne cochait pas
+Lu dans ses règles : « Contenu généré par IA » dès qu'une voix ou une image IA a l'air vraie (nos voix ElevenLabs en
+sont), et « Divulgation du contenu commercial → Votre marque » dès qu'on vend. TikTok écrit que ni l'un ni l'autre ne
+réduit la diffusion ; sans eux, retrait possible ou sortie de « Pour toi ». Détail : `_knowledge/tiktok/ALGORITHME.md`.

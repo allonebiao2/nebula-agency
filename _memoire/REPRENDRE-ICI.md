@@ -1,11 +1,17 @@
 # REPRENDRE ICI
-## Point de reprise pour une session terminal · dernière mise à jour 2026-12-12
+## Point de reprise pour une session terminal · dernière mise à jour 2026-12-17
 
 > **À lire en premier** quand on ouvre une session sur ce dépôt.
 > Ce fichier dit où on en est, ce qui bloque, et par quoi commencer.
 > Il est mis à jour à chaque fin de session importante.
 
 ---
+
+> 🟣 **17/12 · TIKTOK NEBULA, les vidéos A et B de la boutique INA** → `_memoire/conversations/2026-12-17-teaser-ina-et-video-b.md`.
+> - B « Le pot qui reste » (voix refaite, 93 % des mots compris) : Mongazi la publie le 17/12 à 19 h 30 ; A « Le test de
+>   minuit » samedi vers 14 h. Deux réglages TikTok à chaque fois : « Contenu généré par IA », « Votre marque ».
+> - **Avant toute vidéo TikTok : relire `_knowledge/tiktok/ALGORITHME.md`** (l'algorithme, nos chiffres, la méthode).
+> - Ensuite : le relevé à 24 h dans TikTok Studio, et sa réponse sur l'étiquette IA de ses pubs (`EN-INSTANCE`).
 
 > 🔴🔴 **LA SESSION DU 09 AU 12/12 · BOUTIQUE 3D INA : REPRENDRE À LA LETTRE PRÈS** →
 > `_memoire/conversations/2026-12-12-boutique-ina-REPRENDRE-ICI.md`.

@@ -29,6 +29,8 @@
   racine du dépôt). Une vidéo est un programme : on change une question, on
   relance, la vidéo est refaite à l'identique. Les trois séries TikTok
   « oui / non » y sont montées à partir des cartes de `_cartes.py`.
+  **Avant toute vidéo TikTok : relire `_knowledge/tiktok/ALGORITHME.md`** (cocher « Contenu généré par IA » et
+  « Votre marque » ; la voix se mixe en sonie et se vérifie par transcription, cf. `pot_ina.py`).
   ⚠️ **Licence** : gratuite tant que NEBULA emploie **3 personnes au plus**,
   usage commercial compris, **mais on livre le MP4, jamais le projet** (si le
   client détient la propriété intellectuelle, les effectifs des deux sociétés
@@ -487,7 +489,8 @@
   prompts : https://claude.ai/artifact/GTZdNfrpwPfQXsXNEpLEc5, refaite par `python _studio-video/_outils/pub_fiche_prompts.py` ·
   `_memoire/videos-pub/projets/01-l-autre.md`.
 - **Deux consignes de Mongazi** : la pub **ne dit pas** qu'elle est faite avec l'IA ; le **français reste très simple**
-  (phrases courtes, mots de la rue).
+  (phrases courtes, mots de la rue). ⚠️ **Sur TikTok, l'étiquette IA reste exigée** pour une voix ou une image IA
+  réaliste (sans effet sur la diffusion, d'après TikTok) : à trancher par Mongazi (`EN-INSTANCE`).
 - ⛔ Jamais un produit généré présenté comme celui du client, jamais un faux témoignage, aucun visage réel sans accord
   écrit, **le client qui achète sait que c'est de l'IA**, on livre le MP4.
 - ✅ **Aucun filigrane visible** sur les générations Flow de Mongazi (vérifié par lui le 2026-11-16, boutique 3D).
