@@ -79,6 +79,27 @@ vues. Et un seul commentaire m'a dit la vérité. » À l'écran : le commentair
 l'iPhone où tourne la boutique. Trois leviers en 3 s : la preuve sociale (16 000, vrai), le mystère (quelle vérité ?),
 la tension (une critique). La 2e phrase lit le commentaire : le conflit arrive à 3 s.
 
+### 2.2 bis · L'accroche refaite (Mongazi, 17/12 : « pas “une seule personne m'a dit la vérité”, plus impactant,
+possible, mais pas trop négatif »)
+**20** : 1 « 16 000 personnes sont entrées dans une boutique sans murs » · 2 « Cette boutique n'a pas de porte » ·
+3 **« Il est minuit. Toutes les boutiques de Cotonou sont fermées… sauf une. »** · 4 « Cette boutique ne ferme jamais » ·
+5 « On m'a demandé si ça vend vraiment. Ce soir, je teste » · 6 « Un cadeau pour maman sans sortir du lit » · 7 « Tu
+n'entres ici qu'avec ton téléphone » · 8 « Après 16 000 vues, tout le monde m'a posé la même question » · 9 « La
+première boutique où on entre depuis son lit » (invérifiable, rejeté) · 10 « Regarde ce qui se passe quand tu touches
+un produit » · 11 « Cette boutique tient dans ta poche » · 12 « Minuit. Je fais mes courses. En pyjama. » · 13 « Ce
+n'est pas un jeu vidéo, c'est une boutique de Cotonou » · 14 « 16 000 vues, 237 favoris, une question : ça vend ? » ·
+15 **« Tout le monde dit que c'est beau. Moi, je veux savoir si ça vend. »** · 16 « 2 minutes pour le cadeau de
+maman » · 17 « Ton téléphone est une porte » · 18 « Dans ce monde, toutes les boutiques sont reliées » · 19 « Ici,
+personne ne te dira de ne pas toucher » · 20 « Une boutique ouverte jour et nuit ».
+**10** : 3 · 4 · 5 · 6 · 8 · 13 · 14 · 15 · 16 · 18.
+**5** : 3 (mystère, positif, vrai, et minuit est l'heure où ils regardent) · 15 (le défi est le mien, la tension du
+critique sans attaquer personne) · 14 (preuve chiffrée) · 6 (l'émotion) · 13 (la surprise).
+**1 · L'ULTIME : le 3, suivi du 15.** « Il est minuit. Toutes les boutiques de Cotonou sont fermées… sauf une. » (0 à
+3 s : rideaux baissés, puis l'écran du téléphone s'allume sur la boutique.) Puis : « Elle a fait seize mille vues.
+Tout le monde dit que c'est beau. Moi, je veux savoir si ça vend. » Le mystère d'abord, le défi ensuite, et la fin
+« ça vend, ou c'est juste beau ? » répond à la 2e phrase. Plus rien de négatif : l'aveu devient « on m'a dit que
+c'était lent au téléphone. C'était vrai. On l'a réparé. »
+
 ### 2.3 La structure et la durée
 **20** : 15 s choc · 30 s preuve brute · 45 s mission · **70 s en actes avec chrono** · 90 s storytime · 2 min
 making-of · série en 3 parties · liste « 3 raisons » · avant/après en écran partagé · plan-séquence sans coupe ·

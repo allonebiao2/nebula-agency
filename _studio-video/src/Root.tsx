@@ -25,6 +25,8 @@ import {Tiktok2011} from './tiktok-20-11/Tiktok';
 import {DUREE as TK2011_DUREE, FPS as TK2011_FPS, HAUTEUR as TK2011_H, LARGEUR as TK2011_L} from './tiktok-20-11/donnees';
 import {PubEcranNebula169Film, PubEcranNebulaTikTokPiece} from './pub-ecran-nebula/PubEcran';
 import {Viral as TiktokHillaryViral, DUREE as TKHV_DUREE, FPS as TKHV_FPS, L as TKHV_L, H as TKHV_H} from './tiktok-hillary/Viral';
+import {Teaser as TiktokInaTeaser, DUREE as TKINA_DUREE, FPS as TKINA_FPS, L as TKINA_L, H as TKINA_H} from './tiktok-ina/Teaser';
+import {Pot as TiktokInaPot, DUREE as TKPOT_DUREE, FPS as TKPOT_FPS, L as TKPOT_L, H as TKPOT_H} from './tiktok-ina-b/Pot';
 import {DUREE as PUBECRAN_DUREE, ECRAN as PUBECRAN_169, FPS as PUBECRAN_FPS, TIKTOK as PUBECRAN_916} from './pub-ecran-nebula/donnees';
 
 /** TikTok : vertical plein cadre, 1080x1920. */
@@ -75,6 +77,14 @@ export const Racine: React.FC = () => (
 		    Son à part : `python _outils/tiktok_hillary_son.py`. Rendu à UN onglet :
 		    `node _outils/rendu_morceaux.mjs tiktok-hillary-viral 150 1 public/tiktok-hillary/mix-viral.wav`. */}
 		<Composition id="tiktok-hillary-viral" component={TiktokHillaryViral} durationInFrames={TKHV_DUREE} fps={TKHV_FPS} width={TKHV_L} height={TKHV_H} />
+		{/* TikTok NEBULA · teaser de la boutique 3D INA, « Le test de minuit » (2026-12-17). Son à part :
+		    `python _outils/teaser_ina.py` (écrit aussi `minutage.json`). Rendu à UN onglet :
+		    `node _outils/rendu_morceaux.mjs tiktok-ina-teaser 150 1 public/tiktok-ina/mix-teaser.wav`. */}
+		<Composition id="tiktok-ina-teaser" component={TiktokInaTeaser} durationInFrames={TKINA_DUREE} fps={TKINA_FPS} width={TKINA_L} height={TKINA_H} />
+		{/* TikTok NEBULA · vidéo B « Le pot qui reste » (2026-12-17) : le Baume Pailleté parle (boîte de dialogue de jeu).
+		    Son et minutage : `python _outils/pot_ina.py` (estimé sans la voix). Rendu à UN onglet :
+		    `node _outils/rendu_morceaux.mjs tiktok-ina-pot 150 1 public/tiktok-ina-b/mix-pot.wav`. */}
+		<Composition id="tiktok-ina-pot" component={TiktokInaPot} durationInFrames={TKPOT_DUREE} fps={TKPOT_FPS} width={TKPOT_L} height={TKPOT_H} />
 
 		{/* La pub « écran filmé, motion design » (21/11/2026) : le film 16:9, puis le même film sur un moniteur dans
 		    une pièce sombre, en 9:16. Tout le minutage vient de `pub-ecran-nebula/minutage.json` (`_outils/caler_voix.py`). */}
