@@ -9,12 +9,12 @@
 >
 > 🙋 attend une réponse ou un geste de Mongazi · 🤖 Claude peut le faire · 🕰️ plus tard, exprès
 >
-> Dernière mise à jour : **2026-12-14**.
+> Dernière mise à jour : **2026-12-17**.
 
 ---
 
 ## 1. À reprendre bientôt
-- 🙋 **Olivia · WE ARE EVERYONE** (14/12, proche de Mongazi, OFFERTE) : boutique 3D « La cour de lumière » **en aperçu** (https://apercu.wae-boutique.pages.dev, `noindex`), plan noté **34/90** le 16/12 ; validation d'Olivia le 22/12, **ouverture le mer. 23/12** ; 🙋 ses vidéos, sa liste (prix, tailles, couleurs), son numéro WhatsApp, le fichier de son logo ; ⏳ **À L'OUVERTURE (Mongazi, 16/12) : WAE dans l'univers NEBULA**, sa sortie vers les autres lieux avec un voyage à son style (« le claustra vous emmène ») et WAE ajoutée aux listes `UNIVERS` de la boutique INA et de `monde/socle/univers.js`. Dossier PRIVÉ `nebula-apercus/we-are-everyone/` (lire `PLAN-100K.md`, section « Après »).
+- 🙋 **Olivia · WE ARE EVERYONE** (14/12, proche de Mongazi, OFFERTE) : boutique 3D « La cour de lumière » **en aperçu** (https://apercu.wae-boutique.pages.dev, `noindex`), plan noté **38/90** le 17/12 (15 vagues, une à la fois ; V1 les rayons et V2 les vrais bruits faites, V3 la visite guidée ensuite) ; 🙋 un matin, cocher la case Cloudflare de VidoGrid pour générer ses ambiances (7 prompts prêts, journal V2 du plan) ; validation d'Olivia le 22/12, **ouverture le mer. 23/12** ; 🙋 ses vidéos, sa liste (prix, tailles, couleurs), son numéro WhatsApp, le fichier de son logo ; ⏳ **À L'OUVERTURE (Mongazi, 16/12) : WAE dans l'univers NEBULA**, sa sortie vers les autres lieux avec un voyage à son style (« le claustra vous emmène ») et WAE ajoutée aux listes `UNIVERS` de la boutique INA et de `monde/socle/univers.js`. Dossier PRIVÉ `nebula-apercus/we-are-everyone/` (lire `PLAN-100K.md`, section « Après »).
 - 🙋 **TikTok NEBULA · les vidéos A et B de la boutique INA** (17/12) : B « Le pot qui reste » (31 s, voix refaite, 93 % des mots compris) à publier par Mongazi **jeudi 17/12 à 19 h 30**, A « Le test de minuit » (75 s) **samedi 19/12 vers 14 h**, chacune avec les réglages « Contenu généré par IA » et « Divulgation du contenu commercial → Votre marque » ; **relevé à 24 h** dans TikTok Studio (vendredi 18/12, 19 h 30) ; Polaris n'a pas relu B. `_studio-video/src/tiktok-ina-b/SCRIPT.md` · `_knowledge/tiktok/ALGORITHME.md`.
 - 🙋 **Pub-teaser NEBULA « C'EST TON SALON, ÇA ? »** (14/12, scénario validé, 27 s TikTok, le vrai salon 3D d'Hillary révélé à 18 s) : attend l'accord écrit d'Hillary et le choix « elle à l'image ou visage caché » ; Mongazi reprend dans une autre discussion. Renvoi : `_memoire/videos-pub/projets/03-c-est-ton-salon.md`.
 - 🙋 **MARYSE (client 14)** : aperçu EN LIGNE (https://apercu.maryse.pages.dev) avec **ses 3 vraies bougies et son coffret en
