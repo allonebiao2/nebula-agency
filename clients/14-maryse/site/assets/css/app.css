@@ -29,11 +29,12 @@
    le titre · la bougie allumée et ses trois notes · la vitrine · puis la suite, une seule zone plus haute que l'écran, où
    rien n'aimante (on y lit librement). ⚠️ Pas de scroll-padding sur la racine : il décalait chaque arrêt de la hauteur de
    la barre (la vitrine s'arrêtait à 92 %). Les ancres gardent leur marge par scroll-margin. */
-html { -webkit-text-size-adjust: 100%; scroll-snap-type: y mandatory; }
-#heros, #vitrine, .cran { scroll-snap-align: start; scroll-snap-stop: always; }
-.cran { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
-.cran-notes { top: 88vh; }   /* 0,8 du parcours du héros (110vh) : la bougie brûle, ses trois notes sont sorties */
-.suite { scroll-snap-align: start; }
+/* 18/12 (Mongazi : « on va juste enlever le 3D scrolling, c'est ça qui rend ce catalogue bizarre ») : la page défile
+   comme une page. Plus d'arrêts forcés (scroll-snap), plus de héros de 210vh qui retenait le défilement : chaque écran
+   fait la hauteur de l'écran, et les boutons y mènent en glissant (app.js). */
+html { -webkit-text-size-adjust: 100%; }
+:root { --ecran: 100vh; }
+@supports (height: 100svh) { :root { --ecran: 100svh; } }
 .suite > section { scroll-margin-top: var(--barre); }
 body { margin: 0; background: var(--papier); color: var(--encre); font: 16px/1.55 var(--texte); overflow-x: clip; }
 img, svg { display: block; max-width: 100%; }
@@ -89,15 +90,21 @@ em { font-style: normal; color: var(--or-texte); }
 .btn-panier.secousse { animation: secousse .5s var(--douce); }
 @keyframes secousse { 30% { transform: scale(1.18); } 60% { transform: scale(.94); } }
 
-/* ── le voyage : trois calques collants (fond, scène 3D, contenu) ───────── */
+/* ── les deux premiers écrans : le fond, la 3D, le contenu (trois calques, rien de collant) ───────── */
 #voyage { position: relative; isolation: isolate; }
-.fond, #scene { position: sticky; top: 0; height: 100vh; width: 100%; margin-bottom: -100vh; display: block; }
-.fond { z-index: 0; overflow: hidden; background: var(--beige); }
+.fond { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--beige); }
+.fond-heros, .fond-vitrine { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+.fond-heros { top: 0; }
+.fond-vitrine { top: 50%; }
+/* la photo de la 3D, posée sur l'écran qu'on vient de quitter (app.js) : il s'en va avec sa bougie, sans saut */
+.cliche { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; pointer-events: none; }
+.cliche.vue { opacity: 1; }
 /* le passage du dessin d'attente à la 3D : court (13/12). Lent, on voyait deux bougies l'une dans l'autre. D'ordinaire il a
    lieu SOUS le chargement ; on ne le voit que sur un réseau lent, quand le chargement a dû s'effacer avant la 3D. */
-#scene { z-index: 1; pointer-events: none; opacity: 0; transition: opacity .45s ease-out; }
+#scene { position: absolute; left: 0; top: 0; width: 100%; height: var(--ecran); display: block; z-index: 1; pointer-events: none;
+  opacity: 0; transition: opacity .45s ease-out; }
 #scene.pret { opacity: 1; }
-#heros, #vitrine { position: relative; z-index: 2; }
+#heros, #vitrine { position: relative; z-index: 2; height: var(--ecran); }
 
 /* le mur est un ENDUIT poli (stuc.webp, cuit par matieres.py) ; la MISE AU POINT (app.js) baisse son opacité : le
    dessin de la chaux s'efface dans le beige, comme un fond qui sort de la netteté (un seul calque, rien n'est redessiné) */
@@ -123,7 +130,7 @@ em { font-style: normal; color: var(--or-texte); }
   opacity: 0; transition: opacity 2.8s cubic-bezier(.3, 0, .2, 1) .35s; }
 .arrive .fond-lumiere::before { opacity: 1; }
 .geant { position: absolute; left: 0; right: 0; top: calc(var(--barre) + 2vh); display: grid; justify-items: center; pointer-events: none;
-  will-change: transform, opacity; }
+  transition: opacity .5s ease-out; }
 .geant span { grid-area: 1 / 1; font: clamp(96px, 23vw, 400px)/.86 var(--display); letter-spacing: .02em; white-space: nowrap;
   will-change: opacity; }
 /* son nom en FEUILLE D'OR posée sur l'enduit : l'or brossé dans les lettres (background-clip), et dessous un relief
@@ -148,7 +155,7 @@ em { font-style: normal; color: var(--or-texte); }
   14%, 82% { opacity: .85; }
   100% { opacity: 0; -webkit-mask-position: 10% 0; mask-position: 10% 0; } }
 
-.monde { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
+.monde { position: absolute; inset: 0; }
 /* le monde de couleur est une CIRE (cire-voile.webp : marbrures et givre en voile transparent), le nom y est GRAVÉ (arête claire
    dessous, ombre dessus), et ce mur du fond glisse moins vite que les produits (--mur, posé par app.js) */
 .monde-couche { position: absolute; inset: 0; overflow: hidden; font: clamp(54px, 9.5vh, 120px)/1 var(--display);
@@ -178,8 +185,7 @@ em { font-style: normal; color: var(--or-texte); }
   background: radial-gradient(closest-side, rgba(60, 40, 20, .28), transparent); opacity: 0; }
 
 /* ── le héros ──────────────────────────────────────────────────────────── */
-#heros { height: 210vh; }
-.heros-cadre { position: sticky; top: 0; height: 100vh; }
+.heros-cadre { position: relative; height: 100%; }
 .produit-2d { position: absolute; left: 50%; top: 52%; width: min(34vh, 52vw); transform: translate(-50%, -50%); transition: opacity .4s ease-in; }
 .produit-2d svg, .produits-2d svg { width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(60, 40, 20, .18)); }
 .cache-2d .produit-2d, .cache-2d .produits-2d { opacity: 0; pointer-events: none; }
@@ -231,7 +237,7 @@ em { font-style: normal; color: var(--or-texte); }
 @keyframes glisser { 0%, 100% { transform: scaleY(.4); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } }
 
 /* ── la vitrine ───────────────────────────────────────────────────────── */
-#vitrine { height: 100vh; overflow: hidden; }
+#vitrine { overflow: hidden; }
 .vitrine-titre { position: absolute; left: 50%; top: calc(var(--barre) + 16px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
   text-align: center; display: grid; gap: 4px; padding: 10px 22px 11px; border-radius: 999px; background: url("../images/papier-fond.webp") 0 0 / 512px, var(--papier);
   box-shadow: 0 1px 2px rgba(43, 28, 20, .12), 0 10px 26px -18px rgba(43, 28, 20, .5), inset 0 1px 0 rgba(255, 252, 245, .8); pointer-events: none; }
@@ -321,7 +327,6 @@ em { font-style: normal; color: var(--or-texte); }
   filter: brightness(.62) saturate(.85) drop-shadow(0 4px 4px rgba(58, 32, 12, .3)) drop-shadow(0 16px 18px rgba(58, 32, 12, .26));
   transform: translateY(12px) scale(.97); transition: filter 1.6s var(--douce), transform 1.5s var(--douce); }
 .arche-large { padding-inline: 5%; padding-bottom: 13%; }
-.arche-dessus img { object-position: 50% 62%; }
 .piliers li.vu .arche::before { opacity: 1; }
 .piliers li.vu .arche img { transform: none;
   filter: brightness(1) saturate(1) drop-shadow(0 4px 4px rgba(58, 32, 12, .3)) drop-shadow(0 16px 18px rgba(58, 32, 12, .26)); }
@@ -595,15 +600,28 @@ em { font-style: normal; color: var(--or-texte); }
 .btn-conseil svg { width: 23px; height: 23px; flex: none; }
 .btn-conseil:hover { transform: translateY(-1px); }
 .btn-conseil:focus-visible, .cs-feuille :focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
-.conseil-bulle { position: absolute; z-index: 2; top: calc(100% + 10px); right: 56px; width: max-content; max-width: 230px; margin: 0;
-  padding: 11px 42px 11px 15px; border-radius: 16px 4px 16px 16px; background: var(--ivoire); color: var(--encre);
-  font: 500 14px/1.35 var(--texte); box-shadow: inset 0 0 0 1px rgba(185, 141, 74, .4), 0 16px 30px -16px rgba(20, 12, 7, .6);
+/* LA CONSEILLÈRE QUI VIENT À VOUS (18/12) : sa bulle, sous son bouton. Son emblème, une phrase, et des choix qu'on
+   touche (une envie, un verre et son prix, finir la commande) : elle aide à choisir et fait passer à l'achat. */
+.conseil-bulle { position: absolute; z-index: 2; top: calc(100% + 10px); right: 56px; width: 318px; max-width: calc(100vw - 24px); margin: 0;
+  display: grid; grid-template-columns: 34px 1fr; gap: 10px 11px; align-items: start;
+  padding: 13px 40px 14px 13px; border-radius: 18px 4px 18px 18px; background: var(--ivoire); color: var(--encre);
+  font: 500 14px/1.4 var(--texte); box-shadow: inset 0 0 0 1px rgba(185, 141, 74, .4), 0 18px 34px -16px rgba(20, 12, 7, .62);
   opacity: 0; transform: translateY(-6px); transition: opacity .35s, transform .35s var(--douce); pointer-events: none; }
 .conseil-bulle.vue { opacity: 1; transform: none; pointer-events: auto; }
-.conseil-bulle b { font-weight: 700; }
-.conseil-bulle button { position: absolute; top: 0; right: 0; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none;
+html.bulle-vue .barre { z-index: 61; }   /* le bouton du son (fixe, plan 60) passe derrière la bulle */
+.cb-visage { width: 34px; height: 34px; padding: 5px 8px; box-sizing: border-box; border-radius: 50%; object-fit: contain;
+  background: url("../images/lin-sombre.webp") 0 0 / 120px, var(--chocolat); }
+.cb-texte { margin: 0; align-self: center; text-wrap: pretty; }
+.cb-choix { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; }
+.cb-choix:empty { display: none; }
+.cb-choix button { min-height: 38px; padding: 0 13px; border-radius: 999px; cursor: pointer; font: 600 13px/1 var(--texte);
+  border: 1px solid rgba(125, 87, 38, .45); background: rgba(255, 252, 245, .7); color: var(--encre); transition: background-color .2s, transform .15s; }
+.cb-choix button:hover { background: #fffaf0; }
+.cb-choix button:active { transform: scale(.97); }
+.cb-choix .cb-or { border-color: transparent; color: #2b1d14; background: url("../images/or.webp") 0 0 / 150px, #c9a061;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 226, .55), 0 6px 14px -8px rgba(74, 46, 24, .6); }
+.conseil-bulle .fermer-bulle { position: absolute; top: 2px; right: 2px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none;
   color: var(--encre-2); font: 400 20px/1.3 var(--texte); cursor: pointer; }
-.conseil-bulle .ouvrir { all: unset; cursor: pointer; }
 
 .conseil { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
 .conseil[hidden] { display: none; }
@@ -713,7 +731,7 @@ html.conseil-ouvert { overflow: hidden; }
   .btn-conseil .btn-conseil-mot { display: none; }
   .btn-panier { width: 44px; height: 44px; }
   .onglets button { padding: 0 10px; }
-  .conseil-bulle { right: 52px; }
+  .conseil-bulle { right: -4px; width: min(340px, calc(100vw - 20px)); }
 }
 @media (max-width: 380px) {
   .barre { padding-left: 10px; padding-right: 10px; gap: 6px; }

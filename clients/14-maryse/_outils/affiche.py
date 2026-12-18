@@ -34,10 +34,8 @@ if "--sans-3d" not in sys.argv or not os.path.exists(hero):
         pg.wait_for_selector("#scene.pret", timeout=60000)
         pg.wait_for_selector("body.arrive", timeout=20000)   # après l'arrivée et le reflet sur son nom
         # 13/12 au soir : en HAUT, la bougie allumée par l'arrivée, son nom en or net, sans les cartes du site.
-    # ⚠️ l'arrêt sur étape (scroll-snap) AIMANTE scrollTo : sans ceci, la page revenait en haut et la carte du site
-        # (avec son bouton « Voir les produits ») se retrouvait sur l'affiche
-        pg.add_style_tag(content="html{scroll-snap-type:none!important}")
-        pg.evaluate("window.scrollTo(0, 0)"); time.sleep(4.4)
+        # 18/12 : ses notes sortent seules après l'arrivée puis rentrent (le souffle, app.js) : on attend la bougie au repos
+        pg.evaluate("window.scrollTo(0, 0)"); time.sleep(9.0)
         pg.add_style_tag(content="#chargement,.nb-son,.barre,.verre-accroche,.verre-senteurs,.notes,.glisser{display:none!important}")
         time.sleep(0.5); pg.screenshot(path=hero); nav.close()
 

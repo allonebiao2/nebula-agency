@@ -1016,7 +1016,8 @@ export async function creerScene({ canvas, produits, faible = false }) {
     // les notes qui s'échappent du pot (héros seulement)
     const sorties = [];
     const mobile = L < 760;
-    const buts = mobile ? [[-0.42, 1.69, 0.3], [0.44, 1.44, 0.2], [-0.4, 1.2, 0.42]] : [[-1.05, 0.86, 0.3], [1.05, 0.6, 0.2], [-0.95, 0.3, 0.45]];
+    // au PC (18/12), toutes AU-DESSUS des deux panneaux du héros : ils ne s'effacent plus pour elles (plus de défilement 3D)
+    const buts = mobile ? [[-0.42, 1.69, 0.3], [0.44, 1.44, 0.2], [-0.4, 1.2, 0.42]] : [[-1.05, 1.32, 0.3], [1.05, 1.1, 0.2], [-0.95, 0.86, 0.45]];
     notes.forEach((s, i) => {
       const a = etape(0.2 + i * 0.12, 0.42 + i * 0.12, p) * (1 - etape(0.0, 0.45, t));
       const tour = (1 - a) * 2.4 + temps * 0.25;

@@ -27,6 +27,8 @@
   « Document »). **16/12 : son nom de domaine proposé** (`marysebougies.com` conseillé, 30 000 F puis 20 000 F par an,
   rien d'acheté, message dans « À envoyer »). Puis : production `main` (repasser `og:image`, `og:url` et `canonical` sur
   son domaine, ou sur maryse.pages.dev sans domaine), affiche et QR refaits, envoi de l'affiche, **30 000 F**.
+  **18/12 : ses photos de studio posées, plus de 3D au défilement, la conseillère qui vient à vous** (aperçu `cc1c5a2b`).
+  À lui demander : **Nuit Divine avec rose et deux mèches (la 3D) ou sans (ses photos du 18/12) ?**, et son avis.
   Renvoi : `clients/14-maryse/CONTEXT.md`.
 - 🙋 **Mongazi : redémarrer le PC** (13/12) : son Chrome reste bloqué (un processus que seul un redémarrage libère ; Edge marche).
 - 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).

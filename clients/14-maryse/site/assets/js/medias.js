@@ -2,42 +2,43 @@
 export const MEDIAS = {
   "douce-vanille": {
     "photos": [
-      "assets/images/produits/douce-vanille/douce-vanille-03.webp",
-      "assets/images/produits/douce-vanille/douce-vanille-07.webp",
-      "assets/images/produits/douce-vanille/douce-vanille-01.webp",
+      "assets/images/produits/douce-vanille/douce-vanille-08.webp",
       "assets/images/produits/douce-vanille/douce-vanille-05.webp",
-      "assets/images/produits/douce-vanille/douce-vanille-06.webp"
+      "assets/images/produits/douce-vanille/douce-vanille-09.webp",
+      "assets/images/produits/douce-vanille/douce-vanille-10.webp"
     ],
     "hd": [
       {
-        "src": "assets/images/produits/douce-vanille/douce-vanille-03-hd.webp",
-        "x": 2.79
-      },
-      {
-        "src": "assets/images/produits/douce-vanille/douce-vanille-07-hd.webp",
-        "x": 2.4
-      },
-      {
-        "src": "assets/images/produits/douce-vanille/douce-vanille-01-hd.webp",
-        "x": 2.88
+        "src": "assets/images/produits/douce-vanille/douce-vanille-08-hd.webp",
+        "x": 1.79
       },
       {
         "src": "assets/images/produits/douce-vanille/douce-vanille-05-hd.webp",
         "x": 2.22
       },
       {
-        "src": "assets/images/produits/douce-vanille/douce-vanille-06-hd.webp",
-        "x": 2.72
+        "src": "assets/images/produits/douce-vanille/douce-vanille-09-hd.webp",
+        "x": 1.69
+      },
+      {
+        "src": "assets/images/produits/douce-vanille/douce-vanille-10-hd.webp",
+        "x": 1.55
       }
     ],
     "detourees": true,
+    "verres": [
+      null,
+      null,
+      "clair",
+      "clair"
+    ],
     "corps": {
       "cire": "assets/images/produits/douce-vanille/cire.webp",
       "vierge": "assets/images/produits/douce-vanille/cire-vierge.webp",
       "bas": 0.049,
       "haut": 0.625,
       "niveau": 0.655,
-      "teinteCire": "#e7e2d8",
+      "teinteCire": "#f7f2e7",
       "verre": "givre",
       "logo": "assets/images/entete-etiquette.webp",
       "logoL": 0.48,
@@ -65,32 +66,22 @@ export const MEDIAS = {
   },
   "evasion-passion": {
     "photos": [
-      "assets/images/produits/evasion-passion/evasion-passion-01.webp",
-      "assets/images/produits/evasion-passion/evasion-passion-03.webp",
-      "assets/images/produits/evasion-passion/evasion-passion-04.webp",
-      "assets/images/produits/evasion-passion/evasion-passion-05.webp",
-      "assets/images/produits/evasion-passion/evasion-passion-06.webp"
+      "assets/images/produits/evasion-passion/evasion-passion-08.webp",
+      "assets/images/produits/evasion-passion/evasion-passion-09.webp",
+      "assets/images/produits/evasion-passion/evasion-passion-04.webp"
     ],
     "hd": [
       {
-        "src": "assets/images/produits/evasion-passion/evasion-passion-01-hd.webp",
-        "x": 2.64
+        "src": "assets/images/produits/evasion-passion/evasion-passion-08-hd.webp",
+        "x": 1.63
       },
       {
-        "src": "assets/images/produits/evasion-passion/evasion-passion-03-hd.webp",
-        "x": 2.43
+        "src": "assets/images/produits/evasion-passion/evasion-passion-09-hd.webp",
+        "x": 1.69
       },
       {
         "src": "assets/images/produits/evasion-passion/evasion-passion-04-hd.webp",
         "x": 2.66
-      },
-      {
-        "src": "assets/images/produits/evasion-passion/evasion-passion-05-hd.webp",
-        "x": 3.4
-      },
-      {
-        "src": "assets/images/produits/evasion-passion/evasion-passion-06-hd.webp",
-        "x": 3.48
       }
     ],
     "detourees": true,
@@ -100,7 +91,7 @@ export const MEDIAS = {
       "bas": 0.0694,
       "haut": 0.625,
       "niveau": 0.655,
-      "teinteCire": "#e7e2d8",
+      "teinteCire": "#f3efe4",
       "verre": "givre",
       "logo": "assets/images/entete-etiquette.webp",
       "logoL": 0.48,
@@ -124,29 +115,27 @@ export const MEDIAS = {
   },
   "nuit-divine": {
     "photos": [
-      "assets/images/produits/nuit-divine/nuit-divine-03.webp",
-      "assets/images/produits/nuit-divine/nuit-divine-02.webp",
-      "assets/images/produits/nuit-divine/nuit-divine-04.webp"
+      "assets/images/produits/nuit-divine/nuit-divine-05.webp",
+      "assets/images/produits/nuit-divine/nuit-divine-06.webp"
     ],
     "hd": [
-      null,
       {
-        "src": "assets/images/produits/nuit-divine/nuit-divine-02-hd.webp",
-        "x": 2.62
+        "src": "assets/images/produits/nuit-divine/nuit-divine-05-hd.webp",
+        "x": 1.66
       },
       {
-        "src": "assets/images/produits/nuit-divine/nuit-divine-04-hd.webp",
-        "x": 2.25
+        "src": "assets/images/produits/nuit-divine/nuit-divine-06-hd.webp",
+        "x": 1.58
       }
     ],
     "detourees": true,
     "corps": {
       "cire": "assets/images/produits/nuit-divine/cire.webp",
       "vierge": "assets/images/produits/nuit-divine/cire-vierge.webp",
-      "bas": 0.1458,
+      "bas": 0.1461,
       "haut": 0.625,
       "niveau": 0.655,
-      "teinteCire": "#e7e2d8",
+      "teinteCire": "#f8f3e8",
       "verre": "clair",
       "logo": "assets/images/entete-etiquette.webp",
       "logoL": 0.48,

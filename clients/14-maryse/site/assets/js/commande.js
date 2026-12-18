@@ -5,8 +5,8 @@
 // LES VERRES (16/12) : une ligne = un produit ET son verre (`v`) ; Douce Vanille givrée et transparente font deux lignes,
 // chacune à son prix. Un ancien panier sans verre prend celui des photos.
 
-import { svgProduit } from "./dessins.js?v=20261216e";
-import { courtDe, plusieursVerres, formatDe, prixDe } from "./catalogue.js?v=20261216e";
+import { svgProduit } from "./dessins.js?v=20261218a";
+import { courtDe, plusieursVerres, formatDe, prixDe } from "./catalogue.js?v=20261218a";
 
 const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -101,6 +101,7 @@ export function commande({ maison, produits, son = null, surChangement = () => {
     try { localStorage.setItem(CLE_FICHE, JSON.stringify({ prenom: f.prenom, tel: f.tel, adresse: f.adresse })); } catch (er) { /* rien */ }
     son?.jouer("cristal");
     window.open("https://wa.me/" + maison.whatsapp + "?text=" + encodeURIComponent(message(f)), "_blank", "noopener");
+    dispatchEvent(new Event("maryse:commande"));   // 18/12 : la conseillère cesse de proposer d'envoyer ce qui est parti
   });
 
   let dernierFocus = null;

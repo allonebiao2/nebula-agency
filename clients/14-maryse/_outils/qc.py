@@ -129,19 +129,45 @@ with sync_playwright() as pw:
         verif("le chargement s'est retiré (la 3D prête, ou 6,5 s au plus)", retire)
         verif("le chargement a démarré son logo (masque décodé)", page.evaluate("document.querySelector('#chargement').classList.contains('pret')"))
         time.sleep(1.4)
-        # 13/12 : chaque défilement s'arrête sur la FIN d'une animation (Mongazi : « il faut que chaque scroll tombe sur la
-        # fin d'une animation »). Un défilement programmé est aimanté comme un geste : on vise ENTRE deux étapes, on doit
-        # retomber pile sur l'une d'elles, l'animation finie.
-        def arret(vise):
-            page.evaluate(f"window.scrollTo(0, Math.round({vise} * innerHeight))"); time.sleep(1.4)
-            return page.evaluate("""({ y: +(scrollY / innerHeight).toFixed(3), p: +__maryse.etat.p.toFixed(3), t: +__maryse.etat.t.toFixed(3),
-              vitrine: +(document.querySelector('#vitrine').offsetTop / innerHeight).toFixed(3) })""")
-        a = arret(0.6)
-        verif("arrêt sur étape : à mi-chemin du héros, on tombe sur la bougie allumée, ses notes sorties",
-              abs(a["y"] - 0.88) < 0.01 and a["p"] >= 0.79, str(a))
-        a = arret(a["vitrine"] - 0.35)
-        verif("arrêt sur étape : juste avant la vitrine, on tombe sur la vitrine arrivée",
-              abs(a["y"] - a["vitrine"]) < 0.01 and a["t"] > 0.98, str(a))
+        # 18/12 · LA CONSEILLÈRE VIENT À VOUS : quelques secondes après l'arrivée, sa bulle propose trois envies
+        try:
+            page.wait_for_selector(".conseil-bulle.vue", timeout=9000); bulle = True
+        except Exception:
+            bulle = False
+        cb = page.evaluate("""(() => { const b = document.querySelector('.conseil-bulle'), r = b.getBoundingClientRect();
+          return { texte: b.querySelector('.cb-texte').textContent, choix: [...b.querySelectorAll('.cb-choix button')].map((x) => x.textContent),
+                   dedans: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight }; })()""")
+        verif("la conseillère aborde le visiteur quelques secondes après l'arrivée (trois envies à toucher)",
+              bulle and "Vous cherchez une bougie pour quoi" in cb["texte"] and cb["choix"] == ["Me détendre", "Mieux dormir", "Offrir un cadeau"], str(cb))
+        verif("sa bulle tient dans l'écran", cb["dedans"], str(cb))
+        page.click(".conseil-bulle .fermer-bulle"); time.sleep(0.6)
+        verif("« × » la fait taire pour la visite", page.evaluate("document.querySelector('.conseil-bulle').hidden && sessionStorage.getItem('maryse-conseil-stop') === '1'"))
+        # 18/12 · PLUS DE 3D AU DÉFILEMENT (Mongazi : « enlever le 3D scrolling ») : pas d'arrêts forcés, des écrans de
+        # la hauteur de l'écran, et la page reste où on la laisse
+        d = page.evaluate("""({ snap: getComputedStyle(document.documentElement).scrollSnapType, heros: document.querySelector('#heros').offsetHeight,
+          vitrine: document.querySelector('#vitrine').offsetHeight, H: innerHeight })""")
+        verif("la page défile comme une page : aucun arrêt forcé, héros et vitrine de la hauteur de l'écran",
+              d["snap"] in ("none", "") and abs(d["heros"] - d["H"]) <= 2 and abs(d["vitrine"] - d["H"]) <= 2, str(d))
+        page.evaluate("window.scrollTo({ top: Math.round(0.37 * innerHeight), behavior: 'instant' })"); time.sleep(1.2)
+        y = page.evaluate("+(scrollY / innerHeight).toFixed(3)")
+        verif("la page reste où on la laisse (plus d'aimant)", abs(y - 0.37) < 0.01, str(y))
+        page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' }); __maryse.souffler()"); time.sleep(2.6)
+        n = page.evaluate("""({ p: +__maryse.etat.p.toFixed(2), actif: __maryse.actif,
+          vues: [...document.querySelectorAll('.note')].filter((e) => +getComputedStyle(e).opacity > 0.5).length })""")
+        verif("ses notes sortent seules du pot, sans qu'on fasse défiler", n["actif"] == "heros" and n["p"] >= 0.8 and n["vues"] == 3, str(n))
+        # 18/12 : les panneaux ne s'effacent plus pour elles ; aucune note ne recouvre un panneau, la barre ni l'autre note
+        ch = page.evaluate("""(() => { const R = (e) => e.getBoundingClientRect(), x = (a, b) => !(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+          const obst = ['.verre-accroche', '.verre-senteurs', '.barre'].map((s) => [s, R(document.querySelector(s))]).filter(([, r]) => r.width && r.height);
+          const notes = [...document.querySelectorAll('.note')].filter((e) => +getComputedStyle(e).opacity > 0.5).map(R), out = [];
+          notes.forEach((n, i) => { obst.forEach(([s, r]) => { if (x(n, r)) out.push('note ' + i + ' sur ' + s); });
+            notes.forEach((m, j) => { if (j > i && x(n, m)) out.push('notes ' + i + '/' + j); }); });
+          return out; })()""")
+        verif("ses notes ne recouvrent ni un panneau, ni la barre, ni une autre note", not ch, str(ch))
+        page.evaluate("window.scrollTo({ top: document.querySelector('#vitrine').offsetTop, behavior: 'instant' })"); time.sleep(1.4)
+        v = page.evaluate("""({ actif: __maryse.actif, t: __maryse.etat.t, cliche: document.querySelector('.fond-heros .cliche').classList.contains('vue'),
+          haut: Math.round(document.querySelector('#scene').getBoundingClientRect().top) })""")
+        verif("la vitrine reçoit la 3D quand on y arrive, le héros garde la photo de sa bougie",
+              v["actif"] == "vitrine" and v["t"] == 1 and v["cliche"] and abs(v["haut"]) <= 2, str(v))
         page.evaluate("window.scrollTo(0, 0)"); time.sleep(1.4)
         # 13/12 : Safari (iPhone) n'appliquait pas background-blend-mode, les matières grises couvraient tout le catalogue
         melanges = page.evaluate("""[...document.querySelectorAll('*')].filter((e) => getComputedStyle(e).backgroundBlendMode

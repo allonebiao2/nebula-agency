@@ -6,7 +6,7 @@
 // ⛔ Jamais un prix inventé : `prix: null` affiche « Prix sur demande » et le message le dit.
 // ⛔ Aucune photo générée présentée comme un produit de Maryse.
 
-import { MEDIAS } from "./medias.js?v=20261216e";
+import { MEDIAS } from "./medias.js?v=20261218a";
 
 export const MAISON = {
   nom: "MARYSE",
@@ -32,8 +32,9 @@ export const FAMILLES = [
 // recherchés. La différence se situe essentiellement au niveau du contenant et de la présentation. »
 // Chaque parfum se vend dans les deux : `formats` donne, PAR PARFUM, le prix de chaque verre (toujours givré d'abord,
 // l'ordre de son message), et `verre` dit lequel ses photos montrent. Un parfum à un autre prix = sa propre liste.
-// ⚠️ À lui faire confirmer : Évasion Passion en verre transparent (7 000 F) et Nuit Divine en verre givré (12 000 F,
-// le verre de son coffret) découlent de sa règle « plusieurs gammes de prix pour un même parfum », pas d'une photo.
+// Ses photos du 18/12 CONFIRMENT : Douce Vanille givrée 12 000 F et transparente 7 000 F, Évasion Passion givrée 12 000 F,
+// Nuit Divine transparente 7 000 F. ⚠️ Encore à lui faire confirmer : Évasion Passion en verre transparent (7 000 F) et
+// Nuit Divine en verre givré (12 000 F, le verre de son coffret), qui découlent de sa règle, pas d'une photo.
 export const VERRES = {
   givre: { nom: "Verre givré avec couvercle en bois", court: "verre givré, couvercle en bois", bref: "Givré, couvercle en bois" },
   clair: { nom: "Verre transparent", court: "verre transparent", bref: "Transparent" },

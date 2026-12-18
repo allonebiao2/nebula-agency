@@ -44,18 +44,27 @@ MISE = {"haut": 0.625, "cire": 0.655, "logo_l": 0.48}
 # Par bougie : la photo de face, et sur elle (lignes du DEVANT du pot) : le haut de la bande (juste sous « LES DOUCEURS
 # D'INTÉRIEUR », au-dessus du cœur), la dernière ligne gardée, le fond ; b = demi-hauteur de l'ellipse en haut et en
 # bas de la bande ; givre = verre givré (ses flancs sont plus blancs que la fenêtre claire de l'étiquette).
+# 18/12 : la bande vient de ses photos de STUDIO (1 728 × 2 160, nettes). `bas` garde la hauteur que la 3D avait (le
+# rapport (fond − bas) / (fond − haut) des anciennes photos) ; `b` mesuré sur des cercles VRAIS du pot (le bord bas de
+# l'étiquette, son bord haut), ajusté sur une ellipse (écart < 1,5 px), puis interpolé : la perspective grandit vers le bas.
+# LA GALERIE (18/12, ses photos de STUDIO sur fond noir, envoyées par Mongazi : « des photos de meilleure qualité ») :
+# elles remplacent ses photos de téléphone. Restent deux vues de dessus du verre givré, nettes, que le studio n'a pas
+# refaites (Douce Vanille 05, Évasion Passion 04). Partent : Douce Vanille 01 (étiquette cachée), 03, 06 (floue), 07 ;
+# Évasion Passion 01, 03, 05 et 06 (mal coupées) ; Nuit Divine 02, 03, 04. `verres` = le verre que montre chaque photo
+# quand ce n'est pas celui du produit (Douce Vanille existe en photo dans les DEUX verres : givré, rose rose ; transparent,
+# rose violette) : la fiche montre la photo du verre coché.
 # ⛔ nuit-divine-01 n'est pas dans la galerie : le livre posé derrière se voit AU TRAVERS du verre clair (vérifié le
 # 13/12 avec le masque haute définition : aucun masque ne l'enlève). Coffret : seule la 02 ; la 01 et la 03 sont tenues
 # à la main sur fond blanc, le masque est flou et la main reste collée à la boîte (photos posées à lui demander).
 BOUGIES = {
-    "douce-vanille": dict(face="douce-vanille-07", haut=446, bas=728, fond=752, b=(27, 30), givre=True,
-                          galerie=["03", "07", "01", "05", "06"], dessus="05", rose="rose", rose_vers=(-0.05, -0.42),
+    "douce-vanille": dict(face="douce-vanille-08", haut=938, bas=1750, fond=1819, b=(54, 113), givre=True,
+                          galerie=["08", "05", "09", "10"], verres={"09": "clair", "10": "clair"}, dessus="05", rose="rose", rose_vers=(-0.05, -0.42),
                           mesures=dict(rose=(364, 526, 105), meches=[(283, 602), (464, 589)])),
-    "evasion-passion": dict(face="evasion-passion-01", haut=752, bas=1000, fond=1031, b=(44, 46), givre=True,
-                            galerie=["01", "03", "04", "05", "06"], dessus="04", rose="rose", rose_vers=(0.26, -0.36), onde=0.32,
+    "evasion-passion": dict(face="evasion-passion-08", haut=955, bas=1612, fond=1694, b=(25, 94), givre=True,
+                            galerie=["08", "09", "04"], dessus="04", rose="rose", rose_vers=(0.26, -0.36), onde=0.32,
                             mesures=dict(rose=(379, 600, 86), meches=[(333, 676)])),
-    "nuit-divine": dict(face="nuit-divine-03", haut=441, bas=658, fond=724, b=(24, 27), givre=False,
-                        galerie=["03", "02", "04"], dessus="04", rose="creme", rose_vers=(0.28, -0.36), onde=0.12,
+    "nuit-divine": dict(face="nuit-divine-05", haut=846, bas=1518, fond=1723, b=(24, 85), givre=False,
+                        galerie=["05", "06"], dessus="04", rose="creme", rose_vers=(0.28, -0.36), onde=0.12,
                         mesures=dict(rose=(498, 507, 104), meches=[(450, 350), (552, 387)])),
 }
 # le coffret : ses photos DÉTOURÉES depuis le 13/12 (masques BiRefNet de masques-hr/)
@@ -156,7 +165,30 @@ def disque(taille, ell, doux=1.2):
     return np.clip((1 - d) * (min(ax, ay) / 2) / doux + 0.5, 0, 1)
 
 
-def detourer(photo, mq, cote=1000, rond=False):
+def verre_sur_fond(I, al):
+    """18/12 · SES PHOTOS DE STUDIO sont prises sur un fond NOIR : là où le verre est clair (le haut du gobelet, son fond
+    épais, le film de l'étiquette au-dessus de la cire), on voit le noir AU TRAVERS, et détouré tel quel le verre
+    paraissait fumé sur le crème du site. On remplace le fond VU AU TRAVERS par un fond clair, comme si la photo avait été
+    prise devant un mur clair : I' = I + T·(Bclair − B), T = ce que le verre laisse passer (1 là où l'on ne voit que le
+    fond, 0 sur un reflet). Le pixel reste OPAQUE (une version transparente laissait des taches rondes, essayée le 18/12).
+    Une zone de verre = SOMBRE comme le fond, NEUTRE (la rose violette, saturée, n'en est pas) et ÉTENDUE (une densité
+    floue : les lettres de l'étiquette, fines, n'y atteignent pas le seuil et restent telles quelles)."""
+    w = (1 - al) ** 2
+    B = np.dstack([gaussian_filter(I[..., k] * w, 40) for k in range(3)]) / np.maximum(gaussian_filter(w, 40), 1e-4)[..., None]
+    poids = np.array([0.299, 0.587, 0.114], np.float32)
+    L = I @ poids; LB = B @ poids
+    chroma = I.max(-1) - I.min(-1)
+    sombre = ((al > 0.5) & (L < LB + 0.3) & (chroma < 0.2)).astype(np.float32)
+    r = max(3, 0.006 * max(I.shape[:2]))
+    zone = np.clip((gaussian_filter(sombre, 2 * r) - 0.3) / 0.3, 0, 1) * (al > 0.5)
+    zone = gaussian_filter(zone, r * 0.5)
+    bas = LB + 0.12
+    T = (1 - np.clip((L - bas) / np.maximum(0.72 - bas, 0.05), 0, 1)) * zone
+    clair = np.array([0.86, 0.85, 0.83], np.float32)
+    return np.clip(I + T[..., None] * (clair[None, None, :] - B), 0, 1)
+
+
+def detourer(photo, mq, cote=1000, rond=False, clair=False):
     rgb = Image.open(photo).convert("RGB")
     I = np.asarray(rgb).astype(np.float32) / 255
     al = np.asarray(Image.open(mq).convert("L").resize(rgb.size, Image.LANCZOS)).astype(np.float32) / 255
@@ -165,6 +197,8 @@ def detourer(photo, mq, cote=1000, rond=False):
         ell, _ = cercle_ransac(contour(al > 0.5))
         al = disque(al.shape, ell)
     I = decontaminer(I, al)
+    if clair and de_studio(photo):     # le verre TRANSPARENT seul : le givré ne laisse pas voir le fond (essayé : taches)
+        I = verre_sur_fond(I, al)
     ys, xs = np.nonzero(al > 0.05)
     m = int(0.04 * max(np.ptp(xs), np.ptp(ys)))
     x0, x1 = max(0, xs.min() - m), min(rgb.width, xs.max() + m)
@@ -173,6 +207,15 @@ def detourer(photo, mq, cote=1000, rond=False):
     im = Image.fromarray(rgba, "RGBA").crop((x0, y0, x1, y1))
     im.thumbnail((cote, cote), Image.LANCZOS)
     return im
+
+
+# ses photos de studio (18/12) font 1 728 × 2 160 : la version haute définition se taille DANS la photo, sans IA
+STUDIO = 1500          # au-delà de ce côté, une photo est « de studio »
+COTE_STD, COTE_HD = 820, 1640
+
+
+def de_studio(photo):
+    return max(Image.open(photo).size) >= STUDIO
 
 
 def hd_medias(photos):
@@ -436,7 +479,12 @@ def main():
         photos = []
         for i in q["galerie"]:
             ph = source(f"{nom}-{i}"); mq = masque(ph)
-            im = detourer(ph, mq, rond=(i == q["dessus"])) if mq else entiere(ph)
+            clair = q.get("verres", {}).get(i, "givre" if q["givre"] else "clair") == "clair"
+            if mq and de_studio(ph):      # sa photo de studio : la légère et la haute définition, du même détourage
+                im = detourer(ph, mq, cote=COTE_STD, clair=clair)
+                ecrire_webp(detourer(ph, mq, cote=COTE_HD, clair=clair), SORTIE / nom / f"{nom}-{i}-hd.webp", 90)
+            else:
+                im = detourer(ph, mq, rond=(i == q["dessus"])) if mq else entiere(ph)
             chemin = ecrire_webp(im, SORTIE / nom / f"{nom}-{i}.webp")
             photos.append(chemin.relative_to(SITE).as_posix())
             print(f"  {chemin.relative_to(ICI).as_posix()}  {im.size[0]}×{im.size[1]}  {'détourée' if mq else 'entière'}"
@@ -445,7 +493,9 @@ def main():
         print(f"✅ {nom} · dessus : rose en {dessus['posRose']} (rayon {dessus['rayonRose']}), mèches {dessus['meches']}")
         im, bas, teinte = derouler(nom, q)
         deroules.append((nom, im))
+        verres = q.get("verres", {})
         medias[nom] = {"photos": photos, **hd_medias(photos), "detourees": True,
+                       **({"verres": [verres.get(i) for i in q["galerie"]]} if verres else {}),
                        "corps": {"cire": f"assets/images/produits/{nom}/cire.webp", "vierge": f"assets/images/produits/{nom}/cire-vierge.webp",
                                  "bas": bas, "haut": MISE["haut"],
                                  "niveau": MISE["cire"], "teinteCire": teinte, "verre": "givre" if q["givre"] else "clair",

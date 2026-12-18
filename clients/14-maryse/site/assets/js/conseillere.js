@@ -8,7 +8,7 @@
 // ⛔ Aucun élément `position: fixed` à l'intérieur de la feuille (elle bouge par `transform`).
 // LES VERRES (16/12, Maryse) : la fiche d'un parfum montre TOUJOURS ses verres, chacun avec son prix et son « Ajouter »
 // (« douce-vanille@clair » met le verre transparent en avant) ; un total sans verre choisi a un bouton par verre.
-import { CHOIX, accueil, chemin, fiche, repondreLocal, passerLaMain, direct, plusieursVerres, enVerres, fmtPrix } from "./conseil.js?v=20261216e";
+import { CHOIX, accueil, chemin, fiche, repondreLocal, passerLaMain, direct, plusieursVerres, enVerres, fmtPrix } from "./conseil.js?v=20261218a";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ICONE_ENVOI = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -158,7 +158,7 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
   }
 
   // ── ouvrir, fermer ──────────────────────────────────────────────────────────────────────────────────────────
-  function ouvrir({ produit = null, question = null } = {}) {
+  function ouvrir({ produit = null, question = null, choix = null } = {}) {
     clearTimeout(minuterieFermeture);
     if (!ouverte) {
       rappel = document.activeElement;
@@ -180,6 +180,7 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
       fil.appendChild(c); enBas();
     }
     if (question) demander(question);
+    else if (choix && CHOIX[choix]) cheminRapide(choix, CHOIX[choix]);   // 18/12 : un choix touché dans sa bulle
     if (!tactile) setTimeout(() => champ.focus({ preventScroll: true }), moins ? 0 : 320);
     else fil.focus({ preventScroll: true });
   }

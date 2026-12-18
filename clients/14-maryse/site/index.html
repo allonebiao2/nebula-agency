@@ -98,7 +98,7 @@
   <div class="ch-meche"><i></i></div>
 </div>
 <!-- la feuille de style APRÈS le chargement : elle ne retient plus son premier affichage (voir le <style> de l'en-tête) -->
-<link rel="stylesheet" href="assets/css/app.css?v=20261216e">
+<link rel="stylesheet" href="assets/css/app.css?v=20261218a">
 
 <header class="barre">
   <a class="marque" href="#heros" aria-label="MARYSE, retour en haut"><img class="marque-mot" src="assets/images/logo-ligne.webp" alt="" width="629" height="171"><img class="marque-m" src="assets/images/embleme.webp" alt="" width="117" height="172"></a>
@@ -109,7 +109,12 @@
   </nav>
   <div class="barre-droite">
     <button type="button" class="btn-conseil" aria-label="La conseillère MARYSE : une question ? Elle vous répond tout de suite" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a2.6 2.6 0 0 1 2.6-2.6h10.8A2.6 2.6 0 0 1 20 6v7.6a2.6 2.6 0 0 1-2.6 2.6h-5.9l-4.2 3.5c-.5.4-1.3 0-1.3-.6v-2.9A2.6 2.6 0 0 1 4 13.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.4c1.7 1.6 2.6 3 2.6 4.3a2.6 2.6 0 0 1-5.2 0c0-.9.4-1.7 1.1-2.5.1.8.5 1.2 1 1.3-.1-1.1.1-2 .5-3.1Z" fill="currentColor"/></svg><span class="btn-conseil-mot">Une question ?</span></button>
-    <p class="conseil-bulle" hidden><button type="button" class="ouvrir" data-conseil>Une question sur une bougie, un cadeau, une commande ? <b>Je vous conseille.</b></button><button type="button" class="fermer-bulle" aria-label="Fermer l'invitation">×</button></p>
+    <div class="conseil-bulle" role="status" aria-live="polite" hidden>
+      <img class="cb-visage" src="assets/images/embleme.webp" alt="" width="117" height="172">
+      <p class="cb-texte"></p>
+      <div class="cb-choix"></div>
+      <button type="button" class="fermer-bulle" aria-label="Ne plus me proposer d'aide pendant cette visite">×</button>
+    </div>
     <button type="button" class="btn-panier" aria-label="Ma commande">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11.2a1.6 1.6 0 0 1-1.6 1.4H8.6A1.6 1.6 0 0 1 7 19.2L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <span class="compte" hidden>0</span>
@@ -119,21 +124,28 @@
 
 <main>
   <div id="voyage">
+    <!-- 18/12 : chaque écran a SON fond et la 3D vit dans l'écran qu'on regarde ; rien ne colle plus à l'écran pendant
+         qu'on fait défiler (Mongazi : « enlever le 3D scrolling »). L'écran qu'on quitte garde une photo de sa 3D. -->
     <div class="fond" aria-hidden="true">
-      <div class="fond-mur"></div>
-      <div class="fond-lumiere"></div>
-      <div class="geant"><span class="relief">MARYSE</span><span class="net">MARYSE</span><span class="flou">MARYSE</span><span class="reflet">MARYSE</span></div>
-      <div class="monde">
-        <div class="monde-couche monde-base"></div>
-        <div class="monde-couche monde-neuf"></div>
+      <div class="fond-heros">
+        <div class="fond-mur"></div>
+        <div class="fond-lumiere"></div>
+        <div class="geant"><span class="relief">MARYSE</span><span class="net">MARYSE</span><span class="flou">MARYSE</span><span class="reflet">MARYSE</span></div>
+        <div class="ombre-2d"></div>
+        <canvas class="cliche"></canvas>
       </div>
-      <div class="ombre-2d"></div>
+      <div class="fond-vitrine">
+        <div class="monde">
+          <div class="monde-couche monde-base"></div>
+          <div class="monde-couche monde-neuf"></div>
+        </div>
+        <canvas class="cliche"></canvas>
+      </div>
     </div>
 
     <canvas id="scene" aria-hidden="true"></canvas>
 
     <section id="heros" aria-label="MARYSE">
-      <i class="cran cran-notes" aria-hidden="true"></i>
       <div class="heros-cadre">
         <div class="produit-2d" aria-hidden="true"></div>
         <div class="verre verre-accroche">
@@ -147,7 +159,7 @@
           <div class="pastilles" role="radiogroup" aria-label="Choisir la senteur de la bougie"></div>
         </div>
         <div class="notes" aria-hidden="true"></div>
-        <p class="glisser" aria-hidden="true"><span></span>Glissez, respirez ses notes</p>
+        <p class="glisser" aria-hidden="true"><span></span>Glissez vers la vitrine</p>
       </div>
     </section>
 
@@ -189,9 +201,9 @@
       <h2 id="maison-titre">L'élégance, la douceur, <em>le plaisir des senteurs.</em></h2>
       <p class="maison-texte" id="maison-texte"></p>
       <ul class="piliers">
-        <li><figure class="arche"><img src="assets/images/produits/douce-vanille/douce-vanille-07.webp" srcset="assets/images/produits/douce-vanille/douce-vanille-07.webp 480w, assets/images/produits/douce-vanille/douce-vanille-07-hd.webp 1154w" sizes="(max-width: 760px) 230px, 280px" alt="La bougie Douce Vanille de face, avec son étiquette" width="480" height="582" loading="lazy" decoding="async"></figure><h3>Des senteurs choisies</h3><p>Chaque parfum est sélectionné pour une expérience douce et raffinée.</p></li>
-        <li><figure class="arche arche-dessus"><img src="assets/images/produits/evasion-passion/evasion-passion-04.webp" srcset="assets/images/produits/evasion-passion/evasion-passion-04.webp 521w, assets/images/produits/evasion-passion/evasion-passion-04-hd.webp 1387w" sizes="(max-width: 760px) 230px, 280px" alt="La bougie Évasion Passion vue de dessus, sa rose de cire" width="521" height="529" loading="lazy" decoding="async"></figure><h3>Le soin du détail</h3><p>Conditionnés avec soin, du flacon jusqu'à l'emballage.</p></li>
-        <li><figure class="arche arche-large"><img src="assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02.webp" srcset="assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02.webp 798w, assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02-hd.webp 1400w" sizes="(max-width: 760px) 260px, 330px" alt="Le coffret de trois bougies dans son papier de soie" width="798" height="507" loading="lazy" decoding="async"></figure><h3>À offrir ou à s'offrir</h3><p>Pour se faire plaisir, ou pour faire plaisir à ses proches.</p></li>
+        <li><figure class="arche"><img src="assets/images/produits/douce-vanille/douce-vanille-08.webp" srcset="assets/images/produits/douce-vanille/douce-vanille-08.webp 666w, assets/images/produits/douce-vanille/douce-vanille-08-hd.webp 1189w" sizes="(max-width: 760px) 230px, 280px" alt="La bougie Douce Vanille de face, en verre givré, sa rose de cire derrière l'étiquette" width="666" height="820" loading="lazy" decoding="async"></figure><h3>Trois senteurs, trois humeurs</h3><p>La vanille pour la douceur, le fruit de la passion pour s'évader, la lavande pour les nuits paisibles.</p></li>
+        <li><figure class="arche"><img src="assets/images/produits/evasion-passion/evasion-passion-09.webp" srcset="assets/images/produits/evasion-passion/evasion-passion-09.webp 597w, assets/images/produits/evasion-passion/evasion-passion-09-hd.webp 1007w" sizes="(max-width: 760px) 230px, 280px" alt="La bougie Évasion Passion vue d'en haut, sa rose de cire posée sur la cire crème" width="597" height="820" loading="lazy" decoding="async"></figure><h3>Le soin du détail</h3><p>Une rose de cire sur la bougie, une étiquette qui dit son parfum, un couvercle en bois sur le verre givré.</p></li>
+        <li><figure class="arche arche-large"><img src="assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02.webp" srcset="assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02.webp 798w, assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02-hd.webp 1400w" sizes="(max-width: 760px) 260px, 330px" alt="Le coffret de trois bougies dans son papier de soie" width="798" height="507" loading="lazy" decoding="async"></figure><h3>À offrir ou à s'offrir</h3><p>Le coffret de trois bougies, ou une bougie à votre texte pour un mariage, un anniversaire, un baptême.</p></li>
       </ul>
     </div>
   </section>
@@ -340,6 +352,6 @@
   </aside>
 </div>
 
-<script type="module" src="assets/js/app.js?v=20261216e"></script>
+<script type="module" src="assets/js/app.js?v=20261218a"></script>
 </body>
 </html>

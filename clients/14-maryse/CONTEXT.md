@@ -1,9 +1,13 @@
 # 14 · MARYSE (Maryse Djikpeto)
 
-## 🔴 REPRENDRE ICI (état du 16/12)
-- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `9a60802f`,
-  `noindex`, `?v=20261216e`), vérifié par le contenu servi et par la conseillère en ligne. QC **157 verts**, détecteur de
-  design à **0**.
+## 🔴 REPRENDRE ICI (état du 18/12)
+- **APERÇU EN LIGNE : https://apercu.maryse.pages.dev** (Cloudflare Pages `maryse`, branche `apercu`, déploiement `cc1c5a2b`,
+  `noindex`, `?v=20261218a`), vérifié par le contenu servi et dans un vrai navigateur en ligne (téléphone). QC **169 verts**,
+  détecteur de design à **0**.
+- **18/12 : SES NOUVELLES PHOTOS, PLUS DE 3D AU DÉFILEMENT, LA CONSEILLÈRE QUI VIENT À VOUS** : détail dans « FAIT le 18/12 »
+  juste dessous. ⏳ **Deux questions pour elle** : (1) sur ses nouvelles photos, la Nuit Divine n'a **ni rose ni deuxième
+  mèche**, alors que la 3D (son ancien dessus) montre une rose crème et deux mèches : laquelle est la vraie aujourd'hui ?
+  (2) Évasion Passion existe-t-elle en transparent à 7 000 F, et Nuit Divine en givré à 12 000 F ?
 - **LES DEUX VERRES (16/12, message de Maryse)** : chaque parfum existe en **verre givré avec couvercle en bois, 12 000 F** et
   en **verre transparent, 7 000 F**, « même parfum, même expérience, mêmes effets, seul le contenant change ». La conseillère
   présente D'ABORD les deux verres et leurs prix, puis seulement les autres parfums. Détail dans « FAIT le 16/12 » juste
@@ -44,6 +48,57 @@
 - **Argent** : 50 000 F (formulaire « Catalogue Digital + QR Code ») · **20 000 F déjà payés le 12/12** (notés dans l'appli du CAP)
   · **30 000 F à la livraison** · puis 20 000 F / 6 mois (hébergement et modifications) · nom de domaine proposé le 16/12 :
   30 000 F puis 20 000 F par an, si elle accepte.
+
+## ✅ FAIT le 18/12 : ses nouvelles photos, plus de 3D au défilement, la conseillère qui vient à vous · déploiement `cc1c5a2b`, `?v=20261218a`, QC 169 verts
+Demande de Mongazi (avec 8 nouvelles photos de Maryse) : « des photos qui ne sont pas belles du tout, celle en bas
+complètement que je trouve très vilaine ainsi que le texte […] enlève les mauvaises, présentes mal coupées et remplace par
+celles qui sont possibles d'être remplacées partout où il y a des photos », puis « on va juste enlever le 3D scrolling pour
+cette fois car c'est ça qui rend ce catalogue bizarre […] un meilleur ajustement et fluidité pour la navigation, et la
+conseillère doit pouvoir, au bout de quelques secondes après être venu sur le catalogue, vendre et convertir ces passagers
+en clients qui achètent, aider les gens à savoir quoi choisir ».
+
+**1. Ses photos (faites d'abord, « commence par les images »)**
+- Ce qu'elle a dit avec les photos : Nuit Divine, lavande, **7 000 F, verre transparent** (face + dessus) · Évasion Passion,
+  fruits de la passion, **12 000 F, verre givré à couvercle bambou** (face + trois quarts) · Douce Vanille, vanille,
+  **12 000 F, givré, rose rose** (face) · Douce Vanille **7 000 F, transparente, rose mauve** (face + dessus).
+- Galeries (`_outils/produits.py`) : Douce Vanille `08, 05, 09, 10` (09 et 10 en verre transparent : `verres`) ·
+  Évasion Passion `08, 09, 04` · Nuit Divine `05, 06`. **Retirées** (téléphone, mal détourées) : DV 01/03/06/07,
+  EP 01/03/05/06, ND 02/03/04. Les sources restent dans `_sources/` (hors git).
+- **L'étiquette 3D** (`cire.webp`, `cire-vierge.webp`) est refaite depuis les photos de studio (DV 08, EP 08, ND 05) : bien
+  plus nette, lignes droites. Mesures `haut/bas/fond/b` relevées sur les bords réels de l'étiquette (cercle ajusté, écart
+  < 1,5 px), `bas` garde la hauteur de bande d'avant de chaque bougie.
+- **Verre transparent sur fond noir** : ses photos de studio sont sur fond noir, qu'on voyait À TRAVERS le verre clair.
+  `verre_sur_fond()` remplace ce noir par un fond clair (pixel opaque, zone sombre, neutre et large seulement) ; appliqué au
+  verre transparent seulement (sur le givré il faisait des taches). Seuil de chroma 0,2 (à 0,11, halo sombre autour de la
+  rose mauve).
+- Détourage : BiRefNet ZeroGPU, puis quota épuisé après 3 masques : repli **`BrianCassidy/birefnet-background-removal`**
+  (sans quota, ~10 s par photo).
+- **La fiche montre la photo du verre coché** (`photoDuVerre`) et « En photo » dit le verre de la photo affichée.
+- **« La maison » (les trois piliers, « celle en bas »)** : pilier 1 = DV 08, « Trois senteurs, trois humeurs » ; pilier 2 =
+  EP 09, « Le soin du détail » (rose de cire, étiquette, couvercle en bois ; plus de « flacon », faux pour une bougie) ;
+  pilier 3 = le coffret, « ou une bougie à votre texte pour un mariage, un anniversaire, un baptême ». Textes tirés de ses
+  mots (« élégance, douceur, plaisir des senteurs, soin apporté aux détails », « pour se faire plaisir ou pour offrir »).
+
+**2. Plus de 3D au défilement**
+- Héros et vitrine font **chacun la hauteur de l'écran** (`--ecran`, `svh`), plus de `scroll-snap` ni de cran : la page
+  défile comme une page et reste où on la laisse. Rien n'est retiré (héros, grand MARYSE, vitrine).
+- **Une seule scène 3D**, posée dans l'écran qu'on regarde (`actif`, bascule à 55 % / 65 %, avec une marge pour ne pas
+  hésiter). L'écran quitté garde une **photo** de sa dernière image (`.cliche`, prise juste après le rendu, `figer()`) : il
+  s'en va avec sa bougie, sans trou ni saut. Un saut direct (onglet, lien) dessine une fois l'écran quitté pour sa photo.
+- **Le souffle** : ses notes sortent SEULES 1,6 s après l'arrivée et à chaque senteur choisie (montée 1,8 s, lues 3,4 s,
+  rentrée 1,4 s). Au PC elles sont posées **au-dessus des deux panneaux** (`scene.js`, `buts`), qui ne s'effacent plus.
+- ⚠️ `image_partage.py` et `affiche.py` attendent 9 s (notes rentrées) avant la photo ; `og.jpg` et l'affiche refaits.
+
+**3. La conseillère qui vient à vous** (`app.js`, « LA CONSEILLÈRE QUI VIENT À VOUS »)
+- Sa bulle, sous son bouton : son emblème, une phrase, des choix à toucher. Une bulle à la fois, **quatre au plus par
+  visite**, jamais par-dessus une fenêtre ouverte, « × » la fait taire pour la visite (`sessionStorage maryse-conseil-stop`).
+  1. **5 s après l'arrivée** (au téléphone, après le retour des notes, vers 8 s) : « Vous cherchez une bougie pour quoi ? »
+     → Me détendre · Mieux dormir · Offrir un cadeau (chacun ouvre sa réponse, bougies et boutons « Ajouter » compris).
+  2. **Un produit regardé 8 s** dans la vitrine : ses deux verres et leurs prix, un toucher l'ajoute (+ « Une question »).
+  3. **Juste après un ajout** : « C'est dans votre commande… » → Envoyer ma commande · Voir le coffret · Continuer.
+  4. **Arrivé en bas sans rien avoir pris** : « Vous hésitez ? » → Pour moi · Pour offrir.
+- Elle se tait dès qu'on lui a parlé, et dès que la commande part sur WhatsApp (`maryse:commande`, `commande.js`).
+- Pendant la bulle, la barre passe devant le bouton du son (`html.bulle-vue`), sinon il cachait le « × ».
 
 ## ✅ FAIT le 16/12 : LES DEUX VERRES · déploiement `9a60802f`, `?v=20261216e`, QC 157 verts
 **Son message** (WhatsApp, transmis par Mongazi) : « si une cliente explique qu'elle a passé une journée fatigante et qu'elle

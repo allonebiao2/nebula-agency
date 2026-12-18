@@ -20,10 +20,10 @@ with sync_playwright() as pw:
     # 13/12 au soir : l'arrivée allume la bougie et fait passer un reflet sur son nom ; on photographie APRÈS lui
     page.wait_for_selector("body.arrive", timeout=20000)
     # 13/12 au soir : en HAUT, la bougie allumée par l'arrivée, son nom en or net, sans les cartes du site.
-    # ⚠️ l'arrêt sur étape (scroll-snap) AIMANTE scrollTo : sans ceci, la page revenait en haut et la carte du site restait
-    page.add_style_tag(content="html{scroll-snap-type:none!important}")
+    # 18/12 : ses notes sortent SEULES 1,6 s après l'arrivée et rentrent 6,6 s plus tard (le souffle, app.js) : on attend
+    # qu'elles soient rentrées, la bougie au repos (sinon leurs dessins dorés entrent dans l'image)
     page.evaluate("window.scrollTo(0, 0)")
-    time.sleep(4.4)
+    time.sleep(9.0)
     page.add_style_tag(content="#chargement,.nb-son,.barre,.verre-accroche,.verre-senteurs,.notes,.glisser{display:none!important}")
     time.sleep(0.4)
     page.screenshot(path=str(SORTIE), type="jpeg", quality=86)
