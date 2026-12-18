@@ -23,7 +23,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 ICI = Path(__file__).resolve().parent.parent
 SITE = ICI / "site"
 SOCLE = Path("C:/Users/USER/nebula-apercus/_socle")
-URL = "http://127.0.0.1:8796/"
+URL = __import__("os").environ.get("QC_URL", "http://127.0.0.1:8796/")   # QC_URL : contrôler l'aperçu en ligne (18/12)
 NUMERO = "2290166364444"
 ok, ko = [], []
 

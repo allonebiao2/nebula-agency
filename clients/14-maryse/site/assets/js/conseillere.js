@@ -8,7 +8,7 @@
 // ⛔ Aucun élément `position: fixed` à l'intérieur de la feuille (elle bouge par `transform`).
 // LES VERRES (16/12, Maryse) : la fiche d'un parfum montre TOUJOURS ses verres, chacun avec son prix et son « Ajouter »
 // (« douce-vanille@clair » met le verre transparent en avant) ; un total sans verre choisi a un bouton par verre.
-import { CHOIX, accueil, chemin, fiche, repondreLocal, passerLaMain, direct, plusieursVerres, enVerres, fmtPrix } from "./conseil.js?v=20261218a";
+import { CHOIX, accueil, chemin, fiche, repondreLocal, passerLaMain, direct, plusieursVerres, enVerres, fmtPrix } from "./conseil.js?v=20261218b";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ICONE_ENVOI = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -72,7 +72,7 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
       // ses verres, l'un sous l'autre : le nom du verre, son prix, son « Ajouter » (Maryse : la cliente choisit selon son budget)
       const n = p.formats.length;
       return `<div class="cs-carte cs-carte-verres">
-      ${ph ? `<img src="${esc(ph)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="cs-sans-photo" aria-hidden="true"></span>`}
+      ${ph ? `<img${p.detourees ? "" : ' class="entiere"'} src="${esc(ph)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="cs-sans-photo" aria-hidden="true"></span>`}
       <div class="cs-carte-texte"><b>${esc(p.nom)}</b><span>Même parfum, ${n === 2 ? "deux" : n} verres</span></div>
       <button type="button" class="cs-voir" data-voir="${esc(p.id)}">Voir</button>
       <div class="cs-verres">${p.formats.map((f) => `<div class="cs-verre${choisi === f.verre ? " choisi" : ""}">
@@ -84,7 +84,7 @@ export function conseillere({ maison, produits, prix, photo, voir, ajouter, pers
       ? `<button type="button" class="cs-mini cs-or" data-perso>Personnaliser</button>`
       : `<button type="button" class="cs-mini cs-or" data-ajouter="${esc(p.id)}">Ajouter</button>`;
     return `<div class="cs-carte">
-      ${ph ? `<img src="${esc(ph)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="cs-sans-photo" aria-hidden="true"></span>`}
+      ${ph ? `<img${p.detourees ? "" : ' class="entiere"'} src="${esc(ph)}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="cs-sans-photo" aria-hidden="true"></span>`}
       <div class="cs-carte-texte"><b>${esc(p.nom)}</b><span>${esc(prix(p))}</span></div>
       <div class="cs-carte-actions"><button type="button" class="cs-mini" data-voir="${esc(p.id)}">Voir</button>${action}</div>
     </div>`;

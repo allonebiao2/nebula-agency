@@ -67,8 +67,12 @@ BOUGIES = {
                         galerie=["05", "06"], dessus="04", rose="creme", rose_vers=(0.28, -0.36), onde=0.12,
                         mesures=dict(rose=(498, 507, 104), meches=[(450, 350), (552, 387)])),
 }
-# le coffret : ses photos DÉTOURÉES depuis le 13/12 (masques BiRefNet de masques-hr/)
-COFFRET = {"coffret-trois-bougies": dict(dossier="coffret-trois", galerie=["02"])}
+# le coffret : détouré du 13/12 au 18/12 (masques BiRefNet de masques-hr/), mais le masque ne gardait que les pots et le
+# papier rouge, sans la boîte : Mongazi, 18/12, « c'est mal coupé, c'est vilain, mets autre chose de propre ». La boîte
+# touche les bords de la photo 02 et une main la tient sur les 01 et 03 : aucun détourage propre n'est possible. Sa VRAIE
+# photo est donc RECADRÉE en 4:5 (`cadre` = gauche, haut, droite, bas, en pixels de la source), sans main, et montrée
+# entière (coins arrondis) dans la fiche, la conseillère et le panier. La vitrine, elle, montre le coffret en 3D.
+COFFRET = {"coffret-trois-bougies": dict(dossier="coffret-trois", galerie=["02"], cadre=(40, 80, 810, 1042))}
 
 
 # « BLANC CRÈME », écrit sur ses trois étiquettes : la couleur vers laquelle on ramène la cire. Ses photos sont prises
@@ -505,10 +509,17 @@ def main():
     for nom, q in COFFRET.items():
         photos = []
         for i in q["galerie"]:
-            ph = source(f"{q['dossier']}-{i}"); mq = masque(ph)
-            chemin = ecrire_webp(detourer(ph, mq), SORTIE / nom / f"{nom}-{i}.webp")
+            ph = source(f"{q['dossier']}-{i}")
+            if q.get("cadre"):   # la photo entière, recadrée : la légère à 560 px, la HD à la taille de la source
+                im = Image.open(ph).convert("RGB").crop(q["cadre"])
+                chemin = ecrire_webp(im.resize((560, round(560 * im.height / im.width)), Image.LANCZOS), SORTIE / nom / f"{nom}-{i}.webp")
+                ecrire_webp(im, SORTIE / nom / f"{nom}-{i}-hd.webp", qualite=90)
+            else:
+                chemin = ecrire_webp(detourer(ph, masque(ph)), SORTIE / nom / f"{nom}-{i}.webp")
             photos.append(chemin.relative_to(SITE).as_posix())
-        medias[nom] = {"photos": photos, **hd_medias(photos), "detourees": True}
+        medias[nom] = {"photos": photos, **hd_medias(photos)}
+        if not q.get("cadre"):
+            medias[nom]["detourees"] = True
         print(f"✅ {nom} · {len(photos)} photos")
     js = ("// FABRIQUÉ par `python _outils/produits.py` depuis les photos de Maryse : ne pas éditer à la main.\n"
           "export const MEDIAS = " + json.dumps(medias, ensure_ascii=False, indent=2) + ";\n")

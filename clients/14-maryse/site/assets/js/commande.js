@@ -5,8 +5,8 @@
 // LES VERRES (16/12) : une ligne = un produit ET son verre (`v`) ; Douce Vanille givrée et transparente font deux lignes,
 // chacune à son prix. Un ancien panier sans verre prend celui des photos.
 
-import { svgProduit } from "./dessins.js?v=20261218a";
-import { courtDe, plusieursVerres, formatDe, prixDe } from "./catalogue.js?v=20261218a";
+import { svgProduit } from "./dessins.js?v=20261218b";
+import { courtDe, plusieursVerres, formatDe, prixDe } from "./catalogue.js?v=20261218b";
 
 const fmt = (n) => n.toLocaleString("fr-FR").replace(/ | /g, " ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

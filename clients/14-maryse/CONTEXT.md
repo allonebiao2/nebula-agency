@@ -79,6 +79,15 @@ en clients qui achètent, aider les gens à savoir quoi choisir ».
   pilier 3 = le coffret, « ou une bougie à votre texte pour un mariage, un anniversaire, un baptême ». Textes tirés de ses
   mots (« élégance, douceur, plaisir des senteurs, soin apporté aux détails », « pour se faire plaisir ou pour offrir »).
 
+- **18/12 au soir, le coffret** (Mongazi, capture du pilier : « remplace ceci, c'est mal coupé, c'est vilain, mets autre
+  chose de propre ») : le masque BiRefNet du coffret ne gardait que les pots et le papier rouge, sans la boîte. Aucun
+  détourage propre possible (la boîte touche les bords de la photo 02, une main la tient sur les 01 et 03). Le pilier
+  « À offrir ou à s'offrir » montre **la Douce Vanille transparente vue de dessus** (DV 10) ; la fiche, la conseillère et le
+  panier montrent **la vraie photo du coffret recadrée** en 4:5, entière (`cadre` dans `COFFRET`, `produits.py`). Essayé
+  puis écarté : la Nuit Divine 05 dans le pilier (une bande grise irrégulière en haut du verre, le noir du studio mal
+  effacé ; une correction plus forte blanchit tout le verre transparent). ⏳ Cette bande reste sur la 1re photo de la fiche
+  Nuit Divine. Aperçu `f2cf5ff0`, `?v=20261218b`, QC **169 verts sur l'aperçu en ligne** (`QC_URL=https://apercu.maryse.pages.dev/`).
+
 **2. Plus de 3D au défilement**
 - Héros et vitrine font **chacun la hauteur de l'écran** (`--ecran`, `svh`), plus de `scroll-snap` ni de cran : la page
   défile comme une page et reste où on la laisse. Rien n'est retiré (héros, grand MARYSE, vitrine).

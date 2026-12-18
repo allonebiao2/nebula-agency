@@ -168,9 +168,8 @@ export const MEDIAS = {
     "hd": [
       {
         "src": "assets/images/produits/coffret-trois-bougies/coffret-trois-bougies-02-hd.webp",
-        "x": 1.75
+        "x": 1.38
       }
-    ],
-    "detourees": true
+    ]
   }
 };

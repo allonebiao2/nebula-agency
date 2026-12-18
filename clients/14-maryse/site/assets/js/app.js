@@ -2,11 +2,11 @@
 // 3D pilotée par le défilement), le glissé, la rotation au doigt, la fiche, la commande, la conseillère, le son. UNE
 // seule boucle d'images pour toute la page.
 
-import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe, plusieursVerres, prixDe, montant, MEME_PARFUM, VERRES } from "./catalogue.js?v=20261218a";
-import { svgProduit } from "./dessins.js?v=20261218a";
-import { commande } from "./commande.js?v=20261218a";
-import { perso } from "./perso.js?v=20261218a";
-import { ambiance } from "./son.js?v=20261218a";
+import { MAISON, FAMILLES, PRODUITS, VEDETTE, prixTexte, notesDe, etiquettesDe, ligneDe, infosDe, plusieursVerres, prixDe, montant, MEME_PARFUM, VERRES } from "./catalogue.js?v=20261218b";
+import { svgProduit } from "./dessins.js?v=20261218b";
+import { commande } from "./commande.js?v=20261218b";
+import { perso } from "./perso.js?v=20261218b";
+import { ambiance } from "./son.js?v=20261218b";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -58,7 +58,7 @@ let vuDepuis = performance.now();   // depuis quand on regarde le produit de la 
 })();
 
 // ── le son (Jazz lounge choisi par Mongazi le 12/12) ───────────────────────────────────────────────────────────────
-const son = ambiance({ musique: "assets/son/musique.mp3?v=20261218a", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
+const son = ambiance({ musique: "assets/son/musique.mp3?v=20261218b", ton: "goutte", volume: matchMedia("(hover: none)").matches ? 0.66 : 0.57,
   couleur: "#7d5726", fond: "rgba(240,227,204,.94)", place: "right:14px;top:calc(var(--barre) + 12px + env(safe-area-inset-top))", laisser: "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son,.prise" });
 
 // ── la commande ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -313,7 +313,7 @@ $("#det-ajouter").addEventListener("click", () => { ajouterAuPanier(detP, detQ, 
 // Chargée au premier appel, ou en silence quand la page est calme (la première réponse est alors immédiate). Son savoir
 // et son garde-fou : conseil.js ; sa fenêtre : conseillere.js ; l'IA : functions/api/conseillere.js.
 let conseil = null, conseilCharge = null;
-const chargerConseil = () => conseilCharge ||= import("./conseillere.js?v=20261218a").then(({ conseillere }) => {
+const chargerConseil = () => conseilCharge ||= import("./conseillere.js?v=20261218b").then(({ conseillere }) => {
   conseil = conseillere({
     maison: MAISON, produits: PRODUITS, prix: prixTexte, son,
     photo: (p) => (p.photos || PRODUITS.find((x) => x.id === p.modele)?.photos || [])[0] || null,
@@ -450,7 +450,7 @@ async function chargerScene() {
   if (!webgl()) return prevenir();
   const faible = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
   try {
-    const { creerScene } = await import("./scene.js?v=20261218a");
+    const { creerScene } = await import("./scene.js?v=20261218b");
     scene = await creerScene({ canvas: toileEl, produits: PRODUITS, faible });
     scene.taille(toileEl.clientWidth, toileEl.clientHeight);
     toileEl.classList.add("pret"); document.body.classList.add("cache-2d");

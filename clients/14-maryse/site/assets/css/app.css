@@ -664,6 +664,7 @@ html.conseil-ouvert { overflow: hidden; }
   border-radius: 15px; background: var(--ivoire); box-shadow: inset 0 0 0 1px rgba(185, 141, 74, .32); }
 .cs-carte img, .cs-sans-photo { width: 56px; height: 56px; border-radius: 11px; object-fit: contain;
   background: radial-gradient(circle at 50% 38%, #fbf4e6, #e7d4b4); }
+.cs-carte img.entiere { object-fit: cover; }   /* une photo entière (le coffret, 18/12) remplit sa vignette */
 .cs-carte-texte { display: grid; gap: 3px; min-width: 0; }
 .cs-carte b { font: 400 17px/1.15 var(--display); color: var(--encre); }
 .cs-carte span { font: 600 13.5px/1.3 var(--texte); color: var(--or-texte); }
