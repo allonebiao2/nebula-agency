@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Premium Website Brief · NEBULA Agency</title>
+<title>Premium Project Brief · NEBULA Agency</title>
 <meta name="description" content="Tell us everything about your project. Your brief goes straight to our studio.">
 <meta name="theme-color" content="#08071a">
 <link rel="icon" href="data:image/png;base64,{{FAV}}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --ink:#08071a;--ink2:#0e0c26;--line:rgba(150,160,255,.16);--line2:rgba(150,160,255,.32);
-  --txt:#eceaff;--mute:#a9a6cf;--dim:#77739f;
+  --txt:#eceaff;--mute:#a9a6cf;--dim:#9793c0;
   --blue:#4f7cff;--violet:#9b6bff;--rose:#d27bff;--ok:#4fe0a6;--err:#ff7a8a;
   --grad:linear-gradient(100deg,#4f7cff 0%,#7f6bff 50%,#b46bff 100%);
   --r:18px;
@@ -54,7 +54,7 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .how strong{color:var(--txt)}
 
 /* progression */
-.prog{position:sticky;top:0;z-index:5;background:linear-gradient(var(--ink) 70%,transparent);padding:12px 0 16px;margin:0 -2px}
+.prog{position:sticky;top:0;z-index:5;background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax);padding:12px 0}
 .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
@@ -74,6 +74,8 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .card{border:1px solid var(--line);border-radius:var(--r);background:rgba(14,12,38,.72);padding:22px 18px;margin-bottom:14px}
 .f{margin-bottom:22px}
 .f:last-child{margin-bottom:0}
+.grid2>.f:last-child{margin-bottom:22px}
+.card>.grid2:last-child{margin-bottom:-22px}
 .f>label,.f>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
 .req{color:var(--rose);margin-left:3px}
 .help{display:block;color:var(--dim);font-size:13px;margin:-1px 0 8px;line-height:1.45}
@@ -81,7 +83,7 @@ input[type=text],input[type=email],input[type=tel],input[type=url],input[type=da
   width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;color:var(--txt);
   font:400 16px/1.5 Inter;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s;color-scheme:dark}
 textarea{min-height:110px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#5f5b88}
+input::placeholder,textarea::placeholder{color:#807ca8}
 input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(155,107,255,.22)}
 .f.bad input,.f.bad textarea{border-color:var(--err)}
 .emsg{display:none;color:var(--err);font-size:13px;margin-top:6px}
@@ -91,15 +93,19 @@ input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(
 .chip:active{transform:scale(.97)}
 .chip[aria-pressed=true]{background:linear-gradient(100deg,rgba(79,124,255,.35),rgba(180,107,255,.35));border-color:#a98bff;color:#fff}
 .chip[aria-pressed=true]::before{content:"✓ ";color:#cbb8ff}
+.chips.big{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.chips.big{grid-template-columns:1fr 1fr}}
+.chip.big{display:block;width:100%;border-radius:16px;padding:15px 16px}
+.chip.big b{display:block;font:700 17px/1.25 Syne,sans-serif;margin-bottom:4px}
+.chip.big small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45}
+.chip.big[aria-pressed=true]{box-shadow:0 0 0 1px #a98bff,0 10px 30px rgba(127,107,255,.25)}
+.chip.big[aria-pressed=true]::before{content:"✓";float:right;margin-left:8px;color:#cbb8ff;font-weight:700}
+.chip.big[aria-pressed=true] small{color:#ddd5ff}
 .f.bad .chips{outline:1px dashed var(--err);outline-offset:6px;border-radius:12px}
 .other{margin-top:10px}
 .cons{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:500}
 .cons input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:#8b6bff}
 .f.bad .cons{color:var(--err)}
-.range{display:flex;align-items:center;gap:12px}
-.range input{flex:1;accent-color:#8b6bff;height:44px}
-.range .rv{min-width:118px;text-align:right;font-weight:600;color:#cbb8ff;font-size:14px}
-.ends{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:-4px}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:99px;padding:6px 8px 6px 6px;font:500 13px Inter}
 .sw i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
@@ -116,6 +122,7 @@ input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(
 .note ol{padding-left:20px;margin:8px 0}
 .note li{margin:5px 0}
 .note b{color:#fff}
+.dual+p{margin-top:16px}
 .note .warn{color:#ffd0d6}
 .dual{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 @media(min-width:640px){.dual{grid-template-columns:1fr 1fr}}
@@ -150,7 +157,7 @@ input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(
 .send h3{font:800 22px/1.2 Syne;margin-bottom:8px}
 .send p{color:#d6fff0;font-size:15px;margin-bottom:12px}
 .parts{display:grid;gap:10px}
-.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#04210f;border:0;border-radius:99px;font:700 16px Inter;padding:15px 20px;min-height:54px;cursor:pointer;width:100%}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#04210f;border:0;border-radius:99px;font:700 16px Inter;padding:15px 20px;min-height:54px;cursor:pointer;width:100%;text-decoration:none;text-align:center}
 .wa.sent{background:rgba(37,211,102,.15);color:#9df2bf;border:1px solid rgba(37,211,102,.5)}
 .wa svg{width:22px;height:22px;flex:none}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -159,6 +166,7 @@ input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(
 .thanks .big{font:800 clamp(30px,6vw,46px)/1.05 Syne;margin:10px 0}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1b1840;border:1px solid var(--line2);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
+h2:focus{outline:none}
 :focus-visible{outline:2px solid #b9a3ff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -195,11 +203,15 @@ input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(
 'use strict';
 var WA='22996740732';
 var WA_LISIBLE='+229 96 74 07 32';
-var CLE='nebula-brief-intl-v1';
-var LIM=2300; /* longueur d'un message WhatsApp pré-rempli : au-delà, certains téléphones coupent */
+var CLE='nebula-brief-intl-v2';
+var LIM=2300; /* messages courts par prudence : un lien pré-rempli très long peut mal s'ouvrir selon le téléphone */
 
 /* ================= LE QUESTIONNAIRE ================= */
 /* chaque libellé : [français, anglais]. Le message WhatsApp est toujours écrit en français. */
+function sv(i){return (S.services||[]).indexOf(i)>=0;}
+function oblig(f){return typeof f.req==='function'?f.req():!!f.req;}
+function champs(st){return st.f.filter(function(f){return !f.si||f.si();});}
+function web(){var s=S.services||[];return !s.length||sv(0)||sv(1)||sv(2)||sv(4);}
 var STEPS=[
 {id:'vous',ico:'👤',t:['Vous','About you'],d:['Pour savoir à qui nous parlons et comment vous joindre facilement depuis les États-Unis.','So we know who we are talking to and how to reach you easily in the US.'],f:[
  {id:'prenom',t:'text',l:['Prénom','First name'],req:1,half:1},
@@ -213,6 +225,11 @@ var STEPS=[
  {id:'contact',t:'radio',l:['Comment préférez-vous échanger ?','How do you prefer to communicate?'],o:[['WhatsApp (messages)','WhatsApp (messages)'],['Appel WhatsApp','WhatsApp call'],['Appel vidéo (Zoom, Meet)','Video call (Zoom, Meet)'],['E-mail','Email']]},
  {id:'dispo',t:'text',l:['Vos meilleurs jours et heures pour un appel','Your best days and times for a call'],ph:['En semaine après 18 h, heure de New York','Weekdays after 6 pm, New York time']},
  {id:'langue_ech',t:'radio',l:['Langue de nos échanges','Language for our conversations'],o:[['Français','French'],['Anglais','English'],['Les deux','Both']]}
+]},
+{id:'projet',ico:'🧭',t:['Votre projet','Your project'],d:['Choisissez ce que vous voulez créer. Les étapes suivantes s\'adaptent à votre choix.','Choose what you want to create. The next steps adapt to your choice.'],f:[
+ {id:'services',t:'checks',req:1,big:1,l:['Ce que vous voulez créer avec nous','What you want to create with us'],h:['Plusieurs choix possibles.','You can pick several.'],o:[['Vitrine digitale','Showcase website'],['Catalogue digital','Digital catalog'],['Site immersif 3D','Immersive 3D website'],['Avatar IA','AI avatar'],['Je ne sais pas encore','Not sure yet']],od:[['Un site élégant qui présente votre marque et pousse vos visiteurs à agir.','An elegant website that presents your brand and drives visitors to act.'],['Tous vos produits en ligne, avec photos et prix, commandables en un geste.','All your products online, with photos and prices, orderable in one tap.'],['Une visite virtuelle de votre lieu, ou d\'un univers créé pour vous, où l\'on se promène et où l\'on achète.','A virtual tour of your space, or of a world created for you, where people walk around and buy.'],['Un présentateur virtuel qui parle pour votre marque, en vidéo.','A virtual presenter who speaks for your brand, on video.'],['Décrivez votre besoin, nous vous orientons.','Describe your need, we will guide you.']]},
+ {id:'idee',t:'area',req:1,l:['Votre projet en quelques phrases','Your project in a few sentences'],ph:['Ce que vous imaginez, ce qui vous a donné envie de nous contacter…','What you imagine, what made you want to contact us…']},
+ {id:'priorite',t:'text',l:['Si vous avez choisi plusieurs services : lequel compte le plus ?','If you picked several services: which one matters most?']}
 ]},
 {id:'entreprise',ico:'🏢',t:['Votre entreprise','Your business'],d:['Plus nous comprenons votre activité, plus le site vous ressemblera.','The better we understand your business, the more the website will feel like you.'],f:[
  {id:'marque',t:'text',l:['Nom de la marque','Brand name'],req:1,half:1},
@@ -235,7 +252,7 @@ var STEPS=[
    {id:'bien',t:'text',l:['Ce qu\'ils font bien','What they do well']},
    {id:'mal',t:'text',l:['Ce qu\'ils font mal','What they do badly']}]}
 ]},
-{id:'clients',ico:'🎯',t:['Vos clients','Your customers'],d:['Le site parle à quelqu\'un de précis. Décrivez-le nous.','A website talks to someone specific. Describe them to us.'],f:[
+{id:'clients',ico:'🎯',t:['Vos clients','Your customers'],d:['Votre projet parle à quelqu\'un de précis. Décrivez-le-nous.','Your project talks to someone specific. Describe them to us.'],f:[
  {id:'cible',t:'area',l:['Votre client idéal','Your ideal customer'],req:1,ph:['Âge, homme ou femme, métier, revenus, où il vit, ce qu\'il aime…','Age, gender, job, income, where they live, what they like…']},
  {id:'langues_cl',t:'checks',l:['Langues parlées par vos clients','Languages your customers speak'],o:[['Anglais','English'],['Français','French'],['Espagnol','Spanish']],other:1},
  {id:'provenance',t:'checks',l:['Comment vos clients vous trouvent aujourd\'hui','How customers find you today'],o:[['Instagram','Instagram'],['Facebook','Facebook'],['TikTok','TikTok'],['Google','Google'],['Bouche-à-oreille','Word of mouth'],['Recommandations','Referrals'],['Événements, salons','Events, fairs'],['Yelp, annuaires','Yelp, directories']],other:1},
@@ -244,16 +261,46 @@ var STEPS=[
  {id:'panier',t:'text',l:['Montant moyen d\'une vente','Average sale amount'],half:1,ph:['$80','$80']},
  {id:'volume',t:'text',l:['Clients par mois : aujourd\'hui et objectif','Customers per month: today and goal'],half:1,ph:['40 aujourd\'hui, 120 visé','40 today, aiming for 120']}
 ]},
-{id:'objectifs',ico:'🚀',t:['Vos objectifs','Your goals'],d:['À quoi doit servir ce site, concrètement ?','What exactly should this website do for you?'],f:[
- {id:'buts',t:'checks',l:['Les objectifs du site','The website goals'],req:1,o:[['Vendre en ligne','Sell online'],['Recevoir des réservations ou rendez-vous','Get bookings or appointments'],['Recevoir des messages WhatsApp ou des appels','Get WhatsApp messages or calls'],['Recevoir des demandes de devis','Get quote requests'],['Montrer mon travail (portfolio)','Show my work (portfolio)'],['Paraître plus crédible, rassurer','Look more credible, build trust'],['Être trouvé sur Google','Be found on Google'],['Lancer une nouvelle marque ou un produit','Launch a new brand or product'],['Recruter','Hire people']],other:1},
- {id:'action1',t:'text',l:['LA chose n°1 qu\'un visiteur doit faire sur le site','THE #1 thing a visitor must do on the website'],req:1,ph:['Réserver un rendez-vous','Book an appointment']},
- {id:'impression',t:'text',l:['Ce qu\'un visiteur doit ressentir en 5 secondes (3 mots)','What a visitor should feel in 5 seconds (3 words)'],ph:['Luxe, confiance, chaleur','Luxury, trust, warmth']},
- {id:'succes',t:'area',l:['Dans 6 mois, ce site est une réussite si…','In 6 months, this website is a success if…']},
+{id:'objectifs',ico:'🚀',t:['Vos objectifs','Your goals'],d:['À quoi doit servir ce projet, concrètement ?','What exactly should this project do for you?'],f:[
+ {id:'buts',t:'checks',l:['Vos objectifs','Your goals'],req:1,o:[['Vendre en ligne','Sell online'],['Recevoir des réservations ou rendez-vous','Get bookings or appointments'],['Recevoir des messages WhatsApp ou des appels','Get WhatsApp messages or calls'],['Recevoir des demandes de devis','Get quote requests'],['Montrer mon travail (portfolio)','Show my work (portfolio)'],['Paraître plus crédible, rassurer','Look more credible, build trust'],['Être trouvé sur Google','Be found on Google'],['Lancer une nouvelle marque ou un produit','Launch a new brand or product'],['Recruter','Hire people']],other:1},
+ {id:'action1',t:'text',si:web,l:['LA chose n°1 qu\'un visiteur doit faire sur le site','THE #1 thing a visitor must do on the website'],req:1,ph:['Réserver un rendez-vous','Book an appointment']},
+ {id:'impression',t:'text',si:web,l:['Ce qu\'un visiteur doit ressentir en 5 secondes (3 mots)','What a visitor should feel in 5 seconds (3 words)'],ph:['Luxe, confiance, chaleur','Luxury, trust, warmth']},
+ {id:'succes',t:'area',l:['Dans 6 mois, ce projet est une réussite si…','In 6 months, this project is a success if…']},
  {id:'lancement',t:'date',l:['Date de mise en ligne souhaitée','Desired launch date'],half:1},
  {id:'echeance',t:'radio',l:['Cette date est…','This date is…'],half:1,o:[['Ferme (événement, ouverture)','Fixed (event, opening)'],['Souple','Flexible']]},
  {id:'raison_date',t:'text',l:['Pourquoi cette date ?','Why this date?'],ph:['Ouverture de la boutique, saison, salon…','Store opening, season, trade show…']}
 ]},
-{id:'pages',ico:'📑',t:['Pages et contenu','Pages and content'],d:['Ce que le site contiendra, page par page.','What the website will contain, page by page.'],f:[
+{id:'catalogue',ico:'🛍️',si:function(){return sv(1);},t:['Catalogue digital','Digital catalog'],d:['Vos produits en ligne : combien, comment ils sont présentés, comment on les commande.','Your products online: how many, how they are presented, how people order them.'],f:[
+ {id:'cat_nb',t:'text',req:1,half:1,l:['Combien de produits au départ ?','How many products to start with?'],ph:['40','40']},
+ {id:'cat_nb_futur',t:'text',half:1,l:['Et dans un an, environ ?','And in a year, roughly?']},
+ {id:'cat_categories',t:'area',short:1,l:['Vos catégories de produits','Your product categories'],ph:['Robes, sacs, bijoux, accessoires…','Dresses, bags, jewelry, accessories…']},
+ {id:'cat_fiche',t:'checks',l:['Ce que chaque fiche produit doit montrer','What each product page must show'],o:[['Une photo','One photo'],['Plusieurs photos','Several photos'],['Une vidéo','A video'],['Prix','Price'],['Prix promo barré','Sale price'],['Tailles','Sizes'],['Couleurs','Colors'],['Autres variantes','Other variants'],['Stock disponible','Stock available'],['Description','Description'],['Composition, ingrédients','Materials, ingredients'],['Dimensions, poids','Dimensions, weight'],['Délai de fabrication ou de livraison','Production or delivery time'],['Référence (SKU)','Reference (SKU)']],other:1},
+ {id:'cat_commande',t:'checks',req:1,l:['Comment le client commande','How the customer orders'],o:[['Message WhatsApp déjà écrit','Pre-written WhatsApp message'],['Panier, puis envoi sur WhatsApp','Cart, then sent on WhatsApp'],['Panier et paiement en ligne','Cart and online payment'],['Appel','Phone call'],['Formulaire de commande','Order form'],['Sur devis','On quote']],other:1},
+ {id:'cat_source',t:'checks',l:['Où se trouve votre liste de produits aujourd\'hui ?','Where is your product list today?'],o:[['Fichier Excel ou Google Sheets','Excel or Google Sheets file'],['Shopify, Square, Etsy, Amazon','Shopify, Square, Etsy, Amazon'],['Sur Instagram ou Facebook','On Instagram or Facebook'],['Catalogue PDF','PDF catalog'],['Nulle part encore','Nowhere yet']],other:1},
+ {id:'cat_rythme',t:'radio',l:['À quel rythme changent vos produits et vos prix ?','How often do your products and prices change?'],o:[['Rarement','Rarely'],['Chaque mois','Monthly'],['Chaque semaine','Weekly'],['Presque tous les jours','Almost daily']]},
+ {id:'cat_options',t:'checks',l:['Options du catalogue','Catalog options'],o:[['Recherche','Search'],['Filtres (prix, taille, couleur…)','Filters (price, size, color…)'],['Liste d\'envies','Wishlist'],['Nouveautés et meilleures ventes','New arrivals and best sellers'],['Affiche avec QR code à imprimer','Printable poster with QR code'],['Catalogue PDF téléchargeable','Downloadable PDF catalog'],['Plusieurs devises','Several currencies'],['Prix réservés aux professionnels','Wholesale prices for businesses']]},
+ {id:'cat_livraison',t:'area',short:1,l:['Livraison, retrait, retours : comment ça se passe ?','Shipping, pickup, returns: how does it work?']},
+ {id:'cat_note',t:'note',html:['<h3>📄 Votre liste de produits</h3><p>Envoyez-la sur WhatsApp <b>en Document</b> : fichier Excel, Google Sheets exporté ou PDF, <b>une ligne par produit</b> (nom, prix, catégorie, variantes). Les photos de chaque produit partent aussi en Document, nommées comme le produit.</p>','<h3>📄 Your product list</h3><p>Send it on WhatsApp <b>as a Document</b>: Excel file, exported Google Sheet or PDF, <b>one line per product</b> (name, price, category, variants). Each product photo also goes as a Document, named after the product.</p>']}
+]},
+{id:'immersif',ico:'🌌',si:function(){return sv(2);},t:['Site immersif 3D','Immersive 3D website'],d:['Une visite virtuelle où l\'on se promène comme dans un vrai lieu. Dites-nous ce que vous imaginez.','A virtual tour where people walk around as in a real place. Tell us what you imagine.'],f:[
+ {id:'d3_type',t:'radio',req:1,l:['Le lieu en 3D','The 3D space'],o:[['Mon vrai lieu, reproduit (boutique, salon, showroom)','My real place, recreated (store, salon, showroom)'],['Un univers imaginaire créé pour ma marque','An imaginary world created for my brand'],['Un mélange des deux','A mix of both'],['Conseillez-moi','Advise me']]},
+ {id:'d3_lieu',t:'area',l:['Décrivez ce lieu ou cet univers','Describe that place or world'],ph:['Taille, nombre de pièces, matières, lumière, ce qu\'on voit en entrant…','Size, number of rooms, materials, light, what you see when you walk in…']},
+ {id:'d3_ressenti',t:'text',l:['Ce que le visiteur doit ressentir en entrant','What visitors should feel when they walk in'],ph:['Comme dans une boutique de luxe à Paris','Like walking into a luxury boutique in Paris']},
+ {id:'d3_experience',t:'checks',l:['L\'expérience que vous voulez','The experience you want'],o:[['Se promener librement','Walk around freely'],['Visite guidée au défilement','Guided tour as you scroll'],['Produits cliquables avec leur fiche','Clickable products with details'],['Acheter ou commander depuis la visite','Buy or order from inside the tour'],['Un hôte ou une hôtesse qui accueille et parle','A host who welcomes and talks'],['Musique et sons d\'ambiance','Music and ambient sounds'],['Jour et nuit','Day and night'],['Plusieurs salles ou univers','Several rooms or worlds'],['Vidéos dans le décor','Videos inside the space']],other:1},
+ {id:'d3_produits',t:'text',half:1,l:['Combien de produits exposés dans la 3D ?','How many products displayed in 3D?']},
+ {id:'d3_appareil',t:'radio',half:1,l:['Vos visiteurs viendront surtout…','Your visitors will mostly come…'],o:[['Au téléphone','On a phone'],['Sur ordinateur','On a computer'],['Les deux','Both']]},
+ {id:'d3_hote',t:'radio',l:['Un personnage dans le lieu ?','A character in the space?'],h:['Pour une vraie personne, il faudra ses vidéos et son accord écrit.','For a real person, we will need their videos and written consent.'],o:[['Non','No'],['Oui, un personnage inventé','Yes, an invented character'],['Oui, moi ou mon équipe','Yes, me or my team']]},
+ {id:'d3_medias',t:'checks',l:['Ce que vous pouvez nous fournir pour la 3D','What you can provide for the 3D'],o:[['Photos du lieu sous tous les angles','Photos of the place from every angle'],['Vidéo de visite du lieu','Walkthrough video of the place'],['Plan ou dimensions','Floor plan or dimensions'],['Photos des produits sur fond uni','Product photos on a plain background'],['Rien pour l\'instant','Nothing yet']]},
+ {id:'d3_refs',t:'area',short:1,l:['Visites virtuelles, jeux vidéo ou expériences 3D qui vous inspirent','Virtual tours, video games or 3D experiences that inspire you'],h:['Des liens ou des noms. Nous les étudierons comme vos sites d\'inspiration.','Links or names. We will study them like your inspiration websites.']}
+]},
+{id:'avatar',ico:'🎙️',si:function(){return sv(3);},t:['Avatar IA','AI avatar'],d:['Un présentateur virtuel qui parle pour votre marque. Quelques questions pour commencer, nous en parlerons en détail ensemble.','A virtual presenter who speaks for your brand. A few questions to start, we will go into detail together.'],f:[
+ {id:'av_usage',t:'checks',req:1,l:['À quoi servira l\'avatar ?','What will the avatar be used for?'],o:[['Présenter ma marque sur le site','Present my brand on the website'],['Vidéos pour les réseaux sociaux','Social media videos'],['Publicités','Ads'],['Répondre aux questions des clients','Answer customer questions'],['Formations, tutoriels','Training, tutorials']],other:1},
+ {id:'av_visage',t:'radio',l:['Son visage et sa voix','Its face and voice'],h:['Pour votre propre double : une vidéo de vous face caméra, envoyée en Document, et votre accord écrit.','For your own twin: a video of you facing the camera, sent as a Document, and your written consent.'],o:[['Les miens (mon double numérique)','Mine (my digital twin)'],['Un personnage inventé','An invented character'],['À discuter','Let\'s discuss']]},
+ {id:'av_langues',t:'checks',l:['Langues parlées par l\'avatar','Languages the avatar speaks'],o:[['Anglais','English'],['Français','French'],['Espagnol','Spanish']],other:1},
+ {id:'av_volume',t:'text',l:['Combien de vidéos, à quel rythme ?','How many videos, how often?'],ph:['4 vidéos par mois','4 videos a month']},
+ {id:'av_idee',t:'area',l:['Décrivez votre idée','Describe your idea']}
+]},
+{id:'pages',ico:'📑',si:web,t:['Pages et contenu','Pages and content'],d:['Ce que le site contiendra, page par page.','What the website will contain, page by page.'],f:[
  {id:'liste_pages',t:'checks',l:['Les pages que vous voulez','The pages you want'],req:1,o:[['Accueil','Home'],['À propos, notre histoire','About, our story'],['Services','Services'],['Produits, boutique','Products, shop'],['Portfolio, réalisations','Portfolio, our work'],['Galerie','Gallery'],['Tarifs','Pricing'],['Réservation','Booking'],['Avis clients','Testimonials'],['Équipe','Team'],['FAQ','FAQ'],['Blog, actualités','Blog, news'],['Événements','Events'],['Presse','Press'],['Recrutement','Careers'],['Contact','Contact'],['Mentions légales, confidentialité','Legal, privacy']],other:1},
  {id:'structure',t:'radio',l:['Forme du site','Website format'],o:[['Une seule page qui défile','One long scrolling page'],['Plusieurs pages','Several pages'],['Je ne sais pas, conseillez-moi','Not sure, advise me']]},
  {id:'nb_offres',t:'text',l:['Combien de produits ou services au total ?','How many products or services in total?'],ph:['12 services, 40 produits…','12 services, 40 products…']},
@@ -268,7 +315,7 @@ var STEPS=[
  {id:'ton',t:'checks',l:['Le ton des textes','Tone of voice'],o:[['Chaleureux','Warm'],['Professionnel','Professional'],['Luxueux','Luxurious'],['Drôle','Fun'],['Direct','Direct'],['Inspirant','Inspiring'],['Expert','Expert'],['Familier','Casual']]},
  {id:'interdits',t:'area',l:['Mots, promesses ou sujets à ne jamais utiliser','Words, claims or topics to never use'],short:1}
 ]},
-{id:'fonctions',ico:'⚙️',t:['Fonctionnalités','Features'],d:['Cochez tout ce dont vous avez besoin, même si vous n\'êtes pas sûr(e). Nous en parlerons.','Tick everything you need, even if you are not sure. We will discuss it.'],f:[
+{id:'fonctions',ico:'⚙️',si:web,t:['Fonctionnalités','Features'],d:['Cochez tout ce dont vous avez besoin, même si vous n\'êtes pas sûr(e). Nous en parlerons.','Tick everything you need, even if you are not sure. We will discuss it.'],f:[
  {id:'vente',t:'checks',l:['Vendre et encaisser','Selling and payments'],o:[['Paiement par carte (Stripe)','Card payments (Stripe)'],['PayPal','PayPal'],['Apple Pay, Google Pay','Apple Pay, Google Pay'],['Zelle, Cash App (affichés)','Zelle, Cash App (displayed)'],['Panier et commande','Cart and checkout'],['Livraison avec frais calculés','Shipping with calculated fees'],['Retrait en magasin','In-store pickup'],['Cartes cadeaux','Gift cards'],['Codes promo','Promo codes'],['Abonnements','Subscriptions'],['Taxes de vente','Sales tax']]},
  {id:'contactf',t:'checks',l:['Contact et réservation','Contact and booking'],o:[['Bouton WhatsApp','WhatsApp button'],['Formulaire de contact','Contact form'],['Demande de devis détaillée','Detailed quote request'],['Prise de rendez-vous en ligne','Online appointment booking'],['Chat en direct','Live chat'],['Appel en un clic','Click to call'],['Liste e-mail, newsletter','Email list, newsletter'],['SMS','SMS']]},
  {id:'contenuf',t:'checks',l:['Contenu et expérience','Content and experience'],o:[['Galerie photos','Photo gallery'],['Vidéo en fond d\'écran','Background video'],['Avis Google intégrés','Embedded Google reviews'],['Fil Instagram','Instagram feed'],['Carte Google Maps','Google Maps'],['Avant / après','Before / after'],['Animations 3D au défilement','3D scroll animations'],['Visite 3D du lieu','3D tour of the space'],['Musique d\'ambiance','Background music'],['Site en plusieurs langues','Multilingual website']]},
@@ -286,12 +333,12 @@ var STEPS=[
  {id:'polices',t:'text',l:['Polices d\'écriture (si vous en avez)','Fonts (if you have any)']},
  {id:'styles',t:'checks',l:['Le style recherché (5 au plus)','The style you want (up to 5)'],max:5,o:[['Luxe','Luxury'],['Minimaliste','Minimal'],['Audacieux','Bold'],['Chaleureux','Warm'],['Naturel, organique','Natural, organic'],['Éditorial, magazine','Editorial, magazine'],['Futuriste, tech','Futuristic, tech'],['Ludique','Playful'],['Classique, intemporel','Classic, timeless'],['Urbain, street','Urban, street'],['Héritage africain','African heritage'],['Doux, féminin','Soft, feminine'],['Brut, masculin','Raw, masculine'],['Artisanal','Handcrafted']]},
  {id:'ambiance',t:'radio',l:['Ambiance générale','Overall mood'],o:[['Sombre','Dark'],['Claire','Light'],['Mélange des deux','A mix of both']]},
- {id:'anim',t:'range',l:['Niveau d\'animation','Animation level'],ends:[['Sobre','Calm'],['Spectaculaire','Spectacular']],lv:[['Très sobre','Very calm'],['Sobre','Calm'],['Équilibré','Balanced'],['Vivant','Lively'],['Spectaculaire','Spectacular']]},
+ {id:'anim',t:'radio',l:['Niveau d\'animation','Animation level'],o:[['Très sobre','Very calm'],['Sobre','Calm'],['Équilibré','Balanced'],['Vivant','Lively'],['Spectaculaire','Spectacular']]},
  {id:'photo_style',t:'text',l:['Style de photos qui vous plaît','Photo style you like'],ph:['Lumineuses, en studio, sur fond noir, en situation…','Bright, studio, black background, lifestyle…']},
  {id:'deteste',t:'area',l:['Ce que vous détestez voir sur un site internet','What you hate seeing on a website'],short:1}
 ]},
 {id:'inspi',ico:'✨',t:['Vos inspirations','Your inspiration'],d:['La partie la plus importante. Nous allons ouvrir chaque site que vous citez et le décortiquer : sa structure, ses animations, sa navigation, sa façon de vendre. Plus vous êtes précis(e), plus le résultat sera juste.','The most important part. We will open every website you list and take it apart: its structure, animations, navigation and the way it sells. The more precise you are, the closer the result.'],f:[
- {id:'sites',t:'rep',req:1,min:1,start:3,l:['Les sites qui vous inspirent (3 à 5 idéalement)','Websites that inspire you (ideally 3 to 5)'],h:['Ils peuvent venir de n\'importe quel secteur.','They can come from any industry.'],add:['Ajouter un site','Add a website'],item:['Site','Website'],max:8,sub:[
+ {id:'sites',t:'rep',req:web,min:1,start:3,l:['Les sites qui vous inspirent (3 à 5 idéalement)','Websites that inspire you (ideally 3 to 5)'],h:['Ils peuvent venir de n\'importe quel secteur.','They can come from any industry.'],add:['Ajouter un site','Add a website'],item:['Site','Website'],max:8,sub:[
    {id:'url',t:'url',l:['Adresse du site','Website address'],req:1,ph:['www.exemple.com','www.example.com']},
    {id:'page',t:'url',l:['Une page précise (facultatif)','A specific page (optional)']},
    {id:'plait',t:'checks',l:['Ce qui vous plaît','What you like'],o:[['Mise en page','Layout'],['Couleurs','Colors'],['Polices','Typography'],['Animations','Animations'],['Menu, navigation','Menu, navigation'],['Photos, vidéos','Photos, videos'],['Textes, ton','Copy, tone'],['Page d\'accueil','Homepage'],['Fiche produit','Product page'],['Réservation, achat','Booking, checkout'],['Version téléphone','Mobile version'],['Ambiance générale','Overall feel']]},
@@ -304,7 +351,7 @@ var STEPS=[
  {id:'marques_ref',t:'text',l:['Des marques que vous admirez (tous secteurs)','Brands you admire (any industry)'],ph:['Aesop, Apple, Fenty…','Aesop, Apple, Fenty…']},
  {id:'reseaux',t:'area',l:['Vos propres réseaux sociaux','Your own social media'],short:1,ph:['Instagram, TikTok, Facebook, LinkedIn, Google Business…','Instagram, TikTok, Facebook, LinkedIn, Google Business…']}
 ]},
-{id:'medias',ico:'📸',t:['Photos et vidéos','Photos and videos'],d:['La qualité de vos images fait la moitié de la beauté du site.','The quality of your images makes half of the website\'s beauty.'],f:[
+{id:'medias',ico:'📸',t:['Photos et vidéos','Photos and videos'],d:['La qualité de vos images fait la moitié de la beauté du résultat.','The quality of your images makes half of the beauty of the result.'],f:[
  {id:'note_medias',t:'note'},
  {id:'photos',t:'radio',l:['Vos photos aujourd\'hui','Your photos today'],req:1,o:[['Photos professionnelles','Professional photos'],['Photos faites au téléphone','Phone photos'],['Quelques-unes seulement','Only a few'],['Aucune','None']]},
  {id:'nb_photos',t:'text',l:['Combien environ ?','About how many?'],half:1},
@@ -314,7 +361,7 @@ var STEPS=[
  {id:'lien_medias',t:'url',l:['Lien vers vos fichiers lourds (facultatif)','Link to your large files (optional)'],h:['Google Drive, Dropbox ou WeTransfer, pour les vidéos de plus de 2 Go.','Google Drive, Dropbox or WeTransfer, for videos over 2 GB.']},
  {id:'medias_ok',t:'consent',req:1,m:'Photos et vidéos en Document',l:['J\'ai compris : j\'enverrai mes photos et vidéos sur WhatsApp en tant que « Document », jamais en photo normale.','Got it: I will send my photos and videos on WhatsApp as a "Document", never as a regular photo.']}
 ]},
-{id:'technique',ico:'🌐',t:['Domaine et technique','Domain and tech'],d:['Votre adresse internet, vos e-mails, et qui fera vivre le site ensuite.','Your web address, your emails, and who will keep the website alive.'],f:[
+{id:'technique',ico:'🌐',si:web,t:['Domaine et technique','Domain and tech'],d:['Votre adresse internet, vos e-mails, et qui fera vivre le site ensuite.','Your web address, your emails, and who will keep the website alive.'],f:[
  {id:'domaine',t:'radio',l:['Avez-vous un nom de domaine ?','Do you have a domain name?'],o:[['Oui','Yes'],['Non, il faut l\'acheter','No, it needs to be bought'],['Je ne sais pas','Not sure']]},
  {id:'domaine_nom',t:'text',l:['Lequel, ou vos idées de nom','Which one, or your name ideas'],ph:['mabrand.com','mybrand.com']},
  {id:'registrar',t:'text',l:['Où a-t-il été acheté ?','Where was it bought?'],half:1,ph:['GoDaddy, Namecheap, Squarespace…','GoDaddy, Namecheap, Squarespace…']},
@@ -328,7 +375,7 @@ var STEPS=[
 {id:'final',ico:'✅',t:['Derniers détails','Final details'],d:['Les dernières informations pour préparer une proposition taillée pour vous.','The last details to prepare a proposal tailored to you.'],f:[
  {id:'licences',t:'area',l:['Licences, certifications ou assurances à afficher','Licenses, certifications or insurance to display'],short:1},
  {id:'mentions',t:'area',l:['Mentions obligatoires ou marques déposées à respecter','Mandatory notices or trademarks to respect'],short:1},
- {id:'decideur',t:'text',l:['Qui valide le site final ?','Who approves the final website?'],half:1},
+ {id:'decideur',t:'text',l:['Qui valide le résultat final ?','Who approves the final result?'],half:1},
  {id:'avis_nb',t:'text',l:['Combien de personnes donnent leur avis ?','How many people give feedback?'],half:1},
  {id:'appel',t:'radio',l:['Un appel vidéo de lancement ?','A kickoff video call?'],o:[['Oui, avec plaisir','Yes, gladly'],['Non, tout par écrit','No, everything in writing']]},
  {id:'source',t:'radio',l:['Comment nous avez-vous connus ?','How did you hear about us?'],o:[['Recommandation','Referral'],['Instagram','Instagram'],['TikTok','TikTok'],['Facebook','Facebook'],['Google','Google']],other:1},
@@ -339,10 +386,10 @@ var STEPS=[
 
 /* ================= TEXTES DE L'INTERFACE ================= */
 var UI={
- kicker:['Brief · Vitrine premium','Brief · Premium website'],
+ kicker:['Brief · Projet premium','Brief · Premium project'],
  h1:['Racontez-nous <em>tout</em>.<br>Nous construisons le reste.','Tell us <em>everything</em>.<br>We build the rest.'],
- lede:['Ce questionnaire nous donne tout ce qu\'il faut pour concevoir un site qui vous ressemble vraiment. Répondez à votre rythme : vos réponses restent enregistrées sur cet appareil.','This brief gives us everything we need to design a website that truly feels like you. Answer at your own pace: your answers are saved on this device.'],
- meta:[['≈ 25 minutes','≈ 25 minutes'],['11 étapes','11 steps'],['Enregistré automatiquement','Saved automatically'],['Seuls les champs * sont obligatoires','Only fields marked * are required']],
+ lede:['Ce questionnaire nous donne tout ce qu\'il faut pour concevoir un projet qui vous ressemble vraiment : vitrine, catalogue, site immersif 3D ou avatar IA. Répondez à votre rythme : vos réponses restent enregistrées sur cet appareil.','This brief gives us everything we need to design a project that truly feels like you: website, catalog, immersive 3D website or AI avatar. Answer at your own pace: your answers are saved on this device.'],
+ meta:[['≈ 25 minutes','≈ 25 minutes'],['Étapes adaptées à votre projet','Steps tailored to your project'],['Enregistré automatiquement','Saved automatically'],['Seuls les champs * sont obligatoires','Only fields marked * are required']],
  how:[
   [['Le brief','The brief'],['Vous remplissez ce questionnaire, puis vous l\'<strong>envoyez sur WhatsApp</strong> en un geste.','You fill in this brief, then <strong>send it on WhatsApp</strong> in one tap.']],
   [['Vos images','Your images'],['Vous envoyez photos et vidéos sur WhatsApp <strong>en Document</strong>, pour garder la pleine qualité.','You send photos and videos on WhatsApp <strong>as a Document</strong>, to keep full quality.']],
@@ -360,6 +407,8 @@ var UI={
  errTel:['Numéro incomplet : ajoutez l\'indicatif, par exemple +1.','Incomplete number: add the country code, for example +1.'],
  errMin:['Indiquez au moins un site.','Add at least one website.'],
  errMax:['5 au plus.','Up to 5.'],
+ errItem:['Il manque l\'adresse d\'un site : ajoutez-la, ou retirez cette fiche.','A website address is missing: add it, or remove that entry.'],
+ errUrl:['Adresse incomplète : écrivez-la en entier, par exemple www.exemple.com.','Incomplete address: write it in full, for example www.example.com.'],
  fix:['Il manque quelques réponses obligatoires.','A few required answers are missing.'],
  other:['Autre','Other'],otherPh:['Précisez','Please specify'],
  remove:['Retirer','Remove'],
@@ -374,7 +423,8 @@ var UI={
  copy:['Copier tout le brief','Copy the whole brief'],dl:['Télécharger le brief (.txt)','Download the brief (.txt)'],
  copied:['Brief copié','Brief copied'],
  copyHelp:['Si WhatsApp ne s\'ouvre pas, copiez le brief et collez-le dans une discussion avec nous : {wa}.','If WhatsApp does not open, copy the brief and paste it in a chat with us: {wa}.'],
- thxK:['Brief envoyé','Brief sent'],
+ thxK:['Brief prêt','Brief ready'],
+ thxV:['Vérifiez que vous avez bien appuyé sur « Envoyer » dans WhatsApp, pour chaque message.','Please check that you pressed "Send" in WhatsApp for every message.'],
  thxT:['Merci. Maintenant, vos images.','Thank you. Now, your images.'],
  thxD:['Dernière étape : envoyez-nous vos photos et vidéos sur WhatsApp, en Document.','Last step: send us your photos and videos on WhatsApp, as a Document.'],
  thxBtn:['Ouvrir WhatsApp pour envoyer mes fichiers','Open WhatsApp to send my files'],
@@ -386,25 +436,27 @@ var NOTE=[
 '<h3>📎 Photos et vidéos : toujours en « Document »</h3>'+
 '<p>Quand on envoie une photo normalement sur WhatsApp, elle est <b>compressée</b> : elle perd une grande partie de sa qualité, et elle sera floue sur un grand écran. En « Document », le fichier arrive <b>intact, en pleine définition</b>.</p>'+
 '<div class="dual"><div><h4>Sur iPhone</h4><ol><li>Ouvrez la discussion avec NEBULA ('+WA_LISIBLE+')</li><li>Appuyez sur <b>+</b> puis <b>Document</b></li><li><b>Choisir photo ou vidéo</b>, sélectionnez vos fichiers</li><li>Envoyez</li></ol></div>'+
-'<div><h4>Sur Android</h4><ol><li>Ouvrez la discussion avec NEBULA ('+WA_LISIBLE+')</li><li>Appuyez sur le trombone <b>📎</b> puis <b>Document</b></li><li><b>Parcourir</b>, sélectionnez vos photos ou vidéos</li><li>Envoyez</li></ol></div></div>'+
+'<div><h4>Sur Android</h4><ol><li>Ouvrez la discussion avec NEBULA ('+WA_LISIBLE+')</li><li>Appuyez sur le trombone <b>📎</b> puis <b>Document</b></li><li><b>Choisir dans la galerie</b> ou <b>Parcourir les documents</b>, sélectionnez vos fichiers</li><li>Envoyez</li></ol></div></div>'+
 '<p>✔ Envoyez les <b>originaux</b> sortis de l\'appareil photo ou du téléphone.<br><span class="warn">✘ Pas de captures d\'écran, pas d\'images téléchargées depuis Instagram ou Facebook : elles sont déjà abîmées.</span><br>✔ Nommez vos fichiers si possible : <b>robe-rouge-face.jpg</b>, <b>boutique-entree.mp4</b>.<br>✔ Vidéo de plus de 2 Go : un lien Google Drive, Dropbox ou WeTransfer.</p>',
 '<h3>📎 Photos and videos: always as a "Document"</h3>'+
 '<p>When you send a photo the normal way on WhatsApp, it gets <b>compressed</b>: it loses much of its quality and will look blurry on a big screen. As a "Document", the file arrives <b>untouched, in full resolution</b>.</p>'+
 '<div class="dual"><div><h4>On iPhone</h4><ol><li>Open the chat with NEBULA ('+WA_LISIBLE+')</li><li>Tap <b>+</b>, then <b>Document</b></li><li><b>Choose Photo or Video</b>, select your files</li><li>Send</li></ol></div>'+
-'<div><h4>On Android</h4><ol><li>Open the chat with NEBULA ('+WA_LISIBLE+')</li><li>Tap the paperclip <b>📎</b>, then <b>Document</b></li><li><b>Browse</b>, select your photos or videos</li><li>Send</li></ol></div></div>'+
+'<div><h4>On Android</h4><ol><li>Open the chat with NEBULA ('+WA_LISIBLE+')</li><li>Tap the paperclip <b>📎</b>, then <b>Document</b></li><li><b>Choose from gallery</b> or <b>Browse documents</b>, select your files</li><li>Send</li></ol></div></div>'+
 '<p>✔ Send the <b>originals</b> straight from the camera or phone.<br><span class="warn">✘ No screenshots, no images downloaded from Instagram or Facebook: they are already degraded.</span><br>✔ Name your files if you can: <b>red-dress-front.jpg</b>, <b>store-entrance.mp4</b>.<br>✔ Videos over 2 GB: a Google Drive, Dropbox or WeTransfer link.</p>'
 ];
 
 /* ================= ÉTAT ================= */
-var S={}, lang='en', cur=-1, sentParts={};
-try{var raw=localStorage.getItem(CLE);if(raw){var o=JSON.parse(raw);S=o.S||{};lang=o.lang||lang;cur=typeof o.cur==='number'?o.cur:-1;sentParts=o.sent||{};}}catch(e){}
+var S={}, lang='en', cur=-1, sentParts={}, connu=false, merci=false, depuisRecap=false;
+try{var raw=localStorage.getItem(CLE);if(raw){connu=true;var o=JSON.parse(raw);S=o.S||{};lang=o.lang||lang;cur=typeof o.cur==='number'?o.cur:-1;sentParts=o.sent||{};}}catch(e){}
 var q=new URLSearchParams(location.search).get('lang');
 if(q==='fr'||q==='en')lang=q;
-else if(!localStorage.getItem(CLE))lang=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';
+else if(!connu)lang=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';
 if(!S.fuseau){try{S.fuseau=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}}
 var maxReached=Math.max(cur,S.__max||0);
 
-function L(p){return p[lang==='fr'?0:1];}
+var SERVICES=STEPS.filter(function(st){return st.id==='projet';})[0].f[0];
+function V(){return STEPS.filter(function(st){return !st.si||st.si();});}
+function L(p){return lang==='fr'?p[0].replace(/« /g,'«\u00a0').replace(/ ([»:;?!])/g,'\u00a0$1'):p[1];}
 function FR(p){return p[0];}
 var savedT;
 function save(silent){
@@ -421,16 +473,16 @@ function toast(m){var t=document.getElementById('toast');t.textContent=m;t.class
 function fieldEl(f,get,set,key){
   var w=el('div','f');w.dataset.k=key;
   var id='i_'+key.replace(/[^a-z0-9_]/gi,'_');
-  if(f.t==='note'){var n=el('div','note');n.innerHTML=L(NOTE);return n;}
+  if(f.t==='note'){var n=el('div','note');n.innerHTML=L(f.html||NOTE);return n;}
   if(f.t==='consent'){
     var lb=el('label','cons');var cb=el('input');cb.type='checkbox';cb.checked=!!get();
     cb.addEventListener('change',function(){set(cb.checked);w.classList.remove('bad');});
     var sp=el('span',null,L(f.l));if(f.req){var r=el('span','req','*');sp.appendChild(r);}
     lb.appendChild(cb);lb.appendChild(sp);w.appendChild(lb);w.appendChild(el('div','emsg',L(UI.errReq)));return w;
   }
-  var lab=el(['radio','checks','colors','range'].indexOf(f.t)>=0?'div':'label',['radio','checks','colors','range'].indexOf(f.t)>=0?'lab':null,L(f.l));
+  var lab=el(['radio','checks','colors'].indexOf(f.t)>=0?'div':'label',['radio','checks','colors'].indexOf(f.t)>=0?'lab':null,L(f.l));
   if(lab.tagName==='LABEL')lab.htmlFor=id;
-  if(f.req)lab.appendChild(el('span','req','*'));
+  if(oblig(f))lab.appendChild(el('span','req','*'));
   w.appendChild(lab);
   if(f.h)w.appendChild(el('span','help',L(f.h)));
   var x;
@@ -448,7 +500,7 @@ function fieldEl(f,get,set,key){
     x.addEventListener('input',function(){set(x.value);w.classList.remove('bad');});
     w.appendChild(x);
   }else if(f.t==='radio'||f.t==='checks'){
-    var multi=f.t==='checks';var c=el('div','chips');c.setAttribute('role','group');c.setAttribute('aria-label',L(f.l));
+    var multi=f.t==='checks';var c=el('div','chips'+(f.big?' big':''));c.setAttribute('role','group');c.setAttribute('aria-label',L(f.l));
     var opts=f.o.slice();if(f.other)opts.push(UI.other);
     var ot=null;
     var draw=function(){
@@ -457,7 +509,7 @@ function fieldEl(f,get,set,key){
       if(ot){var oi=opts.length-1;var show=multi?(v||[]).indexOf(oi)>=0:v===oi;ot.hidden=!show;}
     };
     opts.forEach(function(o,i){
-      var b=el('button','chip',L(o));b.type='button';
+      var b;if(f.big&&f.od&&f.od[i]){b=el('button','chip big');b.appendChild(el('b',null,L(o)));b.appendChild(el('small',null,L(f.od[i])));}else b=el('button','chip',L(o));b.type='button';
       b.addEventListener('click',function(){
         var v=get();
         if(multi){v=(v||[]).slice();var p=v.indexOf(i);
@@ -474,13 +526,6 @@ function fieldEl(f,get,set,key){
       ot.setAttribute('aria-label',L(UI.other));
       ot.addEventListener('input',function(){S[key+'_autre']=ot.value;save();});w.appendChild(ot);}
     draw();
-  }else if(f.t==='range'){
-    var rw=el('div','range');x=el('input');x.type='range';x.min=1;x.max=5;x.step=1;x.id=id;
-    var rv=el('span','rv');var v0=get();x.value=v0||3;rv.textContent=v0?L(f.lv[v0-1]):'—';
-    x.setAttribute('aria-label',L(f.l));
-    x.addEventListener('input',function(){set(+x.value);rv.textContent=L(f.lv[x.value-1]);});
-    rw.appendChild(x);rw.appendChild(rv);w.appendChild(rw);
-    var en=el('div','ends');en.appendChild(el('span',null,L(f.ends[0])));en.appendChild(el('span',null,L(f.ends[1])));w.appendChild(en);
   }else if(f.t==='colors'){
     var val=get()||{c:[],txt:''};
     var sws=el('div','swatches');var pick=el('input');pick.type='color';pick.value='#7f6bff';
@@ -521,13 +566,15 @@ function fieldEl(f,get,set,key){
 function vide(v){return v==null||v===''||(typeof v==='string'&&!v.trim())||(Array.isArray(v)&&!v.length);}
 function itemRempli(it){for(var k in it){if(!vide(it[k]))return true;}return false;}
 function check(stepIdx){
-  var st=STEPS[stepIdx],bad=[];
-  st.f.forEach(function(f){
+  var st=V()[stepIdx],bad=[];
+  champs(st).forEach(function(f){
     var v=S[f.id],msg=null;
     if(f.t==='rep'){
       var ok=(v||[]).filter(function(it){return f.sub.every(function(sf){return !sf.req||!vide(it[sf.id]);})&&itemRempli(it);});
-      if(f.req&&ok.length<(f.min||1))msg=L(UI.errMin);
-    }else if(f.req&&(f.t==='consent'?!v:vide(v)))msg=L(UI.errReq);
+      if(oblig(f)&&ok.length<(f.min||1))msg=L(UI.errMin);
+      else if((v||[]).some(function(it){return itemRempli(it)&&f.sub.some(function(sf){return sf.req&&vide(it[sf.id]);});}))msg=L(UI.errItem);
+      else if((v||[]).some(function(it){return f.sub.some(function(sf){return sf.req&&sf.t==='url'&&!vide(it[sf.id])&&!/^\S+\.\S+$/.test(it[sf.id].trim());});}))msg=L(UI.errUrl);
+    }else if(oblig(f)&&(f.t==='consent'?!v:vide(v)))msg=L(UI.errReq);
     else if(f.t==='email'&&!vide(v)&&!/^\S+@\S+\.\S+$/.test(v.trim()))msg=L(UI.errEmail);
     else if(f.id==='wa'&&!vide(v)&&v.replace(/\D/g,'').length<10)msg=L(UI.errTel);
     if(msg)bad.push([f.id,msg]);
@@ -539,6 +586,7 @@ function check(stepIdx){
 var app=document.getElementById('app');
 function setLangButtons(){
   document.documentElement.lang=lang;
+  document.title=lang==='fr'?'Brief projet premium · NEBULA Agency':'Premium Project Brief · NEBULA Agency';
   document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false');});
   document.getElementById('footTxt').textContent=L(UI.foot);
   document.getElementById('reset').textContent=L(UI.reset);
@@ -550,20 +598,27 @@ function render(focusTop){
   var prog=document.getElementById('prog'),nav=document.getElementById('nav');
   if(cur<0){prog.hidden=true;nav.hidden=true;renderIntro();return;}
   prog.hidden=false;nav.hidden=false;
-  var total=STEPS.length;
+  if(cur>V().length)cur=V().length;
+  var total=V().length;drawNav();
+  if(cur!==total)merci=false;
+  if(cur===total&&merci){nav.hidden=true;renderMerci((S.marque||'').trim()||'Sans nom');}
+  else if(cur===total){renderReview();}
+  else renderStep(V()[cur],cur);
+  document.getElementById('prev').disabled=false;
+  document.getElementById('next').textContent=(cur===total-1||(depuisRecap&&maxReached>=total))?L(UI.review):L(UI.next);
+  if(cur===total)depuisRecap=false;
+  document.getElementById('next').hidden=cur===total;
+  if(focusTop){window.scrollTo(0,0);var ti=app.querySelector('h2');if(ti){ti.tabIndex=-1;ti.focus({preventScroll:true});}}
+}
+function drawNav(){
+  var total=V().length;
   document.getElementById('barI').style.width=(Math.min(cur,total)/total*100)+'%';
   var sn=document.getElementById('stepsNav');sn.innerHTML='';
-  STEPS.forEach(function(s,i){var b=el('button',null,s.ico+' '+L(s.t));b.type='button';
+  V().forEach(function(s,i){var b=el('button',null,s.ico+' '+L(s.t));b.type='button';
     if(i===cur)b.className='on';else if(i<=maxReached)b.className='done';
     b.disabled=i>maxReached;b.addEventListener('click',function(){go(i);});sn.appendChild(b);});
   var rb=el('button',null,'📋 '+L(UI.rvT));rb.type='button';if(cur===total)rb.className='on';rb.disabled=maxReached<total;rb.addEventListener('click',function(){go(total);});sn.appendChild(rb);
   var on=sn.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
-  if(cur===total){renderReview();}
-  else renderStep(STEPS[cur],cur);
-  document.getElementById('prev').disabled=false;
-  document.getElementById('next').textContent=cur===total-1?L(UI.review):L(UI.next);
-  document.getElementById('next').hidden=cur===total;
-  if(focusTop)window.scrollTo(0,0);
 }
 function renderIntro(){
   var h=el('section','hero step');
@@ -574,21 +629,22 @@ function renderIntro(){
   var m=el('div','meta');UI.meta.forEach(function(x){m.appendChild(el('span',null,L(x)));});h.appendChild(m);
   var hw=el('div','how');UI.how.forEach(function(x,i){var d=el('div');d.appendChild(el('b',null,'0'+(i+1)));d.appendChild(el('strong',null,L(x[0])));var p=el('p');p.innerHTML=L(x[1]);d.appendChild(p);hw.appendChild(d);});h.appendChild(hw);
   var b=el('button','btn pri',maxReached>0?L(UI.resume):L(UI.start));b.type='button';
-  b.addEventListener('click',function(){go(maxReached>0?Math.min(maxReached,STEPS.length):0);});
+  b.addEventListener('click',function(){go(maxReached>0?Math.min(maxReached,V().length):0);});
   h.appendChild(b);app.appendChild(h);
 }
 function renderStep(st,i){
   var s=el('section','step');
-  var hd=el('div','shead');hd.appendChild(el('div','snum',L(UI.step)+' '+(i+1)+' '+L(UI.of)+' '+STEPS.length));
+  var hd=el('div','shead');hd.appendChild(el('div','snum',L(UI.step)+' '+(i+1)+' '+L(UI.of)+' '+V().length));
   hd.appendChild(el('h2',null,st.ico+' '+L(st.t)));hd.appendChild(el('p',null,L(st.d)));s.appendChild(hd);
   var card=el('div','card'),grid=null;
-  st.f.forEach(function(f){
-    var fe=fieldEl(f,function(){return S[f.id];},function(v){S[f.id]=v;save();},f.id);
+  champs(st).forEach(function(f){
+    var fe=fieldEl(f,function(){return S[f.id];},function(v){S[f.id]=v;if(f.id==='services'){maxReached=cur;depuisRecap=false;drawNav();var sn=app.querySelector('.snum');if(sn)sn.textContent=L(UI.step)+' '+(cur+1)+' '+L(UI.of)+' '+V().length;document.getElementById('next').textContent=L(UI.next);}save();},f.id);
     if(f.t==='note'){if(card.childNodes.length){s.appendChild(card);card=el('div','card');}s.appendChild(fe);return;}
     if(f.half){if(!grid){grid=el('div','grid2');card.appendChild(grid);}grid.appendChild(fe);}
     else{grid=null;card.appendChild(fe);}
   });
-  s.appendChild(card);app.appendChild(s);
+  if(card.childNodes.length)s.appendChild(card);
+  app.appendChild(s);
 }
 function showErrors(bad){
   bad.forEach(function(b){var w=app.querySelector('.f[data-k="'+b[0]+'"]');if(w){w.classList.add('bad');var m=w.querySelector(':scope>.emsg');if(m)m.textContent=b[1];}});
@@ -597,30 +653,31 @@ function showErrors(bad){
   toast(L(UI.fix));
 }
 function go(i){
-  if(i>cur&&cur>=0&&cur<STEPS.length){
-    for(var k=cur;k<i&&k<STEPS.length;k++){var bad=check(k);if(bad.length){if(k!==cur){cur=k;render(true);}showErrors(bad);return;}}
+  if(i>cur&&cur>=0&&cur<V().length){
+    for(var k=cur;k<i&&k<V().length;k++){var bad=check(k);if(bad.length){if(k!==cur){cur=k;render(true);}showErrors(bad);return;}}
   }
   cur=i;maxReached=Math.max(maxReached,i);save(true);render(true);
 }
-document.getElementById('next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('next').addEventListener('click',function(){go(depuisRecap&&maxReached>=V().length?V().length:cur+1);});
 document.getElementById('prev').addEventListener('click',function(){cur=cur-1;save(true);render(true);});
 document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.l;save(true);var y=window.scrollY;render(false);window.scrollTo(0,y);});});
 document.getElementById('reset').addEventListener('click',function(){
   if(!confirm(L(UI.resetQ)))return;
-  localStorage.removeItem(CLE);S={};sentParts={};maxReached=0;cur=-1;
+  try{localStorage.removeItem(CLE);}catch(e){}
+  S={};sentParts={};maxReached=0;cur=-1;merci=false;depuisRecap=false;
   try{S.fuseau=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
   render(true);
 });
 
 /* ================= LE MESSAGE WHATSAPP (toujours en français) ================= */
-function url(v){v=(v||'').trim();if(!v)return '';return /^https?:\/\//i.test(v)?v:'https://'+v.replace(/^\/+/,'');}
+function url(v){v=(v||'').trim();if(!v)return '';if(/\s/.test(v)||v.charAt(0)==='@'||v.indexOf('.')<0)return v;return /^https?:\/\//i.test(v)?v:'https://'+v.replace(/^\/+/,'');}
 function valTexte(f,v,key,ind){
   if(vide(v)&&!(f.t==='consent'&&v))return '';
   switch(f.t){
     case 'radio':{if(f.other&&v===f.o.length)return 'Autre : '+(S[key+'_autre']||'non précisé');return f.o[v]?FR(f.o[v]):'';}
     case 'checks':{return v.map(function(i){if(f.other&&i===f.o.length)return 'Autre ('+(S[key+'_autre']||'non précisé')+')';return f.o[i]?FR(f.o[i]):'';}).filter(Boolean).join(', ');}
     case 'consent':return v?'oui ✓':'';
-    case 'range':return v+'/5 · '+FR(f.lv[v-1]);
+    case 'date':{var dd=String(v).split('-');return dd.length===3?dd[2]+'/'+dd[1]+'/'+dd[0]:String(v);}
     case 'colors':{var p=[];if(v.c&&v.c.length)p.push(v.c.map(function(h){return h.toUpperCase();}).join(', '));if(v.txt&&v.txt.trim())p.push(v.txt.trim());return p.join(' · ');}
     case 'url':return url(v);
     case 'area':return String(v).trim().replace(/\n+/g,'\n'+ind);
@@ -629,7 +686,7 @@ function valTexte(f,v,key,ind){
 }
 function sectionLignes(st){
   var out=[];
-  st.f.forEach(function(f){
+  champs(st).forEach(function(f){
     if(f.t==='note')return;
     if(f.t==='rep'){
       var items=(S[f.id]||[]).filter(itemRempli);if(!items.length)return;
@@ -649,9 +706,10 @@ function construire(){
   var marque=(S.marque||'').trim()||'Sans nom';
   var qui=[(S.prenom||'').trim(),(S.nom||'').trim()].join(' ').trim();
   var d=new Date();
-  var entete=['🌍 *BRIEF VITRINE PREMIUM · INTERNATIONAL*','*'+marque+'* · '+qui+(S.ville?' · '+S.ville.trim():''),'Formulaire rempli en '+(lang==='fr'?'français':'anglais')+' · '+d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})].join('\n');
+  var servs=(S.services||[]).map(function(i){return FR(SERVICES.o[i]);}).join(' + ')||'non précisé';
+  var entete=['🌍 *BRIEF PROJET PREMIUM · INTERNATIONAL*','🧭 '+servs,'*'+marque+'* · '+qui+(S.ville?' · '+S.ville.trim():''),'Formulaire rempli en '+(lang==='fr'?'français':'anglais')+' · '+d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})].join('\n');
   var blocs=[];
-  STEPS.forEach(function(st){
+  V().forEach(function(st){
     var l=sectionLignes(st);if(!l.length)return;
     blocs.push({titre:'*'+st.ico+' '+FR(st.t).toUpperCase()+'*',lignes:l});
   });
@@ -661,13 +719,14 @@ function construire(){
 function texteComplet(B){
   return [B.entete,''].concat(B.blocs.map(function(b){return b.titre+'\n'+b.lignes.join('\n');}).join('\n\n')).concat(['',B.pied]).join('\n');
 }
+function lienWA(t){t=t.replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g,'$1');return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
 function decouper(B){
   /* remplissage ligne par ligne ; une section coupée reprend son titre avec « (suite) » */
   var max=LIM-200,parts=[],cour='';
   function pousser(){if(cour)parts.push(cour);cour='';}
   B.blocs.forEach(function(b){
     var lignes=[];
-    b.lignes.forEach(function(li){while(li.length>max-80){lignes.push(li.slice(0,max-80));li='   '+li.slice(max-80);}lignes.push(li);});
+    b.lignes.forEach(function(li){while(li.length>max-80){var k=li.lastIndexOf(' ',max-80);if(k<max/2){k=max-80;var cc=li.charCodeAt(k-1);if(cc>=0xD800&&cc<=0xDBFF)k--;}lignes.push(li.slice(0,k));li='   '+li.slice(k).replace(/^ /,'');}lignes.push(li);});
     var debut=cour?'\n\n'+b.titre:b.titre;
     if(cour&&(cour+debut+'\n'+lignes[0]).length>max)pousser();
     cour+=(cour?'\n\n':'')+b.titre;
@@ -685,26 +744,18 @@ function decouper(B){
   });
 }
 var WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
-var dejaJournalise=false;
-function journaliser(full){
-  /* copie de secours dans le bureau NEBULA (silencieux si indisponible) */
-  if(dejaJournalise)return;dejaJournalise=true;
-  try{var corps=JSON.stringify({nom:((S.prenom||'')+' '+(S.nom||'')).trim(),numero:S.wa||'',email:S.email||'',service:'Vitrine premium (international)',message:full});
-    if(!(navigator.sendBeacon&&navigator.sendBeacon('https://partenaires.nebula-agency.online/api/site-lead',new Blob([corps],{type:'text/plain'}))))
-      fetch('https://partenaires.nebula-agency.online/api/site-lead',{method:'POST',headers:{'content-type':'text/plain'},body:corps,keepalive:true}).catch(function(){});
-  }catch(e){}
-}
 function renderReview(){
   var s=el('section','step');
   var hd=el('div','shead');hd.appendChild(el('div','snum','📋'));hd.appendChild(el('h2',null,L(UI.rvT)));hd.appendChild(el('p',null,L(UI.rvD)));s.appendChild(hd);
   var B=construire();var full=texteComplet(B);var parts=decouper(B);
-  var empreinte=String(full.length)+'-'+parts.length;
+  var src=JSON.stringify(B.blocs),h0=5381;for(var z=0;z<src.length;z++)h0=((h0*33)^src.charCodeAt(z))>>>0;
+  var empreinte=h0+'-'+parts.length;
   if(sentParts.__e!==empreinte)sentParts={__e:empreinte};
-  STEPS.forEach(function(st,i){
+  V().forEach(function(st,i){
     var box=el('div','sum');var h=el('div','sum-h');h.appendChild(el('b',null,st.ico+' '+L(st.t)));
-    var e=el('button',null,L(UI.edit));e.type='button';e.addEventListener('click',function(){cur=i;save(true);render(true);});h.appendChild(e);box.appendChild(h);
+    var e=el('button',null,L(UI.edit));e.type='button';e.addEventListener('click',function(){cur=i;depuisRecap=true;save(true);render(true);});h.appendChild(e);box.appendChild(h);
     var l=sectionLignes(st);
-    if(l.length)box.appendChild(el('pre',null,l.join('\n').replace(/^\n/,'').replace(/\*|_/g,'')));
+    if(l.length)box.appendChild(el('pre',null,l.join('\n').replace(/^\n/,'').replace(/^▸ _(.*)_ \(/gm,'▸ $1 (')));
     else box.appendChild(el('div','empty',L(UI.empty)));
     s.appendChild(box);
   });
@@ -713,17 +764,15 @@ function renderReview(){
   sd.appendChild(el('p',null,parts.length===1?L(UI.send1):L(UI.sendN).replace('{n}',parts.length)));
   var pg=el('div','parts');
   parts.forEach(function(p,i){
-    var b=el('button','wa');b.type='button';
+    var b=el('a','wa');b.href=lienWA(p);b.target='_blank';b.rel='noopener';
     var lbl=function(){var sent=sentParts[i];b.className='wa'+(sent?' sent':'');
       b.innerHTML=WA_SVG+'<span></span>';
       b.querySelector('span').textContent=sent?L(UI.sentLbl).replace('{i}',i+1):(parts.length===1?L(UI.btn1):L(UI.btnN).replace('{i}',i+1).replace('{n}',parts.length));};
     lbl();
     b.addEventListener('click',function(){
-      journaliser(full);
-      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(p),'_blank','noopener');
       sentParts[i]=1;save(true);lbl();
       var all=parts.every(function(_,k){return sentParts[k];});
-      if(all)setTimeout(function(){renderMerci(B.marque);},900);
+      if(all)setTimeout(function(){merci=true;render(true);},900);
     });
     pg.appendChild(b);
   });
@@ -751,13 +800,13 @@ function renderMerci(marque){
   var s=el('section','step thanks');
   s.appendChild(el('div','kicker','✓ '+L(UI.thxK)));
   s.appendChild(el('div','big',L(UI.thxT)));
-  var p=el('p','lede',L(UI.thxD));s.appendChild(p);
+  s.appendChild(el('p','lede',L(UI.thxV)));
+  s.appendChild(el('p','lede',L(UI.thxD)));
   var n=el('div','note');n.style.textAlign='left';n.style.marginTop='22px';n.innerHTML=L(NOTE);s.appendChild(n);
-  var b=el('button','wa');b.type='button';b.innerHTML=WA_SVG+'<span></span>';b.querySelector('span').textContent=L(UI.thxBtn);
-  b.addEventListener('click',function(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L(UI.thxMsg).replace('{m}',marque)),'_blank','noopener');});
+  var b=el('a','wa');b.href=lienWA(L(UI.thxMsg).replace('{m}',marque));b.target='_blank';b.rel='noopener';b.innerHTML=WA_SVG+'<span></span>';b.querySelector('span').textContent=L(UI.thxBtn);
   s.appendChild(b);
   var r=el('button','btn sec',L(UI.back));r.type='button';r.style.marginTop='12px';r.style.width='100%';
-  r.addEventListener('click',function(){render(true);});s.appendChild(r);
+  r.addEventListener('click',function(){merci=false;render(true);});s.appendChild(r);
   app.appendChild(s);window.scrollTo(0,0);
 }
 
