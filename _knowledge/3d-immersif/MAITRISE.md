@@ -2,6 +2,7 @@
 Recherche du 07-08/12/2026 (objectif de Mongazi : « devenir un pro, des résultats qui valent plus de 100 000 $ »).
 Complète `_knowledge/vitrines-3d-decortiquees.md` (la grammaire et notre recette « le voyage », 19/11) et
 `_knowledge/videos/` (ce que ses vidéos ont appris). Sources en bas.
+⚡ **Pour un produit précis à modéliser (chaussure, sac, montre), la procédure pas à pas est dans `PROCEDURE-PRODUIT-3D-EN-PIECES.md`** (PCS., 23/12).
 
 ## 1. Trois techniques, et quand choisir laquelle
 | Technique | Ce que c'est | Pour quoi | Limite |

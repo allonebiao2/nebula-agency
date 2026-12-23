@@ -60,6 +60,7 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 |---|---|---|---|---|
 | 13 | Catalogue digital 3D au défilement, bougies, savons et parfums : un modèle 3D par produit, blanc et or, commande WhatsApp | Maryse | bougies et coffret RÉELS en 3D depuis le 13/12 (aperçu) : sa validation, le nom du coffret, Nuit Divine en verre givré ?, contenances ; photos des savons et parfums (6 par produit, en Document) | le plus vite possible |
 | 14 | Boutique 3D d'habits « La cour de lumière » (lieu neuf à sa marque, ombres des claustras au vrai soleil de Cotonou, lampes le soir), pièces en « tour » de vraies images, Olivia qui accueille et tient le stock, WhatsApp puis Mobile Money · OFFERTE | Olivia · WE ARE EVERYONE | ses vidéos et sa liste (15-16/12), les 4 images ChatGPT du lieu (Mongazi) | ouverture visée le mer. 23/12 |
+| 15 | Catalogue 3D « le vestiaire privé » : prêt en local, à publier après accord, paire 3D à valider par lui | Eliézer · PCS. | prix, pointures, photos des autres pièces |  |
 
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
