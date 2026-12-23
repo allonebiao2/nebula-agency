@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Premium Website Brief · NEBULA Agency</title>
+<meta name="description" content="Tell us everything about your project. Your brief goes straight to our studio.">
+<meta name="theme-color" content="#08071a">
+<link rel="icon" href="data:image/png;base64,{{FAV}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08071a;--ink2:#0e0c26;--line:rgba(150,160,255,.16);--line2:rgba(150,160,255,.32);
+  --txt:#eceaff;--mute:#a9a6cf;--dim:#77739f;
+  --blue:#4f7cff;--violet:#9b6bff;--rose:#d27bff;--ok:#4fe0a6;--err:#ff7a8a;
+  --grad:linear-gradient(100deg,#4f7cff 0%,#7f6bff 50%,#b46bff 100%);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--txt);font:400 16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+/* la nébuleuse : fixe, sans animation infinie */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(60vmax 40vmax at 85% -5%,rgba(155,107,255,.30),transparent 60%),
+   radial-gradient(55vmax 45vmax at -10% 30%,rgba(79,124,255,.24),transparent 62%),
+   radial-gradient(50vmax 35vmax at 70% 110%,rgba(210,123,255,.16),transparent 60%),
+   var(--ink)}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:20px 18px 120px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;font:700 13px/1 Syne,sans-serif;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+.brand img{width:46px;height:auto}
+.lang{display:flex;border:1px solid var(--line2);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:600 13px Inter;padding:9px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--grad);color:#fff}
+
+/* intro */
+.hero{text-align:center;padding:26px 0 8px}
+.hero .logo{width:min(230px,58vw);height:auto;display:block;margin:0 auto -6px;filter:drop-shadow(0 0 40px rgba(127,107,255,.35))}
+.kicker{font:600 12px/1 Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);margin:18px 0 14px}
+h1{font:800 clamp(32px,6.4vw,52px)/1.04 Syne,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--mute);max-width:600px;margin:18px auto 0;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 4px}
+.meta span{border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13px;color:var(--mute)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:34px 0 26px;text-align:left}
+.how div{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:rgba(255,255,255,.025)}
+.how b{display:block;font:800 26px/1 Syne;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.how p{font-size:14px;color:var(--mute)}
+.how strong{color:var(--txt)}
+
+/* progression */
+.prog{position:sticky;top:0;z-index:5;background:linear-gradient(var(--ink) 70%,transparent);padding:12px 0 16px;margin:0 -2px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding-bottom:2px}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:none;background:none;border:1px solid var(--line);color:var(--dim);font:600 12px Inter;border-radius:99px;padding:7px 11px;min-height:34px;cursor:pointer;white-space:nowrap}
+.steps button.done{color:var(--mute);border-color:var(--line2)}
+.steps button.on{color:#fff;border-color:transparent;background:var(--grad)}
+.steps button:disabled{cursor:default;opacity:.5}
+
+/* étape */
+.step{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.shead{margin:10px 0 22px}
+.snum{font:600 12px Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+.shead h2{font:800 clamp(28px,5.6vw,42px)/1.08 Syne;margin:6px 0 8px;letter-spacing:-.01em}
+.shead p{color:var(--mute);max-width:640px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:rgba(14,12,38,.72);padding:22px 18px;margin-bottom:14px}
+.f{margin-bottom:22px}
+.f:last-child{margin-bottom:0}
+.f>label,.f>.lab{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.req{color:var(--rose);margin-left:3px}
+.help{display:block;color:var(--dim);font-size:13px;margin:-1px 0 8px;line-height:1.45}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=date],textarea{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;color:var(--txt);
+  font:400 16px/1.5 Inter;padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s;color-scheme:dark}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#5f5b88}
+input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(155,107,255,.22)}
+.f.bad input,.f.bad textarea{border-color:var(--err)}
+.emsg{display:none;color:var(--err);font-size:13px;margin-top:6px}
+.f.bad>.emsg{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.035);border:1px solid var(--line2);color:var(--txt);font:500 14px/1.3 Inter;border-radius:99px;padding:10px 15px;min-height:44px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;text-align:left}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:linear-gradient(100deg,rgba(79,124,255,.35),rgba(180,107,255,.35));border-color:#a98bff;color:#fff}
+.chip[aria-pressed=true]::before{content:"✓ ";color:#cbb8ff}
+.f.bad .chips{outline:1px dashed var(--err);outline-offset:6px;border-radius:12px}
+.other{margin-top:10px}
+.cons{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:500}
+.cons input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:#8b6bff}
+.f.bad .cons{color:var(--err)}
+.range{display:flex;align-items:center;gap:12px}
+.range input{flex:1;accent-color:#8b6bff;height:44px}
+.range .rv{min-width:118px;text-align:right;font-weight:600;color:#cbb8ff;font-size:14px}
+.ends{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;margin-top:-4px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:99px;padding:6px 8px 6px 6px;font:500 13px Inter}
+.sw i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.sw button{background:none;border:0;color:var(--mute);font-size:18px;width:28px;height:28px;cursor:pointer}
+.add{background:none;border:1px dashed var(--line2);color:#cbb8ff;font:600 14px Inter;border-radius:12px;padding:12px 16px;min-height:46px;cursor:pointer;width:100%}
+.add:hover{border-color:var(--violet)}
+.rep{border:1px solid var(--line);border-radius:14px;padding:16px 14px;margin-bottom:12px;background:rgba(255,255,255,.02)}
+.rep-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font:700 15px Syne}
+.rep-h button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;font:500 12px Inter;padding:6px 12px;min-height:34px;cursor:pointer}
+.note{border:1px solid rgba(155,107,255,.45);background:linear-gradient(135deg,rgba(79,124,255,.12),rgba(180,107,255,.10));border-radius:var(--r);padding:20px 18px;margin-bottom:14px}
+.note h3{font:800 20px/1.2 Syne;margin-bottom:10px}
+.note p,.note li{color:#d8d4ff;font-size:15px}
+.note p+p{margin-top:10px}
+.note ol{padding-left:20px;margin:8px 0}
+.note li{margin:5px 0}
+.note b{color:#fff}
+.note .warn{color:#ffd0d6}
+.dual{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:640px){.dual{grid-template-columns:1fr 1fr}}
+.dual div{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(8,7,26,.5)}
+.dual h4{font:700 14px Inter;margin-bottom:6px;color:#fff}
+.dual li{font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr;gap:0 16px}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* navigation */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(8,7,26,.96);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.nav .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:99px;font:700 15px Inter;padding:14px 22px;min-height:50px;cursor:pointer}
+.btn.pri{background:var(--grad);color:#fff;flex:1;box-shadow:0 8px 30px rgba(127,107,255,.35)}
+.btn.sec{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--line2)}
+.btn:disabled{opacity:.45;cursor:default}
+.saved{font-size:12px;color:var(--dim);white-space:nowrap}
+.saved.hide{display:none}
+@media(max-width:420px){.saved{display:none}}
+.hero .btn.pri{flex:none;padding:16px 34px;font-size:16px}
+.foot{color:var(--dim);font-size:12px;text-align:center;margin-top:26px}
+.foot button{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer}
+
+/* récapitulatif */
+.sum{border:1px solid var(--line);border-radius:var(--r);background:rgba(14,12,38,.72);margin-bottom:12px;overflow:hidden}
+.sum-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sum-h b{font:700 16px Syne}
+.sum-h button{background:none;border:1px solid var(--line2);color:#cbb8ff;border-radius:99px;font:600 12px Inter;padding:7px 13px;min-height:36px;cursor:pointer}
+.sum pre{white-space:pre-wrap;word-break:break-word;font:400 14px/1.6 Inter;color:#d8d4ff;padding:14px 16px}
+.sum .empty{color:var(--dim);font-style:italic;padding:14px 16px;font-size:14px}
+.send{border:1px solid rgba(79,224,166,.4);background:linear-gradient(135deg,rgba(79,224,166,.10),rgba(79,124,255,.08));border-radius:var(--r);padding:20px 18px;margin:18px 0}
+.send h3{font:800 22px/1.2 Syne;margin-bottom:8px}
+.send p{color:#d6fff0;font-size:15px;margin-bottom:12px}
+.parts{display:grid;gap:10px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#04210f;border:0;border-radius:99px;font:700 16px Inter;padding:15px 20px;min-height:54px;cursor:pointer;width:100%}
+.wa.sent{background:rgba(37,211,102,.15);color:#9df2bf;border:1px solid rgba(37,211,102,.5)}
+.wa svg{width:22px;height:22px;flex:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tools .btn{flex:1;min-width:160px;font-size:14px}
+.thanks{text-align:center;padding:20px 0}
+.thanks .big{font:800 clamp(30px,6vw,46px)/1.05 Syne;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#1b1840;border:1px solid var(--line2);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+:focus-visible{outline:2px solid #b9a3ff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="data:image/webp;base64,{{LOGO}}" alt="" width="46" height="31"><span>NEBULA Agency</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-l="en" aria-pressed="true">EN</button>
+      <button type="button" data-l="fr" aria-pressed="false">FR</button>
+    </div>
+  </header>
+  <div id="prog" class="prog" hidden>
+    <div class="bar"><i id="barI"></i></div>
+    <div class="steps" id="stepsNav"></div>
+  </div>
+  <main id="app"></main>
+  <p class="foot"><span id="footTxt"></span> · <button type="button" id="reset"></button></p>
+</div>
+<nav class="nav" id="nav" hidden>
+  <div class="in">
+    <button class="btn sec" id="prev" type="button"></button>
+    <span class="saved hide" id="saved"></span>
+    <button class="btn pri" id="next" type="button"></button>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var WA='22996740732';
+var WA_LISIBLE='+229 96 74 07 32';
+var CLE='nebula-brief-intl-v1';
+var LIM=2300; /* longueur d'un message WhatsApp pré-rempli : au-delà, certains téléphones coupent */
+
+/* ================= LE QUESTIONNAIRE ================= */
+/* chaque libellé : [français, anglais]. Le message WhatsApp est toujours écrit en français. */
+var STEPS=[
+{id:'vous',ico:'👤',t:['Vous','About you'],d:['Pour savoir à qui nous parlons et comment vous joindre facilement depuis les États-Unis.','So we know who we are talking to and how to reach you easily in the US.'],f:[
+ {id:'prenom',t:'text',l:['Prénom','First name'],req:1,half:1},
+ {id:'nom',t:'text',l:['Nom','Last name'],req:1,half:1},
+ {id:'role',t:'text',l:['Votre rôle dans l\'entreprise','Your role in the business'],ph:['Fondatrice, gérant, responsable marketing…','Founder, owner, marketing manager…']},
+ {id:'email',t:'email',l:['E-mail','Email'],req:1,half:1},
+ {id:'wa',t:'tel',l:['Numéro WhatsApp (avec indicatif)','WhatsApp number (with country code)'],req:1,half:1,ph:['+1 305 555 0123','+1 305 555 0123']},
+ {id:'tel2',t:'tel',l:['Autre numéro (facultatif)','Other phone number (optional)'],half:1},
+ {id:'ville',t:'text',l:['Ville et État','City and state'],req:1,half:1,ph:['Houston, Texas','Houston, Texas']},
+ {id:'fuseau',t:'text',l:['Votre fuseau horaire','Your time zone'],h:['Rempli automatiquement, corrigez si besoin.','Filled in automatically, correct it if needed.']},
+ {id:'contact',t:'radio',l:['Comment préférez-vous échanger ?','How do you prefer to communicate?'],o:[['WhatsApp (messages)','WhatsApp (messages)'],['Appel WhatsApp','WhatsApp call'],['Appel vidéo (Zoom, Meet)','Video call (Zoom, Meet)'],['E-mail','Email']]},
+ {id:'dispo',t:'text',l:['Vos meilleurs jours et heures pour un appel','Your best days and times for a call'],ph:['En semaine après 18 h, heure de New York','Weekdays after 6 pm, New York time']},
+ {id:'langue_ech',t:'radio',l:['Langue de nos échanges','Language for our conversations'],o:[['Français','French'],['Anglais','English'],['Les deux','Both']]}
+]},
+{id:'entreprise',ico:'🏢',t:['Votre entreprise','Your business'],d:['Plus nous comprenons votre activité, plus le site vous ressemblera.','The better we understand your business, the more the website will feel like you.'],f:[
+ {id:'marque',t:'text',l:['Nom de la marque','Brand name'],req:1,half:1},
+ {id:'juridique',t:'text',l:['Nom légal et forme (LLC, Inc…)','Legal name and entity (LLC, Inc…)'],half:1},
+ {id:'secteur',t:'text',l:['Secteur d\'activité','Industry'],req:1,half:1,ph:['Restaurant, mode, beauté, immobilier…','Restaurant, fashion, beauty, real estate…']},
+ {id:'annee',t:'text',l:['Année de création','Year founded'],half:1},
+ {id:'site_actuel',t:'url',l:['Site internet actuel (s\'il existe)','Current website (if any)'],ph:['www.','www.']},
+ {id:'activite',t:'area',l:['Ce que vous vendez, en deux ou trois phrases','What you sell, in two or three sentences'],req:1},
+ {id:'histoire',t:'area',l:['Votre histoire : comment tout a commencé','Your story: how it all started'],h:['Ce récit nourrit souvent la page « À propos » et le ton de tout le site.','This story often shapes the About page and the tone of the whole site.']},
+ {id:'valeurs',t:'area',l:['Votre mission et vos valeurs','Your mission and values']},
+ {id:'difference',t:'area',l:['Pourquoi un client vous choisit plutôt qu\'un concurrent ?','Why does a customer choose you over a competitor?'],req:1},
+ {id:'equipe',t:'radio',l:['Taille de l\'équipe','Team size'],o:[['Seul(e)','Just me'],['2 à 5','2 to 5'],['6 à 20','6 to 20'],['21 à 50','21 to 50'],['Plus de 50','More than 50']]},
+ {id:'lieu',t:'checks',l:['Où se passe votre activité ?','Where does your business happen?'],o:[['Boutique ou local ouvert au public','Store or space open to the public'],['Bureau','Office'],['Chez le client, je me déplace','At the client\'s place'],['100 % en ligne','100% online'],['Plusieurs adresses','Several locations']]},
+ {id:'adresse',t:'area',l:['Adresse(s) à afficher sur le site','Address(es) to show on the website'],short:1},
+ {id:'zone',t:'text',l:['Zone que vous servez','Area you serve'],ph:['Ma ville, tout l\'État, tous les États-Unis, international…','My city, the whole state, all of the US, worldwide…']},
+ {id:'horaires',t:'area',l:['Horaires d\'ouverture','Opening hours'],short:1},
+ {id:'concurrents',t:'rep',l:['Vos principaux concurrents','Your main competitors'],h:['Nous étudierons aussi leurs sites, pour faire mieux.','We will study their websites too, to do better.'],add:['Ajouter un concurrent','Add a competitor'],item:['Concurrent','Competitor'],max:5,sub:[
+   {id:'nom',t:'text',l:['Nom','Name']},
+   {id:'url',t:'url',l:['Site ou Instagram','Website or Instagram']},
+   {id:'bien',t:'text',l:['Ce qu\'ils font bien','What they do well']},
+   {id:'mal',t:'text',l:['Ce qu\'ils font mal','What they do badly']}]}
+]},
+{id:'clients',ico:'🎯',t:['Vos clients','Your customers'],d:['Le site parle à quelqu\'un de précis. Décrivez-le nous.','A website talks to someone specific. Describe them to us.'],f:[
+ {id:'cible',t:'area',l:['Votre client idéal','Your ideal customer'],req:1,ph:['Âge, homme ou femme, métier, revenus, où il vit, ce qu\'il aime…','Age, gender, job, income, where they live, what they like…']},
+ {id:'langues_cl',t:'checks',l:['Langues parlées par vos clients','Languages your customers speak'],o:[['Anglais','English'],['Français','French'],['Espagnol','Spanish']],other:1},
+ {id:'provenance',t:'checks',l:['Comment vos clients vous trouvent aujourd\'hui','How customers find you today'],o:[['Instagram','Instagram'],['Facebook','Facebook'],['TikTok','TikTok'],['Google','Google'],['Bouche-à-oreille','Word of mouth'],['Recommandations','Referrals'],['Événements, salons','Events, fairs'],['Yelp, annuaires','Yelp, directories']],other:1},
+ {id:'freins',t:'area',l:['Qu\'est-ce qui fait hésiter un client avant d\'acheter ?','What makes a customer hesitate before buying?']},
+ {id:'questions',t:'area',l:['Les questions que vos clients posent le plus (avec vos réponses)','The questions customers ask most (with your answers)'],h:['Elles deviendront la FAQ du site.','They will become the website FAQ.']},
+ {id:'panier',t:'text',l:['Montant moyen d\'une vente','Average sale amount'],half:1,ph:['$80','$80']},
+ {id:'volume',t:'text',l:['Clients par mois : aujourd\'hui et objectif','Customers per month: today and goal'],half:1,ph:['40 aujourd\'hui, 120 visé','40 today, aiming for 120']}
+]},
+{id:'objectifs',ico:'🚀',t:['Vos objectifs','Your goals'],d:['À quoi doit servir ce site, concrètement ?','What exactly should this website do for you?'],f:[
+ {id:'buts',t:'checks',l:['Les objectifs du site','The website goals'],req:1,o:[['Vendre en ligne','Sell online'],['Recevoir des réservations ou rendez-vous','Get bookings or appointments'],['Recevoir des messages WhatsApp ou des appels','Get WhatsApp messages or calls'],['Recevoir des demandes de devis','Get quote requests'],['Montrer mon travail (portfolio)','Show my work (portfolio)'],['Paraître plus crédible, rassurer','Look more credible, build trust'],['Être trouvé sur Google','Be found on Google'],['Lancer une nouvelle marque ou un produit','Launch a new brand or product'],['Recruter','Hire people']],other:1},
+ {id:'action1',t:'text',l:['LA chose n°1 qu\'un visiteur doit faire sur le site','THE #1 thing a visitor must do on the website'],req:1,ph:['Réserver un rendez-vous','Book an appointment']},
+ {id:'impression',t:'text',l:['Ce qu\'un visiteur doit ressentir en 5 secondes (3 mots)','What a visitor should feel in 5 seconds (3 words)'],ph:['Luxe, confiance, chaleur','Luxury, trust, warmth']},
+ {id:'succes',t:'area',l:['Dans 6 mois, ce site est une réussite si…','In 6 months, this website is a success if…']},
+ {id:'lancement',t:'date',l:['Date de mise en ligne souhaitée','Desired launch date'],half:1},
+ {id:'echeance',t:'radio',l:['Cette date est…','This date is…'],half:1,o:[['Ferme (événement, ouverture)','Fixed (event, opening)'],['Souple','Flexible']]},
+ {id:'raison_date',t:'text',l:['Pourquoi cette date ?','Why this date?'],ph:['Ouverture de la boutique, saison, salon…','Store opening, season, trade show…']}
+]},
+{id:'pages',ico:'📑',t:['Pages et contenu','Pages and content'],d:['Ce que le site contiendra, page par page.','What the website will contain, page by page.'],f:[
+ {id:'liste_pages',t:'checks',l:['Les pages que vous voulez','The pages you want'],req:1,o:[['Accueil','Home'],['À propos, notre histoire','About, our story'],['Services','Services'],['Produits, boutique','Products, shop'],['Portfolio, réalisations','Portfolio, our work'],['Galerie','Gallery'],['Tarifs','Pricing'],['Réservation','Booking'],['Avis clients','Testimonials'],['Équipe','Team'],['FAQ','FAQ'],['Blog, actualités','Blog, news'],['Événements','Events'],['Presse','Press'],['Recrutement','Careers'],['Contact','Contact'],['Mentions légales, confidentialité','Legal, privacy']],other:1},
+ {id:'structure',t:'radio',l:['Forme du site','Website format'],o:[['Une seule page qui défile','One long scrolling page'],['Plusieurs pages','Several pages'],['Je ne sais pas, conseillez-moi','Not sure, advise me']]},
+ {id:'nb_offres',t:'text',l:['Combien de produits ou services au total ?','How many products or services in total?'],ph:['12 services, 40 produits…','12 services, 40 products…']},
+ {id:'offres',t:'rep',l:['Vos produits ou services principaux','Your main products or services'],h:['Les plus importants d\'abord. Le reste peut venir dans un fichier envoyé sur WhatsApp.','Most important first. The rest can come in a file sent on WhatsApp.'],add:['Ajouter un produit ou service','Add a product or service'],item:['Offre','Item'],max:15,sub:[
+   {id:'nom',t:'text',l:['Nom','Name']},
+   {id:'desc',t:'area',l:['Description','Description'],short:1},
+   {id:'prix',t:'text',l:['Prix affiché sur le site','Price shown on the website'],ph:['$120, sur devis, à partir de…','$120, on quote, from…']},
+   {id:'photo',t:'radio',l:['Avez-vous une photo ?','Do you have a photo?'],o:[['Oui','Yes'],['Non','No']]}]},
+ {id:'redaction',t:'radio',l:['Qui écrit les textes ?','Who writes the copy?'],req:1,o:[['J\'écris tout','I write everything'],['Vous écrivez tout','You write everything'],['J\'envoie la matière, vous rédigez','I send the material, you write it']]},
+ {id:'slogan',t:'text',l:['Slogan ou phrase d\'accroche','Tagline or headline']},
+ {id:'messages',t:'area',l:['Les 3 messages que le site doit faire passer','The 3 messages the website must get across'],short:1},
+ {id:'ton',t:'checks',l:['Le ton des textes','Tone of voice'],o:[['Chaleureux','Warm'],['Professionnel','Professional'],['Luxueux','Luxurious'],['Drôle','Fun'],['Direct','Direct'],['Inspirant','Inspiring'],['Expert','Expert'],['Familier','Casual']]},
+ {id:'interdits',t:'area',l:['Mots, promesses ou sujets à ne jamais utiliser','Words, claims or topics to never use'],short:1}
+]},
+{id:'fonctions',ico:'⚙️',t:['Fonctionnalités','Features'],d:['Cochez tout ce dont vous avez besoin, même si vous n\'êtes pas sûr(e). Nous en parlerons.','Tick everything you need, even if you are not sure. We will discuss it.'],f:[
+ {id:'vente',t:'checks',l:['Vendre et encaisser','Selling and payments'],o:[['Paiement par carte (Stripe)','Card payments (Stripe)'],['PayPal','PayPal'],['Apple Pay, Google Pay','Apple Pay, Google Pay'],['Zelle, Cash App (affichés)','Zelle, Cash App (displayed)'],['Panier et commande','Cart and checkout'],['Livraison avec frais calculés','Shipping with calculated fees'],['Retrait en magasin','In-store pickup'],['Cartes cadeaux','Gift cards'],['Codes promo','Promo codes'],['Abonnements','Subscriptions'],['Taxes de vente','Sales tax']]},
+ {id:'contactf',t:'checks',l:['Contact et réservation','Contact and booking'],o:[['Bouton WhatsApp','WhatsApp button'],['Formulaire de contact','Contact form'],['Demande de devis détaillée','Detailed quote request'],['Prise de rendez-vous en ligne','Online appointment booking'],['Chat en direct','Live chat'],['Appel en un clic','Click to call'],['Liste e-mail, newsletter','Email list, newsletter'],['SMS','SMS']]},
+ {id:'contenuf',t:'checks',l:['Contenu et expérience','Content and experience'],o:[['Galerie photos','Photo gallery'],['Vidéo en fond d\'écran','Background video'],['Avis Google intégrés','Embedded Google reviews'],['Fil Instagram','Instagram feed'],['Carte Google Maps','Google Maps'],['Avant / après','Before / after'],['Animations 3D au défilement','3D scroll animations'],['Visite 3D du lieu','3D tour of the space'],['Musique d\'ambiance','Background music'],['Site en plusieurs langues','Multilingual website']]},
+ {id:'comptes',t:'checks',l:['Comptes et gestion','Accounts and management'],o:[['Espace client avec connexion','Customer login area'],['Espace membres','Members area'],['Je veux modifier moi-même produits et prix','I want to edit products and prices myself'],['Tableau de bord des commandes','Orders dashboard']]},
+ {id:'outils',t:'area',l:['Les outils que vous utilisez déjà','Tools you already use'],short:1,ph:['Square, Shopify, Calendly, Mailchimp, QuickBooks, Google Business…','Square, Shopify, Calendly, Mailchimp, QuickBooks, Google Business…']},
+ {id:'mesure',t:'checks',l:['Mesure et publicité','Tracking and ads'],o:[['Google Analytics','Google Analytics'],['Meta Pixel','Meta Pixel'],['TikTok Pixel','TikTok Pixel'],['Google Search Console','Google Search Console'],['Je ne sais pas','Not sure']]},
+ {id:'conformite',t:'checks',l:['Conformité (important aux États-Unis)','Compliance (important in the US)'],o:[['Accessibilité ADA / WCAG','ADA / WCAG accessibility'],['Bandeau cookies','Cookie banner'],['Politique de confidentialité (CCPA…)','Privacy policy (CCPA…)'],['Conditions générales de vente','Terms of sale'],['Politique de retour et remboursement','Return and refund policy']]},
+ {id:'reve',t:'area',l:['Une fonction dont vous rêvez et qu\'on n\'a pas citée','A feature you dream of that we did not mention'],short:1}
+]},
+{id:'style',ico:'🎨',t:['Identité visuelle','Visual identity'],d:['Votre image : ce qui existe déjà, et ce que vous voulez.','Your image: what already exists, and what you want.'],f:[
+ {id:'logo',t:'radio',l:['Avez-vous un logo ?','Do you have a logo?'],req:1,o:[['Oui, en fichier source (AI, SVG, PDF)','Yes, source file (AI, SVG, PDF)'],['Oui, mais seulement en image','Yes, but only as an image'],['Oui, mais il est à refaire','Yes, but it needs a redesign'],['Non, il en faut un','No, I need one']]},
+ {id:'charte',t:'radio',l:['Avez-vous un guide de marque (couleurs, polices) ?','Do you have brand guidelines (colors, fonts)?'],o:[['Oui','Yes'],['En partie','Partly'],['Non','No']]},
+ {id:'couleurs',t:'colors',l:['Vos couleurs','Your colors'],h:['Ajoutez vos couleurs, ou décrivez-les avec des mots.','Add your colors, or describe them in words.'],add:['Ajouter une couleur','Add a color'],ph:['Noir profond et or, ou codes #…','Deep black and gold, or #codes…']},
+ {id:'couleurs_non',t:'text',l:['Couleurs à éviter','Colors to avoid']},
+ {id:'polices',t:'text',l:['Polices d\'écriture (si vous en avez)','Fonts (if you have any)']},
+ {id:'styles',t:'checks',l:['Le style recherché (5 au plus)','The style you want (up to 5)'],max:5,o:[['Luxe','Luxury'],['Minimaliste','Minimal'],['Audacieux','Bold'],['Chaleureux','Warm'],['Naturel, organique','Natural, organic'],['Éditorial, magazine','Editorial, magazine'],['Futuriste, tech','Futuristic, tech'],['Ludique','Playful'],['Classique, intemporel','Classic, timeless'],['Urbain, street','Urban, street'],['Héritage africain','African heritage'],['Doux, féminin','Soft, feminine'],['Brut, masculin','Raw, masculine'],['Artisanal','Handcrafted']]},
+ {id:'ambiance',t:'radio',l:['Ambiance générale','Overall mood'],o:[['Sombre','Dark'],['Claire','Light'],['Mélange des deux','A mix of both']]},
+ {id:'anim',t:'range',l:['Niveau d\'animation','Animation level'],ends:[['Sobre','Calm'],['Spectaculaire','Spectacular']],lv:[['Très sobre','Very calm'],['Sobre','Calm'],['Équilibré','Balanced'],['Vivant','Lively'],['Spectaculaire','Spectacular']]},
+ {id:'photo_style',t:'text',l:['Style de photos qui vous plaît','Photo style you like'],ph:['Lumineuses, en studio, sur fond noir, en situation…','Bright, studio, black background, lifestyle…']},
+ {id:'deteste',t:'area',l:['Ce que vous détestez voir sur un site internet','What you hate seeing on a website'],short:1}
+]},
+{id:'inspi',ico:'✨',t:['Vos inspirations','Your inspiration'],d:['La partie la plus importante. Nous allons ouvrir chaque site que vous citez et le décortiquer : sa structure, ses animations, sa navigation, sa façon de vendre. Plus vous êtes précis(e), plus le résultat sera juste.','The most important part. We will open every website you list and take it apart: its structure, animations, navigation and the way it sells. The more precise you are, the closer the result.'],f:[
+ {id:'sites',t:'rep',req:1,min:1,start:3,l:['Les sites qui vous inspirent (3 à 5 idéalement)','Websites that inspire you (ideally 3 to 5)'],h:['Ils peuvent venir de n\'importe quel secteur.','They can come from any industry.'],add:['Ajouter un site','Add a website'],item:['Site','Website'],max:8,sub:[
+   {id:'url',t:'url',l:['Adresse du site','Website address'],req:1,ph:['www.exemple.com','www.example.com']},
+   {id:'page',t:'url',l:['Une page précise (facultatif)','A specific page (optional)']},
+   {id:'plait',t:'checks',l:['Ce qui vous plaît','What you like'],o:[['Mise en page','Layout'],['Couleurs','Colors'],['Polices','Typography'],['Animations','Animations'],['Menu, navigation','Menu, navigation'],['Photos, vidéos','Photos, videos'],['Textes, ton','Copy, tone'],['Page d\'accueil','Homepage'],['Fiche produit','Product page'],['Réservation, achat','Booking, checkout'],['Version téléphone','Mobile version'],['Ambiance générale','Overall feel']]},
+   {id:'detail',t:'area',l:['Précisez : quelle section, quel effet, à quel moment','Be specific: which section, which effect, when'],short:1,ph:['L\'image qui grandit quand on descend, le menu qui s\'ouvre en plein écran…','The image that grows as you scroll, the full-screen menu…']},
+   {id:'pas',t:'text',l:['Ce qui ne vous plaît pas sur ce site','What you do not like on this website']}]},
+ {id:'anti',t:'rep',l:['Des sites que vous n\'aimez pas (facultatif)','Websites you dislike (optional)'],add:['Ajouter un site','Add a website'],item:['À éviter','Avoid'],max:4,start:0,sub:[
+   {id:'url',t:'url',l:['Adresse du site','Website address']},
+   {id:'pourquoi',t:'text',l:['Pourquoi ?','Why?']}]},
+ {id:'moodboard',t:'area',l:['Tableaux Pinterest, comptes Instagram, Dribbble, Behance…','Pinterest boards, Instagram accounts, Dribbble, Behance…'],short:1},
+ {id:'marques_ref',t:'text',l:['Des marques que vous admirez (tous secteurs)','Brands you admire (any industry)'],ph:['Aesop, Apple, Fenty…','Aesop, Apple, Fenty…']},
+ {id:'reseaux',t:'area',l:['Vos propres réseaux sociaux','Your own social media'],short:1,ph:['Instagram, TikTok, Facebook, LinkedIn, Google Business…','Instagram, TikTok, Facebook, LinkedIn, Google Business…']}
+]},
+{id:'medias',ico:'📸',t:['Photos et vidéos','Photos and videos'],d:['La qualité de vos images fait la moitié de la beauté du site.','The quality of your images makes half of the website\'s beauty.'],f:[
+ {id:'note_medias',t:'note'},
+ {id:'photos',t:'radio',l:['Vos photos aujourd\'hui','Your photos today'],req:1,o:[['Photos professionnelles','Professional photos'],['Photos faites au téléphone','Phone photos'],['Quelques-unes seulement','Only a few'],['Aucune','None']]},
+ {id:'nb_photos',t:'text',l:['Combien environ ?','About how many?'],half:1},
+ {id:'videos',t:'radio',l:['Avez-vous des vidéos ?','Do you have videos?'],half:1,o:[['Oui','Yes'],['Quelques-unes','A few'],['Non','No']]},
+ {id:'dispo_contenu',t:'checks',l:['Ce que vous pouvez nous envoyer','What you can send us'],o:[['Logo','Logo'],['Photos des produits','Product photos'],['Photos de l\'équipe','Team photos'],['Photos du lieu','Photos of the place'],['Vidéos','Videos'],['Textes déjà écrits','Existing copy'],['Avis clients','Customer reviews'],['Certificats, diplômes','Certificates, licenses'],['Articles de presse','Press articles']]},
+ {id:'shooting',t:'radio',l:['Faut-il prévoir une séance photo ou vidéo ?','Do we need to plan a photo or video shoot?'],o:[['Oui','Yes'],['Non','No'],['À discuter','Let\'s discuss']]},
+ {id:'lien_medias',t:'url',l:['Lien vers vos fichiers lourds (facultatif)','Link to your large files (optional)'],h:['Google Drive, Dropbox ou WeTransfer, pour les vidéos de plus de 2 Go.','Google Drive, Dropbox or WeTransfer, for videos over 2 GB.']},
+ {id:'medias_ok',t:'consent',req:1,m:'Photos et vidéos en Document',l:['J\'ai compris : j\'enverrai mes photos et vidéos sur WhatsApp en tant que « Document », jamais en photo normale.','Got it: I will send my photos and videos on WhatsApp as a "Document", never as a regular photo.']}
+]},
+{id:'technique',ico:'🌐',t:['Domaine et technique','Domain and tech'],d:['Votre adresse internet, vos e-mails, et qui fera vivre le site ensuite.','Your web address, your emails, and who will keep the website alive.'],f:[
+ {id:'domaine',t:'radio',l:['Avez-vous un nom de domaine ?','Do you have a domain name?'],o:[['Oui','Yes'],['Non, il faut l\'acheter','No, it needs to be bought'],['Je ne sais pas','Not sure']]},
+ {id:'domaine_nom',t:'text',l:['Lequel, ou vos idées de nom','Which one, or your name ideas'],ph:['mabrand.com','mybrand.com']},
+ {id:'registrar',t:'text',l:['Où a-t-il été acheté ?','Where was it bought?'],half:1,ph:['GoDaddy, Namecheap, Squarespace…','GoDaddy, Namecheap, Squarespace…']},
+ {id:'acces',t:'radio',l:['Les accès à ce compte','Access to that account'],half:1,o:[['Je les ai','I have them'],['Quelqu\'un d\'autre les a','Someone else has them'],['Je ne sais pas','Not sure']]},
+ {id:'email_pro',t:'radio',l:['Une adresse e-mail professionnelle (vous@votremarque.com) ?','A professional email (you@yourbrand.com)?'],o:[['J\'en ai déjà une','I already have one'],['J\'en veux une','I want one'],['Pas besoin','Not needed']]},
+ {id:'plateforme',t:'text',l:['Votre site actuel est fait avec…','Your current website is built with…'],ph:['Wix, Squarespace, Shopify, WordPress, aucun…','Wix, Squarespace, Shopify, WordPress, none…']},
+ {id:'migration',t:'checks',l:['À reprendre de l\'ancien site','To keep from the old website'],o:[['Les textes','The copy'],['Les produits','The products'],['Les articles de blog','Blog posts'],['Les anciennes adresses (référencement)','Old URLs (SEO redirects)'],['Rien','Nothing']]},
+ {id:'maj',t:'radio',l:['Qui mettra le site à jour après la livraison ?','Who will update the website after launch?'],o:[['Moi','Me'],['Mon équipe','My team'],['NEBULA','NEBULA'],['À voir ensemble','Let\'s decide together']]},
+ {id:'formation',t:'radio',l:['Voulez-vous une prise en main du site ?','Do you want a walkthrough of the website?'],o:[['Oui','Yes'],['Non','No']]}
+]},
+{id:'final',ico:'✅',t:['Derniers détails','Final details'],d:['Les dernières informations pour préparer une proposition taillée pour vous.','The last details to prepare a proposal tailored to you.'],f:[
+ {id:'licences',t:'area',l:['Licences, certifications ou assurances à afficher','Licenses, certifications or insurance to display'],short:1},
+ {id:'mentions',t:'area',l:['Mentions obligatoires ou marques déposées à respecter','Mandatory notices or trademarks to respect'],short:1},
+ {id:'decideur',t:'text',l:['Qui valide le site final ?','Who approves the final website?'],half:1},
+ {id:'avis_nb',t:'text',l:['Combien de personnes donnent leur avis ?','How many people give feedback?'],half:1},
+ {id:'appel',t:'radio',l:['Un appel vidéo de lancement ?','A kickoff video call?'],o:[['Oui, avec plaisir','Yes, gladly'],['Non, tout par écrit','No, everything in writing']]},
+ {id:'source',t:'radio',l:['Comment nous avez-vous connus ?','How did you hear about us?'],o:[['Recommandation','Referral'],['Instagram','Instagram'],['TikTok','TikTok'],['Facebook','Facebook'],['Google','Google']],other:1},
+ {id:'autre',t:'area',l:['Autre chose à nous dire ?','Anything else we should know?']},
+ {id:'accord',t:'consent',req:1,m:'Accord pour utiliser ces informations',l:['J\'accepte que NEBULA Agency utilise ces informations pour préparer ma proposition.','I agree that NEBULA Agency may use this information to prepare my proposal.']}
+]}
+];
+
+/* ================= TEXTES DE L'INTERFACE ================= */
+var UI={
+ kicker:['Brief · Vitrine premium','Brief · Premium website'],
+ h1:['Racontez-nous <em>tout</em>.<br>Nous construisons le reste.','Tell us <em>everything</em>.<br>We build the rest.'],
+ lede:['Ce questionnaire nous donne tout ce qu\'il faut pour concevoir un site qui vous ressemble vraiment. Répondez à votre rythme : vos réponses restent enregistrées sur cet appareil.','This brief gives us everything we need to design a website that truly feels like you. Answer at your own pace: your answers are saved on this device.'],
+ meta:[['≈ 25 minutes','≈ 25 minutes'],['11 étapes','11 steps'],['Enregistré automatiquement','Saved automatically'],['Seuls les champs * sont obligatoires','Only fields marked * are required']],
+ how:[
+  [['Le brief','The brief'],['Vous remplissez ce questionnaire, puis vous l\'<strong>envoyez sur WhatsApp</strong> en un geste.','You fill in this brief, then <strong>send it on WhatsApp</strong> in one tap.']],
+  [['Vos images','Your images'],['Vous envoyez photos et vidéos sur WhatsApp <strong>en Document</strong>, pour garder la pleine qualité.','You send photos and videos on WhatsApp <strong>as a Document</strong>, to keep full quality.']],
+  [['L\'étude','The study'],['Nous décortiquons vos sites d\'inspiration et vos concurrents.','We take apart your inspiration websites and your competitors.']],
+  [['La proposition','The proposal'],['Vous recevez une proposition <strong>sur mesure</strong>, puis nous lançons le projet ensemble.','You receive a <strong>tailored</strong> proposal, then we launch the project together.']]
+ ],
+ start:['Commencer','Start'],resume:['Reprendre où j\'en étais','Pick up where I left off'],
+ prev:['Retour','Back'],next:['Continuer','Continue'],review:['Voir le récapitulatif','Review my brief'],
+ step:['Étape','Step'],of:['sur','of'],saved:['✓ Enregistré','✓ Saved'],
+ foot:['Vos réponses restent sur cet appareil jusqu\'à l\'envoi.','Your answers stay on this device until you send them.'],
+ reset:['Tout effacer','Clear everything'],
+ resetQ:['Effacer toutes vos réponses ?','Clear all your answers?'],
+ errReq:['Ce champ est obligatoire.','This field is required.'],
+ errEmail:['Adresse e-mail invalide.','Invalid email address.'],
+ errTel:['Numéro incomplet : ajoutez l\'indicatif, par exemple +1.','Incomplete number: add the country code, for example +1.'],
+ errMin:['Indiquez au moins un site.','Add at least one website.'],
+ errMax:['5 au plus.','Up to 5.'],
+ fix:['Il manque quelques réponses obligatoires.','A few required answers are missing.'],
+ other:['Autre','Other'],otherPh:['Précisez','Please specify'],
+ remove:['Retirer','Remove'],
+ rvT:['Votre récapitulatif','Your summary'],rvD:['Relisez, corrigez si besoin, puis envoyez.','Read it over, edit if needed, then send.'],
+ edit:['Modifier','Edit'],empty:['Rien de renseigné ici.','Nothing filled in here.'],
+ sendT:['Envoyer le brief sur WhatsApp','Send the brief on WhatsApp'],
+ send1:['Un appui ouvre WhatsApp avec tout votre brief déjà écrit. Il ne reste qu\'à appuyer sur « Envoyer ».','One tap opens WhatsApp with your whole brief already written. Just press "Send".'],
+ sendN:['Votre brief est riche (tant mieux) : il part en {n} messages. Appuyez sur chaque bouton dans l\'ordre, envoyez le message dans WhatsApp, puis revenez sur cette page pour le suivant.','Your brief is detailed (great): it goes in {n} messages. Tap each button in order, send the message in WhatsApp, then come back to this page for the next one.'],
+ btn1:['Envoyer sur WhatsApp','Send on WhatsApp'],
+ btnN:['Envoyer la partie {i} sur {n}','Send part {i} of {n}'],
+ sentLbl:['Partie {i} ouverte ✓ (renvoyer)','Part {i} opened ✓ (send again)'],
+ copy:['Copier tout le brief','Copy the whole brief'],dl:['Télécharger le brief (.txt)','Download the brief (.txt)'],
+ copied:['Brief copié','Brief copied'],
+ copyHelp:['Si WhatsApp ne s\'ouvre pas, copiez le brief et collez-le dans une discussion avec nous : {wa}.','If WhatsApp does not open, copy the brief and paste it in a chat with us: {wa}.'],
+ thxK:['Brief envoyé','Brief sent'],
+ thxT:['Merci. Maintenant, vos images.','Thank you. Now, your images.'],
+ thxD:['Dernière étape : envoyez-nous vos photos et vidéos sur WhatsApp, en Document.','Last step: send us your photos and videos on WhatsApp, as a Document.'],
+ thxBtn:['Ouvrir WhatsApp pour envoyer mes fichiers','Open WhatsApp to send my files'],
+ thxMsg:['Bonjour NEBULA, voici les photos et vidéos de {m}, envoyées en Document.','Hello NEBULA, here are the photos and videos for {m}, sent as Documents.'],
+ back:['Revenir au récapitulatif','Back to the summary']
+};
+/* bloc « photos en Document » : affiché dans l'étape médias et après l'envoi */
+var NOTE=[
+'<h3>📎 Photos et vidéos : toujours en « Document »</h3>'+
+'<p>Quand on envoie une photo normalement sur WhatsApp, elle est <b>compressée</b> : elle perd une grande partie de sa qualité, et elle sera floue sur un grand écran. En « Document », le fichier arrive <b>intact, en pleine définition</b>.</p>'+
+'<div class="dual"><div><h4>Sur iPhone</h4><ol><li>Ouvrez la discussion avec NEBULA ('+WA_LISIBLE+')</li><li>Appuyez sur <b>+</b> puis <b>Document</b></li><li><b>Choisir photo ou vidéo</b>, sélectionnez vos fichiers</li><li>Envoyez</li></ol></div>'+
+'<div><h4>Sur Android</h4><ol><li>Ouvrez la discussion avec NEBULA ('+WA_LISIBLE+')</li><li>Appuyez sur le trombone <b>📎</b> puis <b>Document</b></li><li><b>Parcourir</b>, sélectionnez vos photos ou vidéos</li><li>Envoyez</li></ol></div></div>'+
+'<p>✔ Envoyez les <b>originaux</b> sortis de l\'appareil photo ou du téléphone.<br><span class="warn">✘ Pas de captures d\'écran, pas d\'images téléchargées depuis Instagram ou Facebook : elles sont déjà abîmées.</span><br>✔ Nommez vos fichiers si possible : <b>robe-rouge-face.jpg</b>, <b>boutique-entree.mp4</b>.<br>✔ Vidéo de plus de 2 Go : un lien Google Drive, Dropbox ou WeTransfer.</p>',
+'<h3>📎 Photos and videos: always as a "Document"</h3>'+
+'<p>When you send a photo the normal way on WhatsApp, it gets <b>compressed</b>: it loses much of its quality and will look blurry on a big screen. As a "Document", the file arrives <b>untouched, in full resolution</b>.</p>'+
+'<div class="dual"><div><h4>On iPhone</h4><ol><li>Open the chat with NEBULA ('+WA_LISIBLE+')</li><li>Tap <b>+</b>, then <b>Document</b></li><li><b>Choose Photo or Video</b>, select your files</li><li>Send</li></ol></div>'+
+'<div><h4>On Android</h4><ol><li>Open the chat with NEBULA ('+WA_LISIBLE+')</li><li>Tap the paperclip <b>📎</b>, then <b>Document</b></li><li><b>Browse</b>, select your photos or videos</li><li>Send</li></ol></div></div>'+
+'<p>✔ Send the <b>originals</b> straight from the camera or phone.<br><span class="warn">✘ No screenshots, no images downloaded from Instagram or Facebook: they are already degraded.</span><br>✔ Name your files if you can: <b>red-dress-front.jpg</b>, <b>store-entrance.mp4</b>.<br>✔ Videos over 2 GB: a Google Drive, Dropbox or WeTransfer link.</p>'
+];
+
+/* ================= ÉTAT ================= */
+var S={}, lang='en', cur=-1, sentParts={};
+try{var raw=localStorage.getItem(CLE);if(raw){var o=JSON.parse(raw);S=o.S||{};lang=o.lang||lang;cur=typeof o.cur==='number'?o.cur:-1;sentParts=o.sent||{};}}catch(e){}
+var q=new URLSearchParams(location.search).get('lang');
+if(q==='fr'||q==='en')lang=q;
+else if(!localStorage.getItem(CLE))lang=(navigator.language||'').toLowerCase().indexOf('fr')===0?'fr':'en';
+if(!S.fuseau){try{S.fuseau=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}}
+var maxReached=Math.max(cur,S.__max||0);
+
+function L(p){return p[lang==='fr'?0:1];}
+function FR(p){return p[0];}
+var savedT;
+function save(silent){
+  S.__max=maxReached;
+  try{localStorage.setItem(CLE,JSON.stringify({S:S,lang:lang,cur:cur,sent:sentParts}));}catch(e){}
+  if(silent)return;
+  var s=document.getElementById('saved');s.textContent=L(UI.saved);s.classList.remove('hide');
+  clearTimeout(savedT);savedT=setTimeout(function(){s.classList.add('hide');},1400);
+}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},1800);}
+
+/* ================= CHAMPS ================= */
+function fieldEl(f,get,set,key){
+  var w=el('div','f');w.dataset.k=key;
+  var id='i_'+key.replace(/[^a-z0-9_]/gi,'_');
+  if(f.t==='note'){var n=el('div','note');n.innerHTML=L(NOTE);return n;}
+  if(f.t==='consent'){
+    var lb=el('label','cons');var cb=el('input');cb.type='checkbox';cb.checked=!!get();
+    cb.addEventListener('change',function(){set(cb.checked);w.classList.remove('bad');});
+    var sp=el('span',null,L(f.l));if(f.req){var r=el('span','req','*');sp.appendChild(r);}
+    lb.appendChild(cb);lb.appendChild(sp);w.appendChild(lb);w.appendChild(el('div','emsg',L(UI.errReq)));return w;
+  }
+  var lab=el(['radio','checks','colors','range'].indexOf(f.t)>=0?'div':'label',['radio','checks','colors','range'].indexOf(f.t)>=0?'lab':null,L(f.l));
+  if(lab.tagName==='LABEL')lab.htmlFor=id;
+  if(f.req)lab.appendChild(el('span','req','*'));
+  w.appendChild(lab);
+  if(f.h)w.appendChild(el('span','help',L(f.h)));
+  var x;
+  if(['text','email','tel','url','date'].indexOf(f.t)>=0){
+    x=el('input');x.type=f.t==='url'?'text':f.t;x.id=id;x.value=get()||'';
+    if(f.t==='url'){x.inputMode='url';x.autocapitalize='off';x.spellcheck=false;}
+    if(f.t==='email')x.autocomplete='email';
+    if(f.t==='tel')x.autocomplete=key==='wa'?'tel':'off';
+    if(key==='prenom')x.autocomplete='given-name';if(key==='nom')x.autocomplete='family-name';
+    if(f.ph)x.placeholder=L(f.ph);
+    x.addEventListener('input',function(){set(x.value);w.classList.remove('bad');});
+    w.appendChild(x);
+  }else if(f.t==='area'){
+    x=el('textarea');x.id=id;x.value=get()||'';if(f.short)x.style.minHeight='84px';if(f.ph)x.placeholder=L(f.ph);
+    x.addEventListener('input',function(){set(x.value);w.classList.remove('bad');});
+    w.appendChild(x);
+  }else if(f.t==='radio'||f.t==='checks'){
+    var multi=f.t==='checks';var c=el('div','chips');c.setAttribute('role','group');c.setAttribute('aria-label',L(f.l));
+    var opts=f.o.slice();if(f.other)opts.push(UI.other);
+    var ot=null;
+    var draw=function(){
+      var v=get();var bs=c.querySelectorAll('.chip');
+      for(var i=0;i<bs.length;i++){var on=multi?(v||[]).indexOf(i)>=0:v===i;bs[i].setAttribute('aria-pressed',on?'true':'false');}
+      if(ot){var oi=opts.length-1;var show=multi?(v||[]).indexOf(oi)>=0:v===oi;ot.hidden=!show;}
+    };
+    opts.forEach(function(o,i){
+      var b=el('button','chip',L(o));b.type='button';
+      b.addEventListener('click',function(){
+        var v=get();
+        if(multi){v=(v||[]).slice();var p=v.indexOf(i);
+          if(p>=0)v.splice(p,1);else{if(f.max&&v.length>=f.max){toast(L(UI.errMax));return;}v.push(i);}
+          v.sort(function(a,b){return a-b;});}
+        else v=(v===i?null:i);
+        set(v);w.classList.remove('bad');draw();
+        if(ot&&!ot.hidden&&i===opts.length-1)ot.focus();
+      });
+      c.appendChild(b);
+    });
+    w.appendChild(c);
+    if(f.other){ot=el('input','other');ot.type='text';ot.placeholder=L(UI.otherPh);ot.value=S[key+'_autre']||'';
+      ot.setAttribute('aria-label',L(UI.other));
+      ot.addEventListener('input',function(){S[key+'_autre']=ot.value;save();});w.appendChild(ot);}
+    draw();
+  }else if(f.t==='range'){
+    var rw=el('div','range');x=el('input');x.type='range';x.min=1;x.max=5;x.step=1;x.id=id;
+    var rv=el('span','rv');var v0=get();x.value=v0||3;rv.textContent=v0?L(f.lv[v0-1]):'—';
+    x.setAttribute('aria-label',L(f.l));
+    x.addEventListener('input',function(){set(+x.value);rv.textContent=L(f.lv[x.value-1]);});
+    rw.appendChild(x);rw.appendChild(rv);w.appendChild(rw);
+    var en=el('div','ends');en.appendChild(el('span',null,L(f.ends[0])));en.appendChild(el('span',null,L(f.ends[1])));w.appendChild(en);
+  }else if(f.t==='colors'){
+    var val=get()||{c:[],txt:''};
+    var sws=el('div','swatches');var pick=el('input');pick.type='color';pick.value='#7f6bff';
+    pick.style.cssText='position:absolute;opacity:0;width:1px;height:1px;pointer-events:none';
+    var drawS=function(){sws.innerHTML='';val.c.forEach(function(h,i){var s=el('span','sw');var dot=el('i');dot.style.background=h;s.appendChild(dot);s.appendChild(el('span',null,h.toUpperCase()));
+      var rm=el('button',null,'×');rm.type='button';rm.setAttribute('aria-label',L(UI.remove)+' '+h);rm.addEventListener('click',function(){val.c.splice(i,1);set(val);drawS();});s.appendChild(rm);sws.appendChild(s);});};
+    pick.addEventListener('change',function(){if(val.c.length<8&&val.c.indexOf(pick.value)<0){val.c.push(pick.value);set(val);drawS();}});
+    var ab=el('button','add','＋ '+L(f.add));ab.type='button';ab.style.width='auto';ab.style.marginBottom='10px';ab.addEventListener('click',function(){pick.click();});
+    var tx=el('input');tx.type='text';tx.placeholder=L(f.ph);tx.value=val.txt||'';tx.setAttribute('aria-label',L(f.l));
+    tx.addEventListener('input',function(){val.txt=tx.value;set(val);});
+    drawS();w.appendChild(sws);w.appendChild(ab);w.appendChild(pick);w.appendChild(tx);
+  }else if(f.t==='rep'){
+    var list=get();
+    if(!list){list=[];var st=f.start==null?1:f.start;for(var k=0;k<st;k++)list.push({});set(list);}
+    var box=el('div');
+    var addB=el('button','add','＋ '+L(f.add));addB.type='button';
+    var drawR=function(){
+      box.innerHTML='';
+      list.forEach(function(it,i){
+        var r=el('div','rep');var h=el('div','rep-h');h.appendChild(el('span',null,L(f.item)+' '+(i+1)));
+        if(list.length>(f.min||0)){var rm=el('button',null,L(UI.remove));rm.type='button';rm.addEventListener('click',function(){list.splice(i,1);set(list);drawR();});h.appendChild(rm);}
+        r.appendChild(h);
+        f.sub.forEach(function(sf){
+          r.appendChild(fieldEl(sf,function(){return it[sf.id];},function(v){it[sf.id]=v;set(list);},key+'.'+i+'.'+sf.id));
+        });
+        box.appendChild(r);
+      });
+      addB.hidden=list.length>=(f.max||10);
+    };
+    addB.addEventListener('click',function(){list.push({});set(list);drawR();var reps=box.querySelectorAll('.rep');var last=reps[reps.length-1];if(last){var inp=last.querySelector('input,textarea');if(inp)inp.focus();}});
+    drawR();w.appendChild(box);w.appendChild(addB);
+  }
+  w.appendChild(el('div','emsg',L(UI.errReq)));
+  return w;
+}
+
+/* ================= VALIDATION ================= */
+function vide(v){return v==null||v===''||(typeof v==='string'&&!v.trim())||(Array.isArray(v)&&!v.length);}
+function itemRempli(it){for(var k in it){if(!vide(it[k]))return true;}return false;}
+function check(stepIdx){
+  var st=STEPS[stepIdx],bad=[];
+  st.f.forEach(function(f){
+    var v=S[f.id],msg=null;
+    if(f.t==='rep'){
+      var ok=(v||[]).filter(function(it){return f.sub.every(function(sf){return !sf.req||!vide(it[sf.id]);})&&itemRempli(it);});
+      if(f.req&&ok.length<(f.min||1))msg=L(UI.errMin);
+    }else if(f.req&&(f.t==='consent'?!v:vide(v)))msg=L(UI.errReq);
+    else if(f.t==='email'&&!vide(v)&&!/^\S+@\S+\.\S+$/.test(v.trim()))msg=L(UI.errEmail);
+    else if(f.id==='wa'&&!vide(v)&&v.replace(/\D/g,'').length<10)msg=L(UI.errTel);
+    if(msg)bad.push([f.id,msg]);
+  });
+  return bad;
+}
+
+/* ================= AFFICHAGE ================= */
+var app=document.getElementById('app');
+function setLangButtons(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang?'true':'false');});
+  document.getElementById('footTxt').textContent=L(UI.foot);
+  document.getElementById('reset').textContent=L(UI.reset);
+  document.getElementById('prev').textContent=L(UI.prev);
+}
+function render(focusTop){
+  setLangButtons();
+  app.innerHTML='';
+  var prog=document.getElementById('prog'),nav=document.getElementById('nav');
+  if(cur<0){prog.hidden=true;nav.hidden=true;renderIntro();return;}
+  prog.hidden=false;nav.hidden=false;
+  var total=STEPS.length;
+  document.getElementById('barI').style.width=(Math.min(cur,total)/total*100)+'%';
+  var sn=document.getElementById('stepsNav');sn.innerHTML='';
+  STEPS.forEach(function(s,i){var b=el('button',null,s.ico+' '+L(s.t));b.type='button';
+    if(i===cur)b.className='on';else if(i<=maxReached)b.className='done';
+    b.disabled=i>maxReached;b.addEventListener('click',function(){go(i);});sn.appendChild(b);});
+  var rb=el('button',null,'📋 '+L(UI.rvT));rb.type='button';if(cur===total)rb.className='on';rb.disabled=maxReached<total;rb.addEventListener('click',function(){go(total);});sn.appendChild(rb);
+  var on=sn.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  if(cur===total){renderReview();}
+  else renderStep(STEPS[cur],cur);
+  document.getElementById('prev').disabled=false;
+  document.getElementById('next').textContent=cur===total-1?L(UI.review):L(UI.next);
+  document.getElementById('next').hidden=cur===total;
+  if(focusTop)window.scrollTo(0,0);
+}
+function renderIntro(){
+  var h=el('section','hero step');
+  var lg=el('img','logo');lg.src=document.querySelector('.brand img').src;lg.alt='NEBULA Agency';lg.width=400;lg.height=270;h.appendChild(lg);
+  h.appendChild(el('div','kicker',L(UI.kicker)));
+  var t=el('h1');t.innerHTML=L(UI.h1);h.appendChild(t);
+  h.appendChild(el('p','lede',L(UI.lede)));
+  var m=el('div','meta');UI.meta.forEach(function(x){m.appendChild(el('span',null,L(x)));});h.appendChild(m);
+  var hw=el('div','how');UI.how.forEach(function(x,i){var d=el('div');d.appendChild(el('b',null,'0'+(i+1)));d.appendChild(el('strong',null,L(x[0])));var p=el('p');p.innerHTML=L(x[1]);d.appendChild(p);hw.appendChild(d);});h.appendChild(hw);
+  var b=el('button','btn pri',maxReached>0?L(UI.resume):L(UI.start));b.type='button';
+  b.addEventListener('click',function(){go(maxReached>0?Math.min(maxReached,STEPS.length):0);});
+  h.appendChild(b);app.appendChild(h);
+}
+function renderStep(st,i){
+  var s=el('section','step');
+  var hd=el('div','shead');hd.appendChild(el('div','snum',L(UI.step)+' '+(i+1)+' '+L(UI.of)+' '+STEPS.length));
+  hd.appendChild(el('h2',null,st.ico+' '+L(st.t)));hd.appendChild(el('p',null,L(st.d)));s.appendChild(hd);
+  var card=el('div','card'),grid=null;
+  st.f.forEach(function(f){
+    var fe=fieldEl(f,function(){return S[f.id];},function(v){S[f.id]=v;save();},f.id);
+    if(f.t==='note'){if(card.childNodes.length){s.appendChild(card);card=el('div','card');}s.appendChild(fe);return;}
+    if(f.half){if(!grid){grid=el('div','grid2');card.appendChild(grid);}grid.appendChild(fe);}
+    else{grid=null;card.appendChild(fe);}
+  });
+  s.appendChild(card);app.appendChild(s);
+}
+function showErrors(bad){
+  bad.forEach(function(b){var w=app.querySelector('.f[data-k="'+b[0]+'"]');if(w){w.classList.add('bad');var m=w.querySelector(':scope>.emsg');if(m)m.textContent=b[1];}});
+  var first=app.querySelector('.f.bad');
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});var inp=first.querySelector('input,textarea,button');if(inp)setTimeout(function(){inp.focus({preventScroll:true});},350);}
+  toast(L(UI.fix));
+}
+function go(i){
+  if(i>cur&&cur>=0&&cur<STEPS.length){
+    for(var k=cur;k<i&&k<STEPS.length;k++){var bad=check(k);if(bad.length){if(k!==cur){cur=k;render(true);}showErrors(bad);return;}}
+  }
+  cur=i;maxReached=Math.max(maxReached,i);save(true);render(true);
+}
+document.getElementById('next').addEventListener('click',function(){go(cur+1);});
+document.getElementById('prev').addEventListener('click',function(){cur=cur-1;save(true);render(true);});
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.l;save(true);var y=window.scrollY;render(false);window.scrollTo(0,y);});});
+document.getElementById('reset').addEventListener('click',function(){
+  if(!confirm(L(UI.resetQ)))return;
+  localStorage.removeItem(CLE);S={};sentParts={};maxReached=0;cur=-1;
+  try{S.fuseau=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+  render(true);
+});
+
+/* ================= LE MESSAGE WHATSAPP (toujours en français) ================= */
+function url(v){v=(v||'').trim();if(!v)return '';return /^https?:\/\//i.test(v)?v:'https://'+v.replace(/^\/+/,'');}
+function valTexte(f,v,key,ind){
+  if(vide(v)&&!(f.t==='consent'&&v))return '';
+  switch(f.t){
+    case 'radio':{if(f.other&&v===f.o.length)return 'Autre : '+(S[key+'_autre']||'non précisé');return f.o[v]?FR(f.o[v]):'';}
+    case 'checks':{return v.map(function(i){if(f.other&&i===f.o.length)return 'Autre ('+(S[key+'_autre']||'non précisé')+')';return f.o[i]?FR(f.o[i]):'';}).filter(Boolean).join(', ');}
+    case 'consent':return v?'oui ✓':'';
+    case 'range':return v+'/5 · '+FR(f.lv[v-1]);
+    case 'colors':{var p=[];if(v.c&&v.c.length)p.push(v.c.map(function(h){return h.toUpperCase();}).join(', '));if(v.txt&&v.txt.trim())p.push(v.txt.trim());return p.join(' · ');}
+    case 'url':return url(v);
+    case 'area':return String(v).trim().replace(/\n+/g,'\n'+ind);
+    default:return String(v).trim();
+  }
+}
+function sectionLignes(st){
+  var out=[];
+  st.f.forEach(function(f){
+    if(f.t==='note')return;
+    if(f.t==='rep'){
+      var items=(S[f.id]||[]).filter(itemRempli);if(!items.length)return;
+      out.push('');out.push('▸ _'+FR(f.l)+'_ ('+items.length+')');
+      items.forEach(function(it,i){
+        out.push(' '+(i+1)+'. '+FR(f.item));
+        f.sub.forEach(function(sf){var t=valTexte(sf,it[sf.id],null,'      ');if(t)out.push('    – '+FR(sf.l)+' : '+t);});
+      });
+      return;
+    }
+    var t=valTexte(f,S[f.id],f.id,'   ');
+    if(t)out.push('• '+(f.m||FR(f.l))+' : '+t);
+  });
+  return out;
+}
+function construire(){
+  var marque=(S.marque||'').trim()||'Sans nom';
+  var qui=[(S.prenom||'').trim(),(S.nom||'').trim()].join(' ').trim();
+  var d=new Date();
+  var entete=['🌍 *BRIEF VITRINE PREMIUM · INTERNATIONAL*','*'+marque+'* · '+qui+(S.ville?' · '+S.ville.trim():''),'Formulaire rempli en '+(lang==='fr'?'français':'anglais')+' · '+d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})].join('\n');
+  var blocs=[];
+  STEPS.forEach(function(st){
+    var l=sectionLignes(st);if(!l.length)return;
+    blocs.push({titre:'*'+st.ico+' '+FR(st.t).toUpperCase()+'*',lignes:l});
+  });
+  var pied='━━━━━━━━━━━━\n📎 Photos et vidéos : à suivre en Document\n📩 nebula-agency.online';
+  return {entete:entete,blocs:blocs,pied:pied,marque:marque};
+}
+function texteComplet(B){
+  return [B.entete,''].concat(B.blocs.map(function(b){return b.titre+'\n'+b.lignes.join('\n');}).join('\n\n')).concat(['',B.pied]).join('\n');
+}
+function decouper(B){
+  /* remplissage ligne par ligne ; une section coupée reprend son titre avec « (suite) » */
+  var max=LIM-200,parts=[],cour='';
+  function pousser(){if(cour)parts.push(cour);cour='';}
+  B.blocs.forEach(function(b){
+    var lignes=[];
+    b.lignes.forEach(function(li){while(li.length>max-80){lignes.push(li.slice(0,max-80));li='   '+li.slice(max-80);}lignes.push(li);});
+    var debut=cour?'\n\n'+b.titre:b.titre;
+    if(cour&&(cour+debut+'\n'+lignes[0]).length>max)pousser();
+    cour+=(cour?'\n\n':'')+b.titre;
+    lignes.forEach(function(li){
+      if((cour+'\n'+li).length>max){pousser();cour=b.titre+' _(suite)_';}
+      cour+='\n'+li;
+    });
+  });
+  pousser();
+  var n=parts.length;
+  if(n===1)return [B.entete+'\n\n'+parts[0]+'\n\n'+B.pied];
+  return parts.map(function(p,i){
+    var tete=i===0?B.entete+'\n_Partie 1 sur '+n+'_':'🌍 *Brief '+B.marque+'* · _partie '+(i+1)+' sur '+n+'_';
+    return tete+'\n\n'+p+(i===n-1?'\n\n'+B.pied:'\n\n_(suite dans le message suivant)_');
+  });
+}
+var WA_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+var dejaJournalise=false;
+function journaliser(full){
+  /* copie de secours dans le bureau NEBULA (silencieux si indisponible) */
+  if(dejaJournalise)return;dejaJournalise=true;
+  try{var corps=JSON.stringify({nom:((S.prenom||'')+' '+(S.nom||'')).trim(),numero:S.wa||'',email:S.email||'',service:'Vitrine premium (international)',message:full});
+    if(!(navigator.sendBeacon&&navigator.sendBeacon('https://partenaires.nebula-agency.online/api/site-lead',new Blob([corps],{type:'text/plain'}))))
+      fetch('https://partenaires.nebula-agency.online/api/site-lead',{method:'POST',headers:{'content-type':'text/plain'},body:corps,keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+function renderReview(){
+  var s=el('section','step');
+  var hd=el('div','shead');hd.appendChild(el('div','snum','📋'));hd.appendChild(el('h2',null,L(UI.rvT)));hd.appendChild(el('p',null,L(UI.rvD)));s.appendChild(hd);
+  var B=construire();var full=texteComplet(B);var parts=decouper(B);
+  var empreinte=String(full.length)+'-'+parts.length;
+  if(sentParts.__e!==empreinte)sentParts={__e:empreinte};
+  STEPS.forEach(function(st,i){
+    var box=el('div','sum');var h=el('div','sum-h');h.appendChild(el('b',null,st.ico+' '+L(st.t)));
+    var e=el('button',null,L(UI.edit));e.type='button';e.addEventListener('click',function(){cur=i;save(true);render(true);});h.appendChild(e);box.appendChild(h);
+    var l=sectionLignes(st);
+    if(l.length)box.appendChild(el('pre',null,l.join('\n').replace(/^\n/,'').replace(/\*|_/g,'')));
+    else box.appendChild(el('div','empty',L(UI.empty)));
+    s.appendChild(box);
+  });
+  var sd=el('div','send');sd.id='envoi';
+  sd.appendChild(el('h3',null,L(UI.sendT)));
+  sd.appendChild(el('p',null,parts.length===1?L(UI.send1):L(UI.sendN).replace('{n}',parts.length)));
+  var pg=el('div','parts');
+  parts.forEach(function(p,i){
+    var b=el('button','wa');b.type='button';
+    var lbl=function(){var sent=sentParts[i];b.className='wa'+(sent?' sent':'');
+      b.innerHTML=WA_SVG+'<span></span>';
+      b.querySelector('span').textContent=sent?L(UI.sentLbl).replace('{i}',i+1):(parts.length===1?L(UI.btn1):L(UI.btnN).replace('{i}',i+1).replace('{n}',parts.length));};
+    lbl();
+    b.addEventListener('click',function(){
+      journaliser(full);
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(p),'_blank','noopener');
+      sentParts[i]=1;save(true);lbl();
+      var all=parts.every(function(_,k){return sentParts[k];});
+      if(all)setTimeout(function(){renderMerci(B.marque);},900);
+    });
+    pg.appendChild(b);
+  });
+  sd.appendChild(pg);
+  var tl=el('div','tools');
+  var cp=el('button','btn sec',L(UI.copy));cp.type='button';
+  cp.addEventListener('click',function(){
+    var fini=function(){toast(L(UI.copied));};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(full).then(fini,function(){secours();});else secours();
+    function secours(){var ta=el('textarea');ta.value=full;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');fini();}catch(e){}document.body.removeChild(ta);}
+  });
+  var dl=el('button','btn sec',L(UI.dl));dl.type='button';
+  dl.addEventListener('click',function(){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([full.replace(/\n/g,'\r\n')],{type:'text/plain;charset=utf-8'}));
+    a.download='brief-'+B.marque.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.txt';
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  });
+  tl.appendChild(cp);tl.appendChild(dl);sd.appendChild(tl);
+  var hp=el('p',null,L(UI.copyHelp).replace('{wa}',WA_LISIBLE));hp.style.cssText='font-size:13px;color:#a9d8c4;margin:12px 0 0';sd.appendChild(hp);
+  s.appendChild(sd);
+  app.appendChild(s);
+}
+function renderMerci(marque){
+  app.innerHTML='';
+  var s=el('section','step thanks');
+  s.appendChild(el('div','kicker','✓ '+L(UI.thxK)));
+  s.appendChild(el('div','big',L(UI.thxT)));
+  var p=el('p','lede',L(UI.thxD));s.appendChild(p);
+  var n=el('div','note');n.style.textAlign='left';n.style.marginTop='22px';n.innerHTML=L(NOTE);s.appendChild(n);
+  var b=el('button','wa');b.type='button';b.innerHTML=WA_SVG+'<span></span>';b.querySelector('span').textContent=L(UI.thxBtn);
+  b.addEventListener('click',function(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L(UI.thxMsg).replace('{m}',marque)),'_blank','noopener');});
+  s.appendChild(b);
+  var r=el('button','btn sec',L(UI.back));r.type='button';r.style.marginTop='12px';r.style.width='100%';
+  r.addEventListener('click',function(){render(true);});s.appendChild(r);
+  app.appendChild(s);window.scrollTo(0,0);
+}
+
+/* ================= CIEL ÉTOILÉ (dessiné une fois, aucune boucle) ================= */
+function ciel(){
+  var c=document.getElementById('stars'),dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
+  c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';
+  var x=c.getContext('2d');x.scale(dpr,dpr);
+  var n=Math.round(w*h/5200),seed=7;function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  for(var i=0;i<n;i++){var a=r()*.7+.15,s=r()<.06?1.6:r()*.9+.3;x.fillStyle='rgba('+(200+r()*55|0)+','+(205+r()*50|0)+',255,'+a+')';x.beginPath();x.arc(r()*w,r()*h,s,0,7);x.fill();}
+}
+ciel();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(ciel,200);});
+
+render(false);
+})();
+</script>
+</body>
+</html>

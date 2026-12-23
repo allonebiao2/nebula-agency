@@ -420,3 +420,17 @@ Déploiement : `_tmp_pages` = `nebula_agency_v9.html` → `index.html` + `affili
 `wrangler pages deploy _tmp_pages --project-name nebula-agency --branch main`.
 
 Méthode complète : `_memoire/apprentissages/2026-08-02-ai-seo-etre-cite-par-les-ia.md`.
+
+## Brief « vitrine premium · international » (2026-12-23)
+Formulaire à part, pour un client des États-Unis (prix volontairement absent, Mongazi le fixera).
+- Dossier `00-nebula-agency/brief-international/` : on édite `_src.html`, puis `python _build.py`
+  produit `_dist/` (logo en base64, `_headers` en `noindex`). Jamais éditer `_dist/index.html`.
+- 11 étapes, FR + EN (bouton, ou `?lang=fr`), enregistrement automatique sur l'appareil,
+  champs obligatoires bloquants, inspirations répétables (3 à 8 sites, ce qui plaît, détail),
+  consigne « photos et vidéos en Document » avec le pas-à-pas iPhone et Android.
+- Envoi : le message WhatsApp est TOUJOURS en français, vers `wa.me/22996740732` (même numéro
+  que le formulaire du site). ⚠️ Un message pré-rempli trop long se coupe sur certains
+  téléphones : au-delà de ~2 100 caractères le brief part en plusieurs messages (« partie 1 sur 3 »),
+  + boutons Copier / Télécharger (.txt), + copie silencieuse au bureau (`/api/site-lead`).
+- Publication prévue : projet Cloudflare Pages `nebula-brief`
+  (`wrangler pages deploy 00-nebula-agency/brief-international/_dist --project-name nebula-brief --branch main`).
