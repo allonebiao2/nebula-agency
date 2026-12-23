@@ -6,6 +6,21 @@
 **Marque** : logo « PCS. » (noir, rouge, ou rouge sur noir) et sa phrase « PRIVATE CLOTHING STORE ». Rouge `#ff3131`, noir, blanc.
 Son e-mail est dans la fiche de commande, jamais ici (dépôt public).
 
+## 🔴 REPRENDRE ICI (23/12, 19 h 45)
+**Demandes de Mongazi** : modéliser parfaitement les 15 nouvelles paires de Tupac, mettre leurs **vrais noms**, et **les prix en F CFA**.
+- **Noms, pointures, prix** : `_outils/catalogue.json`, seule source. ⏳ Il manque le prix de la Vans Style 36 et la pointure des deux Vans Sk8-Hi. « P.43-44 » est gardé tel quel.
+- **Les 15 modèles 3D existent tous** : `_outils/modeles/<id>.py`, moteur commun `_outils/chaussure.py <id> [--vite]`, sortie `site/assets/3d/<id>/`.
+- **Fabrication finale (HD, 3072 px) lancée le 23/12 à 19 h 33**, environ 4 minutes pour deux paires. Finies à 19 h 38 : classic-noire et legacy. Une paire est en HD si son dossier contient `couleur-hd.webp` ; relancer les autres, deux à la fois.
+- **À regarder contre la vraie photo après la HD** : classic-noire et legacy (retouchées après leur dernière photo : étiquettes, gris du talon, nervures), aj1-aurora, son-of-mars (imprimé éléphant), sk8-cap-noire, sk8-cap-rose, chuck-play, chuck-70, era-turquoise.
+- **PAS COMMENCÉ : le site.** Il ne montre encore que la HUE MAN, avec « Prix sur WhatsApp ». Plan :
+  1. `scene.js` : un arrêt du rail par paire (housses à gauche, pochons à droite), `chargerSoulier` à l'approche (voisines en `leger`), libérer les paires éloignées, `soulier()` généralisé (attache et longueur de lacet par modèle).
+  2. `python _outils/mesurer.py` donne l'attache (haut du laçage) et l'encombrement de chaque paire pendue. ⚠️ faux pour son-of-mars (0,129 : la première position d'œillet n'est pas sous un lacet), à corriger. Les montantes (chuck, sk8, squad) descendent plus bas : les décaler en profondeur ou les réduire.
+  3. `pieces.js` à produire depuis `catalogue.json` ; textes de la visite par paire ; pointure unique choisie d'office ; total du sac ; message WhatsApp avec nom, pointure et prix en F CFA.
+  4. Section « Toutes les paires » (images rendues depuis nos modèles, filtres, bouton « Mettre dans le sac »).
+  5. `qc.py`, `collisions.py`, `fluidite.py` sont écrits pour une seule paire : les étendre, puis tout relancer (rien n'a été relancé depuis les 15 paires).
+- ⛔ Les 15 photos envoyées sont des photos de boutiques en ligne : jamais publiées.
+- ⏳ Accord de Mongazi pour publier l'aperçu, et validation de la 3D par Eliézer.
+
 ## 🔴 REPRENDRE ICI (2026-12-23)
 - 🟡 Tout marche en local, **rien n'est en ligne**. `python _outils/servir.py 8797` puis http://localhost:8797/
 - 🙋 Attend Mongazi : l'accord pour publier l'aperçu (nouveau projet Cloudflare Pages `private-clothing-store`, branche `apercu`).
