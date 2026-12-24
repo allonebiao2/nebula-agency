@@ -1,5 +1,5 @@
 // PCS. · les rayons et le numéro. Les paires, leurs vrais noms et leurs prix viennent de paires.js (_outils/catalogue.json).
-export { PIECES, CATEGORIES } from './paires.js?v=20261224a';
+export { PIECES, CATEGORIES } from './paires.js?v=20261224b';
 export const WA = '2290166025312';
 export const RAYONS = [
   { nom: 'Vêtements', titre: 'Les vêtements arrivent', texte: 'Dites ce que vous cherchez, on vous montre les pièces en privé.', demande: 'Bonjour Private Clothing Store, je cherche un vêtement. Pouvez-vous me montrer vos pièces ?' },

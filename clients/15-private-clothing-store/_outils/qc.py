@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """PCS. · le contrôle, dans un vrai Chrome (serveur : python _outils/servir.py 8797).
-    python qc.py [url] [statique|catalogue|achat|categories|ordinateur|formats|secours ...]   sans nom : tout. Chaque lot est indépendant : on peut les lancer côte à côte."""
+    python qc.py [url] [statique|catalogue|achat|categories|ordinateur|formats|secours|fiche|fichepc ...]   sans nom : tout. Chaque lot est indépendant : on peut les lancer côte à côte."""
 import json, re, sys, urllib.parse
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 sys.stdout.reconfigure(encoding="utf-8"); SITE = Path(__file__).resolve().parents[1] / "site"
-URL = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:8797"); LOTS = [a for a in sys.argv[1:] if not a.startswith("http")] or ["statique", "catalogue", "achat", "categories", "ordinateur", "formats", "secours"]
+URL = next((a for a in sys.argv[1:] if a.startswith("http")), "http://127.0.0.1:8797"); LOTS = [a for a in sys.argv[1:] if not a.startswith("http")] or ["statique", "catalogue", "achat", "categories", "ordinateur", "formats", "secours", "fiche", "fichepc"]
 ok = ko = 0
 def dit(c, t, d=""):
     global ok, ko
@@ -91,6 +91,24 @@ def secours(n):
     g = page(n, 390, 844, True, reduced_motion="reduce"); entre(g, ""); g.locator("#infos [data-ajout]").tap(); g.wait_for_function("document.querySelector('#compte').textContent === '1'", timeout=9000); dit(not g.er, "mouvement réduit : on commande", g.er); g.context.close()
     g = page(n, 390, 844, True); g.add_init_script("HTMLCanvasElement.prototype.getContext = () => null"); entre(g, ""); dit(g.locator("#secours").is_visible(), "sans 3D : la photo prend la place"); g.locator("#infos [data-ajout]").tap(); g.wait_for_function("document.querySelector('#compte').textContent === '1'", timeout=9000); dit(True, "sans 3D : on commande"); g.locator("#infos [data-fiche]").tap(); g.wait_for_timeout(700); dit(g.locator("#fiche.la").count() == 1, "sans 3D : la fiche"); dit(not [e for e in g.er if "ERREUR" in e], "sans 3D : aucune erreur", g.er); g.context.close()
     g = page(n, 390, 844, True, java_script_enabled=False); g.goto(URL); dit("wa.me/2290166025312" in g.content(), "sans JavaScript : le numéro WhatsApp"); g.context.close()
+
+# la fiche vue de près : rien ne déborde, chaque bouton cadre ce qu'il dit, molette et double toucher zooment, et on peut mettre au sac de tout près
+def fiche(n, FORMATS_FICHE=((390, 844, True), (320, 568, True))):
+    fins = json.loads((Path(__file__).parent / "fines.json").read_text("utf-8")); dit(all((SITE / "assets/3d" / q / "etiquettes.webp").exists() for q in fins) and len(fins) == len(PAIRES) - 1, "les étiquettes fines de chaque paire", len(fins))
+    for l, h, tel in FORMATS_FICHE:
+        g = page(n, l, h, tel); entre(g, "?vite&essai"); g.wait_for_function("window.S", timeout=60000); t = f"{l}x{h}"; appui = (lambda s: g.locator(s).tap()) if tel else (lambda s: g.locator(s).click())
+        for i in ((0, 10) if l in (390, 1440) else (10,)):
+            aller(g, i, tel); g.wait_for_timeout(500); appui("#infos [data-fiche]"); g.wait_for_timeout(1100); g.wait_for_selector("[data-vue=etiquette]", timeout=20000)
+            x = g.evaluate("[...document.querySelectorAll('.feuille>:not(.vues),.vues button:not([hidden]),.feuille h2')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < 0 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5 || e.scrollWidth > e.clientWidth + 1) }).map(e => e.textContent.trim().slice(0, 30))"); dit(not x, "rien ne déborde de la fiche", (t, PAIRES[i]["id"], x))
+            for v in ("derriere", "dessus", "etiquette"): appui(f"[data-vue={v}]"); g.wait_for_timeout(350); dit(g.get_attribute(f"[data-vue={v}]", "aria-pressed") == "true" and g.locator(".vues [aria-pressed=true]").count() == 1, "le bouton suit", (t, v))
+            g.wait_for_timeout(700); dit(g.evaluate("S.loupe.zc") > 1.5, "l'étiquette est vue de près", (t, g.evaluate("S.loupe.zc"))); r = g.locator("[data-vue=etiquette]").bounding_box(); dit(r["x"] >= 0 and r["x"] + r["width"] <= l, "le compte « 1/3 » tient dans l'écran", (t, r))
+            appui("[data-vue=cote]"); g.wait_for_timeout(500); dit(g.evaluate("S.loupe.zc") < 1.05, "retour à la paire entière", t); x, y = l * (.5 if tel else .3), h * (.25 if h < 600 else .3)
+            if tel: g.touchscreen.tap(x, y); g.wait_for_timeout(60); g.touchscreen.tap(x, y)
+            else: g.mouse.move(x, y); g.mouse.wheel(0, -500)
+            g.wait_for_timeout(400); dit(g.evaluate("S.loupe.zc") > 1.4, "double toucher ou molette : on s'approche", (t, g.evaluate("S.loupe.zc"))); appui("#raccrocher"); g.wait_for_timeout(900)
+        appui("#infos [data-fiche]"); g.wait_for_timeout(900); appui("[data-vue=etiquette]"); g.wait_for_timeout(500); appui("#fiche [data-ajout]"); g.wait_for_selector("#sac.la", timeout=16000); g.wait_for_timeout(400); dit(g.inner_text("#compte") == "1" and g.evaluate("S.loupe.zc") < 1.05, "mise au sac depuis l'étiquette", t); dit(not g.er, "console vide (fiche)", (t, g.er)); g.context.close()
+
+def fichepc(n): fiche(n, ((1440, 900, False), (1024, 768, False)))
 
 if "statique" in LOTS: statique()
 if set(LOTS) - {"statique"}:

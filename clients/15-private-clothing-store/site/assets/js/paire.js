@@ -1,7 +1,7 @@
 // PCS. · LA PAIRE : la forme construite pièce par pièce (_outils/modele.py), et ses matières calculées par la carte graphique.
 // Rien n'est une photo étirée : la maille, la mousse, le cordon et la broderie sont des motifs qui se répètent, nets à toute distance.
-import { lireListe, silhouette, trier } from './forme.js?v=20261224a';
-import { cuire, auFil } from './soulier.js?v=20261224a';
+import { lireListe, silhouette, trier } from './forme.js?v=20261224b';
+import { cuire, auFil } from './soulier.js?v=20261224b';
 const N = 11, DEG = Math.PI / 180;
 
 export async function lire(url) {

@@ -36,7 +36,9 @@ def relever(nom):
             if not o: print("  !", nom, s_.nom, cle, "moitié seule", W[:, 0].min(), W[:, 0].max()); continue
             t, _, b2, u2, v2 = o[0]; i, j = np.where(b2); p = max(1, len(i) // 5000); i, j = i[::p], j[::p]; B = s.uvA(t, i, j); Z = np.stack([u2[i, j], v2[i, j]], 1)
         cible = LinearNDInterpolator(Z, B)(W * [-1, 1]); ok = np.isfinite(cible[:, 0]); L, _ = droite(A, W); E_ = A @ L[:, :2].T + L[:, 2]; M = np.c_[E_, np.ones(len(A)), E_[:, 0]**2, E_[:, 0] * E_[:, 1], E_[:, 1]**2]; D = np.linalg.lstsq(M[ok], cible[ok], rcond=None)[0]; e = np.abs(M[ok] @ D - cible[ok]).max(0); R.append(np.r_[L.ravel(), D[:3, 0], D[:3, 1], D[3:, 0], D[3:, 1]]); print(f"  {nom} {s_.nom} {cle} {'entière' if entier else 'à cheval'} : écart {np.max(e * [s.LA * 2, s.HT * 2]):.1f} px sur 3072")
-    for u0, v0, u1, v1 in vg: R.append(np.r_[[2 / (u1 - u0), 0, -(u0 + u1) / (u1 - u0), 0, 2 / (v1 - v0), -(v0 + v1) / (v1 - v0)], [(u1 - u0) / 2, 0, (u0 + u1) / 2, 0, -(v1 - v0) / 2, (v0 + v1) / 2], np.zeros(6)]); print("ligne", nom, "petite pièce")
+    for u0, v0, u1, v1 in vg:
+        sens = 1 if abs((u1 - u0) * s.LA * s.f - 897) < 8 else -1      # la semelle intérieure se lit en travers, les autres petites pièces dans leur longueur
+        R.append(np.r_[[2 / (u1 - u0), 0, -(u0 + u1) / (u1 - u0), 0, 2 / (v1 - v0), -(v0 + v1) / (v1 - v0)], [sens * (u1 - u0) / 2, 0, (u0 + u1) / 2, 0, -sens * (v1 - v0) / 2, (v0 + v1) / 2], np.zeros(6)]); print("ligne", nom, "petite pièce")
     fond = min(np.nanmin(np.where(q.P[:, 1] >= y - 14, [q.P[(q.P[:, 1] >= y - 14) & (q.P[:, 1] < y + 14), 0].max() if ((q.P[:, 1] >= y - 14) & (q.P[:, 1] < y + 14)).any() else 9e9], np.nan)) for q in (DB[1], DB[3]) for y in np.linspace(q.P[:, 1].max() - 20, np.percentile(q.P[:, 1], 40), 6))
     return {"doublure": m.M["doublure"][0], "fond": round(float(fond) / 1600 - .5, 4), "mots": [[float(f"{x:.6g}") for x in r] for r in R]}
 

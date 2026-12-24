@@ -1,7 +1,7 @@
 // PCS. · LES PAIRES : la forme de chaque modèle (_outils/chaussure.py) et ses matières, calculées par la carte graphique.
 // Deux images dessinées par paire (la couleur, le relief et la matière) ; par-dessus, le grain vrai de chaque matière, net à toute distance.
 const N = 16;
-import { HAUT, preparer as preparerForme } from './forme.js?v=20261224a';
+import { HAUT, preparer as preparerForme } from './forme.js?v=20261224b';
 export { HAUT };
 const VERSION = new URL(import.meta.url).search;
 // la lecture se fait dans un fil à part ; s'il n'existe pas sur l'appareil, on lit ici
@@ -57,17 +57,19 @@ export const preparer = (T, r, taille) => motifs ??= cuire(T, r, taille, N, MOTI
 
 // mots : ce qui se lit (étiquettes, logos écrits). Sur le pied gauche, en miroir, chaque mot est repris à l'endroit (_outils/gauche.py).
 // L'envers des pièces (l'intérieur de la chaussure) prend la teinte de la doublure et s'assombrit vers la pointe.
-const NM = 9;
+// L : les étiquettes très fines (_outils/fines.py), dans une image à part : leur place dans l'image de la paire, puis dans la leur.
+const NM = 9, NL = 16;
 export function matiere(T, tuiles, couleur, relief, { mots = [], doublure = '#222', rapide = false } = {}) {
-  const m = new T.MeshStandardMaterial({ roughness: .8, envMapIntensity: 1, side: T.DoubleSide, shadowSide: T.BackSide }); m.userData.U = { uNe: { value: Math.min(NM, mots.length) }, uD: { value: new T.Color(doublure) }, uE: { value: Array.from({ length: NM * 6 }, (_, i) => new T.Vector3(...(mots[i / 6 | 0] || []).slice(i % 6 * 3, i % 6 * 3 + 3))) }, uMat: { value: tuiles }, uCo: { value: couleur }, uRe: { value: relief }, uP: { value: MAT.map(a => new T.Vector4(a[0] * p, a[1] * p, a[2], a[3])) }, uQ: { value: MAT.map(a => new T.Vector2(a[4], a[5])) } };
+  const m = new T.MeshStandardMaterial({ roughness: .8, envMapIntensity: 1, side: T.DoubleSide, shadowSide: T.BackSide }); m.userData.U = { uNl: { value: 0 }, uEt: { value: couleur }, uL: { value: Array.from({ length: NL * 2 }, () => new T.Vector4(9, 9, 1, 1)) }, uNe: { value: Math.min(NM, mots.length) }, uD: { value: new T.Color(doublure) }, uE: { value: Array.from({ length: NM * 6 }, (_, i) => new T.Vector3(...(mots[i / 6 | 0] || []).slice(i % 6 * 3, i % 6 * 3 + 3))) }, uMat: { value: tuiles }, uCo: { value: couleur }, uRe: { value: relief }, uP: { value: MAT.map(a => new T.Vector4(a[0] * p, a[1] * p, a[2], a[3])) }, uQ: { value: MAT.map(a => new T.Vector2(a[4], a[5])) } };
   const lit = (t, p, g, l) => rapide ? `textureLod(${t}, ${p}, ${l})` : `textureGrad(${t}, ${p}, ${g})`;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, m.userData.U);
     s.vertexShader = 'attribute vec2 ua; attribute float ao; varying vec2 vU, vA; varying float vAo, vGr, vG, vL;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = uv; vA = ua; vAo = ao; vGr = length(modelMatrix[1].xyz); vG = determinant(mat3(modelMatrix)) < 0. ? 1. : 0.; vL = position.x;');
-    s.fragmentShader = `precision highp sampler2DArray; uniform sampler2DArray uMat; uniform sampler2D uCo, uRe; uniform vec4 uP[${N}]; uniform vec2 uQ[${N}]; uniform int uNe; uniform vec3 uE[${NM * 6}]; uniform vec3 uD; varying vec2 vU, vA; varying float vAo, vGr, vG, vL;\n` + s.fragmentShader
+    s.fragmentShader = `precision highp sampler2DArray; uniform sampler2DArray uMat; uniform sampler2D uCo, uRe, uEt; uniform int uNl; uniform vec4 uL[${NL * 2}]; uniform vec4 uP[${N}]; uniform vec2 uQ[${N}]; uniform int uNe; uniform vec3 uE[${NM * 6}]; uniform vec3 uD; varying vec2 vU, vA; varying float vAo, vGr, vG, vL;\n` + s.fragmentShader
       .replace('#include <clipping_planes_fragment>', `if (!gl_FrontFacing) { gl_FragColor = vec4(mix(uD * .42, uD * .03, smoothstep(-.12, .20, vL)), 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\nreturn; }\n#include <clipping_planes_fragment>`)
       .replace('#include <map_fragment>', `vec2 A = vA, aX = dFdx(vA), aY = dFdy(vA); if (vG > .5) { vec3 h = vec3(vA, 1.); for (int i = 0; i < uNe; i++) { vec3 l1 = uE[i * 6], l2 = uE[i * 6 + 1]; vec2 e = vec2(dot(l1, h), dot(l2, h)); if (max(abs(e.x), abs(e.y)) < 1.) { vec3 t1 = uE[i * 6 + 2], t2 = uE[i * 6 + 3], q1 = uE[i * 6 + 4], q2 = uE[i * 6 + 5], c = vec3(e, 1.), d = vec3(e.x * e.x, e.x * e.y, e.y * e.y); A = vec2(dot(t1, c) + dot(q1, d), dot(t2, c) + dot(q2, d)); vec2 j1 = t1.xy + vec2(2. * q1.x * e.x + q1.y * e.y, q1.y * e.x + 2. * q1.z * e.y), j2 = t2.xy + vec2(2. * q2.x * e.x + q2.y * e.y, q2.y * e.x + 2. * q2.z * e.y), x = vec2(dot(l1.xy, aX), dot(l2.xy, aX)), y = vec2(dot(l1.xy, aY), dot(l2.xy, aY)); aX = vec2(dot(j1, x), dot(j2, x)); aY = vec2(dot(j1, y), dot(j2, y)); break; } } }
+        int eK = -1; for (int i = 0; i < uNl; i++) { vec2 z = (A - uL[i * 2].xy) / uL[i * 2].zw; if (z.x > 0. && z.y > 0. && z.x < 1. && z.y < 1.) { eK = i; break; } }
         ivec2 tR = textureSize(uRe, 0); int k = int(texelFetch(uRe, clamp(ivec2(A * vec2(tR)), ivec2(0), tR - 1), 0).g * 15.94 + .5); vec4 mP = uP[k]; vec2 mQ = vU / mP.xy, mX = dFdx(vU) / mP.xy, mY = dFdy(vU) / mP.xy; ${rapide ? `float lM = .5 * log2(max(1e-9, length(mX) * length(mY))) + log2(float(textureSize(uMat, 0).x)), lA = .5 * log2(max(1e-12, length(aX) * length(aY))), lR = lA + log2(float(tR.x)), lC = lA + log2(float(textureSize(uCo, 0).x));` : ''} vec3 mM = ${lit('uMat', 'vec3(mQ, float(k))', 'mX, mY', 'lM')}.rgb; float mR = ${lit('uRe', 'A', 'aX, aY', 'lR')}.r;
-        float mAo = mix(.5, 1., vAo) * mix(.88, 1.05, mM.g); vec3 mC = ${lit('uCo', 'A', 'aX, aY', 'lC')}.rgb; diffuseColor.rgb = mC * (.4 + 1.2 * mM.r) * (1. - .8 * mM.b); float mF = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 2.2); diffuseColor.rgb += (mC * .8 + .05) * mF * uQ[k].y;`)
+        float mAo = mix(.5, 1., vAo) * mix(.88, 1.05, mM.g); vec3 mC; if (eK >= 0) { vec4 z = uL[eK * 2], d = uL[eK * 2 + 1]; vec2 h = d.zw / z.zw; mC = textureGrad(uEt, d.xy + (A - z.xy) * h, aX * h, aY * h).rgb; } else mC = ${lit('uCo', 'A', 'aX, aY', 'lC')}.rgb; diffuseColor.rgb = mC * (.4 + 1.2 * mM.r) * (1. - .8 * mM.b); float mF = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 2.2); diffuseColor.rgb += (mC * .8 + .05) * mF * uQ[k].y;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(mP.w + .25 * mM.b, .05, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = uQ[k].x;')
       .replace('#include <normal_fragment_maps>', `{ float hx = (${lit('uMat', 'vec3(mQ + mX, float(k))', 'mX, mY', 'lM')}.g - mM.g) * mP.z + (${lit('uRe', 'A + aX', 'aX, aY', 'lR')}.r - mR) * .01625, hy = (${lit('uMat', 'vec3(mQ + mY, float(k))', 'mX, mY', 'lM')}.g - mM.g) * mP.z + (${lit('uRe', 'A + aY', 'aX, aY', 'lR')}.r - mR) * .01625; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec3 gr = sign(dt) * (hx * r1 + hy * r2) * vGr; normal = normalize(abs(dt) * normal - gr); }`)
       .replace('#include <aomap_fragment>', 'float mO = mix(.26, 1., vAo) * mix(.82, 1.05, mM.g); vec3 mT = mix(vec3(mO), pow(vec3(mO), vec3(1.) - .45 * diffuseColor.rgb), .8); reflectedLight.indirectDiffuse *= mT; reflectedLight.indirectSpecular *= mO; reflectedLight.directDiffuse *= mAo; reflectedLight.directSpecular *= mAo;'); };
@@ -94,9 +96,22 @@ export async function chargerSoulier(T, r, base, { fin = 512, hd = false, rapide
   return { g, leger: l, loin: lo, sil: ombreDe(T, f.sil), m: matiere(T, M, co, re, { ...gauche, rapide }) };
 }
 const jeter = t => { t.dispose(); t.source?.data?.close?.(); };
-// la même paire en 3072 px, quand on la regarde de près sur un grand écran
+// la même paire en 3072 px, quand on la regarde de près ; relâcher : elle rend cette mémoire et reprend sa version légère
 export async function affiner(T, r, base, m, souffle = async () => {}) {
-  const U = m.userData.U, co = await image(T, r, base + 'couleur-hd.webp' + VERSION, true, null, souffle, 3e6), re = await image(T, r, base + 'relief-hd.webp' + VERSION, false, null, souffle, 3e6); if (m.userData.fini) { jeter(co); jeter(re); return; }
-  const a = [U.uCo.value, U.uRe.value]; U.uCo.value = co; U.uRe.value = re; a.forEach(jeter);
+  const d = m.userData, U = d.U; if (d.hd || d.fini) return; const moi = d.hd = {}, co = await image(T, r, base + 'couleur-hd.webp' + VERSION, true, null, souffle, 3e6); if (d.fini || d.hd !== moi) return jeter(co);
+  const re = await image(T, r, base + 'relief-hd.webp' + VERSION, false, null, souffle, 3e6); if (d.fini || d.hd !== moi) { jeter(co); jeter(re); return; } d.base = [U.uCo.value, U.uRe.value]; if (U.uEt.value === U.uCo.value) U.uEt.value = co; U.uCo.value = co; U.uRe.value = re;
 }
-export function liberer({ g, leger, loin, m }) { m.userData.fini = true; jeter(m.userData.U.uCo.value); jeter(m.userData.U.uRe.value); g.dispose(); leger.dispose(); loin.dispose(); m.dispose(); }
+export function relacher(m) { const d = m.userData, U = d.U; d.hd = null; if (!d.base) return; const a = [U.uCo.value, U.uRe.value]; if (U.uEt.value === a[0]) U.uEt.value = d.base[0]; [U.uCo.value, U.uRe.value] = d.base; d.base = null; a.forEach(jeter); }
+// les étiquettes et les logos écrits, nets même collé à la chaussure
+export async function etiqueter(T, r, base, m, fines, souffle = async () => {}) {
+  const d = m.userData, U = d.U; if (d.et || d.fini || !fines?.length) return; d.et = 1; let t; try { t = await image(T, r, base + 'etiquettes.webp' + VERSION, true, null, souffle, 2e6); } catch (e) { d.et = 0; throw e; } if (d.fini) return jeter(t);
+  fines.slice(0, NL).forEach((f, i) => { U.uL.value[i * 2].set(...f.slice(0, 4)); U.uL.value[i * 2 + 1].set(...f.slice(4)); }); U.uEt.value = t; U.uNl.value = Math.min(NL, fines.length);
+}
+// où se trouve chaque étiquette sur la chaussure : son milieu, vers où elle regarde, sa taille ; deux moitiés d'une même étiquette n'en font qu'une
+export function reperes(g, fines) {
+  const P = g.attributes.position, N = g.attributes.normal, A = g.attributes.ua, L = fines.map(f => ({ n: 0, p: [0, 0, 0], d: [0, 0, 0], a: [9, 9, 9], b: [-9, -9, -9] }));
+  for (let i = 0; i < P.count; i++) { const u = A.getX(i), v = A.getY(i); fines.forEach((f, k) => { if (u < f[0] || v < f[1] || u > f[0] + f[2] || v > f[1] + f[3]) return; const l = L[k], p = [P.getX(i), P.getY(i), P.getZ(i)], n = [N.getX(i), N.getY(i), N.getZ(i)]; l.n++; for (let c = 0; c < 3; c++) { l.p[c] += p[c]; l.d[c] += n[c]; l.a[c] = Math.min(l.a[c], p[c]); l.b[c] = Math.max(l.b[c], p[c]); } }); }
+  const F = []; for (const l of L) { if (l.n < 3) continue; const h = Math.hypot(...l.d); if (h / l.n < .55) continue; l.d = l.d.map(x => x / h); l.p = l.a.map((x, c) => (x + l.b[c]) / 2); const o = F.find(q => q.a.every((x, c) => x - l.b[c] < .02 && l.a[c] - q.b[c] < .02) && (q.d[0] * l.d[0] + q.d[1] * l.d[1] + q.d[2] * l.d[2] > .5 || (q.d[0] < -.2 && l.d[0] < -.2))); if (!o) { F.push(l); continue; } for (let c = 0; c < 3; c++) { o.a[c] = Math.min(o.a[c], l.a[c]); o.b[c] = Math.max(o.b[c], l.b[c]); } const d = o.d.map((x, c) => x + l.d[c]), k = Math.hypot(...d); o.d = d.map(x => x / k); o.p = o.a.map((x, c) => (x + o.b[c]) / 2); }
+  return F.map(({ p, d, a, b }) => { const t = b.map((x, c) => x - a[c]), h = Math.hypot(d[0], d[2]); return { p, d, l: Math.hypot(t[0] * d[2], t[2] * d[0]) / Math.max(.3, h), h: Math.max(t[1] * h, Math.abs(d[1]) * Math.hypot(t[0], t[2])) }; }).filter(e => e.l < .42 && e.h < .42 && e.l * e.h > .0006).sort((x, y) => y.l * y.h - x.l * x.h);
+}
+export function liberer({ g, leger, loin, m }) { const d = m.userData, U = d.U; d.fini = true; new Set([U.uCo.value, U.uRe.value, U.uEt.value, ...(d.base || [])]).forEach(jeter); g.dispose(); leger.dispose(); loin.dispose(); m.dispose(); }

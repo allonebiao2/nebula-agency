@@ -25,9 +25,9 @@ TEMPS = {
 HUE = dict(att=[-.05, .204], eq=-.40, L=[.215, .985], haut=.47, lacet="")
 FAM = lambda m: m.split(" ")[0]
 if __name__ == "__main__":
-    K = json.loads((C / "_outils/catalogue.json").read_text("utf-8")); J = K["paires"]; L = []; G = json.loads((C / "_outils/gauche.json").read_text("utf-8"))
+    K = json.loads((C / "_outils/catalogue.json").read_text("utf-8")); J = K["paires"]; L = []; G, E = [json.loads((C / f"_outils/{n}.json").read_text("utf-8")) for n in ("gauche", "fines")]
     for p in J:
         m = HUE if p["id"] == "hue-man" else mesures(p["id"])[0]
-        L.append(dict(id=p["id"], cat=p["cat"], marque=p["marque"], famille=FAM(p["marque"]), nom=p["nom"], pointures=p["pointures"], prix=p["prix"], image=f"assets/images/paires/{p['id']}.webp", temps=TEMPS[p["id"]], pend=m, **({"gauche": G[p["id"]]} if p["id"] in G else {})))
+        L.append(dict(id=p["id"], cat=p["cat"], marque=p["marque"], famille=FAM(p["marque"]), nom=p["nom"], pointures=p["pointures"], prix=p["prix"], image=f"assets/images/paires/{p['id']}.webp", temps=TEMPS[p["id"]], pend=m, **({"gauche": G[p["id"]]} if p["id"] in G else {}), **({"fines": E[p["id"]]} if E.get(p["id"]) else {})))
     O = [p["cat"] for p in J]; CAT = [dict(id=c["id"], nom=c["nom"], debut=O.index(c["id"]), nombre=O.count(c["id"])) for c in K["categories"]]; assert all(O[c["debut"]:c["debut"] + c["nombre"]] == [c["id"]] * c["nombre"] for c in CAT), "les paires d'une catégorie doivent se suivre"
     f = C / "site/assets/js/paires.js"; f.write_text("// ⚠️ fichier fabriqué par _outils/catalogue.py d'après _outils/catalogue.json : ne rien changer ici.\nexport const PIECES = [\n" + "".join("  " + json.dumps(x, ensure_ascii=False) + ",\n" for x in L) + "];\n// les catégories, dans l'ordre du cordon : début = numéro de sa première paire\nexport const CATEGORIES = " + json.dumps(CAT, ensure_ascii=False) + ";\n", encoding="utf-8", newline="\n"); print(len(L), "paires,", f.stat().st_size, "octets · sans prix :", [x["nom"] for x in L if not x["prix"]], "· sans pointure :", [x["nom"] for x in L if not x["pointures"]])

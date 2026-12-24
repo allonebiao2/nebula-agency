@@ -60,7 +60,7 @@ def quincaillerie(tirette, cordon, patte, texte=None):
         p, t, n = P[0], T[0], N[0]; b = B[0]; r.append(s.plaque(p + t * 14 + n * 9, b, t, 44, 58, 15, met, "metal", n=8)); r.append(s.plaque(p + t * 18 + n * 20, b, t, 15, 46, 10, met, "metal", courbe=5, n=8))
         L = Q([(378, 62), (412, 130), (448, 196)]); p2, t2, n2 = s.chemin(L, 1, 14, 0); m2 = unit(n2.mean(0)); w = np.linspace(0, 1, 14)[:, None]; e2 = max(0, float(((p2 - (p2[0] * (1 - w) + p2[-1] * w)) @ m2).max())); p2 = p2[0] * (1 - w) + p2[-1] * w + m2 * (e2 + 20); r.append(s.ruban(p2, np.tile(m2, (14, 1)), 50, 5, met, "metal", bouts=True))
         if cordon:
-            vg = s.vignette(texte, 620, 100, "#f4f4f2") if texte else None
+            vg = s.vignette(texte.transpose(1), 620, 100, "#f4f4f2") if texte else None      # retourné de haut en bas : le cordon est posé vu de dessous
             for (l, w, e) in cordon: a, _, m = s.chemin(Q(l), 1, 26, e); m = unit(nd.gaussian_filter1d(m, 6, axis=0, mode="nearest")); m = np.tile(unit(m.mean(0)), (26, 1)) if w > 30 else m; r.append(s.ruban(a, m, w, 6 if w > 20 else w * .8, tirette if tirette.startswith("#") else "#f4f4f2", "lacet", bouts=True, rond=w < 20, vign=vg if w > 30 else None, tour=True))
         for (x, y), a, h in (((356, 10), 14, 118), ((284, 40), -28, 100)):
             q, m = s.sur(*Q([(x, y)])[0], 1); v = np.array([np.sin(np.radians(a)) * -1, -np.cos(np.radians(a)), 0]); m = unit(m * [1, 0, 1]); v = unit(v - (v @ m) * m); r.append(s.plaque(q + v * h * .34 + m * 9, np.cross(v, m), v, 74, h, 9, *patte, n=12, courbe=4))

@@ -3,6 +3,7 @@
 (épaisseur, arête arrondie, coutures), sa semelle, sa languette, ses œillets, ses lacets.
 
     python chaussure.py <modele> [--vite] [--glb]      lit _outils/modeles/<modele>.py, écrit site/assets/3d/<modele>/
+    puis gauche.py <modele>, fines.py <modele> (étiquettes très fines, bords qui se recouvrent), mesurer.py, vignettes.py <modele>, catalogue.py
 
 Le gabarit : 1 600 px = la longueur, talon à x = 0, pointe à x = 1600, le sol à y = 830 ; z en px aussi, l'extérieur du pied droit vers +z.
 Comment c'est fait : on construit une nappe très dense, chaque pièce y ajoute son épaisseur ; puis on allège la nappe (meshoptimizer) et
@@ -272,7 +273,9 @@ class Chaussure:
         for k in range(1, 6): w = (k - 1) / 5; Na[:, -k], Nb[:, -k] = unit(m * (1 - w) + Na[:, -6] * w), unit(m * (1 - w) + Nb[:, -6] * w)
         s.haut_ = []; s.nappes_ = []
         for c, (B, N, H, F, I, J) in zip(s.cartes, D): P = B + N * H[..., None]; l.append(Maille(P, N, c.U[I, J], s.uvA(c, I, J), F)); s.haut_.append((P, N, B)); s.nappes_.append((P, N, 0))
-        for c in s.sem: B, N, H, F, I, J = s.nappe(c, 860, 60); s.nappes_.append((B, N, 0)); l.append(Maille(B + N * H[..., None], N, c.U[I, J], s.uvA(c, I, J), F))
+        SE = [s.nappe(c, 860, 60) for c in s.sem]; SE = [[B + N * H[..., None], N, B, F, I, J] for B, N, H, F, I, J in SE]
+        for k in (0, -1): p_, n_ = (SE[0][0][:, k] + SE[1][0][:, k]) / 2, unit(SE[0][1][:, k] + SE[1][1][:, k]); SE[0][0][:, k] = SE[1][0][:, k] = p_; SE[0][1][:, k] = SE[1][1][:, k] = n_      # les deux moitiés de la semelle partagent leurs points : aucune fente
+        for c, (P, N, B, F, I, J) in zip(s.sem, SE): s.nappes_.append((B, N, 0)); l.append(Maille(P, N, c.U[I, J], s.uvA(c, I, J), F))
         s.n_nappes = sum(len(m.P) for m in l); l += s.rebord(kj); gros = cat(l); s.corps = l[:2]; fins = s.dessous() + s.semelle_int() + ([s.langue_[0]] if s.langue_ else []); s.pour_rayons = [l[0], l[1]] + ([s.langue_[0]] if s.langue_ else []); fins += s.oeillets(); fins += s.lacets(); fins += [m for f in M.get("plus", []) for m in f(s)]; return gros, fins
 
     # ── le bord de l'ouverture (il a une épaisseur) et la doublure
