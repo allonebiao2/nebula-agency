@@ -15,3 +15,10 @@
 - **Décision** : les photos de marques trouvées en ligne ne sont pas publiées ; nos vues de studio 3D les remplacent, et le site le dit.
 - **En attente** : accord pour publier l'aperçu, prix de la Style 36, pointures des deux Sk8-Hi, validation d'Eliézer.
 - Leçons : `_knowledge/3d-immersif/PROCEDURE-PRODUIT-3D-EN-PIECES.md`, section 5.
+
+## Mise en ligne de l'aperçu (24/12, « Oui mets en ligne »)
+- Projet Cloudflare `private-clothing-store` créé, branche `apercu` : https://apercu.private-clothing-store.pages.dev (`noindex`, `775d59f5`). La production reste vide.
+- Quatre envois ratés : connexion à 27 Ko/s et gros paquets de wrangler. `scripts/envoi_pages_lent.mjs` écrit pour ça, réutilisable partout.
+- La vraie adresse a montré une attente que le local cachait : sept fichiers demandés l'un après l'autre. Tous demandés d'un coup : 4 à 5 s gagnées.
+- Contrôles refaits en ligne : 258 verts, 0 rouge (un tri vu en retard une fois dans le navigateur sans fenêtre, 13 à 39 ms dans une vraie fenêtre).
+- Leçon : `_memoire/apprentissages/2026-12-24-publier-connexion-lente.md`.

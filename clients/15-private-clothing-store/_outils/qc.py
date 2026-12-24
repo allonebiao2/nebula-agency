@@ -15,7 +15,7 @@ def page(n, l, h, tel=False, dpr=1, **k):
     c = n.new_context(viewport={"width": l, "height": h}, is_mobile=tel, has_touch=tel, device_scale_factor=dpr, **k); g = c.new_page(); g.er = []
     g.on("pageerror", lambda e: g.er.append("ERREUR " + str(e)[:200])); g.on("console", lambda m: g.er.append(m.text[:200]) if m.type == "error" else None); g.on("response", lambda r: g.er.append(f"{r.status} {r.url}") if r.status >= 400 else None); return g
 def entre(g, q="?vite"):
-    g.goto(URL + "/" + q); g.wait_for_selector("#porte.fini", state="attached", timeout=45000)
+    g.goto(URL + "/" + q, timeout=90000); g.wait_for_selector("#porte.fini", state="attached", timeout=90000)
 CAT = json.loads((Path(__file__).parent / "catalogue.json").read_text(encoding="utf-8")); PAIRES = CAT["paires"]; net = lambda s: re.sub(r"\s+", " ", s.replace("\u00a0", " ")).strip(); F = lambda n: f"{n:,}".replace(",", " ") + " F CFA"
 MSG = lambda g: urllib.parse.unquote(g.get_attribute("#commander", "href"))
 

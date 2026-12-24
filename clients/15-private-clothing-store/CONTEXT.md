@@ -7,9 +7,17 @@
 Son e-mail est dans la fiche de commande, jamais ici (dépôt public).
 
 ## 🔴 REPRENDRE ICI (24/12)
-- 🟡 **Les 16 paires sont dans le site, en local ; rien n'est en ligne.** `python _outils/servir.py 8797` puis http://localhost:8797/
+- 🟢 **APERÇU EN LIGNE le 24/12 (accord de Mongazi) : https://apercu.private-clothing-store.pages.dev** (Cloudflare Pages `private-clothing-store`,
+  branche `apercu`, `noindex`, déploiement `775d59f5`). Vérifié : 152 fichiers servis identiques aux nôtres, contrôles refaits **sur l'adresse en ligne** tout verts.
+  ⚠️ L'adresse définitive private-clothing-store.pages.dev reste **vide** : le QR « Entrer au vestiaire » de l'affiche y mène, **ne pas imprimer** avant `main`.
+  Le jour de `main` : `og:image` repasse sur private-clothing-store.pages.dev et `noindex` s'enlève (`site/index.html`).
+- **Republier** : `python _outils/distribuer.py`, puis `wrangler pages deploy _dist --project-name private-clothing-store --branch apercu --commit-dirty=true`
+  (si l'envoi reste à 0 fichier, connexion trop lente : d'abord `node scripts/envoi_pages_lent.mjs <_dist> private-clothing-store`).
+- **Ouverture en ligne** (téléphone simulé, ce PC, 24/12) : 6 à 10 s à la première visite, contre 10 à 15 avant que `index.html` demande tous les scripts d'un
+  coup (`modulepreload`) ; 36 s vues une fois, réseau de Cotonou au plus mal. ⚠️ Un nouveau fichier JS s'ajoute à cette liste.
+- En local : `python _outils/servir.py 8797` puis http://localhost:8797/ · contrôler en ligne : `python _outils/qc.py https://apercu.private-clothing-store.pages.dev [lot]`
 - **Noms, pointures, prix en F CFA** : `_outils/catalogue.json`, seule source, puis `python _outils/catalogue.py` (écrit `paires.js`).
-- 🙋 **Attend Mongazi** : l'accord pour publier l'aperçu (nouveau projet Cloudflare Pages `private-clothing-store`, branche `apercu`, `noindex`).
+- 🙋 **Attend Mongazi** : l'essai sur son vrai téléphone, et l'envoi du lien à Eliézer.
 - 🙋 **Attend Eliézer** : le prix de la Vans Style 36, la pointure des deux Vans Sk8-Hi, la validation des 16 paires en 3D, leur état,
   les photos de ses vraies paires et des autres pièces (en « Document »), adresse et Maps, liens des réseaux, tester le numéro.
 - **Décidé par Mongazi** : toutes les paires pendent par des **lacets**, même celles qui n'en ont pas (les planchettes ne lui plaisaient pas) ;

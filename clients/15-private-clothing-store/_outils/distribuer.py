@@ -2,7 +2,7 @@
 """Prépare `_dist/`, le SEUL dossier publié du catalogue PCS. (jamais le dossier entier : CONTEXT, outils et sources
 n'en sortent pas). Ajoute `_headers` et `404.html` (sans elle, Cloudflare Pages sert l'accueil en 200 pour toute adresse).
     python _outils/distribuer.py
-    puis : wrangler pages deploy _dist --project-name private-clothing-store --branch main --commit-dirty=true
+    puis : wrangler pages deploy _dist --project-name private-clothing-store --branch apercu --commit-dirty=true  (`main` seulement quand Eliézer a validé)
 """
 import os
 import shutil
