@@ -1,0 +1,210 @@
+bonjour | bonjour
+Bonsoir !! | bonjour
+slt | bonjour
+cc c koi nebula ? | nebula,quefaites
+c'est quoi ce site | quefaites
+que faites vous exactement ? | quefaites
+vous proposez quoi comme services | quefaites
+qui a créé nebula | nebula
+tu es un robot ? | qui_es_tu
+vous êtes une vraie personne ? | qui_es_tu
+je veux parler à quelqu'un | humain
+je peux avoir un conseiller humain svp | humain
+combien ça coute ? | prix_tous
+cb ? | prix_tous
+c combien pr un site | s:vitrine:prix
+quel est le prix du catalogue | s:catalogue:prix
+prix vitrine | s:vitrine:prix
+la boutique 3d coute combien | s:boutique:prix
+tarif faire part de mariage | s:faire-part:prix
+combien pour les avis google | s:avis-google:prix
+le portfolio c'est combien svp | s:portfolio:prix
+vos tarifs | prix_tous
+je veux un devis | prix_tous
+c'est prêt en combien de temps ? | delai
+vous livrez quand | delai
+c'est urgent, pour demain c'est possible ? | delai
+delai pour une vitrine | s:vitrine:delai
+la boutique 3D prend combien de temps | s:boutique:delai
+comment je paie ? | paiement
+vous prenez mtn momo ? | paiement
+on peut payer par mobile money | paiement
+je peux payer en trois fois | tranches
+est ce que je peux payer a la fin | tranches
+il y a un abonnement ? | abonnement
+apres je paie quoi tous les mois | abonnement
+c'est quoi les frais caches | abonnement
+et si j'arrete de payer l'abonnement | arret
+que se passe t il si je ne paie plus | arret
+je peux changer mes prix moi meme ? | modifs
+comment ajouter des produits apres | modifs
+je veux mon propre nom de domaine | domaine
+c'est quoi l'adresse .com | domaine
+je n'ai pas de belles photos | photos
+qui fait les photos | photos
+qui ecrit les textes ? | textes
+de quoi avez vous besoin pour commencer | textes
+mes clients doivent installer une application ? | application
+je veux une application mobile | appli_mobile
+vous faites des logiciels de gestion de stock ? | logiciel
+j'ai besoin d'un outil pour ma caisse | logiciel
+vous gerez les pages facebook ? | reseaux
+vous faites la publicité ? | reseaux
+c'est quoi un qr code | qr
+vous imprimez l'affiche ? | qr
+comment les clients commandent | commandes_wa
+les gens peuvent payer directement sur le site ? | paiement_ligne
+je suis en cote d'ivoire, ça marche ? | hors_benin
+vous travaillez au senegal | hors_benin
+je vis en france | hors_benin
+vous le faites en anglais aussi | langue
+vous etes ou ? | ou
+on peut se voir a cotonou ? | ou
+votre numero svp | contact
+comment vous joindre | contact
+vous etes ouverts le dimanche | horaires
+montrez moi des exemples | exemples
+je veux voir vos realisations | exemples
+c'est une arnaque ? | confiance
+comment vous faire confiance | confiance
+j'ai deja été arnaqué | confiance
+et si je n'aime pas le resultat | pas_content
+vous remboursez ? | remboursement
+c'est trop cher | cher
+trop cherrrr | cher
+wow c'est cher hein | cher
+vous pouvez diminuer un peu | reduction
+faites moi un prix d'ami | reduction
+il y a une promo ? | reduction
+j'ai un petit budget | petit_budget
+c'est quoi le moins cher | petit_budget
+je debute je n'ai pas beaucoup d'argent | petit_budget
+aidez moi a choisir | guide:q1
+je ne sais pas quoi prendre | guide:q1
+vous me conseillez quoi | guide:q1
+quelle est la différence entre catalogue et vitrine | diff_cat_vit
+catalogue ou vitrine ? | diff_cat_vit
+catalogue ou boutique 3d | diff_cat_bou
+vitrine ou boutique 3d ? | diff_vit_bou
+je peux prendre deux services ensemble ? | plusieurs
+a quoi servent les avis google | avis_utile
+je n'ai pas de fiche google | avis_utile
+j'ai 100 produits | combien_produits
+j'ai beaucoup de produits | combien_produits
+j'ai deja un site | deja_site
+je veux refaire mon site | deja_site
+vous faites les logos | logo
+je n'ai pas de logo | logo
+est ce que je serai premier sur google | referencement
+ça va m'apporter des clients ? | vendre_plus
+a quoi ça sert d'avoir un site, j'ai déjà facebook | vendre_plus,vendre_plus+
+ma connexion est lente ça va marcher ? | lent
+ça marche sur iphone ? | lent
+comment ça se passe | comment
+c'est quoi les etapes | comment
+je veux commander | commander
+ok on y va | commander
+je suis interessé | commander
+je veux devenir partenaire | partenaire
+vous recrutez ? | emploi
+c'est quoi ma lettre à | lettre
+vous faites quoi de mes données | donnees
+je peux le faire moi même avec wix | concurrence
+mon neveu peut le faire | concurrence
+tais toi | son
+coupe le son | son
+vous etes nuls | insulte
+merci beaucoup | merci
+au revoir | aurevoir
+j'ai un restaurant | metier:restaurant
+je tiens un maquis à calavi | metier:restaurant
+je vends des gateaux | metier:patisserie
+je suis couturière | metier:couture
+je vends des habits et des chaussures | metier:vetement
+je vends des bijoux en or | metier:bijou
+j'ai un salon de coiffure | metier:coiffure
+je vends des perruques | metier:perruque
+je vends des mèches et des perruques | metier:perruque
+j'ai une pharmacie | metier:pharmacie
+mon ami me le fait à 20 000 | moins_cher_ailleurs
+je vais réfléchir | reflechir
+je n'ai pas d'argent maintenant | pas_argent
+je dois en parler à mon mari | demander_avis
+pourquoi vous et pas un autre | pourquoi_vous
+Karaba, le catalogue trois D c'est combien ? | s:catalogue:prix
+cuir code c'est quoi | qr
+je veux commander | commander
+tu es mariée ? | hors_sujet
+comment créer une entreprise au Bénin | hors_sujet
+j'ai un institut de beauté | metier:institut
+je vends des cremes et des savons | metier:cosmetique
+j'ai un hotel | metier:hotel
+agence immobiliere | metier:immobilier
+j'ai une ecole | metier:ecole
+je suis avocat | metier:cabinet
+c'est pour une clinique | metier:clinique
+notre eglise | metier:eglise
+je suis photographe | metier:photographe
+je suis peintre | metier:artiste
+je suis dj | metier:artiste
+j'ai un supermarché | metier:supermarche
+je vends des iphones | metier:telephone portable
+je fais des meubles | metier:meubles
+je loue des voitures | metier:voiture
+entreprise btp | metier:btp
+je vends des poulets | metier:agriculture
+je vends des fleurs | metier:fleur
+j'ai une salle de sport | metier:gym
+j'ai une boutique | metier:boutique
+je vends des trucs en ligne | metier:boutique
+j'ai une boutique de vetements | metier:vetement
+combien pour un restaurant ? | metier:restaurant
+je me marie en janvier | s:faire-part:presente
+j'organise un concert | s:evenement:presente
+c'est pour un anniversaire | s:evenement:presente
+parlez moi de la vitrine | s:vitrine:presente
+c'est quoi le catalogue 3d | s:catalogue:presente
+boutique virtuelle | s:boutique:presente
+il y a quoi dedans le catalogue | s:catalogue:contenu
+je veux un catalogue | commande:catalogue,s:catalogue:prix
+montrez moi un exemple de vitrine | s:vitrine:exemple
+j'ai 50k | budget:ok:catalogue
+mon budget est de 100 mille | budget:ok:catalogue
+j'ai seulement 20 000 | budget:bas
+j'ai 30000 f | budget:ok:avis-google
+j'ai 80 000 pour une vitrine | budget:moitie:vitrine
+avec 200000 je peux avoir quoi | budget:ok:vitrine
+j'ai cinquante mille francs | budget:ok:catalogue
+0197085576 | telephone
+mon numero c'est +229 97 08 55 76 | telephone
+bonjour, j'ai un restaurant, c'est combien et c'est pret quand ? | metier:restaurant+
+c'est combien ? et vous etes ou ? | prix_tous + ou
+bonjour je veux un site internet | commande:vitrine,s:vitrine:presente
+katalogue | s:catalogue:presente
+vitrinne 3d | s:vitrine:presente
+abonement | abonnement
+realisasion | exemples
+restorant | metier:restaurant
+watsapp | contact
+quelle est la capitale du japon | perdu,hors_sujet
+il va pleuvoir demain ? | perdu,hors_sujet
+azertyuiop | perdu
+qui a gagné le match hier | perdu,hors_sujet
+vous avez déjà fait pour un restaurant ? | exemple:restaurant
+est ce que je serai propriétaire du site | proprietaire
+mes clients n'ont pas internet | sans_internet
+vous donnez un reçu | recu
+c'est quoi la 3D | la_3d
+vous travaillez le dimanche | horaires
+svp le pri du catalog | s:catalogue:prix
+faut payer tout d'un coup ? | tranches
+facebook me suffit non ? | reseaux_suffisent
+pourquoi pas juste whatsapp business | reseaux_suffisent
+et la sécurité | abonnement,confiance
+va te faire voir | insulte
+quel temps fait il | hors_sujet
+qui est le président | hors_sujet
+je t'aime | gentil
+vous gardez mes données | donnees
+je veux annuler | remboursement
+c'est très joli votre site | gentil

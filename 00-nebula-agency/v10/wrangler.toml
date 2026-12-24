@@ -1,0 +1,8 @@
+# Publier, depuis v10/ :  python _outils/distribuer.py   puis   wrangler pages deploy _dist --project-name nebula-agency --branch apercu   (main = production)
+# Karaba a besoin de deux secrets, posés une fois (jamais ici) : DEEPGRAM_API_KEY (sa voix) et GEMINI_API_KEY (le secours)
+name = "nebula-agency"
+pages_build_output_dir = "_dist"
+compatibility_date = "2026-06-11"
+
+[ai]
+binding = "AI"

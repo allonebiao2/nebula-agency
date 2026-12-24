@@ -1,0 +1,45 @@
+// Le verre : des panneaux posés sur la scène. Chacun prend l'image derrière lui, la floute, la plie sur ses bords, sépare un peu les
+// couleurs et garde un liseré de lumière. La place, l'inclinaison et l'élan sont les mêmes que ceux du texte HTML posé dessus.
+import { CustomBlending, FramebufferTexture, GLSL3, LinearFilter, Mesh, OneFactor, OneMinusSrcAlphaFactor, OrthographicCamera, PlaneGeometry, RawShaderMaterial, Scene, Vector2, Vector3, Vector4, WebGLRenderTarget } from 'three';
+export const PERSP = 1300, MARGE = 74;
+const PLEIN = 'in vec3 position; out vec2 v; void main(){ v = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }';
+export function verrier(R) {
+  const quad = new PlaneGeometry(2, 2), oc = new OrthographicCamera(), passe = (frag, uniforms) => { const s = new Scene(), m = new Mesh(quad, new RawShaderMaterial({ glslVersion: GLSL3, depthTest: false, depthWrite: false, vertexShader: PLEIN, fragmentShader: 'precision highp float; in vec2 v; out vec4 s; ' + frag, uniforms })); m.frustumCulled = false; s.add(m); return { s, u: uniforms }; };
+  const reduire = passe('uniform sampler2D uI; uniform vec2 uP, uK; void main(){ vec2 q = v * uK; s = (texture(uI, q + uP * vec2(-1., -1.)) + texture(uI, q + uP * vec2(1., -1.)) + texture(uI, q + uP * vec2(-1., 1.)) + texture(uI, q + uP)) * .25; }', { uI: { value: null }, uP: { value: new Vector2() }, uK: { value: new Vector2(1, 1) } });
+  const flouter = passe('uniform sampler2D uI; uniform vec2 uP; void main(){ s = texture(uI, v) * .1964; s += (texture(uI, v + uP * 1.41) + texture(uI, v - uP * 1.41)) * .2969; s += (texture(uI, v + uP * 3.29) + texture(uI, v - uP * 3.29)) * .0945; s += (texture(uI, v + uP * 5.2) + texture(uI, v - uP * 5.2)) * .0104; }', { uI: { value: null }, uP: { value: new Vector2() } });
+  const U = { uNet: { value: null }, uFlou: { value: null }, uZone: { value: new Vector4() }, uK: { value: new Vector2(1, 1) }, uPx: { value: 1 }, uVue: { value: new Vector2() }, uC: { value: new Vector2() }, uB: { value: new Vector2() }, uR: { value: 30 }, uInc: { value: new Vector3() }, uE: { value: 1 }, uO: { value: 1 }, uLait: { value: new Vector4() }, uOmbre: { value: new Vector3() }, uDos: { value: 0 }, uLum: { value: new Vector2(-.6, -.8) }, uBord: { value: 26 }, uLueur: { value: new Vector3() } };
+  const S = new Scene(), pan = new Mesh(quad, new RawShaderMaterial({ glslVersion: GLSL3, transparent: true, depthTest: false, depthWrite: false, blending: CustomBlending, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, uniforms: U,
+    vertexShader: `precision highp float; in vec3 position; out vec2 p; uniform vec2 uB, uC, uVue; uniform vec3 uInc; uniform float uE;
+void main(){ p = position.xy * vec2(1., -1.) * (uB + ${MARGE}.); vec2 q = p * uE; float ca = cos(uInc.x), sa = sin(uInc.x), cb = cos(uInc.y), sb = sin(uInc.y); vec3 a = vec3(q.x * cb, q.y, -q.x * sb), b = vec3(a.x, a.y * ca - a.z * sa, a.y * sa + a.z * ca); float w = 1. - b.z / ${PERSP}.; vec2 e = uC / uVue * 2. - 1. ; vec2 g = vec2(b.x, b.y + uInc.z) / uVue * 2.; gl_Position = vec4((e.x * w + g.x), -(e.y * w + g.y), 0., w); }`,
+    fragmentShader: `precision highp float; in vec2 p; out vec4 s; uniform sampler2D uNet, uFlou; uniform vec4 uZone, uLait; uniform vec2 uB, uLum, uK; uniform vec3 uOmbre, uLueur; uniform float uR, uO, uDos, uBord, uPx;
+float sd(vec2 q, vec2 b, float r){ q = abs(q) - b + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
+vec2 no(vec2 q, vec2 b, float r){ vec2 g = abs(q) - b + r, t = vec2(q.x < 0. ? -1. : 1., q.y < 0. ? -1. : 1.); return t * (g.x > 0. && g.y > 0. ? normalize(g) : mix(vec2(1., 0.), vec2(0., 1.), smoothstep(-5., 5., g.y - g.x))); }
+vec3 net(vec2 z){ return texture(uNet, clamp(z, 0., 1.) * uK).rgb; }
+void main(){ vec2 z = (gl_FragCoord.xy - uZone.xy) / uZone.zw, px = uPx / uZone.zw; float d = sd(p, uB, uR), aa = fwidth(d) + .0001, k = smoothstep(aa * .5, -aa * .5, d); vec4 o = vec4(0.);
+  if (d > -3.) {                                                                                     // autour : l'ombre teintée, puis la vitre de derrière
+    float a = exp(-max(sd(p - vec2(10., 30.), uB - 14., uR), 0.) / 24.) * .36 * smoothstep(${MARGE}., 34., max(abs(p.x) - uB.x, abs(p.y) - uB.y)); o = vec4(uOmbre * a, a);
+    if (uDos > 0.) { vec2 q = p - vec2(15., -15.); float e = sd(q, uB * vec2(.975, .985), uR), kk = smoothstep(aa, -aa, e); vec2 m = no(q, uB * vec2(.975, .985), uR); float h = clamp(1. + e / 14., 0., 1.); vec3 c = mix(net(z - m * vec2(1., -1.) * h * h * 26. * px), uLait.rgb, .2 + .12 * h); float l = smoothstep(1.5, .3, abs(e + .8)) * (.3 + .7 * max(dot(m, uLum), 0.)); c += l * .8; o = mix(o, vec4(c, 1.), kk * uDos); } }
+  if (k > 0.) { vec2 m = no(p, uB, uR); float h = clamp(1. + d / uBord, 0., 1.), b = h * h * h; vec2 dep = -m * vec2(1., -1.) * b * uBord * 1.7 * px, ch = m * vec2(1., -1.) * b * 5. * px;
+    vec3 f = texture(uFlou, clamp(z + dep * .7, 0., 1.)).rgb, v = vec3(net(z + dep - ch).r, net(z + dep).g, net(z + dep + ch).b), c = mix(f, v, smoothstep(.3, .95, h) * .8); float l = dot(c, vec3(.3, .59, .11)); c = max(mix(vec3(l), c, 1.28), 0.);
+    float y = p.y / uB.y, x = p.x / uB.x; c = mix(c, uLait.rgb, uLait.a * (1. - .5 * b) * (1. - .1 * y));                                                        // le givre, plus léger au bord
+    c += uLueur * exp(-length((p - vec2(-.25 * uB.x, uB.y * 1.12)) / uB) * 2.6) * .55;                                                                         // la lumière qui remonte du bas
+    c += .085 * smoothstep(.1, .0, abs(fract((p.x + p.y * .62) / (uB.x * 2.4) + .42) - .5) - .1) * smoothstep(1.2, -.9, y);                                      // un reflet en biais
+    float g = max(dot(m, uLum), 0.), g2 = max(dot(m, -uLum), 0.); vec3 ir = .5 + .5 * cos(6.2832 * (vec3(0., .33, .67) + p.x / 210. + p.y / 260. + h * .5));
+    c += ir * b * (.1 + .34 * g2); c += exp(d / 7.) * (.05 + .28 * g + .1 * g2); c += smoothstep(1.7, .4, abs(d + 1.1)) * (.22 + .85 * pow(g, 1.3) + .6 * pow(g2, 3.)); c *= 1. - .1 * exp(-pow((d + 6.) / 4., 2.)) * (1. - g);
+    o = mix(o, vec4(c, 1.), k); }
+  s = clamp(o, 0., 1.) * uO; }` })); pan.frustumCulled = false; S.add(pan);
+  let bt = null, a = null, b = null, W = 0, H = 0;
+  function garantir(w, h) { w = Math.ceil(w / 64) * 64; h = Math.ceil(h / 64) * 64; if (w <= W && h <= H) return; W = Math.max(W, w); H = Math.max(H, h); bt?.dispose(); a?.dispose(); b?.dispose(); bt = new FramebufferTexture(W, H); bt.minFilter = bt.magFilter = LinearFilter; bt.needsUpdate = true; const o = { depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter }; a = new WebGLRenderTarget(W >> 2, H >> 2, o); b = new WebGLRenderTarget(W >> 2, H >> 2, o); }
+  /** panneaux : { x, y (centre), w, h, r, rx, ry, dy, e, o, lait:[r,g,b,dose], ombre, dos, bord, lueur } en pixels de la page */
+  function poser(L, larg, haut, pr) {
+    L = L.filter(q => q.o > .01); if (!L.length) return; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const q of L) { const w = q.w / 2 * Math.max(1, q.e || 1), h = q.h / 2 * Math.max(1, q.e || 1), x = q.x + (q.dx || 0), y = q.y + (q.dy || 0); x0 = Math.min(x0, x - w); x1 = Math.max(x1, x + w); y0 = Math.min(y0, y - h); y1 = Math.max(y1, y + h); }
+    const g = 46, X0 = Math.max(0, Math.floor((x0 - g) * pr)), X1 = Math.min(Math.floor(larg * pr), Math.ceil((x1 + g) * pr)), Y0 = Math.max(0, Math.floor((haut - y1 - g) * pr)), Y1 = Math.min(Math.floor(haut * pr), Math.ceil((haut - y0 + g) * pr)), w = X1 - X0, h = Y1 - Y0; if (w < 8 || h < 8) return; garantir(w, h);
+    R.copyFramebufferToTexture(bt, new Vector2(X0, Y0)); const kx = w / W, ky = h / H; reduire.u.uI.value = bt; reduire.u.uP.value.set(1 / W, 1 / H); reduire.u.uK.value.set(kx, ky); R.setRenderTarget(a); R.render(reduire.s, oc);
+    for (const e of [1, 2.1]) { flouter.u.uI.value = a.texture; flouter.u.uP.value.set(e / (w / 4), 0); R.setRenderTarget(b); R.render(flouter.s, oc); flouter.u.uI.value = b.texture; flouter.u.uP.value.set(0, e / (h / 4)); R.setRenderTarget(a); R.render(flouter.s, oc); } R.setRenderTarget(null);
+    U.uNet.value = bt; U.uFlou.value = a.texture; U.uZone.value.set(X0, Y0, w, h); U.uK.value.set(kx, ky); U.uPx.value = pr; U.uVue.value.set(larg, haut);
+    for (const q of L) { U.uC.value.set(q.x + (q.dx || 0), q.y); U.uB.value.set(q.w / 2, q.h / 2); U.uR.value = q.r; U.uInc.value.set(q.rx || 0, q.ry || 0, q.dy || 0); U.uE.value = q.e ?? 1; U.uO.value = q.o; U.uLait.value.set(...q.lait); U.uOmbre.value.set(...q.ombre); U.uDos.value = q.dos || 0; U.uBord.value = q.bord || 26; U.uLueur.value.set(...(q.lueur || [0, 0, 0])); const n = Math.hypot(.6 + (q.ry || 0) * 3, .8); U.uLum.value.set(-(.6 + (q.ry || 0) * 3) / n, -.8 / n); pan.material.uniformsNeedUpdate = true; R.render(S, oc); }
+  }
+  /** le même mouvement, écrit pour le HTML posé dessus */
+  const css = q => `perspective(${PERSP}px) translate3d(${(q.dx || 0).toFixed(2)}px,${(q.dy || 0).toFixed(2)}px,0) rotateX(${(q.rx || 0).toFixed(4)}rad) rotateY(${(q.ry || 0).toFixed(4)}rad) scale(${(q.e ?? 1).toFixed(4)})`;
+  return { poser, css };
+}

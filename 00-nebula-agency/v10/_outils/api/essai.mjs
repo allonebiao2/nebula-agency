@@ -1,0 +1,4 @@
+// Ce qu'elle répond aux questions que ses fiches ne connaissent pas : node api/essai.mjs [fichier] [début] [combien]
+import fs from 'node:fs'; import { repondre } from './karaba.js'; import { env, F } from './ici.mjs';
+const [f = 'conseil/dehors.txt', a = 0, n = 99] = process.argv.slice(2), Q = fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).slice(+a, +a + +n); let i = 0; const S = [];
+await Promise.all([0, 1, 2, 3].map(async () => { while (i < Q.length) { const k = i++, t = Date.now(), r = await repondre({ q: Q[k] }, env, F, true); S[k] = `» ${Q[k]}  [${r.par || 'MUETTE'} ${((Date.now() - t) / 1000).toFixed(1)} s · notes ${r.notes ?? '-'} · ${r.offre || '-'} ${r.geste || '-'}]${r.otes?.length ? ' ÔTÉ : ' + r.otes.join(' / ') : ''}${r.ennuis?.length ? ' ENNUIS ' + r.ennuis.join(' ; ') : ''}\n   ${r.dit?.map(x => x.t).join(' ') || r.erreur}`; } })); console.log(S.join('\n'));

@@ -1,5 +1,11 @@
 # CONTEXT — Nebula Agency (site de l'agence)
 
+## 🔴 REPRENDRE ICI (24/12/2026) : la v10
+
+La refonte est dans **`v10/`**, finie en local, **pas encore en ligne** : lire `v10/BIBLE.md`. La v9 reste servie sur le domaine.
+⚠️ **La grille ci-dessous est celle de la v9 et elle est périmée** : pour la v10, la seule source est `v10/_outils/services.json`
+(domaine jamais offert, événement, faire-part, portfolio et boutique 3D ajoutés, outil sur mesure retiré).
+
 ## Identité
 
 - **Nom** : Nebula Agency

@@ -1,0 +1,39 @@
+# NEBULA Agency
+
+> Studio de Cotonou (Bénin) qui fabrique des sites en 3D pour les commerces d'Afrique francophone : catalogue, vitrine, boutique où l'on marche, page d'événement, faire-part, portfolio, QR code avis Google. Prix publics, commandes reçues sur WhatsApp.
+
+## Les services et leurs prix (FCFA)
+
+- **Le catalogue 3D : 50 000 F.** Vos produits dans le téléphone de vos clients. Chaque produit a sa photo, son prix et son bouton. Le client choisit, et la commande arrive toute prête sur votre WhatsApp.
+- **La vitrine 3D : 150 000 F.** Votre maison, ouverte jour et nuit. Le rideau se lève, on entre, on découvre ce que vous faites. Vos services, vos photos, votre adresse et le bouton pour vous écrire.
+- **La boutique 3D : à partir de 250 000 F.** On marche dans votre magasin, depuis son lit. Le client avance entre vos rayons, touche un produit, le fait tourner et le met dans son panier. Ce sont vos vrais produits, en 3D.
+- **L'événement : à partir de 75 000 F.** Une page qui fait monter l'envie. Affiche animée, programme, compte à rebours, plan pour venir. Vos invités répondent sur WhatsApp, vous savez qui vient.
+- **Le faire-part : 35 000 F.** Votre « oui », dans une enveloppe qui s'ouvre. Vos invités reçoivent un lien. L'enveloppe s'ouvre, ils lisent la date et le lieu, et ils répondent. Rien à imprimer.
+- **Le portfolio : 50 000 F.** Votre travail, sous les projecteurs. Artiste, styliste, photographe, MC : vos œuvres, votre parcours et un bouton pour vous engager. Le QR code de votre carte y mène.
+- **Le QR avis Google : 30 000 F.** Vos clients contents le disent enfin. Un chevalet sur votre comptoir. Le client scanne, votre page d'avis Google s'ouvre, il note. Rien à chercher, rien à expliquer.
+- **Abonnement : 20 000 F tous les 6 mois, ou 5 000 F par mois** pour le catalogue, la vitrine, la boutique 3D et le portfolio (hébergement, sécurité, changements).
+- **Nom de domaine, en option : 30 000 F**, puis 20 000 F par an.
+
+## Questions fréquentes
+
+- En combien de temps c'est prêt ? 48 heures pour un catalogue, une vitrine, un portfolio, un faire-part ou un QR avis, une fois vos photos et le premier paiement reçus. Pour une boutique 3D ou un événement, on fixe la date ensemble avant de commencer.
+- Comment je paie ? En deux fois : la moitié pour démarrer, l'autre moitié quand c'est en ligne. Par Mobile Money.
+- Et après, il y a un abonnement ? Pour un catalogue, une vitrine, une boutique 3D ou un portfolio : 20 000 F tous les 6 mois, ou 5 000 F par mois, vous choisissez. Il paie l'hébergement, la sécurité et vos changements de prix, de textes et de photos. Un faire-part et un QR avis n'ont pas d'abonnement.
+- Et si mes photos ne sont pas belles ? Envoyez celles de votre téléphone : on les nettoie, et on vous dit comment refaire celles qui manquent.
+- Faut-il installer une application ? Non. Vos clients ouvrent un lien ou scannent un QR code. La commande arrive sur votre WhatsApp, déjà écrite.
+- Et mon adresse votremarque.com ? Le nom de domaine est en option : 30 000 F pour l'achat et le branchement, puis 20 000 F par an. Sans lui, votre site a une adresse gratuite.
+- Vous travaillez hors du Bénin ? Oui, partout où l'on parle français. Les prix affichés sont ceux du Bénin ; ailleurs, dites-nous votre ville et on vous donne le vôtre avant de commencer.
+
+## Réalisations en ligne
+
+- Au Braisé d'Or, restaurant : https://au-braise-dor.pages.dev/
+- Hillary M. Styl, maison de couture : https://hillary-m-styl.pages.dev/
+- Angy Art, artiste plasticienne : https://angyart.online/
+- Luxury Club 229, institut et cosmétiques : https://luxuryclub229.com/
+- Djambar Team, bijouterie : https://djambarteam.com/
+
+## Contact
+
+- WhatsApp : +229 96 74 07 32
+- Site : https://www.nebula-agency.online/
+- Tarifs en texte : https://www.nebula-agency.online/pricing.md

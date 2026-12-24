@@ -201,3 +201,8 @@ clients/15-private-clothing-store/_teaser/ecran/
 clients/15-private-clothing-store/_teaser/*.wav
 clients/15-private-clothing-store/_teaser/voix/
 clients/15-private-clothing-store/_teaser/*.mp4
+
+# vitrine NEBULA v10 : matière de fabrication, musique et voix (refaites par sons.py et voix.py)
+00-nebula-agency/v10/_outils/_brut/
+00-nebula-agency/v10/site/assets/son/*.mp3
+00-nebula-agency/v10/site/assets/voix/*.mp3
