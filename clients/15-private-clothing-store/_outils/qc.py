@@ -33,7 +33,9 @@ def statique():
 # les vrais noms, prix et pointures de catalogue.json, partout où ils se lisent, et la forme 3D de chacune
 def aller(g, i, tel=False): # comme un client : l'onglet de la catégorie, puis la flèche
     k = next(k for k, c in enumerate(CAT["categories"]) if c["id"] == PAIRES[i]["cat"]); d = next(j for j, p in enumerate(PAIRES) if p["cat"] == PAIRES[i]["cat"]); geste = (lambda e: e.tap()) if tel else (lambda e: e.click()); geste(g.locator("#rayons button").first); g.wait_for_timeout(90); geste(g.locator("#rayons button").nth(k + 1)); g.wait_for_timeout(120)
-    for _ in range(i - d): geste(g.locator(".fleche.d")); g.wait_for_timeout(120)
+    # au doigt, à l'endroit de la flèche : `tap()` fait défiler la page quand la flèche bouge encore, ce qu'aucun client ne fait
+    b = g.locator(".fleche.d").bounding_box(); x, y = b["x"] + b["width"] / 2, b["y"] + b["height"] / 2
+    for _ in range(i - d): (g.touchscreen.tap if tel else g.mouse.click)(x, y); g.wait_for_timeout(120)
 def catalogue(n):
     g = page(n, 1440, 900); entre(g); dit(g.locator(".carte").count() == len(PAIRES), "toutes les paires pendent dans la penderie", g.locator(".carte").count())
     cartes = g.evaluate("[...document.querySelectorAll('.carte')].map(c => c.textContent)")

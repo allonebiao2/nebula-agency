@@ -1,7 +1,7 @@
 // PCS. · LES PAIRES : la forme de chaque modèle (_outils/chaussure.py) et ses matières, calculées par la carte graphique.
 // Deux images dessinées par paire (la couleur, le relief et la matière) ; par-dessus, le grain vrai de chaque matière, net à toute distance.
 const N = 16;
-import { HAUT, preparer as preparerForme } from './forme.js?v=20261223b';
+import { HAUT, preparer as preparerForme } from './forme.js?v=20261224a';
 export { HAUT };
 const VERSION = new URL(import.meta.url).search;
 // la lecture se fait dans un fil à part ; s'il n'existe pas sur l'appareil, on lit ici

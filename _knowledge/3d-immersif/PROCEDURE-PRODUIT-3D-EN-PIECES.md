@@ -72,3 +72,40 @@ et Mongazi a quand même vu tout de suite « des erreurs bizarres sur la partie 
 3. Demander le jour même au client : logo, couleur exacte, prix, tailles, 8 photos (les vues du point 3), en « Document ».
 4. Une autre basket : `semelle()`, `chausson()`, `col()`, `lacets()` se règlent par leurs points, le reste ne bouge pas.
 5. Regarder l'atelier et lancer `collisions.py` **avant** de montrer : c'est ce que l'œil de Mongazi voit en premier.
+
+## 5. Passer d'un produit à seize (24/12, les 16 paires de PCS.)
+
+- **Un moteur, un fichier par produit** : `_outils/chaussure.py` (le moteur) + `_outils/modeles/<id>.py` (les points d'une paire). Noms,
+  pointures et prix vivent dans `_outils/catalogue.json` ; `catalogue.py` en fait `paires.js`. Rien n'est recopié à la main.
+- **On accroche pareil partout.** Mongazi préfère **des lacets pour toutes les paires, même celles qui n'en ont pas**, aux planchettes.
+- **`mesurer.py`** donne l'attache et l'encombrement de chaque paire ; la longueur des lacets s'en déduit.
+- **Vignettes et photos de studio** : tirées de nos modèles 3D (`vignettes.py`, `studio.py`), jamais des photos de marques. Le dire au client.
+
+### La physique qui ne se croise pas
+1. Deux pieds pendus au même cordon tournent **comme un seul bloc** (écart de 1 degré au plus), sinon ils se traversent.
+2. **Butées douces** sur la torsion et le tangage, au-delà de 0,2 radian.
+3. L'étiquette est **poussée par le produit** : son angle ne descend jamais sous celui du produit.
+4. Deux produits voisins ont un **écart d'angle maximal** ; au-delà on partage l'excès et la vitesse.
+5. `collisions.py` joue élan, poussée, visite, fiche et retour **sur tous les produits** : il a trouvé 4 familles de croisements que l'œil n'avait pas vues.
+6. `ensac.py` regarde la mise au sac image par image : rien ne traverse le papier.
+
+### La vitesse (carte Intel HD 5500 : de 25 à 60-140 images par seconde)
+- L'ombre portée coûte plus que le produit : une **silhouette vue de la lampe dans une petite image adoucie**, projetée sur le mur.
+- Le **mur est gardé en mémoire** tant que rien n'y bouge. Versions jour et nuit séparées (`#ifdef`), pas un `if` par point d'écran.
+- Triangles triés **du dehors vers le dedans**, petites pièces soudées, version légère pour le lointain (`loin.bin`).
+- Images ouvertes **hors du fil de la page** (Worker) et montées par bandes ; tout ce qui s'affichera est dessiné **une fois derrière la porte**.
+- **Rien ne doit apparaître pour la première fois devant le client** : l'image d'attente, seule matière oubliée derrière la porte, coûtait
+  1,4 s au premier glissé ; le son, fabriqué au premier toucher, 0,16 s. Les deux se préparent maintenant porte fermée.
+- ⛔ Ne jamais animer `font-stretch` ; lire tous les rectangles avant d'écrire ; `@property … inherits:false` pour une variable animée.
+- **Attendre sans vide** : l'image du produit pend au cordon tout de suite, la 3D prend sa place, avec le même balancement.
+- **Couper les téléchargements dépassés** : qui saute de catégorie en catégorie laisse sinon une file entière devant la paire voulue.
+
+### Mesurer juste
+- ⚠️ **Le serveur local peut mentir** : la file d'attente de Python est de 5 connexions, il refusait des fichiers et une paire semblait
+  « bloquée 9 secondes ». `servir.py` : file de 256 et connexions gardées ouvertes.
+- ⚠️ **Le navigateur de test sans fenêtre est 3 à 5 fois plus lent** à ouvrir une image : juger un délai avec une vraie fenêtre.
+- ⛔ **La fluidité se mesure dans une vraie fenêtre** (`headless=False`, ce que fait `fluidite.py`) : sans fenêtre, le navigateur de test invente
+  des arrêts de 0,3 à 0,5 s en bas de page (il envoie les lettres à la carte graphique autrement).
+- **Un navigateur neuf par mesure** : à la cinquième page 3D ouverte dans le même, la mémoire de la carte est pleine et tout ralentit.
+- Une autre page 3D ouverte sur la même carte fausse tout. L'écran de Mongazi est à 60 Hz : il ne peut pas en montrer plus.
+- Une étape qu'on ne peut atteindre que par un raccourci de test n'est pas testée : `qc.py` passe par les vrais boutons.

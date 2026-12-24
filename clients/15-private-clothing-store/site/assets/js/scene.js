@@ -1,8 +1,8 @@
 // PCS. · LE VESTIAIRE : un cordon rouge, seize paires qui y pendent pour de vrai (pendules), une paire qu'on détache,
 // qu'on tourne, et qui tombe dans le sac. Une seule boucle d'images, calée sur l'écran (60, 90 ou 120 par seconde).
 import * as T from '../3d/three.module.min.js';
-import { chargerPaire, HAUT } from './paire.js?v=20261223b';
-import { chargerSoulier, preparer, affiner, liberer, matiere } from './soulier.js?v=20261223b';
+import { chargerPaire, HAUT } from './paire.js?v=20261224a';
+import { chargerSoulier, preparer, affiner, liberer, matiere } from './soulier.js?v=20261224a';
 
 const B = new URL('../3d/', import.meta.url).href;
 const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
@@ -214,9 +214,10 @@ void main() { gl_FragColor = vec4(texelFetch(uF, ivec2(gl_FragCoord.xy), 0).rgb 
   const voulus = () => { const l = []; for (let k = 0; k <= PORTEE; k++) for (const s of k ? [1, -1] : [1]) if (lots[actif + k * s]) l.push(lots[actif + k * s]); return l; };
   // en attendant sa 3D, la paire pend déjà au cordon : sa propre image, sur une carte qui se balance pareil. La 3D prend sa place quand elle est prête
   const gCarte = new T.PlaneGeometry(1.238, 1.96); { const u = gCarte.attributes.uv; for (let i = 0; i < u.count; i++) u.setY(i, 1 - u.getY(i)); }
+  const matCarte = t => { t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; t.needsUpdate = true; return new T.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }); };
   async function attendre(lot) { if (lot.carte || lot.etat === 'la' || !lot.d.image) return; const c = lot.carte = { o: 0 }; let t;
     try { const m = await createImageBitmap(await (await fetch(lot.d.image)).blob()); t = new T.Texture(m); } catch { if (lot.carte === c) lot.carte = null; return; } if (lot.carte !== c || lot.etat === 'la') { t.image.close?.(); if (lot.carte === c) lot.carte = null; return; }
-    t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; t.needsUpdate = true; const m = c.m = new T.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }), o = new T.Mesh(gCarte, m), g = new T.Group(); o.position.set(.062, -.945, .02); g.add(o);
+    const m = c.m = matCarte(t), o = new T.Mesh(gCarte, m), g = new T.Group(); o.position.set(.062, -.945, .02); g.add(o);
     c.p = piece({ x: .04, L: .9, poids: .04, rayon: 1, corps: g, tag: null }); Object.assign(c.p, { lot, dx: .04, ph: lot.i * 1.3 + 5 }); const e = lot.etq.p; Object.assign(c.p.p, { a: e.a * .5, va: e.va * .4 }); placerX(); }
   function decarter(l) { const c = l.carte; l.carte = null; if (!c?.p) return; scene.remove(c.p.g); pieces.splice(pieces.indexOf(c.p), 1); c.m.map.image.close?.(); c.m.map.dispose(); c.m.dispose(); }
   async function pourvoir() { for (const l of lots) { const d = Math.abs(l.i - actif); if (d <= PORTEE + 1) attendre(l); else if (d > PORTEE + 2) decarter(l); }
@@ -275,7 +276,7 @@ void main() { vec3 nw = lu(u + vec2(-1., -1.) * px), ne = lu(u + vec2(1., -1.) *
   // ── les poses de la visite : [position dans l'image, orientation, taille] pour HUE puis MAN, et la hauteur du regard
   const pose = (x, y, z, q, e) => ({ p: V3(x, y, z), q, e });
   function poses(k, s) { const ox = portrait ? 0 : Wv * .19, oy = -ty + (portrait ? Hv * .10 : 0), hue = s > 0, g = portrait ? 1 : 1.12, w = Math.min(1, Wv / 1.5);
-    if (k === 1) return hue ? pose(ox - (portrait ? .01 : .10), oy - .02, 1.25, Q(.30, -.52, -.10), (portrait ? 1.24 : 1.42) * w) : pose(ox - .3, oy - Hv * .5 - 1.3, .1, Q(.5, .3, .5), 1);
+    if (k === 1) return hue ? pose(ox - (portrait ? .01 : .10), oy - .02, 1.25, Q(.30, -.52, -.10), (portrait ? 1.24 : 1.42) * w) : pose(Wv * .5 + 1, oy - .3, .1, Q(.5, .3, .5), 1); /* le second pied attend hors champ, à droite : jamais sous le sol */
     if (k === 2) return hue ? pose(ox, oy + .25 * g, .55, Q(Math.PI / 2 - .05, 0, Math.PI, 'ZYX'), 1.16 * g * w) : pose(ox, oy - .27 * g, .55, Q(Math.PI / 2 - .05, 0, 0, 'ZYX'), 1.16 * g * w);
     if (k === 3) return hue ? pose(ox + .275 * g, oy, .95, Q(.42, Math.PI / 2 - .10, 0, 'XYZ'), 1.2 * w) : pose(ox - .275 * g, oy, .95, Q(.42, -Math.PI / 2 + .10, 0, 'XYZ'), 1.2 * w);
     { const e = (portrait ? .94 : 1.05) * w, y = SOL + HAUT * e + .002; return hue ? pose(ox + (portrait ? .03 : .10), y, .75, Q(0, -.42, 0), e) : pose(ox - (portrait ? .06 : .12), y, .10, Q(0, -.62, 0), e); } }
@@ -376,10 +377,10 @@ void main() { vec3 nw = lu(u + vec2(-1., -1.) * px), ne = lu(u + vec2(1., -1.) *
     image(ms) { cancelAnimationFrame(anim); image(ms); cancelAnimationFrame(anim); }, avancer(n) { let t = avant; etat.muet = n > 1; for (let i = 0; i < n; i++) { if (i === n - 1) etat.muet = false; t += 33; api.image(t); } } };
   // tout ce que la carte graphique devra savoir faire, elle l'apprend pendant que la porte est fermée : aucune saccade ensuite
   porter(scene);
-  { const blanc = new T.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); blanc.needsUpdate = true; const temoin = new T.Mesh(PAIRE.hue.sil, matiere(T, M0, blanc, blanc, { rapide: FAIBLE })); temoin.receiveShadow = !FAIBLE; temoin.frustumCulled = false; temoin.scale.setScalar(.001); scene.add(temoin); const tresse = new T.Mesh(PAIRE.hue.sil, new T.MeshStandardMaterial({ color: 0, bumpMap: tTresse })); scene.add(tresse); etat.temoins = [temoin, tresse];
+  { const blanc = new T.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); blanc.needsUpdate = true; const temoin = new T.Mesh(PAIRE.hue.sil, matiere(T, M0, blanc, blanc, { rapide: FAIBLE })); temoin.receiveShadow = !FAIBLE; temoin.frustumCulled = false; temoin.scale.setScalar(.001); scene.add(temoin); const tresse = new T.Mesh(PAIRE.hue.sil, new T.MeshStandardMaterial({ color: 0, bumpMap: tTresse })); scene.add(tresse); const carte = new T.Mesh(gCarte, matCarte(new T.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1))); carte.frustumCulled = false; carte.scale.setScalar(.001); scene.add(carte); etat.temoins = [temoin, tresse, carte];
     scene.traverse(o => { for (const m of [o.material].flat()) for (const t of [m?.map, m?.bumpMap]) if (t?.image) r.initTexture(t); }); SALLES.forEach(s => r.initTexture(s.mot));
     // les écritures du mur : le fond se dessine dans une scène sans lampe, le reste dans la vraie
     const essais = [['jour', 'nuit', 'colle'], ['fJour', 'fNuit']].map(l => { const g = new T.Group(); l.forEach(k => g.add(new T.Mesh(mur.geometry, murs[k]))); return g; }); await Promise.all([r.compileAsync(scene, cam), r.compileAsync(essais[0], cam, scene), r.compileAsync(essais[1], cam)]);
-    const caches = []; scene.traverse(o => { if (!o.visible) { caches.push(o); o.visible = true; } }); r.shadowMap.needsUpdate = true; for (const n of [0, 0, 0, -9, -9, -9]) { uni.uNiv.value = n; post(); } caches.forEach(o => { o.visible = false; }); scene.remove(temoin, tresse); }
+    const caches = []; scene.traverse(o => { if (!o.visible) { caches.push(o); o.visible = true; } }); r.shadowMap.needsUpdate = true; for (const n of [0, 0, 0, -9, -9, -9]) { uni.uNiv.value = n; post(); } caches.forEach(o => { o.visible = false; }); scene.remove(temoin, tresse, carte); }
   pourvoir(); anim = requestAnimationFrame(t => { avant = t; image(t); }); return api;
 }
