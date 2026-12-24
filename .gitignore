@@ -206,3 +206,7 @@ clients/15-private-clothing-store/_teaser/*.mp4
 00-nebula-agency/v10/_outils/_brut/
 00-nebula-agency/v10/site/assets/son/*.mp3
 00-nebula-agency/v10/site/assets/voix/*.mp3
+
+# PCS. : photos de modele prises a des boutiques en ligne (depot public), et le modele MediaPipe de la main
+clients/15-private-clothing-store/site/assets/images/photos/
+clients/15-private-clothing-store/_main/modeles/

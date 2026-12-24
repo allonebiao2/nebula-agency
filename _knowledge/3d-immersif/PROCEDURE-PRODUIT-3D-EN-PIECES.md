@@ -100,6 +100,13 @@ et Mongazi a quand même vu tout de suite « des erreurs bizarres sur la partie 
 - **Attendre sans vide** : l'image du produit pend au cordon tout de suite, la 3D prend sa place, avec le même balancement.
 - **Couper les téléchargements dépassés** : qui saute de catégorie en catégorie laisse sinon une file entière devant la paire voulue.
 
+### Net même de tout près (étiquettes, talons, logos écrits)
+- Une seule image pour toute la paire ne suffit jamais : **chaque étiquette a sa propre petite image**, 2 à 6 fois plus fine, posée par-dessus
+  (`_outils/fines.py`), chargée seulement quand on ouvre la fiche. Le vestiaire ne pèse pas plus lourd.
+- Vérifier **les deux pieds** : sur le pied gauche, un texte en miroir se lit à l'envers (`gauche.py` le remet à l'endroit).
+- Donner au client **des vues toutes faites** (Derrière, Dessus, Étiquettes) : personne ne cherche une étiquette au doigt.
+- Le même modèle sert ensuite de **film** : `clients/15-private-clothing-store/_teaser/` et `_memoire/apprentissages/2026-12-24-film-3d-image-par-image.md`.
+
 ### Mesurer juste
 - ⚠️ **Le serveur local peut mentir** : la file d'attente de Python est de 5 connexions, il refusait des fichiers et une paire semblait
   « bloquée 9 secondes ». `servir.py` : file de 256 et connexions gardées ouvertes.

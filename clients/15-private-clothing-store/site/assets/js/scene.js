@@ -1,8 +1,8 @@
 // PCS. · LE VESTIAIRE : un cordon rouge, seize paires qui y pendent pour de vrai (pendules), une paire qu'on détache,
 // qu'on tourne, et qui tombe dans le sac. Une seule boucle d'images, calée sur l'écran (60, 90 ou 120 par seconde).
 import * as T from '../3d/three.module.min.js';
-import { chargerPaire, HAUT } from './paire.js?v=20261224b';
-import { chargerSoulier, preparer, affiner, relacher, etiqueter, reperes, liberer, matiere } from './soulier.js?v=20261224b';
+import { chargerPaire, HAUT } from './paire.js?v=20261224j';
+import { chargerSoulier, preparer, affiner, relacher, etiqueter, reperes, liberer, matiere } from './soulier.js?v=20261224j';
 
 const B = new URL('../3d/', import.meta.url).href;
 const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;

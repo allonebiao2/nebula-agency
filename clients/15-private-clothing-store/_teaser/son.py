@@ -80,7 +80,7 @@ poser(choc(64, .6, .8), k9(5), .62, 0, .2); poser(clip(1500, .9), k9(5), .30, 0,
 # ── la pièce autour, la musique dessous, le tout tenu
 t = T(1.1); ri = np.vstack([passe(bruit(1.1), 6500) * np.exp(-t * 5.2), passe(bruit(1.1), 6500) * np.exp(-t * 5.2)]); ri /= np.sqrt((ri ** 2).sum(1, keepdims=True)); S = S + np.vstack([fftconvolve(E[c], ri[c])[:S.shape[1]] for c in (0, 1)]) * .55; S = S[:, :N]
 V = np.zeros(N) # LA VOIX : chaque phrase au même niveau, calée sur son temps, sans jamais mordre la suivante
-from voix import PHRASES; NOM = next((a for a in sys.argv[1:] if not a.startswith("-")), "hector"); fin0 = 0
+from voix import PHRASES; NOM = next((a for a in sys.argv[1:] if not a.startswith("-")), "alimata"); fin0 = 0
 for k, (q, texte) in enumerate(PHRASES):
     x = lire(ICI / "voix" / NOM / f"{k:02d}.wav")[0]; w = np.flatnonzero(abs(x) > .012); x = x[max(0, w[0] - 900):w[-1] + 2400]; place = (PHRASES[k + 1][0] if k + 1 < len(PHRASES) else (D - .25) / TPS) * TPS - q * TPS - .06; v = min(1.22, max(1.0, len(x) / R / place))
     tmp = ICI / "phrase.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(R), "-ac", "1", "-i", "-", "-af", f"atempo={v:.4f},highpass=f=85,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3200:t=q:w=1.1:g=3.5,acompressor=threshold=-24dB:ratio=3:attack=5:release=120", "-c:a", "pcm_f32le", "-ar", str(R), str(tmp)], input=x.astype(np.float32).tobytes(), check=True); x = lire(tmp)[0]; tmp.unlink()

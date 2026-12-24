@@ -33,7 +33,7 @@
 ## Voix off et appel à l'action (24/12, demandés par Mongazi)
 - La vidéo fait maintenant **23,75 s**. Un plan 3D de 285 images s'ajoute au temps 31 : le téléphone éteint « TU VENDS AUSSI ? » s'allume, « TON MAGASIN EN 3D », « COMMENTE « MAGASIN » », « PAR NEBULA AGENCY ». La boucle reste sans couture.
 - Deux appels : **« PCS »** pour la paire (reçoit le catalogue), **« MAGASIN »** pour les vendeurs (prospects NEBULA).
-- Voix : Deepgram Aura-2 **Hector**. Agathe avalait des mots (« six mille francs » compris « simifrançais »). `voix.py` = textes et temps, `prises.py 4 9` = plusieurs prises, Whisper garde la mieux comprise. Écrire « pécéesse » pour que PCS se dise bien.
+- Voix définitive : **Alimata, ElevenLabs v4** (féminine, demandée par Mongazi), version 2 sur 2, prise sur son compte dans Chrome. `decouper.py v2` la coupe aux silences, `son.py` la cale. Avant elle, les voix Deepgram avalaient des mots (Agathe) ou étaient masculines (Hector).
 - `son.py` baisse musique et bruitages sous la voix. `assembler.py [TikTok|4K]` colle le tout.
 - ⚠️ Assembler et transcrire en même temps a vidé la mémoire du PC : une tâche lourde à la fois.
 - TikTok : cocher aussi « Contenu généré par IA » (voix de synthèse).

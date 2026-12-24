@@ -16,9 +16,9 @@ PHRASES = [
     (24.2, "Hop, dans le sac !"),
     (26.1, "Alors ?"),
     (27.15, "Six mille francs !"),
-    (28.75, "Commente pécéesse !"),
+    (28.75, "Commente PCS !"),
     (31.15, "Tu vends, toi aussi ?"),
-    (33.45, "On te fait ton magasin en trois D."),
+    (33.15, "On te fait ton magasin en trois D."),
     (36.4, "Commente : magasin !"),
 ]
 if __name__ == "__main__":

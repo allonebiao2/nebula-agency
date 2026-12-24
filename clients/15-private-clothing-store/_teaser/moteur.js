@@ -1,9 +1,9 @@
 // PCS. · LE TEASER, le moteur : nos paires 3D, démontées pièce par pièce, dessinées image par image (rien n'est filmé, rien n'est joué en direct).
 // Une image = plusieurs dessins à des instants voisins, moyennés : bords lisses ET vrai flou de mouvement.
 import * as T from '/assets/3d/three.module.min.js';
-import { chargerSoulier, affiner, etiqueter, reperes } from '/assets/js/soulier.js?v=20261224b';
-import { chargerPaire } from '/assets/js/paire.js?v=20261224b';
-import { PIECES } from '/assets/js/paires.js?v=20261224b';
+import { chargerSoulier, affiner, etiqueter, reperes } from '/assets/js/soulier.js?v=20261224j';
+import { chargerPaire } from '/assets/js/paire.js?v=20261224j';
+import { PIECES } from '/assets/js/paires.js?v=20261224j';
 export { T, PIECES, reperes };
 const q = new URLSearchParams(location.search); export const L = +(q.get('l') || 1080), H = Math.round(L * 16 / 9), KX = L / 1080;
 export const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;

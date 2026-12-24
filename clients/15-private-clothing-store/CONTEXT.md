@@ -17,15 +17,18 @@ Son e-mail est dans la fiche de commande, jamais ici (dépôt public).
   coup (`modulepreload`) ; 36 s vues une fois, réseau de Cotonou au plus mal. ⚠️ Un nouveau fichier JS s'ajoute à cette liste.
 - En local : `python _outils/servir.py 8797` puis http://localhost:8797/ · contrôler en ligne : `python _outils/qc.py https://apercu.private-clothing-store.pages.dev [lot]`
 - **Noms, pointures, prix en F CFA** : `_outils/catalogue.json`, seule source, puis `python _outils/catalogue.py` (écrit `paires.js`).
-- **Étiquettes et talons nets de tout près (24/12, `?v=20261224b`, en ligne)** : `_outils/fines.py` refait chaque étiquette en grande image à part, chargée
+- **Étiquettes et talons nets de tout près (24/12, `?v=20261224j`, en ligne)** : `_outils/fines.py` refait chaque étiquette en grande image à part, chargée
   quand la fiche s'ouvre ; la fiche a les vues De côté, Derrière, Dessus, Étiquettes et le zoom. Contrôles `qc.py fiche` et `fichepc` en plus (316 verts en tout).
 - **TEASER TIKTOK (24/12)** : 23,75 s, 9:16, 4K, 60 images par seconde, tout en 3D, voix off et double appel (« PCS » et « MAGASIN »). Tout vit dans `_teaser/` (voir plus bas, « Le teaser »).
-- 🙋 **Attend Mongazi** : l'essai sur son vrai téléphone, et l'envoi du lien à Eliézer.
+- 🙋 **Attend Mongazi** : dire si le pincement marche sur son iPhone et si le bouton « Main » va chez Tupac ; refaire ou non l'écran du teaser (« Mettre dans le sac »). Les photos dans la fiche sont validées sur son iPhone (24/12).
+- ⚠️ **Hors git** : `site/assets/images/photos/` (photos d'autres boutiques, dépôt public), à refaire par `_outils/photos.py` depuis `_sources/photos/` ; `_main/modeles/hand_landmarker.task` (modèle Google MediaPipe, 7,8 Mo). **Sans les photos sur le disque, ne pas publier : elles disparaîtraient du site.**
 - 🙋 **Attend Eliézer** : le prix de la Vans Style 36, la pointure des deux Vans Sk8-Hi, la validation des 16 paires en 3D, leur état,
   les photos de ses vraies paires et des autres pièces (en « Document »), adresse et Maps, liens des réseaux, tester le numéro.
 - **Décidé par Mongazi** : toutes les paires pendent par des **lacets**, même celles qui n'en ont pas (les planchettes ne lui plaisaient pas) ;
   catégories immersives (Running, Montantes, Damiers, Basses) ; plus de photos prises à la main.
-- ⛔ Les photos reçues de Tupac pour les 15 paires viennent de boutiques en ligne : jamais publiées. À leur place, **nos vues de studio, tirées
+- **« Les catégories » (24/12)** : Tupac voulait les catégories en haut, il n'avait pas vu le lien ; c'est maintenant un vrai bouton (`.vers-cat`) qui clignote et qui brille, à la demande de Mongazi. ⏳ Si Tupac ne le voit toujours pas : le monter dans l'en-tête.
+- **Photos (24/12, demandé par Tupac puis Mongazi)** : la photo de modèle de chaque paire est sur le site (dans la fiche même, sous « Ajouter au panier » : on glisse vers le bas, ou on touche la paire 3D, ou le badge « Photo » d'une carte ; ⛔ pas de fenêtre à part, demande de Mongazi) (⚠️ iPhone : Safari ne fait pas défiler un conteneur en `pointer-events:none` et fait défiler la page derrière ; la fiche suit donc le doigt en JavaScript, `touchmove` non passif. Contrôle : `python _outils/safari.py <dossier>`, moteur WebKit). Ce sont les images que Tupac a envoyées, prises à des **boutiques en ligne** : le site écrit « Photo du modèle », jamais « la vraie paire » ; ⛔ « Demander les vraies photos » retiré partout (Mongazi, 24/12). ⚠️ Droits à ces boutiques : les remplacer par ses propres photos avant la mise en ligne définitive (Mongazi averti). ⛔ Jamais les photos sur la chaise (« nulles »). Ajouter : `_sources/photos/<id>/1.jpg, 2.jpg…` puis `python _outils/photos.py && python _outils/catalogue.py` (plusieurs photos = l'une sous l'autre). Contrôles : `qc.py photos`, `photospetit`, `photospc`.
+- Sur le cordon et les cartes, **nos vues de studio, tirées
   de nos modèles 3D** (`studio.py`, `vignettes.py`), et le site le dit. Ses 7 photos de la HUE MAN sont rangées dans `_sources/retirees/`.
 - **Vitesse (24/12, vraie fenêtre, Intel HD 5500 de 2015)** : collé au maximum de l'écran partout, sans arrêt. Sans limite d'écran : 73 à 117
   par seconde sur ordinateur ; 85 à 114 au format téléphone, 55 à 63 quand on enchaîne trois catégories en deux secondes. Son écran est à
@@ -54,6 +57,8 @@ Musique au premier toucher et bruitages synthétisés. Référence : `nebula-ape
 - ⚠️ `?v=` : une seule marque dans tout le site ; les images et modèles 3D la suivent seuls.
 
 ## Règles et choix
+- **Les mots (24/12, Mongazi)** : français simple et habituel, jamais d'image. On dit « Ajouter au panier », « Votre panier », « Choisissez une catégorie », « Voir les paires », « Revenir au catalogue » ; jamais « poussez une porte », « mettre dans le sac », « décrocher », « sous housse ». Les textes des paires se corrigent dans `_outils/catalogue.py`, jamais dans `paires.js`.
+- ⚠️ Ne jamais demander un fichier avec sa nouvelle marque `?v=` AVANT de publier : l'ancien contenu reste en cache sous le nouveau nom (arrivé le 24/12, il a fallu changer de marque).
 - ⛔ Les photos de la paire trouvées sur internet ont servi de **modèles et de cotes** (`_sources/nmd-hue-man/web/`, hors git) :
   jamais publiées, jamais projetées. La galerie montre nos vues de studio 3D.
 - ⛔ On n'écrit ni « neuve » ni « authentique » : rien ne le dit encore. Aucun prix, taille ou stock inventé.
@@ -73,3 +78,11 @@ Musique au premier toucher et bruitages synthétisés. Référence : `nebula-ape
 - **Ce qu'il montre est vrai** : nos modèles 3D, le vrai catalogue, le vrai prix de l'Air Max 97 (6 000 F, pointure 40). Si ce prix change, refaire les plans 26 à 32.
 - L'appel est « COMMENTE « PCS » ET REÇOIS LE CATALOGUE » : l'adresse d'aperçu n'est pas la définitive, donc elle n'apparaît pas.
 - Référence décortiquée : `_studio-video/references/CHAUSSURE-3D-DEVOILEE.md`. MP4 et WAV hors git.
+
+## Essai « AVEC LA MAIN » (24/12, demandé par Mongazi) : la caméra suit la main
+- **24/12, soir** : bouton « Main » en petite pastille (34 px, zone de toucher 44 px) à droite sous le panier, ⛔ jamais sur la tirette (contrôlé par `qc_main.py`) ; il clignote et brille à la demande de Mongazi (halo, reflet, main qui fait coucou), arrêt pendant l'usage. Toujours seulement sur la branche `essai-main` ; ⏳ sa réponse pour le site de Tupac.
+- **Adresse à part** : https://essai-main.private-clothing-store.pages.dev (`noindex`, branche `essai-main`). ⛔ `site/` et l'aperçu d'Eliézer n'en contiennent rien.
+- **Les gestes** (fiche d'une paire, bouton « Avec la main ») : main ouverte = la paire tourne · pouce et index pincés = on l'attrape · au-dessus du panier, on ouvre les doigts = ajoutée. Main perdue ou lâchée ailleurs = rien n'est ajouté.
+- **Code** : `_main/geste.js` (gestes, dessins), `_main/oeil.js` (détecteur MediaPipe dans un ouvrier), `_main/geste.css`, modèle `_main/modeles/hand_landmarker.task` (Google, 7,8 Mo), MediaPipe pris dans `labobine/vendor`. Construire : `python _outils/essai_main.py [servir]` (greffe le tout sur une copie de `site/`, port 8792). Contrôles, un par un : `_outils/qc_main.py 390 780` (aussi 320 568 et 1366 768), `_outils/qc_main_vraie.py <main.mjpeg>`.
+- ⚠️ `Permissions-Policy: camera=(self)` obligatoire, sinon la caméra est refusée sans un mot · détecteur sur le **processeur** (prêt en 2 s ; la carte graphique met 9 s et se dispute avec la 3D) · la définition de la 3D baisse pendant le geste · fausse caméra de Chrome : MJPEG en `yuvj420p`, sinon image grise.
+- ⏳ L'essai sur l'iPhone de Mongazi et un Android décide si ça entre dans `site/`. Un vrai pincement n'a pas été testé (seulement simulé). Claquement de doigts : « peut-être après ».
