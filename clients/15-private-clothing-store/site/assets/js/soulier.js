@@ -1,17 +1,17 @@
 // PCS. · LES PAIRES : la forme de chaque modèle (_outils/chaussure.py) et ses matières, calculées par la carte graphique.
 // Deux images dessinées par paire (la couleur, le relief et la matière) ; par-dessus, le grain vrai de chaque matière, net à toute distance.
 const N = 16;
-export const HAUT = .22;
-
-export async function lire(url) {
-  const b = await (await fetch(url)).arrayBuffer(), lt = new DataView(b).getUint32(0, true), t = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, lt)));
-  const d = new Uint8Array(await new Response(new Blob([b.slice(4 + lt)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = t.n; let o = 0;
-  const seize = (dim, ecrire) => { for (let c = 0; c < dim; c++) for (let i = 0, s = 0; i < n; i++) { const j = o + c * n + i; s = (s + d[j] + (d[j + dim * n] << 8)) & 65535; ecrire(i, c, s); } o += 2 * dim * n; };
-  const g = { pos: new Float32Array(n * 3), nor: new Int8Array(n * 3), uv: new Float32Array(n * 2), ua: new Uint16Array(n * 2), ao: new Uint8Array(n) };
-  seize(3, (i, c, x) => { g.pos[i * 3 + c] = t.min[c] + x / 65535 * t.ech; }); for (let c = 0; c < 3; c++) for (let i = 0, s = 0; i < n; i++) { s = (s + d[o + c * n + i]) & 255; g.nor[i * 3 + c] = s; } o += 3 * n;
-  seize(2, (i, c, x) => { g.uv[i * 2 + c] = t.uv[c] + x / 65535 * t.uv[2]; }); seize(2, (i, c, x) => { g.ua[i * 2 + c] = x; }); for (let i = 0, s = 0; i < n; i++) { s = (s + d[o + i]) & 255; g.ao[i] = s; } o += n;
-  g.idx = t.i.map(m => { const I = new Uint32Array(m); for (let i = 0, s = 0; i < m; i++) { const z = d[o + i] | d[o + m + i] << 8 | d[o + 2 * m + i] << 16; s += z & 1 ? -(z + 1) / 2 : z / 2; I[i] = s; } o += 3 * m; return I; }); return g;
+import { HAUT, preparer as preparerForme } from './forme.js?v=20261223b';
+export { HAUT };
+const VERSION = new URL(import.meta.url).search;
+// la lecture se fait dans un fil à part ; s'il n'existe pas sur l'appareil, on lit ici
+const fils = [null, null], attente = new Map(); let suivant = 0; // un fil pour les formes, un pour les images : elles s'ouvrent en même temps
+export function auFil(m, signal) {
+  const k = m.url ? 1 : 0; if (fils[k] === null) try { const w = fils[k] = new Worker(new URL('./lecteur.js' + VERSION, import.meta.url), { type: 'module' }); w.onmessage = ({ data: { n, f, e } }) => { const a = attente.get(n); if (!a) return; attente.delete(n); f ? a.ok(f) : a.non(new Error(e)); }; w.onerror = () => { fils[k] = false; attente.forEach((a, n) => { if (a.k === k) { a.non(new Error('fil')); attente.delete(n); } }); }; } catch (e) { fils[k] = false; }
+  return new Promise((ok, non) => { if (!fils[k]) return non(new Error('fil')); const n = ++suivant; attente.set(n, { ok, non, k }); fils[k].postMessage({ n, ...m });
+    signal?.addEventListener('abort', () => { if (attente.delete(n)) { non(signal.reason); fils[k] && fils[k].postMessage({ n, stop: true }); } }, { once: true }); }); // plus demandée : le téléchargement s'arrête aussitôt, la place est libre pour la suivante
 }
+const forme = (base, version, gauche, signal) => auFil({ base: new URL(base, location.href).href, version, gauche: gauche && { fond: gauche.fond } }, signal).catch(e => { signal?.throwIfAborted(); return preparerForme(base, version, gauche, signal); });
 
 // ── les motifs : rouge = nuance, vert = relief, bleu = creux sombre. Chacun se répète sans couture sur son carreau.
 const MOTIFS = `precision highp float; precision highp int; uniform int uK; varying vec2 u;
@@ -44,31 +44,59 @@ void main() { vec3 c = vec3(.5, .5, 0.); vec2 q = u;
 const p = 1 / 1600, MAT = [[70, 70, .00012, .46, 0, 0], [66, 66, .00075, .88, 0, .10], [80, 80, .00020, .97, 0, .42], [95, 95, .00055, .50, 0, 0], [120, 120, .00007, .56, 0, 0], [92, 92, .0040, .62, 0, 0], [1000, 40, .0007, .84, 0, .10], [70, 70, .0008, .95, 0, .15],
   [62, 62, .0011, .82, 0, .08], [60, 60, .00005, .30, .92, 0], [330, 330, .0011, .80, 0, 0], [100, 100, 0, .22, 0, 0], [110, 110, .0038, .62, 0, 0], [56, 56, .00030, .62, 0, .06], [60, 60, .0006, .40, .62, 0], [90, 90, .00012, .72, 0, 0]];
 
+// un petit calcul par motif, préparés tous ensemble par la carte pendant que la page vit (un seul gros calcul la bloquait plusieurs secondes)
+export async function cuire(T, r, taille, n, source) {
+  const rt = new T.WebGLArrayRenderTarget(taille, taille, n, { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: 8 });
+  const g = new T.PlaneGeometry(2, 2), s = new T.Scene(), c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), src = source.replace('uniform int uK;', ''), l = Array.from({ length: n }, (_, k) => { const q = new T.Mesh(g, new T.ShaderMaterial({ defines: { uK: k }, vertexShader: 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: src, depthTest: false, depthWrite: false, toneMapped: false })); q.frustumCulled = false; s.add(q); return q; });
+  const avant = r.getRenderTarget(); r.setRenderTarget(rt, 0); const prets = r.compileAsync(s, c); r.setRenderTarget(avant); await prets;
+  const la = r.getRenderTarget(); l.forEach((q, k) => { l.forEach(x => { x.visible = x === q; }); r.setRenderTarget(rt, k); r.render(s, c); }); r.setRenderTarget(la); l.forEach(q => q.material.dispose()); g.dispose(); return rt.texture;
+}
 let motifs = null;
-function peindre(T, r, taille) {
-  if (motifs && motifs.r === r) return motifs.t;
-  const rt = new T.WebGLArrayRenderTarget(taille, taille, N, { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: 8 });
-  const m = new T.ShaderMaterial({ uniforms: { uK: { value: 0 } }, vertexShader: 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: MOTIFS, depthTest: false, depthWrite: false, toneMapped: false }), q = new T.Mesh(new T.PlaneGeometry(2, 2), m), s = new T.Scene(), c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); q.frustumCulled = false; s.add(q); const avant = r.getRenderTarget();
-  for (let k = 0; k < N; k++) { m.uniforms.uK.value = k; r.setRenderTarget(rt, k); r.render(s, c); } r.setRenderTarget(avant); m.dispose(); q.geometry.dispose(); motifs = { r, t: rt.texture }; return rt.texture;
-}
+// les motifs se dessinent une fois pour toutes, pendant que la porte est fermée
+export const preparer = (T, r, taille) => motifs ??= cuire(T, r, taille, N, MOTIFS);
 
-export function matiere(T, tuiles, couleur, relief) {
-  const m = new T.MeshStandardMaterial({ roughness: .8, envMapIntensity: 1 }); m.userData.U = { uMat: { value: tuiles }, uCo: { value: couleur }, uRe: { value: relief }, uP: { value: MAT.map(a => new T.Vector4(a[0] * p, a[1] * p, a[2], a[3])) }, uQ: { value: MAT.map(a => new T.Vector2(a[4], a[5])) } };
+// mots : ce qui se lit (étiquettes, logos écrits). Sur le pied gauche, en miroir, chaque mot est repris à l'endroit (_outils/gauche.py).
+// L'envers des pièces (l'intérieur de la chaussure) prend la teinte de la doublure et s'assombrit vers la pointe.
+const NM = 9;
+export function matiere(T, tuiles, couleur, relief, { mots = [], doublure = '#222', rapide = false } = {}) {
+  const m = new T.MeshStandardMaterial({ roughness: .8, envMapIntensity: 1, side: T.DoubleSide, shadowSide: T.BackSide }); m.userData.U = { uNe: { value: Math.min(NM, mots.length) }, uD: { value: new T.Color(doublure) }, uE: { value: Array.from({ length: NM * 6 }, (_, i) => new T.Vector3(...(mots[i / 6 | 0] || []).slice(i % 6 * 3, i % 6 * 3 + 3))) }, uMat: { value: tuiles }, uCo: { value: couleur }, uRe: { value: relief }, uP: { value: MAT.map(a => new T.Vector4(a[0] * p, a[1] * p, a[2], a[3])) }, uQ: { value: MAT.map(a => new T.Vector2(a[4], a[5])) } };
+  const lit = (t, p, g, l) => rapide ? `textureLod(${t}, ${p}, ${l})` : `textureGrad(${t}, ${p}, ${g})`;
   m.onBeforeCompile = s => { Object.assign(s.uniforms, m.userData.U);
-    s.vertexShader = 'attribute vec2 ua; attribute float ao; varying vec2 vU, vA; varying float vAo, vGr;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = uv; vA = ua; vAo = ao; vGr = length(modelMatrix[1].xyz);');
-    s.fragmentShader = `precision highp sampler2DArray; uniform sampler2DArray uMat; uniform sampler2D uCo, uRe; uniform vec4 uP[${N}]; uniform vec2 uQ[${N}]; varying vec2 vU, vA; varying float vAo, vGr;\n` + s.fragmentShader
-      .replace('#include <map_fragment>', `ivec2 tR = textureSize(uRe, 0); int k = int(texelFetch(uRe, clamp(ivec2(vA * vec2(tR)), ivec2(0), tR - 1), 0).g * 15.94 + .5); vec4 mP = uP[k]; vec2 mQ = vU / mP.xy, mX = dFdx(vU) / mP.xy, mY = dFdy(vU) / mP.xy; vec3 mM = textureGrad(uMat, vec3(mQ, float(k)), mX, mY).rgb; float mR = texture2D(uRe, vA).r; vec2 aX = dFdx(vA), aY = dFdy(vA);
-        float mAo = mix(.5, 1., vAo) * mix(.88, 1.05, mM.g); vec3 mC = texture2D(uCo, vA).rgb; diffuseColor.rgb = mC * (.4 + 1.2 * mM.r) * (1. - .8 * mM.b); float mF = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 2.2); diffuseColor.rgb += (mC * .8 + .05) * mF * uQ[k].y;`)
+    s.vertexShader = 'attribute vec2 ua; attribute float ao; varying vec2 vU, vA; varying float vAo, vGr, vG, vL;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvU = uv; vA = ua; vAo = ao; vGr = length(modelMatrix[1].xyz); vG = determinant(mat3(modelMatrix)) < 0. ? 1. : 0.; vL = position.x;');
+    s.fragmentShader = `precision highp sampler2DArray; uniform sampler2DArray uMat; uniform sampler2D uCo, uRe; uniform vec4 uP[${N}]; uniform vec2 uQ[${N}]; uniform int uNe; uniform vec3 uE[${NM * 6}]; uniform vec3 uD; varying vec2 vU, vA; varying float vAo, vGr, vG, vL;\n` + s.fragmentShader
+      .replace('#include <clipping_planes_fragment>', `if (!gl_FrontFacing) { gl_FragColor = vec4(mix(uD * .42, uD * .03, smoothstep(-.12, .20, vL)), 1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\nreturn; }\n#include <clipping_planes_fragment>`)
+      .replace('#include <map_fragment>', `vec2 A = vA, aX = dFdx(vA), aY = dFdy(vA); if (vG > .5) { vec3 h = vec3(vA, 1.); for (int i = 0; i < uNe; i++) { vec3 l1 = uE[i * 6], l2 = uE[i * 6 + 1]; vec2 e = vec2(dot(l1, h), dot(l2, h)); if (max(abs(e.x), abs(e.y)) < 1.) { vec3 t1 = uE[i * 6 + 2], t2 = uE[i * 6 + 3], q1 = uE[i * 6 + 4], q2 = uE[i * 6 + 5], c = vec3(e, 1.), d = vec3(e.x * e.x, e.x * e.y, e.y * e.y); A = vec2(dot(t1, c) + dot(q1, d), dot(t2, c) + dot(q2, d)); vec2 j1 = t1.xy + vec2(2. * q1.x * e.x + q1.y * e.y, q1.y * e.x + 2. * q1.z * e.y), j2 = t2.xy + vec2(2. * q2.x * e.x + q2.y * e.y, q2.y * e.x + 2. * q2.z * e.y), x = vec2(dot(l1.xy, aX), dot(l2.xy, aX)), y = vec2(dot(l1.xy, aY), dot(l2.xy, aY)); aX = vec2(dot(j1, x), dot(j2, x)); aY = vec2(dot(j1, y), dot(j2, y)); break; } } }
+        ivec2 tR = textureSize(uRe, 0); int k = int(texelFetch(uRe, clamp(ivec2(A * vec2(tR)), ivec2(0), tR - 1), 0).g * 15.94 + .5); vec4 mP = uP[k]; vec2 mQ = vU / mP.xy, mX = dFdx(vU) / mP.xy, mY = dFdy(vU) / mP.xy; ${rapide ? `float lM = .5 * log2(max(1e-9, length(mX) * length(mY))) + log2(float(textureSize(uMat, 0).x)), lA = .5 * log2(max(1e-12, length(aX) * length(aY))), lR = lA + log2(float(tR.x)), lC = lA + log2(float(textureSize(uCo, 0).x));` : ''} vec3 mM = ${lit('uMat', 'vec3(mQ, float(k))', 'mX, mY', 'lM')}.rgb; float mR = ${lit('uRe', 'A', 'aX, aY', 'lR')}.r;
+        float mAo = mix(.5, 1., vAo) * mix(.88, 1.05, mM.g); vec3 mC = ${lit('uCo', 'A', 'aX, aY', 'lC')}.rgb; diffuseColor.rgb = mC * (.4 + 1.2 * mM.r) * (1. - .8 * mM.b); float mF = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 2.2); diffuseColor.rgb += (mC * .8 + .05) * mF * uQ[k].y;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(mP.w + .25 * mM.b, .05, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = uQ[k].x;')
-      .replace('#include <normal_fragment_maps>', `{ float hx = (textureGrad(uMat, vec3(mQ + mX, float(k)), mX, mY).g - mM.g) * mP.z + (texture2D(uRe, vA + aX).r - mR) * .01625, hy = (textureGrad(uMat, vec3(mQ + mY, float(k)), mX, mY).g - mM.g) * mP.z + (texture2D(uRe, vA + aY).r - mR) * .01625; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec3 gr = sign(dt) * (hx * r1 + hy * r2) * vGr; normal = normalize(abs(dt) * normal - gr); }`)
+      .replace('#include <normal_fragment_maps>', `{ float hx = (${lit('uMat', 'vec3(mQ + mX, float(k))', 'mX, mY', 'lM')}.g - mM.g) * mP.z + (${lit('uRe', 'A + aX', 'aX, aY', 'lR')}.r - mR) * .01625, hy = (${lit('uMat', 'vec3(mQ + mY, float(k))', 'mX, mY', 'lM')}.g - mM.g) * mP.z + (${lit('uRe', 'A + aY', 'aX, aY', 'lR')}.r - mR) * .01625; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1) * faceDirection; vec3 gr = sign(dt) * (hx * r1 + hy * r2) * vGr; normal = normalize(abs(dt) * normal - gr); }`)
       .replace('#include <aomap_fragment>', 'float mO = mix(.26, 1., vAo) * mix(.82, 1.05, mM.g); vec3 mT = mix(vec3(mO), pow(vec3(mO), vec3(1.) - .45 * diffuseColor.rgb), .8); reflectedLight.indirectDiffuse *= mT; reflectedLight.indirectSpecular *= mO; reflectedLight.directDiffuse *= mAo; reflectedLight.directSpecular *= mAo;'); };
-  m.customProgramCacheKey = () => 'soulier'; return m;
+  m.customProgramCacheKey = () => 'soulier' + rapide; return m;
 }
 
-// une paire prête à poser : le pied droit, et le gauche en miroir (m.scale.x = -1) ; léger = la même forme avec moins de triangles, pour le fond
-export async function chargerSoulier(T, r, base, { fin = 512, hd = false, pas = () => {} } = {}) {
-  const V = new URL(import.meta.url).search, image = (n, srgb) => new T.TextureLoader().loadAsync(base + n + (hd ? '-hd' : '') + '.webp' + V).then(t => { t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 8; pas(); return t; });
-  const [f, co, re] = await Promise.all([lire(base + 'forme.bin' + V).then(x => { pas(); return x; }), image('couleur', true), image('relief', false)]); for (let k = 1; k < f.pos.length; k += 3) f.pos[k] -= HAUT;
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(f.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(f.nor, 3, true)); g.setAttribute('uv', new T.BufferAttribute(f.uv, 2)); g.setAttribute('ua', new T.BufferAttribute(f.ua, 2, true)); g.setAttribute('ao', new T.BufferAttribute(f.ao, 1, true)); g.setIndex(new T.BufferAttribute(f.idx[0], 1)); g.computeBoundingSphere(); g.computeBoundingBox();
-  const l = new T.BufferGeometry(); for (const n in g.attributes) l.setAttribute(n, g.attributes[n]); l.setIndex(new T.BufferAttribute(f.idx[1], 1)); l.boundingSphere = g.boundingSphere; l.boundingBox = g.boundingBox; return { g, leger: l, m: matiere(T, peindre(T, r, fin), co, re) };
+// une image ouverte dans le fil à part, puis montée sur la carte par bandes, une par image affichée : le rail ne saccade pas quand une paire arrive
+const ouvrir = (url, signal) => { const p = auFil({ url: new URL(url, location.href).href }, signal); p.catch(() => {}); return p; };
+async function image(T, r, url, srgb, signal, souffle, budget = 1.1e6, pris = ouvrir(url, signal)) {
+  const regler = t => { t.flipY = false; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 8; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; return t; }; let p;
+  try { p = await pris; } catch (e) { signal?.throwIfAborted(); const t = regler(await new T.TextureLoader().loadAsync(url)); await souffle(); r.initTexture(t); return t; }
+  await souffle(); signal?.throwIfAborted(); const t = regler(new T.DataTexture(null, p.l, p.h)), g = r.getContext(); t.source.dataReady = false; t.needsUpdate = true; r.initTexture(t);
+  const w = r.properties.get(t).__webglTexture, pas = Math.max(16, Math.floor(budget / p.l / 4)), lier = () => { r.state.bindTexture(g.TEXTURE_2D, w); };
+  try { for (let y = 0; y < p.h; y += pas) { await new Promise(requestAnimationFrame); signal?.throwIfAborted(); const h = Math.min(pas, p.h - y); lier(); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); g.pixelStorei(g.UNPACK_ALIGNMENT, 4); g.texSubImage2D(g.TEXTURE_2D, 0, 0, y, p.l, h, g.RGBA, g.UNSIGNED_BYTE, p.px, y * p.l * 4); }
+    await souffle(); lier(); g.generateMipmap(g.TEXTURE_2D); return t; } catch (e) { t.dispose(); throw e; }
 }
+
+export const ombreDe = (T, s) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(s.P, 3)); g.setIndex(new T.BufferAttribute(s.I, 1)); return g; };
+// une paire prête à poser : le pied droit, et le gauche en miroir (m.scale.x = -1) ; léger = la même forme avec moins de triangles, pour le fond
+export async function chargerSoulier(T, r, base, { fin = 512, hd = false, rapide = false, gauche, signal, souffle = async () => {}, budget = 1.1e6 } = {}) {
+  const s = hd ? '-hd' : '', pf = forme(base, VERSION, gauche, signal), [uc, ur] = ['couleur', 'relief'].map(n => base + n + s + '.webp' + VERSION), pc = ouvrir(uc, signal), pr = ouvrir(ur, signal); pf.catch(() => {}); const co = await image(T, r, uc, true, signal, souffle, budget, pc); let re, f; try { re = await image(T, r, ur, false, signal, souffle, budget, pr); f = await pf; } catch (e) { pf.catch(() => {}); co.dispose(); re?.dispose(); throw e; }
+  const M = await preparer(T, r, fin); await souffle(); const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(f.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(f.nor, 3, true)); g.setAttribute('uv', new T.BufferAttribute(f.uv, 2)); g.setAttribute('ua', new T.BufferAttribute(f.ua, 2, true)); g.setAttribute('ao', new T.BufferAttribute(f.ao, 1, true)); g.setIndex(new T.BufferAttribute(f.idx[0], 1)); g.computeBoundingSphere(); g.computeBoundingBox();
+  const [l, lo] = [1, 2].map(k => { const l = new T.BufferGeometry(); for (const n in g.attributes) l.setAttribute(n, g.attributes[n]); l.setIndex(new T.BufferAttribute(f.idx[k], 1)); l.boundingSphere = g.boundingSphere; l.boundingBox = g.boundingBox; return l; });
+  return { g, leger: l, loin: lo, sil: ombreDe(T, f.sil), m: matiere(T, M, co, re, { ...gauche, rapide }) };
+}
+const jeter = t => { t.dispose(); t.source?.data?.close?.(); };
+// la même paire en 3072 px, quand on la regarde de près sur un grand écran
+export async function affiner(T, r, base, m, souffle = async () => {}) {
+  const U = m.userData.U, co = await image(T, r, base + 'couleur-hd.webp' + VERSION, true, null, souffle, 3e6), re = await image(T, r, base + 'relief-hd.webp' + VERSION, false, null, souffle, 3e6); if (m.userData.fini) { jeter(co); jeter(re); return; }
+  const a = [U.uCo.value, U.uRe.value]; U.uCo.value = co; U.uRe.value = re; a.forEach(jeter);
+}
+export function liberer({ g, leger, loin, m }) { m.userData.fini = true; jeter(m.userData.U.uCo.value); jeter(m.userData.U.uRe.value); g.dispose(); leger.dispose(); loin.dispose(); m.dispose(); }

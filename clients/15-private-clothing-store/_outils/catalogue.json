@@ -1,21 +1,29 @@
 {
   "_source": "Prix (F CFA) et pointures écrits par Eliézer sur WhatsApp, captures envoyées par Mongazi le 2026-12-23. null = pas encore donné : ne rien inventer.",
+  "_lacets": "Demande de Mongazi (24/12) : toutes les paires pendent au cordon par des lacets, meme celles dont les vrais lacets sont trop courts.",
+  "_categories": "L'ordre du cordon : chaque categorie est une salle. Les paires d'une meme categorie doivent se suivre.",
+  "categories": [
+    {"id": "running", "nom": "Running"},
+    {"id": "montantes", "nom": "Montantes"},
+    {"id": "damiers", "nom": "Damiers"},
+    {"id": "basses", "nom": "Basses"}
+  ],
   "paires": [
-    {"id": "hue-man", "marque": "adidas × Pharrell Williams", "nom": "NMD « HUE MAN »", "pointures": ["44"], "prix": 8000},
-    {"id": "chuck-play", "marque": "Converse × Comme des Garçons PLAY", "nom": "Chuck 70 Hi", "pointures": ["43"], "prix": 6500},
-    {"id": "son-of-mars", "marque": "Jordan", "nom": "Son of Mars Low", "pointures": ["43"], "prix": 7500},
-    {"id": "aj1-aurora", "marque": "Nike", "nom": "Air Jordan 1 Low « Aurora Green »", "pointures": ["42"], "prix": 6000},
-    {"id": "era-turquoise", "marque": "Vans", "nom": "Era Checkerboard « Scuba Blue »", "pointures": ["42"], "prix": 6500},
-    {"id": "era-damier", "marque": "Vans", "nom": "Era Checkerboard", "pointures": ["43-44"], "prix": 7000},
-    {"id": "style36", "marque": "Vans", "nom": "Style 36 Checkerboard", "pointures": ["40"], "prix": null},
-    {"id": "sk8-cap-noire", "marque": "Vans", "nom": "Sk8-Hi Reissue Cap", "pointures": [], "prix": 7000},
-    {"id": "sk8-cap-rose", "marque": "Vans", "nom": "Sk8-Hi Reissue Cap « Pink »", "pointures": [], "prix": 6000},
-    {"id": "chuck-70", "marque": "Converse", "nom": "Chuck 70 Hi", "pointures": ["41"], "prix": 7500},
-    {"id": "legacy", "marque": "Reebok", "nom": "Classic Leather Legacy", "pointures": ["42"], "prix": 6000},
-    {"id": "classic-noire", "marque": "Reebok", "nom": "Classic Leather", "pointures": ["40"], "prix": 6000},
-    {"id": "am97", "marque": "Nike", "nom": "Air Max 97", "pointures": ["40"], "prix": 6000},
-    {"id": "am2090", "marque": "Nike", "nom": "Air Max 2090 « Pure Platinum »", "pointures": ["40"], "prix": 6000},
-    {"id": "blazer-jumbo", "marque": "Nike", "nom": "Blazer Low '77 Jumbo", "pointures": ["43"], "prix": 6500},
-    {"id": "squad-liege", "marque": "Nike", "nom": "Flight Squad « Cork »", "pointures": ["45"], "prix": 7000}
+    {"id": "hue-man", "cat": "running", "marque": "adidas × Pharrell Williams", "nom": "NMD « HUE MAN »", "pointures": ["44"], "prix": 8000},
+    {"id": "am97", "cat": "running", "marque": "Nike", "nom": "Air Max 97", "pointures": ["40"], "prix": 6000},
+    {"id": "am2090", "cat": "running", "marque": "Nike", "nom": "Air Max 2090 « Pure Platinum »", "pointures": ["40"], "prix": 6000},
+    {"id": "legacy", "cat": "running", "marque": "Reebok", "nom": "Classic Leather Legacy", "pointures": ["42"], "prix": 6000},
+    {"id": "classic-noire", "cat": "running", "marque": "Reebok", "nom": "Classic Leather", "pointures": ["40"], "prix": 6000},
+    {"id": "chuck-play", "cat": "montantes", "marque": "Converse × Comme des Garçons", "nom": "Chuck 70 Hi PLAY", "pointures": ["43"], "prix": 6500},
+    {"id": "chuck-70", "cat": "montantes", "marque": "Converse", "nom": "Chuck 70 Hi", "pointures": ["41"], "prix": 7500},
+    {"id": "sk8-cap-noire", "cat": "montantes", "marque": "Vans", "nom": "Sk8-Hi Reissue Cap", "pointures": [], "prix": 7000},
+    {"id": "sk8-cap-rose", "cat": "montantes", "marque": "Vans", "nom": "Sk8-Hi Reissue Cap « Pink »", "pointures": [], "prix": 6000},
+    {"id": "squad-liege", "cat": "montantes", "marque": "Nike", "nom": "Flight Squad « Cork »", "pointures": ["45"], "prix": 7000},
+    {"id": "era-turquoise", "cat": "damiers", "marque": "Vans", "nom": "Era Checkerboard « Scuba Blue »", "pointures": ["42"], "prix": 6500},
+    {"id": "era-damier", "cat": "damiers", "marque": "Vans", "nom": "Era Checkerboard", "pointures": ["43-44"], "prix": 7000},
+    {"id": "style36", "cat": "damiers", "marque": "Vans", "nom": "Style 36 Checkerboard", "pointures": ["40"], "prix": null},
+    {"id": "son-of-mars", "cat": "basses", "marque": "Jordan", "nom": "Son of Mars Low", "pointures": ["43"], "prix": 7500},
+    {"id": "aj1-aurora", "cat": "basses", "marque": "Nike", "nom": "Air Jordan 1 Low « Aurora Green »", "pointures": ["42"], "prix": 6000},
+    {"id": "blazer-jumbo", "cat": "basses", "marque": "Nike", "nom": "Blazer Low '77 Jumbo", "pointures": ["43"], "prix": 6500}
   ]
 }

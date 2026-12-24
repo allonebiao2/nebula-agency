@@ -25,7 +25,7 @@
 </div>
 
 <canvas id="scene" aria-hidden="true"></canvas>
-<div id="secours" hidden><img src="assets/images/paire.webp" alt="La paire HUE MAN, orange, semelle blanche et noire" width="900" height="760"></div>
+<div id="secours" hidden><img src="assets/images/paires/hue-man.webp" alt="La paire HUE MAN, orange, pendue par ses lacets" width="600" height="950"></div>
 
 <header id="tete">
   <a class="marque" href="#entree" aria-label="Private Clothing Store, retour au vestiaire"><svg class="pcs" aria-hidden="true"><use href="#pcs"/></svg><svg class="nom" aria-hidden="true"><use href="#nom"/></svg></a>
@@ -40,17 +40,18 @@
   <section id="entree" class="scene">
     <h1 class="sr">Private Clothing Store : vêtements, chaussures et accessoires d'exception à Cotonou</h1>
     <p class="geste" id="geste" aria-hidden="true"><svg viewBox="0 0 60 20"><path d="M2 10h56M10 3l-8 7 8 7M50 3l8 7-8 7"/></svg>Faites glisser le cordon</p>
+    <button class="fleche g" type="button" data-pas="-1" aria-label="Paire précédente"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M19 4 5 20l14 16"/></svg></button><button class="fleche d" type="button" data-pas="1" aria-label="Paire suivante"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="m5 4 14 16L5 36"/></svg></button>
     <div class="bas">
       <div class="infos" id="infos" aria-live="polite"></div>
-      <div class="rayons" role="tablist" aria-label="Les rayons" id="rayons"></div>
+      <div class="rayons" role="tablist" aria-label="Les catégories" id="rayons" tabindex="-1"></div>
     </div>
   </section>
 
   <section id="visite" class="scene" aria-label="La paire en détail">
     <article class="temps t1"><div><h2><span>La maille,</span> <span>point par point.</span></h2><p>Un orange vif, tricoté serré, et ce grain qu'on a envie de toucher.</p></div></article>
     <article class="temps t2"><div><h2><span>HUE d'un côté,</span> <span>MAN de l'autre.</span></h2><p>Chaque pied porte la moitié du nom. Il faut la paire pour le lire.</p></div></article>
-    <article class="temps t3"><div><h2>Deux signatures au talon.</h2><p>Pharrell Williams à gauche, le trèfle adidas à droite.</p></div></article>
-    <article class="temps t4"><div><h2>Mousse blanche, blocs noirs.</h2><p>Elle est posée devant vous. Il ne manque que votre pointure.</p><p class="actions"><button class="tisse" type="button" data-ajout="hue-man"><span>Mettre dans le sac</span></button><button class="lien" type="button" data-fiche>Choisir ma pointure</button></p></div></article>
+    <article class="temps t3"><div><h2><span>Deux signatures</span> <span>au talon.</span></h2><p>Pharrell Williams à gauche, le trèfle adidas à droite.</p></div></article>
+    <article class="temps t4"><div><h2><span>Mousse blanche,</span> <span>blocs noirs.</span></h2><p>adidas × Pharrell Williams NMD « HUE MAN », pointure 44.</p><p class="actions"><button class="tisse" type="button" data-ajout="hue-man"><span>Mettre dans le sac</span></button><button class="lien" type="button" data-fiche>La tourner en 3D</button></p></div></article>
   </section>
 
   <section id="portes">
@@ -58,29 +59,40 @@
       <h2>Poussez une porte.</h2>
       <div class="prisme" id="prisme">
         <article class="face"><h3>Vêtements</h3><img src="assets/images/rayon-vetements.webp" alt="Une housse noire PCS., zip rouge" loading="lazy" decoding="async" width="640" height="800"><p>Encore sous housse, pour l'instant.</p><a class="tisse" data-wa="0"><span>Demander à les voir</span></a></article>
-        <article class="face"><h3>Chaussures</h3><img src="assets/images/paire.webp" alt="La paire HUE MAN, orange" loading="lazy" decoding="async" width="900" height="760"><p>La HUE MAN est là, prête à partir.</p><button class="tisse" type="button" data-ajout="hue-man"><span>Mettre dans le sac</span></button></article>
         <article class="face"><h3>Accessoires</h3><img src="assets/images/rayon-accessoires.webp" alt="Un pochon blanc PCS., cordon rouge" loading="lazy" decoding="async" width="640" height="800"><p>Le pochon est encore fermé.</p><a class="tisse" data-wa="2"><span>Demander à les voir</span></a></article>
       </div>
-      <div class="points" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="points" aria-hidden="true"></div>
     </div>
   </section>
 
+  <section id="paires">
+    <h2>Toutes les paires.</h2>
+    <p class="note">Touchez une paire pour la prendre en main et la tourner en 3D. Un doute sur un détail ? Demandez les vraies photos avant de commander.</p>
+    <div class="tri"><div><b id="tri-t0">Catégorie</b><div class="choix" id="tri-cat" role="group" aria-labelledby="tri-t0"></div></div><div><b id="tri-t1">Marque</b><div class="choix" id="tri-marque" role="group" aria-labelledby="tri-t1"></div></div><div><b id="tri-t2">Pointure</b><div class="choix" id="tri-pointure" role="group" aria-labelledby="tri-t2"></div></div></div>
+    <p class="combien" id="tri-n" role="status" aria-live="polite"></p>
+    <ul class="penderie" id="penderie"></ul>
+    <p class="rien" id="tri-rien" hidden>On peut vous la chercher. <a class="lien" target="_blank" rel="noopener" href="https://wa.me/2290166025312">Demander sur WhatsApp</a></p>
+  </section>
+
   <section id="vrai">
-    <h2>La vraie paire, sans retouche.</h2>
-    <p class="note">Le modèle 3D est fabriqué à partir de ces photos. Si vous voyez une différence, ce sont les photos qui ont raison.</p>
-    <div class="corde" id="corde" tabindex="0" aria-label="Photos de la paire, à faire défiler">
-      <figure><button type="button"><img src="assets/images/photo-2.webp" alt="La paire vue de trois quarts" loading="lazy" decoding="async" width="750" height="1000"></button></figure>
-      <figure><button type="button"><img src="assets/images/photo-7.webp" alt="Les mots HUE et MAN brodés sur le dessus" loading="lazy" decoding="async" width="750" height="1000"></button></figure>
-      <figure><button type="button"><img src="assets/images/photo-6.webp" alt="Les deux talons : Pharrell Williams et le trèfle adidas" loading="lazy" decoding="async" width="750" height="1000"></button></figure>
-      <figure><button type="button"><img src="assets/images/photo-5.webp" alt="La maille et la cage noire de tout près" loading="lazy" decoding="async" width="750" height="1000"></button></figure>
-      <figure><button type="button"><img src="assets/images/photo-3.webp" alt="La paire vue de profil" loading="lazy" decoding="async" width="750" height="1000"></button></figure>
+    <h2>De tout près.</h2>
+    <p class="note">Le grain, les coutures, les talons. Ces vues sont tirées de nos modèles 3D ; avant de commander, demandez les photos de votre paire sur WhatsApp.</p>
+    <div class="corde" id="corde" tabindex="0" aria-label="Les paires de tout près, à faire défiler">
+      <figure><button type="button"><img src="assets/images/studio-1.webp" alt="Converse × Comme des Garçons Chuck 70 Hi PLAY, de trois quarts" loading="lazy" decoding="async" width="900" height="900"><span>Chuck 70 Hi PLAY</span></button></figure>
+      <figure><button type="button"><img src="assets/images/studio-2.webp" alt="Nike Air Max 97, les vagues et la semelle verte" loading="lazy" decoding="async" width="900" height="900"><span>Air Max 97</span></button></figure>
+      <figure><button type="button"><img src="assets/images/studio-3.webp" alt="Vans Style 36 Checkerboard, le damier tagué de rouge" loading="lazy" decoding="async" width="900" height="900"><span>Style 36 Checkerboard</span></button></figure>
+      <figure><button type="button"><img src="assets/images/studio-4.webp" alt="Nike Flight Squad Cork, le grain du liège" loading="lazy" decoding="async" width="900" height="900"><span>Flight Squad « Cork »</span></button></figure>
+      <figure><button type="button"><img src="assets/images/studio-5.webp" alt="Vans Sk8-Hi Reissue Cap Pink, la fermeture éclair et la bande rose" loading="lazy" decoding="async" width="900" height="900"><span>Sk8-Hi Reissue Cap « Pink »</span></button></figure>
+      <figure><button type="button"><img src="assets/images/studio-6.webp" alt="Nike Blazer Low 77 Jumbo, le grand swoosh rouge" loading="lazy" decoding="async" width="900" height="900"><span>Blazer Low '77 Jumbo</span></button></figure>
+      <figure><button type="button"><img src="assets/images/studio-7.webp" alt="adidas × Pharrell Williams NMD HUE MAN, vue du dessus" loading="lazy" decoding="async" width="900" height="900"><span>NMD « HUE MAN »</span></button></figure>
+      <figure><button type="button"><img src="assets/images/studio-8.webp" alt="Jordan Son of Mars Low, les deux talons" loading="lazy" decoding="async" width="900" height="900"><span>Son of Mars Low</span></button></figure>
     </div>
   </section>
 
   <section id="comment">
     <h2>Du cordon à chez vous.</h2>
     <div class="etapes"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 60 C 140 60 150 210 300 210 S 460 60 620 60 S 800 230 940 230 S 1120 90 1210 90"/></svg>
-      <ol><li><b>Vous décrochez</b><span>La pièce tombe dans le sac, avec votre pointure.</span></li><li><b>Vous envoyez</b><span>Le message WhatsApp est déjà écrit. Il ne reste qu'à l'envoyer.</span></li><li><b>On confirme</b><span>La disponibilité, le prix et la remise se règlent ensemble, en privé.</span></li></ol></div>
+      <ol><li><b>Vous décrochez</b><span>La pièce tombe dans le sac, avec votre pointure.</span></li><li><b>Vous envoyez</b><span>Le message WhatsApp est déjà écrit. Il ne reste qu'à l'envoyer.</span></li><li><b>On confirme</b><span>La disponibilité et la remise se règlent ensemble, en privé.</span></li></ol></div>
   </section>
 
   <footer id="fin">
@@ -92,9 +104,9 @@
 
 <aside id="fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-nom" inert>
   <button class="fermer" type="button" id="raccrocher">Raccrocher la paire</button>
-  <div class="feuille"><p class="tourne" aria-hidden="true">Tournez-la avec le doigt</p><h2 id="fiche-nom">HUE MAN</h2><p id="fiche-marque"></p><p class="prix" id="fiche-prix"></p>
-    <fieldset><legend>Votre pointure</legend><div class="pilules" id="pilules"><i class="pilule" aria-hidden="true"></i></div><p class="aide">On vous confirme la disponibilité sur WhatsApp.</p></fieldset>
-    <button class="tisse" type="button" data-ajout="hue-man"><span>Mettre dans le sac</span></button></div>
+  <div class="feuille"><p class="tourne" aria-hidden="true">Faites-la tourner</p><img id="fiche-img" alt="" width="480" height="760"><h2 id="fiche-nom">HUE MAN</h2><p id="fiche-marque"></p><p class="prix" id="fiche-prix"></p>
+    <fieldset><legend>Votre pointure</legend><div class="pilules" id="pilules"><i class="pilule" aria-hidden="true"></i></div><p class="aide" id="fiche-aide"></p></fieldset>
+    <button class="tisse" type="button" data-ajout="hue-man"><span>Mettre dans le sac</span></button><a class="lien" id="vraies" target="_blank" rel="noopener" href="https://wa.me/2290166025312">Demander les vraies photos</a></div>
 </aside>
 
 <aside id="sac" role="dialog" aria-modal="true" aria-labelledby="sac-titre" inert>

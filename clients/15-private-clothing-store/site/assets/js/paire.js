@@ -1,5 +1,7 @@
 // PCS. · LA PAIRE : la forme construite pièce par pièce (_outils/modele.py), et ses matières calculées par la carte graphique.
 // Rien n'est une photo étirée : la maille, la mousse, le cordon et la broderie sont des motifs qui se répètent, nets à toute distance.
+import { lireListe, silhouette, trier } from './forme.js?v=20261223b';
+import { cuire, auFil } from './soulier.js?v=20261223b';
 const N = 11, DEG = Math.PI / 180;
 
 export async function lire(url) {
@@ -16,10 +18,10 @@ export async function lire(url) {
   return g;
 }
 
-function assembler(T, l, haut) {
+export function assembler(l, haut) {
   const nv = l.reduce((a, g) => a + g.nv, 0), ni = l.reduce((a, g) => a + g.ni, 0), P = new Float32Array(nv * 3), M = new Int8Array(nv * 3), U = new Float32Array(nv * 2), A = new Uint8Array(nv * 2), I = new Uint32Array(ni); let v = 0, i = 0;
   for (const g of l) { P.set(g.pos, v * 3); M.set(g.nor, v * 3); U.set(g.uv, v * 2); A.set(g.am, v * 2); for (let k = 0; k < g.ni; k++) I[i + k] = g.idx[k] + v; v += g.nv; i += g.ni; }
-  for (let k = 1; k < P.length; k += 3) P[k] -= haut; const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(M, 3, true)); g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.setAttribute('am', new T.BufferAttribute(A, 2)); g.setIndex(new T.BufferAttribute(I, 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g;
+  for (let k = 1; k < P.length; k += 3) P[k] -= haut; return { P, M, U, A, I };
 }
 
 // ── les motifs : rouge = nuance, vert = relief, bleu = seconde couleur. Chacun se répète sans couture sur son carreau.
@@ -54,11 +56,6 @@ void main() { vec3 c = vec3(.5, .5, 0.); vec2 q = u;
 const MATIERES = [['#f0801c', '#7a2e05', .0632, .0684, .00085, .88], ['#f4f4f1', '#cfcfc9', .200, .200, .00420, .74], ['#f1f1ec', '#f1f1ec', .060, .060, .00006, .55], ['#1b1c1f', '#1b1c1f', .050, .050, .00010, .56], ['#d98f12', '#17130d', 1, .0520, .00110, .74],
   ['#f7f6f2', '#c9c7c0', .0420, .0420, .00070, .62], ['#d8841f', '#8a4a0c', .0600, 1, .00050, .92], ['#ffffff', '#ffffff', .050, .050, .00012, .50], ['#c4620f', '#5a2204', .0632, .0684, .0007, .95], ['#eceae4', '#cfcdc6', .120, .120, .0030, .60], ['#3a2c26', '#3a2c26', .08, .08, .0003, .95]];
 
-function peindre(T, r, taille) {
-  const rt = new T.WebGLArrayRenderTarget(taille, taille, N, { depthBuffer: false, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, anisotropy: 8 });
-  const m = new T.ShaderMaterial({ uniforms: { uK: { value: 0 } }, vertexShader: 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: MOTIFS, depthTest: false, depthWrite: false, toneMapped: false }), q = new T.Mesh(new T.PlaneGeometry(2, 2), m), s = new T.Scene(), c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); q.frustumCulled = false; s.add(q); const avant = r.getRenderTarget();
-  for (let k = 0; k < N; k++) { m.uniforms.uK.value = k; r.setRenderTarget(rt, k); r.render(s, c); } r.setRenderTarget(avant); m.dispose(); q.geometry.dispose(); return rt.texture;
-}
 
 export function matiere(T, motifs, cuir) {
   const lin = h => new T.Color(h), U = { uMat: { value: motifs }, uCuir: { value: cuir }, uA: { value: MATIERES.map(m => lin(m[0])) }, uB: { value: MATIERES.map(m => lin(m[1])) }, uP: { value: MATIERES.map(m => new T.Vector4(m[2], m[3], m[4], m[5])) } };
@@ -75,8 +72,15 @@ export function matiere(T, motifs, cuir) {
 
 // la paire prête à poser : la forme de chaque pied, sa matière, et la hauteur retirée pour que l'origine soit au milieu
 export const HAUT = .22;
+// lire et assembler les deux pieds : du calcul pur, fait dans le fil à part (lecteur.js)
+export async function lirePaire(base, V) {
+  const [f, lh, lm, l1, l2] = await Promise.all([lire(base + 'forme.bin' + V), lire(base + 'hue.bin' + V), lire(base + 'man.bin' + V), lireListe(base + 'loin-hue.bin' + V), lireListe(base + 'loin-man.bin' + V)]);
+  return [[lh, l1], [lm, l2]].map(([l, x]) => { const g = assembler([f, l], HAUT); return { ...g, I: trier(g.P, g.I), loin: trier(g.P, x), sil: silhouette(g.P, x) }; });
+}
 export async function chargerPaire(T, r, base, { fin = 512, pas = () => {} } = {}) {
-  const V = new URL(import.meta.url).search, image = n => new T.TextureLoader().loadAsync(base + n + V).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; pas(); return t; }), forme = n => lire(base + n + V).then(g => { pas(); return g; });
-  const [f, lh, lm, ch, cm] = await Promise.all([forme('forme.bin'), forme('hue.bin'), forme('man.bin'), image('cuir-hue.webp'), image('cuir-man.webp')]); const motifs = peindre(T, r, fin);
-  return { hue: { g: assembler(T, [f, lh], HAUT), m: matiere(T, motifs, ch) }, man: { g: assembler(T, [f, lm], HAUT), m: matiere(T, motifs, cm) } };
+  const V = new URL(import.meta.url).search, abs = new URL(base, location.href).href, image = n => new T.TextureLoader().loadAsync(base + n + V).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; pas(); return t; });
+  const pieds = auFil({ paire: abs, version: V }).catch(() => lirePaire(abs, V)).then(p => { pas(); pas(); pas(); return p; }), [[h, m], ch, cm, motifs] = await Promise.all([pieds, image('cuir-hue.webp'), image('cuir-man.webp'), cuire(T, r, fin, N, MOTIFS)]);
+  const pied = (d, cuir) => { const g = new T.BufferGeometry(), at = (n, a, k, norme) => g.setAttribute(n, new T.BufferAttribute(a, k, norme)); at('position', d.P, 3); at('normal', d.M, 3, true); at('uv', d.U, 2); at('am', d.A, 2); g.setIndex(new T.BufferAttribute(d.I, 1)); g.computeBoundingSphere(); g.computeBoundingBox();
+    const lo = new T.BufferGeometry(); for (const n in g.attributes) lo.setAttribute(n, g.attributes[n]); lo.setIndex(new T.BufferAttribute(d.loin, 1)); lo.boundingSphere = g.boundingSphere; lo.boundingBox = g.boundingBox; const o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(d.sil.P, 3)); o.setIndex(new T.BufferAttribute(d.sil.I, 1)); return { g, loin: lo, sil: o, m: matiere(T, motifs, cuir) }; };
+  return { hue: pied(h, ch), man: pied(m, cm) };
 }
