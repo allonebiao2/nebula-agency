@@ -32,3 +32,19 @@ Mesuré ainsi : les oiseaux étaient au niveau du froissement des feuilles, 10 c
 ## Découper des prises en un fichier par famille
 Les morceaux (pas, passages, grincements) sont séparés par du **silence pur** dans un seul MP3 ; la page les retrouve en
 lisant le silence (blocs de 10 ms sous 0,0012). Aucune table de positions, et le retard d'encodage du MP3 ne gêne pas.
+
+## Remplacer des bruits calculés par de vraies prises (2026-12-24)
+- **Choisir sans télécharger** : depuis la page Pixabay ouverte dans Chrome, `fetch` des autres pages de recherche, puis `decodeAudioData`
+  sur `sources.src` : durée, bruit de fond, nombre d'attaques, spectrogramme de douze candidats sur une seule capture. On ne télécharge que les
+  retenus. Écarter `isAiGenerated` et `hasYoutubeContentId`. Préférer un fichier avec **plusieurs prises** (dix frappes, huit filets) : jamais
+  deux fois le même son de suite.
+- ⚠️ **Mesurer aussi sur un petit haut-parleur** (tout ce qui est au-dessus de 300 Hz) : une vraie frappe de ballon vibre à 80 Hz, un
+  téléphone n'en rend presque rien (-29 dB contre -13 pour un filet). Remède : accorder un peu plus haut, saturer doucement le grave pour créer
+  des harmoniques, relever 420 Hz. Gain : 10 dB au téléphone.
+- **Banc d'écoute fiable** : un `AudioWorklet` branché après le compresseur, sur une page vide qui ne charge que le module son. Mesurer pendant
+  que la 3D tourne donne des zéros (la page se fige, le bruit est passé avant la mesure).
+- Un compresseur final efface les différences de force : un choc fort et un choc mou sortaient au même niveau. Baisser les gains AVANT lui.
+- **Boucle MP3 sans couture** : écrire la fin avant le début et le début après la fin (0,5 s), puis `loopStart` / `loopEnd` au milieu ; le retard
+  d'encodage ne s'entend plus. Deux lectures à deux vitesses (1 et 0,83) : la mer ne se répète pas.
+- Les bruits calculés restent dans le code : ils jouent si la prise n'arrive pas.
+- ⚠️ Juste après une publication Cloudflare, un fichier NEUF peut manquer quelques secondes : relire le contenu servi avant de conclure.
