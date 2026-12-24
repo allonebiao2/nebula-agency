@@ -21,3 +21,13 @@ Claquement de doigts pour ajouter au panier : « peut-être après ».
 - ⚠️ Les photos viennent de **boutiques en ligne** : droits à elles, et ce ne sont pas les paires vendues. Le site écrit « Photo du modèle. La paire vendue peut être un peu différente. » À remplacer par les photos de Tupac avant la mise en ligne définitive. Elles ne sont **pas dans git** (dépôt public).
 - La photo de l'Era à damier est petite (398 px).
 - Pièges appris : `_memoire/apprentissages/2026-12-24-iphone-fiche-qui-glisse.md`.
+
+## 24/12, 22 h 38 puis nuit : la main ne marchait pas sur l'iPhone d'une amie
+- Mongazi : « ça ne fonctionnait pas et ça lui a écrit un texte […] identifie et corrige », puis « il faut qu'on puisse l'ouvrir
+  aussi sur un autre navigateur […] il doit pouvoir marcher sur Chrome etc. ».
+- Reproduit ici : avant iOS 17 et dans Chrome sur iPhone, l'ouvrier plantait à tous les coups ; puis 22 Mo repartaient ; une seule
+  coupure donnait son message, écrit par-dessus le prix. **La cause exacte sur SON téléphone n'est pas prouvée** : si ça échoue
+  encore, la carte noire donne un code à photographier.
+- Corrigé, et contrôlé dans les moteurs de Safari, Firefox et Chrome : `_memoire/apprentissages/2026-12-24-mediapipe-tous-les-navigateurs.md`.
+- Au passage : question « quel service vendre avec le suivi de main ? ». Conseillé : l'**essayage de bijoux et de montres** sur la
+  main (catalogue + essayage, 150 000 F proposés, prix à valider), à montrer à BIMF Store et ABD SHOP CHIC. Démo d'une bague : attend son oui.

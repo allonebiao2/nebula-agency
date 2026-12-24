@@ -3,10 +3,10 @@
     python _outils/essai_main.py            construire
     python _outils/essai_main.py servir     construire puis servir sur http://127.0.0.1:8792
 Publier : wrangler pages deploy _main/_dist --project-name private-clothing-store --branch essai-main --commit-dirty=true"""
-import re, shutil, subprocess, sys
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 import distribuer as D
-R = Path(__file__).resolve().parent.parent; SRC = R / "_main"; OUT = SRC / "_dist"; MP = R.parent.parent / "labobine/vendor/mediapipe-1.2.0"; VER = "20261224m6"
+R = Path(__file__).resolve().parent.parent; SRC = R / "_main"; OUT = SRC / "_dist"; MP = R.parent.parent / "labobine/vendor/mediapipe-1.2.0"; VER = "20261224m7"
 if OUT.exists(): shutil.rmtree(OUT)
 shutil.copytree(D.SITE, OUT)
 avant = re.search(r"app\.css\?v=(\w+)", (OUT / "index.html").read_text("utf-8")).group(1)
@@ -15,7 +15,7 @@ def corriger(f, L):
     for a, b in L:
         assert s.count(a) == 1, (f, s.count(a), a[:90]); s = s.replace(a, b)
     p.write_text(s, "utf-8", newline="")
-corriger("assets/js/main.js", [("if (q.has('capture') || q.has('essai')) window.S = s;", "window.S = s;")])
+corriger("assets/js/main.js", [("if (q.has('capture') || q.has('essai')) window.S = s;", "window.S = s; window.ICI = () => ici;")])
 corriger("assets/js/scene.js", [
     # la paire tenue : un décalage (p), une taille (e), un balancement (r), rappelés par des ressorts
     ("  function lentille(dt) {", """  const tenue = { p: V3(), v: V3(), but: null, e: 1, r: 0, i: 0 }, _t = V3();
@@ -30,14 +30,20 @@ corriger("assets/js/scene.js", [
     ("    zoom(z, sec) {", "    tenir(x, y) { const k = (dist - .6) / dist; (tenue.but ||= V3()).set((x - .5) * Wv * k, -ty + .03 + (.5 - y) * vueH(), .95); refaire = 3; repos = 0; }, lacherMain() { tenue.but = null; }, tenue,\n    zoom(z, sec) {"),
 ])
 shutil.copy(SRC / "geste.css", OUT / "assets/geste.css")
-for f in ("geste.js", "oeil.js"): (OUT / "assets/js" / f).write_text((SRC / f).read_text("utf-8").replace("VERSION", VER), "utf-8", newline="")
+# MediaPipe envoie un relevé d'usage à Google toutes les 60 s (odml.pa.googleapis.com). La page promet « rien n'est envoyé » : on le coupe (licence Apache 2.0, modification permise et dite ici)
+b = (MP / "vision_bundle.mjs").read_text("utf-8"); a = 'flush(t,e){if(this.error)'; assert b.count(a) == 1 and b.count("https://") == 1; b = b.replace(a, "flush(t,e){this.i=[];t?.();return;if(this.error)").replace("https://odml.pa.googleapis.com/v1/log", "")
+# Le détecteur part en morceaux de 2 Mo : Cloudflare Pages ne sait pas reprendre un fichier coupé, et une connexion qui saute ne doit coûter qu'un morceau
+(OUT / "assets/mp/wasm").mkdir(parents=True); shutil.copy(MP / "LICENSE.txt", OUT / "assets/mp"); shutil.copy(SRC / "temoin.jpg", OUT / "assets/mp"); PARTS = {}; PAS = 2_000_000
+for src, nom in [(SRC / "modeles/hand_landmarker.task", "hand_landmarker.task")] + [(f, "wasm/" + f.name) for f in sorted((MP / "wasm").iterdir())]:
+    o = src.read_bytes(); L = [o[i:i + PAS] for i in range(0, len(o), PAS)]; PARTS[nom] = [len(x) for x in L]
+    for i, x in enumerate(L): (OUT / "assets/mp" / (re.sub(r"\.(\w+)$", rf".{i}.\1", nom) if len(L) > 1 else nom)).write_bytes(x)
+(OUT / "assets/mp/vision_bundle.mjs").write_text("/* MediaPipe Tasks Vision 1.2.0, Apache 2.0, modifié par NEBULA : relevé d'usage coupé */\n" + b, "utf-8", newline="")
+for f in ("geste.js", "oeil.js"): (OUT / "assets/js" / f).write_text((SRC / f).read_text("utf-8").replace("VERSION", VER).replace("MORCEAUX", json.dumps(PARTS, separators=(",", ":"))), "utf-8", newline="")
 corriger("index.html", [("</head>", f'<link rel="stylesheet" href="/assets/geste.css?v={avant}"></head>'), ("</body>", f'<script type="module" src="/assets/js/geste.js?v={avant}"></script></body>')])
 for p in OUT.rglob("*"):
     if p.suffix in (".js", ".html", ".css"):
         s = p.read_text("utf-8")
         if avant in s: p.write_text(s.replace(avant, VER), "utf-8", newline="")
-(OUT / "assets/mp/wasm").mkdir(parents=True); shutil.copy(MP / "vision_bundle.mjs", OUT / "assets/mp"); shutil.copy(MP / "LICENSE.txt", OUT / "assets/mp"); shutil.copy(SRC / "modeles/hand_landmarker.task", OUT / "assets/mp")
-for f in (MP / "wasm").iterdir(): shutil.copy(f, OUT / "assets/mp/wasm")
 (OUT / "_headers").write_text(D.ENTETES.replace("camera=()", "camera=(self)").replace("/*\n", "/*\n  X-Robots-Tag: noindex\n", 1), "utf-8"); (OUT / "404.html").write_text(D.PAGE_404, "utf-8")
 for f in ("geste", "oeil", "scene", "main"): subprocess.run(["node", "--check", "--input-type=module"], input=(OUT / f"assets/js/{f}.js").read_bytes(), check=True)
 print("prêt :", sum(1 for p in OUT.rglob("*") if p.is_file()), "fichiers,", round(sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file()) / 1e6, 1), "Mo")
