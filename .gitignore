@@ -193,3 +193,11 @@ clients/09-au-braise-dor/imprimer/
 monde/_outils/modeles/
 clients/14-maryse/site/assets/son/*.mp3
 clients/15-private-clothing-store/site/assets/son/*.mp3
+
+# Teaser PCS. (client 15) : rendus, son et captures se refont par les scripts de _teaser/
+clients/15-private-clothing-store/_teaser/animatic/
+clients/15-private-clothing-store/_teaser/rendu/
+clients/15-private-clothing-store/_teaser/ecran/
+clients/15-private-clothing-store/_teaser/*.wav
+clients/15-private-clothing-store/_teaser/voix/
+clients/15-private-clothing-store/_teaser/*.mp4

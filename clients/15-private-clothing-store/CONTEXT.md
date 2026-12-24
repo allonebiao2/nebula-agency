@@ -17,6 +17,9 @@ Son e-mail est dans la fiche de commande, jamais ici (dépôt public).
   coup (`modulepreload`) ; 36 s vues une fois, réseau de Cotonou au plus mal. ⚠️ Un nouveau fichier JS s'ajoute à cette liste.
 - En local : `python _outils/servir.py 8797` puis http://localhost:8797/ · contrôler en ligne : `python _outils/qc.py https://apercu.private-clothing-store.pages.dev [lot]`
 - **Noms, pointures, prix en F CFA** : `_outils/catalogue.json`, seule source, puis `python _outils/catalogue.py` (écrit `paires.js`).
+- **Étiquettes et talons nets de tout près (24/12, `?v=20261224b`, en ligne)** : `_outils/fines.py` refait chaque étiquette en grande image à part, chargée
+  quand la fiche s'ouvre ; la fiche a les vues De côté, Derrière, Dessus, Étiquettes et le zoom. Contrôles `qc.py fiche` et `fichepc` en plus (316 verts en tout).
+- **TEASER TIKTOK (24/12)** : 23,75 s, 9:16, 4K, 60 images par seconde, tout en 3D, voix off et double appel (« PCS » et « MAGASIN »). Tout vit dans `_teaser/` (voir plus bas, « Le teaser »).
 - 🙋 **Attend Mongazi** : l'essai sur son vrai téléphone, et l'envoi du lien à Eliézer.
 - 🙋 **Attend Eliézer** : le prix de la Vans Style 36, la pointure des deux Vans Sk8-Hi, la validation des 16 paires en 3D, leur état,
   les photos de ses vraies paires et des autres pièces (en « Document »), adresse et Maps, liens des réseaux, tester le numéro.
@@ -57,3 +60,16 @@ Musique au premier toucher et bruitages synthétisés. Référence : `nebula-ape
 - Sa phrase est posée dans la lettre la plus proche de la sienne (son image fait 15 px de haut) : s'il a le fichier d'origine, le mettre.
 - Les housses et pochons sont des emballages dessinés, jamais présentés comme ses articles (« arrivent »).
 - MP3 hors git (licence Pixabay). L'affiche mène à l'adresse publique : ne l'imprimer qu'une fois le site publié.
+
+## Le teaser (`_teaser/`)
+- **Ce que c'est** : le film est un programme. `film.js` = les plans, comptés en temps de musique (1 temps = 0,594 s, 32 temps, 19,008 s) ;
+  `moteur.js` = caméra, lumières, argile, fils de fer, chaussure démontée en 49 pièces, flou de mouvement ; `son.py` = la musique du site
+  (`site/assets/son/private.mp3`, calée pour que sa chute tombe à 4,75 s) et un bruit par geste ; `ecran.py` = les captures du vrai catalogue pour le téléphone.
+- **Refaire** : serveur `python _outils/servir.py 8797`, puis `python _teaser/ecran.py 44` (une seule fois), `python _teaser/son.py`,
+  `python _teaser/rendre.py film --l 2160 --n 4 --dossier rendu`, puis `python _teaser/assembler.py`.
+  Regarder avant : `python _teaser/rendre.py planche essai.jpg 0,1.2,3.5 --l 400 --n 4`.
+- ⚠️ `rendre.py` ouvre un navigateur neuf à chaque plan (sinon le PC manque de mémoire au milieu) et reprend où il s'est arrêté :
+  **vider `rendu/` après avoir changé un plan**, sinon l'ancien morceau reste. Ne rien lancer d'autre de lourd en même temps.
+- **Ce qu'il montre est vrai** : nos modèles 3D, le vrai catalogue, le vrai prix de l'Air Max 97 (6 000 F, pointure 40). Si ce prix change, refaire les plans 26 à 32.
+- L'appel est « COMMENTE « PCS » ET REÇOIS LE CATALOGUE » : l'adresse d'aperçu n'est pas la définitive, donc elle n'apparaît pas.
+- Référence décortiquée : `_studio-video/references/CHAUSSURE-3D-DEVOILEE.md`. MP4 et WAV hors git.
