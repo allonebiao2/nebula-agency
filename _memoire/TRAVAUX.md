@@ -62,6 +62,12 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 | 14 | Boutique 3D d'habits « La cour de lumière » (lieu neuf à sa marque, ombres des claustras au vrai soleil de Cotonou, lampes le soir), pièces en « tour » de vraies images, Olivia qui accueille et tient le stock, WhatsApp puis Mobile Money · OFFERTE | Olivia · WE ARE EVERYONE | ses vidéos et sa liste (15-16/12), les 4 images ChatGPT du lieu (Mongazi) | ouverture visée le mer. 23/12 |
 | 15 | Catalogue 3D « le vestiaire privé » : prêt en local, à publier après accord, paire 3D à valider par lui | Eliézer · PCS. | prix, pointures, photos des autres pièces |  |
 
+## 🔜 Vague 6
+
+| Rang | Travail | Client | Ce qu'il faut | Échéance |
+|---|---|---|---|---|
+| 16 | Vitrine premium immersive : voyage 3D dans SON univers, d'après ses réponses et ses références | Client américain (recommandé par un ami de Mongazi) | ses réponses au formulaire (parties 1 à N reçues sur WhatsApp) et ses photos et vidéos en Document, à poser dans nebula-apercus/client-usa/_sources (dépôt privé) |  |
+
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
 |---|---|---|---|

@@ -89,6 +89,12 @@
    "travail": "Catalogue 3D « le vestiaire privé » : prêt en local, à publier après accord, paire 3D à valider par lui",
    "besoin": "prix, pointures, photos des autres pièces",
    "echeance": ""
+  },
+  {
+   "client": "Client américain (recommandé par un ami de Mongazi)",
+   "travail": "Vitrine premium immersive : voyage 3D dans SON univers, d'après ses réponses et ses références",
+   "besoin": "ses réponses au formulaire (parties 1 à N reçues sur WhatsApp) et ses photos et vidéos en Document, à poser dans nebula-apercus/client-usa/_sources (dépôt privé)",
+   "echeance": ""
   }
  ],
  "livres": [
