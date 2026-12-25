@@ -66,7 +66,7 @@ dans `nebula-apercus/PLAN-APERCUS-25-11.md`.
 
 | Rang | Travail | Client | Ce qu'il faut | Échéance |
 |---|---|---|---|---|
-| 16 | Vitrine premium immersive : voyage 3D dans SON univers, d'après ses réponses et ses références | Client américain (recommandé par un ami de Mongazi) | ses réponses au formulaire (parties 1 à N reçues sur WhatsApp) et ses photos et vidéos en Document, à poser dans nebula-apercus/client-usa/_sources (dépôt privé) |  |
+| 16 | Expérience 3D jouable (un stade, six gestes), en ligne en aperçu : à montrer aux deux amis de Mongazi, puis au client | Client américain (recommandé par un ami de Mongazi) | l'essai de Mongazi sur son téléphone, le test du numéro WhatsApp, l'accord écrit des parents pour les photos, le prix (détail : nebula-apercus/client-usa/CONTEXT.md, dépôt privé) |  |
 
 ## ✅ Livrés
 | Date | Client | Travail | Lien |
