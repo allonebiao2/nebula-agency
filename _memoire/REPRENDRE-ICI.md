@@ -1,11 +1,20 @@
 # REPRENDRE ICI
-## Point de reprise pour une session terminal · dernière mise à jour 2026-12-17
+## Point de reprise pour une session terminal · dernière mise à jour 2026-12-25
 
 > **À lire en premier** quand on ouvre une session sur ce dépôt.
 > Ce fichier dit où on en est, ce qui bloque, et par quoi commencer.
 > Il est mis à jour à chaque fin de session importante.
 
 ---
+
+> 🟢 **25/12 · CORRECTIONS DE MAXWELL ET DE DYLAN, EN LIGNE** → `_memoire/conversations/2026-12-25-corrections-ovrsz-et-dany-code.md`.
+> - **OVRSZ** (https://ovrsz.pages.dev) : « Wear it like you mean it » centré sous le nom, partout. **DANY CODE**
+>   (https://danycode.pages.dev) : « Cotonou » retiré, deux cartes de visite prêtes.
+> - ⏳ Mongazi envoie les deux messages. Dylan : ses liens Instagram, YouTube, LinkedIn **avant d'imprimer les cartes**, et
+>   son avis sur « On tourne américain, partout ». Maxwell : ses photos, quand il repasse au marché.
+> - **Nouvelle règle** : un travail fini et contrôlé se publie directement, sans demander (`_memoire/decisions.md`, 25/12).
+> - Le même jour : la vitrine NEBULA (`2026-12-25-vitrine-nebula-vue-eclatee.md`) et l'expérience 3D du client américain
+>   (`2026-12-25-client-americain-experience-3d.md`), toutes deux en ligne. Le 24/12 : PCS. (`2026-12-24-pcs-*.md`).
 
 > 🟣 **17/12 · TIKTOK NEBULA, les vidéos A et B de la boutique INA** → `_memoire/conversations/2026-12-17-teaser-ina-et-video-b.md`.
 > - B « Le pot qui reste » (voix refaite, 93 % des mots compris) : Mongazi la publie le 17/12 à 19 h 30 ; A « Le test de

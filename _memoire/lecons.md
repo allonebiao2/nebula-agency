@@ -3211,3 +3211,15 @@ trompe : quand on connaît le texte, on l'entend toujours. Détail : `_memoire/a
 Lu dans ses règles : « Contenu généré par IA » dès qu'une voix ou une image IA a l'air vraie (nos voix ElevenLabs en
 sont), et « Divulgation du contenu commercial → Votre marque » dès qu'on vend. TikTok écrit que ni l'un ni l'autre ne
 réduit la diffusion ; sans eux, retrait possible ou sortie de « Pour toi ». Détail : `_knowledge/tiktok/ALGORITHME.md`.
+
+### 2026-12-25 · Un nom et sa devise sont UN objet, pas deux textes (OVRSZ)
+La devise était décalée de 82 px à l'accueil et de 638 px dans le lookbook, parce que le nom et la phrase étaient placés
+chacun de leur côté. Un seul bloc, centré, réutilisé partout. ⚠️ L'interlettrage (`letter-spacing`) laisse un blanc après la
+dernière lettre : l'annuler par une marge négative de la même valeur, et mesurer sur l'encre, pas sur la boîte du texte.
+
+### 2026-12-25 · Une enseigne 3D posée au ras du mur est mangée par le mur (OVRSZ)
+L'enseigne était à -2,3 et les lattes montaient à -2,295 : elles la hachaient. Toujours l'avancer nettement devant le décor.
+
+### 2026-12-25 · Le numéro personnel d'un client ne va pas dans ce dépôt (DANY CODE)
+Ce dépôt est public. Une carte de visite personnelle porte un numéro privé : il se range dans `_sources/` (ignoré par git), le
+script le lit là, et la carte fabriquée est ignorée aussi. Avant l'envoi, chercher le numéro dans ce qui part.

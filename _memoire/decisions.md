@@ -993,3 +993,13 @@ Décisions de Mongazi pendant le sprint des fêtes : ne vendre que ce que Claude
 qualité ; obtenir l'action sans forcer ; rebondir sur « trop cher » (`_memoire/prospection/VENDEUR.md`). Prix délégués :
 Catalogue immersif 3D 100 000 F, Catalogue payé moitié au démarrage, moitié à la validation. Toute réalisation devient un voyage
 en 3D au défilement, unique par client (`_memoire/procedure-vitrine/DIRECTION-ARTISTIQUE.md` § 0 bis).
+
+## 2026-12-25 · Un travail fini se publie directement (Mongazi)
+
+« J'ai déjà dit de ne plus me demander après, quand tu termines un travail. Publie directement. » Dès qu'un travail est fini et
+contrôlé : sauvegarde, envoi sur GitHub **et mise en ligne sur Cloudflare**, sur le projet du client concerné, puis vérification de
+ce qui est vraiment servi. On ne demande avant que si c'est risqué. Si Claude Code bloque la mise en ligne, le dire en une ligne.
+
+**DANY CODE, le même jour** : Dylan se présente comme une maison de production créative, à l'international. Plus de « Cotonou »
+sur son site ni sur ses supports ; « On tourne américain, à Cotonou » devient « On tourne américain, partout » (mot choisi par
+Claude, à valider par Dylan). Deux cartes de visite : la maison et la sienne.

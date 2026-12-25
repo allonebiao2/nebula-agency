@@ -37,7 +37,7 @@
 - 🙋 **Mongazi : redémarrer le PC** (13/12) : son Chrome reste bloqué (un processus que seul un redémarrage libère ; Edge marche).
 - 🙋 **Jeton Workers AI** (`scripts/image_cf.py`) : 401 « Authentication error » le 12/12, à renouveler (droit Workers AI).
 - 🙋 **Dany Code · historique git** : les 4 MP3 Pixabay (musique de studio, bruitages) ont été poussés par erreur dans le commit public `37e2d32`, puis retirés du suivi ; ils restent dans l'historique. Réécrire l'historique ou non : décision de Mongazi (opération destructive).
-- 🙋 **Dany Code (Dylan)** : site EN LIGNE le 02/12 (https://danycode.pages.dev, `noindex`), à lui envoyer et à faire valider. Attendus de lui : ses originaux 4K et ses clips finis, les liens Instagram, YouTube, LinkedIn (aussi pour leurs logos sur ses deux cartes de visite du 25/12), l'accord écrit des personnes photographiées, la confirmation des formats proposés (clip, pub, film d'entreprise, événement, réseaux, portrait). 🤖 Refaire `evenement-ong` en 2x IA quand le quota Hugging Face revient (`preparer.py photos evenement-ong`). Renvoi : `clients/13-dany-code/CONTEXT.md`.
+- 🙋 **Dany Code (Dylan)** : ses corrections du 25/12 sont EN LIGNE (https://danycode.pages.dev, `noindex`), message à lui envoyer avec ses deux cartes de visite (⛔ pas d'impression avant ses liens). Attendus de lui : son avis sur « On tourne américain, partout », ses originaux 4K et ses clips finis, les liens Instagram, YouTube, LinkedIn (aussi pour leurs logos sur ses deux cartes de visite du 25/12), l'accord écrit des personnes photographiées, la confirmation des formats proposés (clip, pub, film d'entreprise, événement, réseaux, portrait). 🤖 Refaire `evenement-ong` en 2x IA quand le quota Hugging Face revient (`preparer.py photos evenement-ong`). Renvoi : `clients/13-dany-code/CONTEXT.md`.
 - 🤖 **CarEasy 229** : passe du 02/12 **publiée** (`fb7d30c5`). Reste la vague B (espace de Kanel) et les réponses de Kanel. Renvoi : `clients/12-careasy-229/CONTEXT.md` « 🔴 REPRENDRE ICI ».
 - 🙋 **CarEasy 229** : message à Kanel parti ? (8 prix, caution, 24 h, photos) · réécrire ou non l'historique git public (photos de la vague A aux plaques lisibles, commit `15431b5`) · Hugging Face PRO (9 $/mois) pour le vrai 2x.
 - ❓ **À trancher par Mongazi (25/11)** :
@@ -50,7 +50,7 @@
 - 🙋 **Semelle d'Afrik : 40 000 F attendus** (site ROUVERT le 02/12). Relances DOUCES dans Suivi : jeu. 03/12 15 h, mar. 08/12 note vocale, lun. 14/12, puis dormant ; prix qui bloque = repli 25 000 F en une fois. Recouper seulement sur ordre (rollback `386e0c77`). Renvoi : `_memoire/conversations/2026-12-03-semelle-relance-douce.md`.
 - ⏳ **Promos qui finissent** : Quesiah, ARIO, Highgameshop vendredi 27/11 au soir.
 - ⚡ **File des aperçus (24/11)** : `nebula-apercus/PLAN-APERCUS-25-11.md`. Prochain : Semelle Dafrik (5 captures de son
-  catalogue WhatsApp), puis BIMF Store (attend ses photos), Max · OVRSZ (vitrine offerte, attend ses pièces sur cintre).
+  catalogue WhatsApp), puis BIMF Store (attend ses photos), Max · OVRSZ (vitrine offerte, logo recalé en ligne le 25/12, attend ses photos quand il repasse au marché).
   Quesiah a répondu « mais ce prix » : paiement étalé proposé. Promos -20 % jusqu'au vendredi 27/11 au soir.
 - 🤖 **Remplacer les produits d'exemple de Highgameshop** par les siens dès qu'il les envoie.
 - 🤖 **Retirer jeudi 26/11 au matin** les aperçus sans réponse (maison-des-bijoux, ecrin-vert, purethnik, ademar) :

@@ -20,3 +20,10 @@ Mongazi a envoyé trois captures WhatsApp : « un à la fois ». Les deux sites 
 - **Un nom et sa devise sont UN objet, pas deux textes.** Centrer se mesure sur l'encre : `letter-spacing` laisse un blanc
   après la dernière lettre, il s'annule par une marge négative de la même valeur. Une texture 3D posée au ras d'un décor
   est mangée par lui : la mettre devant.
+
+## État au soir du 25/12
+- Les deux sites sont **en ligne**, contenu servi vérifié : OVRSZ `99cb61e8`, DANY CODE `54fb7490` (154 contrôles verts).
+- Deux messages WhatsApp prêts, remis à Mongazi. Les cartes de Dylan attendent ses liens avant l'impression.
+- Mongazi, en cours de route : « Publie directement », noté dans `_memoire/decisions.md`.
+
+Liens : [[_memoire/REPRENDRE-ICI|Reprendre ici]] · [[clients/13-dany-code/CONTEXT|DANY CODE]] · [[_memoire/lecons|Leçons]] · [[_memoire/decisions|Décisions]] · [[_memoire/journal/2026-12-25-journal|Journal du 25/12]]

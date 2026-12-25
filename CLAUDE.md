@@ -62,7 +62,7 @@
 - Images toujours en base64, jamais Google Drive CDN
 - Ne jamais modifier les liens WhatsApp sans confirmation
 - Toujours montrer les changements avant commit
-- **Sauvegarder sans demander** (Mongazi, 2026-12-25 : « fais-le toujours dorénavant quand tu termines ») : à la fin d'un travail contrôlé, commit + push dans `main`, seulement ses propres fichiers, après avoir vérifié qu'aucune clé ni donnée privée n'y est
+- **Sauvegarder ET publier sans demander** (Mongazi, 2026-12-25 : « ne plus me demander après, quand tu termines un travail. Publie directement ») : à la fin d'un travail contrôlé, commit + push dans `main` puis mise en ligne Cloudflare du projet concerné, et vérification de ce qui est servi (sauf risque réel : là, prévenir avant) ; seulement ses propres fichiers, après avoir vérifié qu'aucune clé ni donnée privée n'y est
 - Chaque client a son dossier dans /clients/
 - Assets organisés en images/ videos/ docs/
 - Clés API et secrets : uniquement dans `.env` local, jamais commités
