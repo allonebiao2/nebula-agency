@@ -62,7 +62,7 @@
 - Images toujours en base64, jamais Google Drive CDN
 - Ne jamais modifier les liens WhatsApp sans confirmation
 - Toujours montrer les changements avant commit
-- Jamais pusher sans validation de Mongazi
+- **Sauvegarder sans demander** (Mongazi, 2026-12-25 : « fais-le toujours dorénavant quand tu termines ») : à la fin d'un travail contrôlé, commit + push dans `main`, seulement ses propres fichiers, après avoir vérifié qu'aucune clé ni donnée privée n'y est
 - Chaque client a son dossier dans /clients/
 - Assets organisés en images/ videos/ docs/
 - Clés API et secrets : uniquement dans `.env` local, jamais commités
@@ -907,10 +907,9 @@ Après CHAQUE modification importante ou grande avancée :
    - Nouvelle technique → _memoire/apprentissages/
    - Décision prise → _memoire/decisions.md
    - Modification vitrine → CONTEXT.md du client
-3. Demander à Mongazi : « Voulez-vous que je sauvegarde cette avancée en mémoire ? »
-4. Attendre la confirmation puis commit + push
+3. Commit + push **sans demander** (Mongazi, 2026-12-25), puis le dire en une ligne
 
-Ne jamais terminer une session importante sans proposer la sauvegarde mémoire.
+Ne jamais terminer une session importante sans avoir sauvegardé.
 
 ### `CLAUDE.md` reste sous la limite de Claude Code (2026-09-16)
 `CLAUDE.md` est chargé **en entier** au début de chaque session. Au-delà de **150 000

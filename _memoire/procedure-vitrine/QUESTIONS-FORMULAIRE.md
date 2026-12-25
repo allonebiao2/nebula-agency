@@ -10,6 +10,15 @@ Le formulaire `nebula-agency.online` fournit (exemple Saeir Thiam) :
 > Le skill **parse** ces champs et en déduit un maximum **sans** reposer de questions inutiles.
 > Un brief additionnel (vocal/texte) peut **redéfinir l'ampleur** (ex : groupe multi-pôles).
 
+### 1 bis. Le nouveau questionnaire (vitrine v10, 2026-12-25)
+Le message WhatsApp commence par **« NOUVELLE COMMANDE · NEBULA AGENCY »** (point médian, plus de tiret). Blocs, dans l'ordre :
+présentation (nom, WhatsApp, commerce, ce qu'il vend, ville) · **JE COMMANDE** (services, prix, total) · **MON OBJECTIF** (ce qu'il
+veut, ce qui le bloque, ce qui doit changer dans trois mois) · **MES CLIENTS** (qui, d'où ils viennent) · **CE QUE JE VOUDRAIS**
+(ses mots, nombre de produits ou gestes, style, couleurs, plus, un modèle aimé) · **POUR DÉMARRER** (ce qu'il a déjà, ses pages,
+pour quand, quand il règle la moitié, comment il nous a connus). Pour un événement ou un mariage : date, lieu, invités, entrée.
+La phrase « Ce sera réussi si » et « Avec mes mots » sont à relire **avant** de choisir la direction. Source des questions :
+`00-nebula-agency/v10/_outils/src/questions.js`.
+
 ## 2. Ce que SEUL le client peut fournir (à demander sur WhatsApp, en parallèle)
 - Logo (idéalement 2 versions : claire/sombre, fond transparent)
 - Photos produits/réalisations (par catégorie)

@@ -1,7 +1,7 @@
-// Les portes. Chaque univers a la sienne : la grande porte NEBULA, l'écran du téléphone, l'entrée du magasin, l'arche de la scène, un tableau…
-// On voit déjà l'univers suivant à travers (deux images dans une, découpées au pochoir), on avance, on franchit le seuil, on y est.
+// La porte : un cadre de lumière à la taille d'un écran. On voit déjà le service suivant à travers (deux images dans une, découpées au pochoir),
+// on avance, on franchit le seuil, on y est.
 import { AdditiveBlending, AlwaysStencilFunc, BufferAttribute, BufferGeometry, DoubleSide, GLSL3, Group, Mesh, Quaternion, RawShaderMaterial, ReplaceStencilOp, Vector3 } from 'three';
-import { lin } from './matiere.js';
+import { lin } from './feuilles.js';
 import { borne, e, mix } from './mondes.js';
 /** le contour d'une ouverture, posée sur y = 0 : en arche ou droite */
 export const arche = (l, h, n = 28) => { const r = l / 2, P = [[-r, 0], [r, 0]]; for (let i = 0; i <= n; i++) { const a = Math.PI * i / n; P.push([r * Math.cos(a), h - r + r * Math.sin(a)]); } return P; };
@@ -17,7 +17,7 @@ export function porte({ forme, c = [0, 0, 0], ry = 0, lueur = '#cfe0ff', large =
   for (let i = 0; i < n; i++) { const j = (i + 1) % n, q = (k, s) => R.push(forme[k][0], forme[k][1], N[k][0], N[k][1], s); for (const [a, b] of [[-.12, 0], [0, 1]]) { q(i, a); q(i, b); q(j, a); q(j, a); q(i, b); q(j, b); } }
   const D = new Float32Array(R), nb = D.length / 5, p2 = new Float32Array(nb * 3), n2 = new Float32Array(nb * 3); for (let i = 0; i < nb; i++) { p2.set([D[i * 5], D[i * 5 + 1], 0], i * 3); n2.set([D[i * 5 + 2], D[i * 5 + 3], D[i * 5 + 4]], i * 3); } B.setAttribute('position', new BufferAttribute(p2, 3)); B.setAttribute('n', new BufferAttribute(n2, 3));
   const filet = new Mesh(B, new RawShaderMaterial({ glslVersion: GLSL3, side: DoubleSide, transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: U, vertexShader: TETE + 'uniform float uL; in vec3 position, n; out float d; void main(){ d = n.z; vec2 q = vec2(position.x * uOuv, position.y) + n.xy * n.z * uL; gl_Position = projectionMatrix * modelViewMatrix * vec4(q, position.z + .004, 1.); }', fragmentShader: 'precision highp float; in float d; out vec4 s; uniform float uI; uniform vec3 uC; void main(){ float a = d < 0. ? 1. + d / .12 : exp(-d * 5.) * .34 * (1. - d) + exp(-d * 60.) * .8; s = vec4(pow(uC, vec3(.4545)) * a * uI, 1.); }' }));
-  trou.layers.set(2); filet.renderOrder = 6; trou.frustumCulled = filet.frustumCulled = false; g.add(trou, filet); g.position.set(...c); g.rotation.y = ry; Object.assign(g, { U, trou, filet, forme, haut, demi });
+  trou.layers.set(2); trou.renderOrder = 5; filet.renderOrder = 6; trou.frustumCulled = filet.frustumCulled = false; g.add(trou, filet); g.position.set(...c); g.rotation.y = ry; Object.assign(g, { U, trou, filet, forme, haut, demi });
   /** k : ouverture (0 fermée, 1 grande ouverte) ; i : force du filet de lumière */
   g.ouvrir = (k, i) => { U.uOuv.value = Math.max(k, .0001); U.uI.value = i; filet.visible = i > .003; }; g.ouvrir(0, 0); return g;
 }
@@ -41,13 +41,3 @@ export function passer(q, A, g, S, B, dehors, dedans) {
   if (q > QC) { const v = borne((q - QC) / (1 - QC)), p0 = k * df * pente * 1.7 / QC * (1 - QC), v2 = v * v, v3 = v2 * v; z = (k * df + B.D * recul) * (2 * v3 - 3 * v2 + 1) + p0 * (v3 - 2 * v2 + v); const j = 1 - e(v, 0, 1); r.x *= j; r.y *= j; dedans.quat.copy(B.quat); }
   dedans.pos.set(r.x, r.y, z).applyQuaternion(B.quat).add(B.pos); dedans.d = B.D + z; return q >= QC;
 }
-// la porte de chaque univers : sa forme, sa place, l'objet qui la porte. battants = de vrais vantaux la cachent tant qu'elle est fermée
-export const PORTES = {
-  accueil: { forme: cadre(3.2, 5.6, .01), c: [0, .5, -.02], dans: m => m.portail, battants: true, lueur: '#bcd4ff' },
-  marche: { forme: cadre(2.17, 3.97, .28), c: [0, -1.985, .335], dans: m => m.o.cadre, large: .3 },
-  rue: { forme: arche(1.5, 2.35), c: [0, .1, -.29], large: .35 },
-  boutique: { forme: arche(1.9, 3.4), c: [0, .06, -3.36], large: .4, battants: true },
-  fete: { forme: arche(4.9, 4.35), c: [0, .42, -2.52], large: .6 },
-  jardin: { forme: arche(4.6, 4.6), c: [0, .03, -1.5], large: .5 },
-  scene: { forme: cadre(1.5, 1.85, .01), c: [0, -.925, .1], dans: m => m.o.cadre0, large: .2 },
-};

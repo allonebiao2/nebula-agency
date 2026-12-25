@@ -33,7 +33,7 @@ const ICONE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4
 
 export function ambiance({ musique, bruits = null, ton = () => 'toucher', volume = 0.3, couleur = "#fff", fond = "rgba(0,0,0,.5)",
                            place = "left:16px;bottom:calc(16px + env(safe-area-inset-bottom))", sonsAuToucher = true,
-                           premierGlisse = true,
+                           premierGlisse = true, apres = null,
                            laisser = "a,button,input,textarea,select,label,[role=button],[role=dialog],.nb-son" } = {}) {
   const cle = "nebula-son";
   let coupe = false;
@@ -91,8 +91,8 @@ export function ambiance({ musique, bruits = null, ton = () => 'toucher', volume
     try { audio.load(); } catch (e) {}
   }
   // la musique se télécharge une fois le premier écran affiché (3G de Cotonou), sans jouer
-  if (document.readyState === "complete") setTimeout(charger, 300);
-  else addEventListener("load", () => setTimeout(charger, 300), { once: true });
+  const ensuite = apres || new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r, { once: true }));
+  ensuite.then(() => setTimeout(charger, 300));
 
   let marche = 0;
   function fondu(vers, duree = 1200) {
@@ -200,7 +200,7 @@ export function ambiance({ musique, bruits = null, ton = () => 'toucher', volume
   // le fichier des bruitages arrive après la musique ; il se décode au premier geste, quand le contexte existe
   let brut = null, prises = null, dernierePrise = {}; const chercher = () => bruits && fetch(bruits).then(r => (r.ok ? r.arrayBuffer() : null)).then(b => { brut = b; if (c.ctx) decoder(); }).catch(() => {});
   function decoder() { if (!brut || prises) return; const b = brut; brut = null; c.ctx.decodeAudioData(b, x => { prises = x; }, () => {}); }
-  if (document.readyState === "complete") setTimeout(chercher, 1500); else addEventListener("load", () => setTimeout(chercher, 1500), { once: true });
+  ensuite.then(() => setTimeout(chercher, 900));
   function jouer(nom, force = 1) {
     if (!voulu || !FX[nom]) return;
     const ctx = contexte(); if (!ctx || ctx.state !== "running") return; decoder();

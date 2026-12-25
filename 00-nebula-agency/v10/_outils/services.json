@@ -1,60 +1,572 @@
 {
-  "version": "20261224e",
-  "whatsapp": "22996740732",
-  "abonnement": "20 000 F tous les 6 mois, ou 5 000 F par mois",
-  "services": [
-    { "id": "catalogue", "monde": "marche", "court": "Catalogue", "nom": "Le catalogue 3D", "univers": "Le marché, un matin", "prix": 50000, "des": false, "abo": true,
-      "phrase": "Vos produits dans le téléphone de vos clients.",
-      "texte": "Chaque produit a sa photo, son prix et son bouton. Le client choisit, et la commande arrive toute prête sur votre WhatsApp.",
-      "faits": ["20 produits compris", "QR code et affiche", "Prêt en 48 h"], "bouton": "Je veux mon catalogue", "commande": "un catalogue 3D",
-      "preuve": ["Au Braisé d'Or", "https://au-braise-dor.pages.dev/"], "pour": "Vous vendez des produits" },
-    { "id": "vitrine", "monde": "rue", "court": "Vitrine 3D", "nom": "La vitrine 3D", "univers": "La rue, un soir", "prix": 150000, "des": false, "abo": true,
-      "phrase": "Votre maison, ouverte jour et nuit.",
-      "texte": "Le rideau se lève, on entre, on découvre ce que vous faites. Vos services, vos photos, votre adresse et le bouton pour vous écrire.",
-      "faits": ["À vos couleurs", "Sur tous les écrans", "QR code et affiche"], "bouton": "Je veux ma vitrine", "commande": "une vitrine 3D",
-      "preuve": ["Luxury Club 229", "https://luxuryclub229.com/"], "pour": "Vous vendez un service" },
-    { "id": "boutique", "monde": "boutique", "court": "Boutique 3D", "nom": "La boutique 3D", "univers": "L'intérieur du magasin", "prix": 250000, "des": true, "abo": true,
-      "phrase": "On marche dans votre magasin, depuis son lit.",
-      "texte": "Le client avance entre vos rayons, touche un produit, le fait tourner et le met dans son panier. Ce sont vos vrais produits, en 3D.",
-      "faits": ["Vos produits en 3D", "Panier et WhatsApp", "Musique et sons"], "bouton": "Je veux ma boutique", "commande": "une boutique 3D",
-      "preuve": ["la boutique INA", "https://luxuryclub229.com/boutique-3d/"], "pour": "Vous voulez marquer les esprits" },
-    { "id": "evenement", "monde": "fete", "court": "Événement", "nom": "L'événement", "univers": "La fête, à minuit", "prix": 75000, "des": true, "abo": false,
-      "phrase": "Une page qui fait monter l'envie.",
-      "texte": "Affiche animée, programme, compte à rebours, plan pour venir. Vos invités répondent sur WhatsApp, vous savez qui vient.",
-      "faits": ["Compte à rebours", "Programme et plan", "Réponses sur WhatsApp"], "bouton": "Je veux ma page", "commande": "une page d'événement",
-      "preuve": null, "pour": "Vous organisez une soirée, un lancement" },
-    { "id": "faire-part", "monde": "jardin", "court": "Faire-part", "nom": "Le faire-part", "univers": "Le jardin, à l'aube", "prix": 35000, "des": false, "abo": false,
-      "phrase": "Votre « oui », dans une enveloppe qui s'ouvre.",
-      "texte": "Vos invités reçoivent un lien. L'enveloppe s'ouvre, ils lisent la date et le lieu, et ils répondent. Rien à imprimer.",
-      "faits": ["Pour vos noces", "Un lien à partager", "Aucun abonnement"], "bouton": "Je veux mon faire-part", "commande": "un faire-part de mariage",
-      "preuve": ["nos lettres qui s'ouvrent", "https://malettre.nebula-agency.online/"], "pour": "Vous vous mariez" },
-    { "id": "portfolio", "monde": "scene", "court": "Portfolio", "nom": "Le portfolio", "univers": "La scène, projecteurs allumés", "prix": 50000, "des": false, "abo": true,
-      "phrase": "Votre travail, sous les projecteurs.",
-      "texte": "Artiste, styliste, photographe, MC : vos œuvres, votre parcours et un bouton pour vous engager. Le QR code de votre carte y mène.",
-      "faits": ["Vos œuvres en grand", "QR pour votre carte", "Prêt en 48 h"], "bouton": "Je veux mon portfolio", "commande": "un portfolio",
-      "preuve": ["Angy Art", "https://angyart.online/"], "pour": "Vous êtes artiste ou créateur" },
-    { "id": "avis-google", "monde": "comptoir", "court": "Avis Google", "nom": "Le QR avis Google", "univers": "Le comptoir, à midi", "prix": 30000, "des": false, "abo": false,
-      "phrase": "Vos clients contents le disent enfin.",
-      "texte": "Un chevalet sur votre comptoir. Le client scanne, votre page d'avis Google s'ouvre, il note. Rien à chercher, rien à expliquer.",
-      "faits": ["Chevalet à imprimer", "Votre vraie page", "Aucun abonnement"], "bouton": "Je veux mon QR avis", "commande": "un QR code avis Google",
-      "preuve": null, "pour": "Vous recevez des clients sur place" }
+ "version": "20261225a",
+ "whatsapp": "22996740732",
+ "abonnement": "20 000 F tous les 6 mois, ou 5 000 F par mois",
+ "services": [
+  {
+   "id": "catalogue",
+   "monde": "marche",
+   "court": "Catalogue",
+   "nom": "Le catalogue 3D",
+   "prix": 50000,
+   "des": false,
+   "abo": true,
+   "phrase": "Vos produits, leurs prix et le bouton pour commander.",
+   "texte": "Chaque produit a sa photo, son prix et son bouton. Le client choisit, et la commande arrive toute prête sur votre WhatsApp.",
+   "faits": [
+    "20 produits compris",
+    "QR code et affiche",
+    "Prêt en 48 h"
+   ],
+   "bouton": "Je veux mon catalogue",
+   "commande": "un catalogue 3D",
+   "preuve": [
+    "Au Braisé d'Or",
+    "https://au-braise-dor.pages.dev/"
+   ],
+   "pour": "Vous vendez des produits",
+   "cest": "Un catalogue que vos clients ouvrent sur leur téléphone, avec un simple lien ou un QR code. Ils voient vos produits rangés par famille, avec la photo, le prix et la description. Ils choisissent, et vous recevez la commande sur WhatsApp.",
+   "couches": [
+    [
+     "La photo",
+     "Chaque produit a sa fiche, avec sa photo nettoyée et en grand. Le client voit vraiment ce qu'il achète."
+    ],
+    [
+     "Le prix",
+     "Le prix est écrit. On ne vous demande plus « c'est combien ? » vingt fois par jour."
+    ],
+    [
+     "La commande",
+     "Le client ajoute ce qu'il veut, et le total se fait tout seul. Il ne se trompe pas, vous non plus."
+    ],
+    [
+     "WhatsApp",
+     "La commande arrive déjà écrite : produit, prix, nom du client. Vous n'avez qu'à répondre."
+    ]
+   ],
+   "compris": [
+    "20 produits, avec photo, prix et description",
+    "La commande sur WhatsApp, avec le total",
+    "Vos photos nettoyées",
+    "Un QR code et une affiche A4 à imprimer",
+    "Un lien à mettre dans vos statuts et votre bio"
+   ],
+   "ideal": [
+    "Vêtements et chaussures",
+    "Cosmétiques et parfums",
+    "Restaurants et pâtisseries",
+    "Bijoux et accessoires",
+    "Produits importés"
+   ],
+   "deroule": [
+    [
+     "Vous écrivez",
+     "Votre nom, votre métier, vos photos et vos prix, sur WhatsApp."
+    ],
+    [
+     "On fabrique",
+     "On nettoie vos photos, on monte tout à vos couleurs. Vous regardez, on corrige."
+    ],
+    [
+     "C'est en ligne",
+     "Vous recevez votre lien et votre QR code. Vous partagez, vous vendez."
+    ]
+   ]
+  },
+  {
+   "id": "vitrine",
+   "monde": "rue",
+   "court": "Vitrine 3D",
+   "nom": "La vitrine 3D",
+   "prix": 150000,
+   "des": false,
+   "abo": true,
+   "phrase": "Votre maison sur internet, claire et sérieuse.",
+   "texte": "On arrive, on comprend ce que vous faites, on vous fait confiance. Vos services, vos photos, votre adresse et le bouton pour vous écrire.",
+   "faits": [
+    "À vos couleurs",
+    "Sur tous les écrans",
+    "QR code et affiche"
+   ],
+   "bouton": "Je veux ma vitrine",
+   "commande": "une vitrine 3D",
+   "preuve": [
+    "Luxury Club 229",
+    "https://luxuryclub229.com/"
+   ],
+   "pour": "Vous vendez un service",
+   "cest": "Le site complet de votre maison, à vos couleurs. Il présente qui vous êtes, vos services avec leurs prix, vos photos et votre adresse. Quand quelqu'un hésite ou vous cherche, c'est cette page qui le convainc.",
+   "couches": [
+    [
+     "L'accueil",
+     "En trois secondes, on comprend qui vous êtes et ce que vous faites. C'est là que la confiance commence."
+    ],
+    [
+     "Vos services",
+     "Chaque service a son prix et sa description. Le client arrive chez vous déjà décidé."
+    ],
+    [
+     "L'adresse",
+     "Le plan, les horaires, l'itinéraire. On vous trouve sans vous appeler trois fois."
+    ],
+    [
+     "Le rendez-vous",
+     "Un bouton ouvre WhatsApp avec la demande déjà écrite. Même à minuit, vous ne perdez personne."
+    ]
+   ],
+   "compris": [
+    "Vos services, vos prix, vos photos et votre histoire",
+    "Le plan pour venir et vos horaires",
+    "Le bouton WhatsApp, avec le message déjà écrit",
+    "Un site beau sur téléphone, tablette et ordinateur",
+    "Un QR code et une affiche A4 à imprimer"
+   ],
+   "ideal": [
+    "Instituts de beauté et cliniques",
+    "Cabinets et bureaux d'études",
+    "Hôtels et restaurants",
+    "Artisans et ateliers",
+    "Écoles et centres de formation"
+   ],
+   "deroule": [
+    [
+     "Vous écrivez",
+     "Votre nom, votre métier, vos photos et vos prix, sur WhatsApp."
+    ],
+    [
+     "On fabrique",
+     "On nettoie vos photos, on monte tout à vos couleurs. Vous regardez, on corrige."
+    ],
+    [
+     "C'est en ligne",
+     "Vous recevez votre lien et votre QR code. Vous partagez, vous vendez."
+    ]
+   ]
+  },
+  {
+   "id": "boutique",
+   "monde": "boutique",
+   "court": "Boutique 3D",
+   "nom": "La boutique 3D",
+   "prix": 250000,
+   "des": true,
+   "abo": true,
+   "phrase": "Vos clients marchent dans votre magasin, d'où ils sont.",
+   "texte": "Le client avance entre vos rayons, touche un produit, le fait tourner et le met dans son panier. Ce sont vos vrais produits, en 3D.",
+   "faits": [
+    "Vos produits en 3D",
+    "Panier et WhatsApp",
+    "Musique et sons"
+   ],
+   "bouton": "Je veux ma boutique",
+   "commande": "une boutique 3D",
+   "preuve": [
+    "la boutique INA",
+    "https://luxuryclub229.com/boutique-3d/"
+   ],
+   "pour": "Vous voulez marquer les esprits",
+   "cest": "Votre magasin reconstruit en 3D. Le client y entre depuis son téléphone ou son ordinateur, il avance entre les rayons, il prend un produit en main et il commande. On s'en souvient, et on en parle.",
+   "couches": [
+    [
+     "Le lieu",
+     "Votre magasin en 3D. On y entre et on y marche, depuis un téléphone ou un ordinateur."
+    ],
+    [
+     "Les rayons",
+     "Vos produits sont rangés comme en vrai. On passe d'un rayon à l'autre en un geste."
+    ],
+    [
+     "Le produit",
+     "Le client le prend, le tourne, lit l'étiquette et le prix. C'est presque comme sur place."
+    ],
+    [
+     "Le panier",
+     "Il met dans son sac, et la commande part sur votre WhatsApp avec le total."
+    ]
+   ],
+   "compris": [
+    "Un magasin en 3D, dessiné à votre image",
+    "Vos vrais produits en 3D, avec leur prix",
+    "Le panier et la commande sur WhatsApp",
+    "Une musique et des sons choisis pour vous",
+    "Une visite qui marche sur téléphone et ordinateur"
+   ],
+   "ideal": [
+    "Cosmétiques et parfumeries",
+    "Mode et maroquinerie",
+    "Bijouteries",
+    "Décoration et mobilier",
+    "Marques qui veulent marquer les esprits"
+   ],
+   "deroule": [
+    [
+     "Vous écrivez",
+     "Votre magasin, vos produits, vos couleurs. On fixe la date ensemble."
+    ],
+    [
+     "On construit",
+     "Le lieu, les rayons, puis vos produits en 3D, un par un. Vous suivez chaque étape."
+    ],
+    [
+     "On ouvre",
+     "Vous recevez votre lien. Vos clients entrent, touchent et commandent."
+    ]
+   ]
+  },
+  {
+   "id": "evenement",
+   "monde": "fete",
+   "court": "Événement",
+   "nom": "L'événement",
+   "prix": 75000,
+   "des": true,
+   "abo": false,
+   "phrase": "Une page qui fait venir du monde, et qui compte les places.",
+   "texte": "Affiche animée, programme, compte à rebours, plan pour venir. Vos invités répondent sur WhatsApp, vous savez qui vient.",
+   "faits": [
+    "Compte à rebours",
+    "Programme et plan",
+    "Réponses sur WhatsApp"
+   ],
+   "bouton": "Je veux ma page",
+   "commande": "une page d'événement",
+   "preuve": null,
+   "pour": "Vous organisez une soirée, un lancement",
+   "cest": "La page de votre soirée, de votre lancement ou de votre concert. On y trouve l'affiche, la date qui approche, le programme et le chemin. Chaque invité répond en un geste, et vous savez combien de personnes attendre.",
+   "couches": [
+    [
+     "L'affiche",
+     "Votre affiche s'anime. On la partage d'un statut à l'autre, et elle donne envie de venir."
+    ],
+    [
+     "Le décompte",
+     "Les jours et les heures défilent. Personne n'oublie la date."
+    ],
+    [
+     "Le programme",
+     "Les heures, les artistes, le plan pour venir. Vous n'avez plus à tout répéter."
+    ],
+    [
+     "Les réponses",
+     "Chaque invité répond sur WhatsApp. Vous savez combien de places préparer."
+    ]
+   ],
+   "compris": [
+    "Votre affiche, animée",
+    "Le compte à rebours jusqu'au jour J",
+    "Le programme et le plan pour venir",
+    "Les réponses des invités sur WhatsApp",
+    "Un lien à partager dans vos statuts"
+   ],
+   "ideal": [
+    "Soirées et concerts",
+    "Lancements et ouvertures",
+    "Anniversaires",
+    "Conférences et formations",
+    "Fêtes de fin d'année"
+   ],
+   "deroule": [
+    [
+     "Vous écrivez",
+     "L'affiche, la date, le lieu et le programme. On fixe le jour de mise en ligne."
+    ],
+    [
+     "On anime",
+     "L'affiche bouge, le décompte démarre, le plan s'ouvre. Vous regardez, on corrige."
+    ],
+    [
+     "Vous partagez",
+     "Un lien dans vos statuts, et les réponses arrivent sur votre WhatsApp."
+    ]
+   ]
+  },
+  {
+   "id": "faire-part",
+   "monde": "jardin",
+   "court": "Faire-part",
+   "nom": "Le faire-part",
+   "prix": 35000,
+   "des": false,
+   "abo": false,
+   "phrase": "Votre invitation, dans une enveloppe qui s'ouvre.",
+   "texte": "Vos invités reçoivent un lien. L'enveloppe s'ouvre, ils lisent la date et le lieu, et ils répondent. Rien à imprimer.",
+   "faits": [
+    "Pour vos noces",
+    "Un lien à partager",
+    "Aucun abonnement"
+   ],
+   "bouton": "Je veux mon faire-part",
+   "commande": "un faire-part de mariage",
+   "preuve": [
+    "nos lettres qui s'ouvrent",
+    "https://malettre.nebula-agency.online/"
+   ],
+   "pour": "Vous vous mariez",
+   "cest": "Un faire-part de mariage qui se reçoit sur le téléphone. L'invité ouvre l'enveloppe, découvre la carte avec vos prénoms, trouve le lieu et répond. Aussi soigné qu'un carton, sans imprimeur et sans distribution.",
+   "couches": [
+    [
+     "L'enveloppe",
+     "Votre invité reçoit un lien. L'enveloppe porte vos initiales et s'ouvre au doigt."
+    ],
+    [
+     "La carte",
+     "Vos prénoms, votre date, vos mots. Aussi beau qu'un carton imprimé."
+    ],
+    [
+     "Le lieu",
+     "L'adresse et le plan de chaque étape : la mairie, l'église, la réception."
+    ],
+    [
+     "La réponse",
+     "« Je viens » ou « je ne peux pas » : la réponse arrive sur votre WhatsApp."
+    ]
+   ],
+   "compris": [
+    "Une enveloppe à vos initiales, qui s'ouvre",
+    "La carte, avec vos mots et vos couleurs",
+    "Le plan de chaque lieu",
+    "Les réponses de vos invités sur WhatsApp",
+    "Un lien à envoyer à tout le monde, même loin"
+   ],
+   "ideal": [
+    "Mariages civils et religieux",
+    "Dots et fiançailles",
+    "Couples qui ont des invités à l'étranger"
+   ],
+   "deroule": [
+    [
+     "Vous écrivez",
+     "Vos prénoms, la date, les lieux et les mots que vous aimez."
+    ],
+    [
+     "On met en page",
+     "L'enveloppe, la carte et les plans, à vos couleurs. Vous relisez, on corrige."
+    ],
+    [
+     "Vous envoyez",
+     "Un seul lien pour tous vos invités. Les réponses arrivent sur WhatsApp."
+    ]
+   ]
+  },
+  {
+   "id": "portfolio",
+   "monde": "scene",
+   "court": "Portfolio",
+   "nom": "Le portfolio",
+   "prix": 50000,
+   "des": false,
+   "abo": true,
+   "phrase": "Votre travail en grand, et un bouton pour vous engager.",
+   "texte": "Artiste, styliste, photographe, MC : vos œuvres, votre parcours et un bouton pour vous engager. Le QR code de votre carte y mène.",
+   "faits": [
+    "Vos œuvres en grand",
+    "QR pour votre carte",
+    "Prêt en 48 h"
+   ],
+   "bouton": "Je veux mon portfolio",
+   "commande": "un portfolio",
+   "preuve": [
+    "Angy Art",
+    "https://angyart.online/"
+   ],
+   "pour": "Vous êtes artiste ou créateur",
+   "cest": "Le site qui montre ce que vous savez faire. Vos œuvres en grand, votre parcours en quelques lignes, et un bouton pour vous écrire. Quand on vous demande « vous faites quoi ? », vous envoyez un lien.",
+   "couches": [
+    [
+     "Les œuvres",
+     "Votre travail en grand, sans rien autour pour distraire. On regarde, et on comprend votre niveau."
+    ],
+    [
+     "Votre histoire",
+     "Votre parcours et votre démarche, en quelques lignes qui donnent confiance."
+    ],
+    [
+     "La demande",
+     "Un bouton pour vous engager ou passer commande, avec le message déjà écrit."
+    ],
+    [
+     "Le QR code",
+     "Sur votre carte, votre stand, votre bio : un scan, et tout votre travail s'ouvre."
+    ]
+   ],
+   "compris": [
+    "Vos œuvres ou vos vidéos, en grand",
+    "Votre parcours et votre démarche",
+    "Le bouton WhatsApp pour vous engager",
+    "Un QR code pour votre carte de visite",
+    "Un lien à mettre dans votre bio"
+   ],
+   "ideal": [
+    "Peintres et sculpteurs",
+    "Photographes et vidéastes",
+    "Stylistes et maquilleurs",
+    "Musiciens, DJ et MC",
+    "Architectes et décorateurs"
+   ],
+   "deroule": [
+    [
+     "Vous écrivez",
+     "Votre nom, votre métier, vos photos et vos prix, sur WhatsApp."
+    ],
+    [
+     "On fabrique",
+     "On nettoie vos photos, on monte tout à vos couleurs. Vous regardez, on corrige."
+    ],
+    [
+     "C'est en ligne",
+     "Vous recevez votre lien et votre QR code. Vous partagez, vous vendez."
+    ]
+   ]
+  },
+  {
+   "id": "avis-google",
+   "monde": "comptoir",
+   "court": "Avis Google",
+   "nom": "Le QR avis Google",
+   "prix": 30000,
+   "des": false,
+   "abo": false,
+   "phrase": "Vos clients contents le disent enfin sur Google.",
+   "texte": "Un chevalet sur votre comptoir. Le client scanne, votre page d'avis Google s'ouvre, il note. Rien à chercher, rien à expliquer.",
+   "faits": [
+    "Chevalet à imprimer",
+    "Votre vraie page",
+    "Aucun abonnement"
+   ],
+   "bouton": "Je veux mon QR avis",
+   "commande": "un QR code avis Google",
+   "preuve": null,
+   "pour": "Vous recevez des clients sur place",
+   "cest": "Un petit chevalet à poser sur votre comptoir, avec un QR code. Le client content le scanne avant de partir, et votre vraie page Google s'ouvre directement sur la note. C'est simple, donc il le fait.",
+   "couches": [
+    [
+     "Le chevalet",
+     "Il se pose au comptoir. Prêt à imprimer, à vos couleurs."
+    ],
+    [
+     "Le scan",
+     "L'appareil photo du téléphone suffit. Aucune application à installer."
+    ],
+    [
+     "Les étoiles",
+     "Votre vraie page Google s'ouvre sur la note. Le client n'a rien à chercher."
+    ],
+    [
+     "Google Maps",
+     "Les avis rassurent ceux qui vous cherchent sur Google Maps, avant même de vous appeler."
+    ]
+   ],
+   "compris": [
+    "Un chevalet à vos couleurs, prêt à imprimer",
+    "Le QR code relié à votre vraie page Google",
+    "Aucune application à installer pour vos clients",
+    "Aucun abonnement : vous payez une seule fois"
+   ],
+   "ideal": [
+    "Restaurants et maquis",
+    "Salons et instituts",
+    "Hôtels et résidences",
+    "Garages et ateliers",
+    "Pharmacies et cliniques"
+   ],
+   "deroule": [
+    [
+     "Vous écrivez",
+     "Le nom de votre commerce et vos couleurs. On retrouve votre page Google."
+    ],
+    [
+     "On prépare",
+     "Le chevalet et son QR code, que l'on teste avant de vous l'envoyer."
+    ],
+    [
+     "Vous posez",
+     "Vous imprimez, vous posez au comptoir, et les avis arrivent."
+    ]
+   ]
+  }
+ ],
+ "regles": {
+  "abo_semestre": 20000,
+  "abo_mois": 5000,
+  "pause_jours": 7,
+  "garde_mois": 6,
+  "reactivation": 5000,
+  "tel_lu": "01 96 74 07 32"
+ },
+ "domaine": {
+  "prix": 30000,
+  "an": 20000
+ },
+ "realisations": [
+  [
+   "au-braise-dor",
+   "Au Braisé d'Or",
+   "Restaurant",
+   "https://au-braise-dor.pages.dev/",
+   "La carte, les sauces et la commande sur WhatsApp.",
+   "#ff9a3d"
   ],
-  "regles": {"abo_semestre": 20000, "abo_mois": 5000, "pause_jours": 7, "garde_mois": 6, "reactivation": 5000, "tel_lu": "01 96 74 07 32"},
-  "domaine": { "prix": 30000, "an": 20000 },
-  "realisations": [
-    ["au-braise-dor", "Au Braisé d'Or", "Restaurant", "https://au-braise-dor.pages.dev/", "La carte, les sauces et la commande sur WhatsApp.", "#ff9a3d"],
-    ["hillary", "Hillary M. Styl", "Maison de couture", "https://hillary-m-styl.pages.dev/", "Dix-neuf pièces à commander, toutes en sur-mesure.", "#ff4fa3"],
-    ["angy-art", "Angy Art", "Artiste plasticienne", "https://angyart.online/", "Ses œuvres, son atelier, et les demandes de création.", "#c9ab6b"],
-    ["luxury-club", "Luxury Club 229", "Institut et cosmétiques", "https://luxuryclub229.com/", "Trois univers en 3D, une boutique où l'on marche.", "#d9b45a"],
-    ["djambar", "Djambar Team", "Bijouterie", "https://djambarteam.com/", "L'or, l'argent et le devis de bijou en quelques gestes.", "#e0b64c"]
+  [
+   "hillary",
+   "Hillary M. Styl",
+   "Maison de couture",
+   "https://hillary-m-styl.pages.dev/",
+   "Dix-neuf pièces à commander, toutes en sur-mesure.",
+   "#ff4fa3"
   ],
-  "questions": [
-    ["En combien de temps c'est prêt ?", "48 heures pour un catalogue, une vitrine, un portfolio, un faire-part ou un QR avis, une fois vos photos et le premier paiement reçus. Pour une boutique 3D ou un événement, on fixe la date ensemble avant de commencer."],
-    ["Comment je paie ?", "En deux fois : la moitié pour démarrer, l'autre moitié quand c'est en ligne. Par Mobile Money."],
-    ["Et après, il y a un abonnement ?", "Pour un catalogue, une vitrine, une boutique 3D ou un portfolio : 20 000 F tous les 6 mois, ou 5 000 F par mois, vous choisissez. Il paie l'hébergement, la sécurité et vos changements de prix, de textes et de photos. Un faire-part et un QR avis n'ont pas d'abonnement."],
-    ["Et si mes photos ne sont pas belles ?", "Envoyez celles de votre téléphone : on les nettoie, et on vous dit comment refaire celles qui manquent."],
-    ["Faut-il installer une application ?", "Non. Vos clients ouvrent un lien ou scannent un QR code. La commande arrive sur votre WhatsApp, déjà écrite."],
-    ["Et mon adresse votremarque.com ?", "Le nom de domaine est en option : 30 000 F pour l'achat et le branchement, puis 20 000 F par an. Sans lui, votre site a une adresse gratuite."],
-    ["Vous travaillez hors du Bénin ?", "Oui, partout où l'on parle français. Les prix affichés sont ceux du Bénin ; ailleurs, dites-nous votre ville et on vous donne le vôtre avant de commencer."]
+  [
+   "angy-art",
+   "Angy Art",
+   "Artiste plasticienne",
+   "https://angyart.online/",
+   "Ses œuvres, son atelier, et les demandes de création.",
+   "#c9ab6b"
+  ],
+  [
+   "luxury-club",
+   "Luxury Club 229",
+   "Institut et cosmétiques",
+   "https://luxuryclub229.com/",
+   "Trois univers en 3D, une boutique où l'on marche.",
+   "#d9b45a"
+  ],
+  [
+   "djambar",
+   "Djambar Team",
+   "Bijouterie",
+   "https://djambarteam.com/",
+   "L'or, l'argent et le devis de bijou en quelques gestes.",
+   "#e0b64c"
   ]
+ ],
+ "questions": [
+  [
+   "En combien de temps c'est prêt ?",
+   "48 heures pour un catalogue, une vitrine, un portfolio, un faire-part ou un QR avis, une fois vos photos et le premier paiement reçus. Pour une boutique 3D ou un événement, on fixe la date ensemble avant de commencer."
+  ],
+  [
+   "Comment je paie ?",
+   "En deux fois : la moitié pour démarrer, l'autre moitié quand c'est en ligne. Par Mobile Money."
+  ],
+  [
+   "Et après, il y a un abonnement ?",
+   "Pour un catalogue, une vitrine, une boutique 3D ou un portfolio : 20 000 F tous les 6 mois, ou 5 000 F par mois, vous choisissez. Il paie l'hébergement, la sécurité et vos changements de prix, de textes et de photos. Un faire-part et un QR avis n'ont pas d'abonnement."
+  ],
+  [
+   "Et si mes photos ne sont pas belles ?",
+   "Envoyez celles de votre téléphone : on les nettoie, et on vous dit comment refaire celles qui manquent."
+  ],
+  [
+   "Faut-il installer une application ?",
+   "Non. Vos clients ouvrent un lien ou scannent un QR code. La commande arrive sur votre WhatsApp, déjà écrite."
+  ],
+  [
+   "Et mon adresse votremarque.com ?",
+   "Le nom de domaine est en option : 30 000 F pour l'achat et le branchement, puis 20 000 F par an. Sans lui, votre site a une adresse gratuite."
+  ],
+  [
+   "Vous travaillez hors du Bénin ?",
+   "Oui, partout où l'on parle français. Les prix affichés sont ceux du Bénin ; ailleurs, dites-nous votre ville et on vous donne le vôtre avant de commencer."
+  ]
+ ]
 }

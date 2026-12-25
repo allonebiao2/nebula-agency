@@ -1,8 +1,9 @@
 # CONTEXT — Nebula Agency (site de l'agence)
 
-## 🔴 REPRENDRE ICI (24/12/2026) : la v10
+## 🔴 REPRENDRE ICI (25/12/2026) : la v10, « la vue éclatée »
 
-La refonte est dans **`v10/`**, finie en local, **pas encore en ligne** : lire `v10/BIBLE.md`. La v9 reste servie sur le domaine.
+La refonte est dans **`v10/`** et **EN LIGNE** sur www.nebula-agency.online (nouveau style et questionnaire : déploiement `550ff9a0` du 25/12, 427 fichiers
+vérifiés) : lire `v10/BIBLE.md`. Retour en arrière (Cloudflare → Pages → Rollback) : `86baa717` (voyage aux sept portes, 24/12), `8f0ffa49` (v9).
 ⚠️ **La grille ci-dessous est celle de la v9 et elle est périmée** : pour la v10, la seule source est `v10/_outils/services.json`
 (domaine jamais offert, événement, faire-part, portfolio et boutique 3D ajoutés, outil sur mesure retiré).
 

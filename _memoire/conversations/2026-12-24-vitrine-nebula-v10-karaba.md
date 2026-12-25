@@ -26,7 +26,21 @@ actuel (v9) reste servi sur www.nebula-agency.online.
   à Mongazi de choisir.
 - Gemma 4 choisi après un duel : il vend le mieux en français. Mistral inventait des démarches, Gemini gratuit est souvent saturé.
 
+## La mise en ligne (24/12, au soir)
+- Mongazi : « mets tout directement sur ma vraie vitrine et déploie ». Fait, sans aperçu : `86baa717`. Les deux clés sont posées, chiffrées.
+- **Piège** : pendant la bascule, l'ancien site rendait son accueil à la place d'un fichier qu'il ne connaît pas, en 200. Cloudflare en a gardé
+  13, dont la feuille de style. Trouvé en comparant chaque fichier servi à celui du PC, réglé par `python scripts/purger.py agence`.
+  Le nouveau site a sa vraie page 404 : le piège ne reviendra pas ici.
+- **L'IA gratuite de Cloudflare s'épuise** (10 000 unités par jour, remises à 1 h du matin au Bénin) : les essais du jour l'avaient vidée.
+  Pour entendre, Karaba n'avait pas de secours : Deepgram prend le relais, sans garder la voix. Pour répondre, un second Gemini part dès que
+  le premier tarde.
+- « Il fait quel temps ? » n'était pas reconnu comme une question de météo : corrigé.
+- Au téléphone avec la barre du navigateur, l'enseigne passait derrière la phrase du haut : la façade se pose maintenant juste dessous
+  (`mesurer()` dans `voyage.js`), regardé sur six tailles.
+- **Après une publication, attendre une minute avant de vérifier** : vérifier trop tôt met soi-même l'ancien fichier en cache sous la nouvelle
+  étiquette (arrivé à `voyage.js`). Purger, puis comparer.
+- Contrôlé en ligne : 362 fichiers identiques, cinq questions sur cinq, voix, oreille (trois formats), téléphone et ordinateur sans erreur.
+
 ## Ce qui attend Mongazi
-- Son accord pour publier l'aperçu (et poser les deux clés chez Cloudflare), puis pour la mise en ligne.
 - Essayer le micro sur un vrai iPhone et un vrai Android : ici, il a été essayé avec un faux micro et une vraie voix.
 - Savoir que « Karaba » est aussi la sorcière de *Kirikou*, et proche de sa marque KARABA Finance.

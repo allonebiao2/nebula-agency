@@ -16,7 +16,7 @@ async function notes(q, hist) {
   return P.map(x => `« ${x.title} » : ${x.extract.replace(/\s+/g, ' ')}`).join('\n').slice(0, 1500);
 }
 const CIEL = { clear: 'ciel clair', fair: 'peu nuageux', partlycloudy: 'en partie nuageux', cloudy: 'nuageux', rain: 'pluie', lightrain: 'petite pluie', heavyrain: 'forte pluie', rainshowers: 'averses', lightrainshowers: 'petites averses', heavyrainshowers: 'fortes averses', fog: 'brouillard' };
-async function meteo(q) { if (!/\b(meteo|temps (fait|qu|va)|pleu\w*|pluie|temperature|fait chaud|soleil|parapluie)\b/.test(plat(q))) return '';
+async function meteo(q) { if (!/\b(meteo|temps (fait|qu|va)|(quel|le) temps (a|ici|aujourd|ce|cet|demain|dehors)|quel temps$|il fait quel temps|pleu\w*|pluie|temperature|fait chaud|soleil|parapluie)\b/.test(plat(q))) return '';
   const r = await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=6.37&lon=2.39', { headers: { 'user-agent': 'NebulaAssistant/1.0 www.nebula-agency.online' } }).then(x => (x.ok ? x.json() : null)), h = r?.properties?.timeseries?.[0]?.data; if (!h) return '';
   const s = h.next_1_hours || h.next_6_hours || {}, c = (s.summary?.symbol_code || '').split('_')[0]; return `Météo à Cotonou en ce moment : ${Math.round(h.instant.details.air_temperature)} degrés, ${CIEL[c] || (c.includes('thunder') ? 'orage' : 'temps variable')}.`; }
 
@@ -68,9 +68,11 @@ function lireJson(x) { const s = String(x || '').replace(/^```\w*|```$/g, '').tr
 // ---- les cerveaux, l'un après l'autre
 // (duel du 24/12 : Gemma 4 vend le mieux en français, Mistral est le plus régulier, Gemini gratuit est souvent saturé)
 const CF = '@cf/google/gemma-4-26b-a4b-it', CF2 = '@cf/mistralai/mistral-small-3.1-24b-instruct';
+// Gemini gratuit sature par moments : le second modèle part dès que le premier échoue ou tarde (mesuré le 24/12 : 3.1 répond en 1,4 à 2 s)
+const deuxFois = f => { const un = m => f(m).then(r => { if (!r.ok) throw Error('gemini ' + r.status); return r; }), a = un('gemini-3.5-flash-lite'), b = Promise.race([a.then(() => new Promise(() => { }), () => 0), new Promise(ok => setTimeout(ok, 2200))]).then(() => un('gemini-3.1-flash-lite')); return Promise.any([a, b]).catch(e => { throw e.errors[0]; }); };
 const essais = env => env.ESSAI ? [env.ESSAI] : [
   env.AI && ['gemma', m => env.AI.run(CF, { messages: m, max_tokens: 260, temperature: .45, chat_template_kwargs: { enable_thinking: false } }).then(r => r.response ?? r.choices?.[0]?.message?.content)],
-  env.GEMINI_API_KEY && ['gemini', m => fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent', { method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: m[0].content }] }, contents: m.slice(1).map(x => ({ role: x.role === 'user' ? 'user' : 'model', parts: [{ text: x.content }] })), generationConfig: { temperature: .45, maxOutputTokens: 500, responseMimeType: 'application/json' } }) }).then(r => { if (!r.ok) throw Error('gemini ' + r.status); return r.json(); }).then(r => r.candidates[0].content.parts.map(p => p.text || '').join(''))],
+  env.GEMINI_API_KEY && ['gemini', m => deuxFois(x => fetch('https://generativelanguage.googleapis.com/v1beta/models/' + x + ':generateContent', { method: 'POST', headers: { 'x-goog-api-key': env.GEMINI_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: m[0].content }] }, contents: m.slice(1).map(x => ({ role: x.role === 'user' ? 'user' : 'model', parts: [{ text: x.content }] })), generationConfig: { temperature: .45, maxOutputTokens: 500, responseMimeType: 'application/json' } }) })).then(r => r.json()).then(r => r.candidates[0].content.parts.map(p => p.text || '').join(''))],
   env.AI && ['mistral', m => env.AI.run(CF2, { messages: m, max_tokens: 230, temperature: .4 }).then(r => r.response ?? r.choices?.[0]?.message?.content)],
 ].filter(Boolean).sort((a, b) => (a[0] === 'gemini') - (b[0] === 'gemini'));
 
@@ -97,8 +99,10 @@ async function voix(d, env) { const t = String(d.t || ''); if (!t || t.length > 
 
 // ---- l'oreille : quelques secondes de voix deviennent une phrase ; rien n'est gardé
 const LEXIQUE = "NEBULA Agency, Karaba, catalogue 3D, vitrine 3D, boutique 3D, faire-part, portfolio, QR code, avis Google, Mobile Money, WhatsApp, Cotonou, francs CFA.";
+// la part gratuite de Cloudflare s'épuise les jours chargés (vu le 24/12) : Deepgram prend le relais, sans garder la voix (mip_opt_out)
+async function secours(b, env) { if (!env.DEEPGRAM_API_KEY) throw Error('sourde'); const r = await attends(fetch('https://api.deepgram.com/v1/listen?model=nova-3&language=fr&smart_format=true&mip_opt_out=true&keyterm=NEBULA&keyterm=Karaba&keyterm=vitrine&keyterm=catalogue', { method: 'POST', headers: { authorization: 'Token ' + env.DEEPGRAM_API_KEY, 'content-type': 'application/octet-stream' }, body: b }), 10000); if (!r.ok) throw Error('deepgram ' + r.status); return (await r.json()).results?.channels?.[0]?.alternatives?.[0]?.transcript; }
 export async function ecoute(b, env) { if (b.byteLength < 900) return { t: '' }; const u = new Uint8Array(b); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192));
-  const r = await attends(env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(s), language: 'fr', task: 'transcribe', vad_filter: true, initial_prompt: LEXIQUE }), 12000), t = String(r.text || '').trim(); return { t: /sous-titr|amara\.org|merci d'avoir regard|abonnez-vous/i.test(t) || plat(t) === plat(LEXIQUE) ? '' : t.slice(0, 400) }; }
+  const t = String(await attends(env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(s), language: 'fr', task: 'transcribe', vad_filter: true, initial_prompt: LEXIQUE }), 9000).then(r => r.text).catch(() => secours(b, env)) || '').trim(); return { t: /sous-titr|amara\.org|merci d'avoir regard|abonnez-vous/i.test(t) || plat(t) === plat(LEXIQUE) ? '' : t.slice(0, 400) }; }
 
 // ---- la porte : même site, une taille, un rythme
 const vus = new Map(); const trop = (ip, max) => { const t = Date.now(); if (vus.size > 4000) vus.clear(); const L = (vus.get(ip) || []).filter(x => t - x < 600000); L.push(t); vus.set(ip, L); return L.length > max; };
