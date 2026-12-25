@@ -3223,3 +3223,12 @@ L'enseigne était à -2,3 et les lattes montaient à -2,295 : elles la hachaient
 ### 2026-12-25 · Le numéro personnel d'un client ne va pas dans ce dépôt (DANY CODE)
 Ce dépôt est public. Une carte de visite personnelle porte un numéro privé : il se range dans `_sources/` (ignoré par git), le
 script le lit là, et la carte fabriquée est ignorée aussi. Avant l'envoi, chercher le numéro dans ce qui part.
+
+### 2026-12-25 · Une page qui attend sans rien dire se lit « c'est cassé » (client américain)
+« C'est figé là, ça ne bouge plus » : une barre de Wi-Fi, treize gros fichiers partis avant le programme, et un écran muet. Une page montre qu'elle avance, redemande
+ce qui se coince, et dit quoi faire. **Le programme passe avant les images.** Avant d'envoyer un lien, vivre le voyage entier à 600 kbit/s.
+Méthode : `_memoire/apprentissages/2026-12-25-une-page-3d-qui-ne-fige-jamais.md`.
+
+### 2026-12-25 · Le client n'est pas celui qui l'a présenté
+Le premier essai saluait les amis de Mongazi par leur prénom : il a cru que je me trompais de client. Dans un travail pour quelqu'un, on ne met que **son** nom
+et ce qu'il a écrit dans **son** formulaire.

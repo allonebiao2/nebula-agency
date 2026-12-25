@@ -14,7 +14,7 @@
 ---
 
 ## 1. À reprendre bientôt
-- 🙋 **Client américain · expérience 3D** (25/12, dépôt privé `nebula-apercus/client-usa`) : en ligne en aperçu ; Mongazi l'essaie sur son téléphone, puis la montre aux deux amis, puis au client. À obtenir : test du numéro WhatsApp, accord écrit des parents pour les photos, prix à montrer ou non. À fixer par Mongazi : le prix du travail.
+- 🙋 **Client américain · expérience 3D, version 2** (25/12, dépôt privé `nebula-apercus/client-usa`) : en ligne en aperçu, page figée réparée. Mongazi l'essaie sur son téléphone et dit sa note, avec le moment le plus faible ; puis il la montre aux deux amis, puis au client. À obtenir : test du numéro WhatsApp, accord écrit des parents pour les photos, prix à montrer ou non. À fixer par Mongazi : le prix du travail. 🤖 À reprendre ensuite : le portier (page qui ne fige jamais) dans nos autres sites 3D.
 - 🙋 **PCS. · essai avec la main** (25/12) : refaire essayer l'amie de Mongazi sur son iPhone (https://essai-main.private-clothing-store.pages.dev) ; si ça échoue encore, elle envoie la capture de la carte noire (elle porte un code). Puis : le bouton « Main » va-t-il chez Tupac ?
 - 🙋 **Essayage de bijoux et de montres sur la main** (24/12) : idée de service née du suivi de main ; démo d'une bague à construire si Mongazi dit oui, prix à valider (150 000 F proposés).
 - 🤖 **LA BOBINE : couper le relevé d'usage de MediaPipe vers Google** (25/12) : même fichier `vision_bundle.mjs` que PCS., donc même envoi toutes les 60 s ; la correction est dans `clients/15-private-clothing-store/_outils/essai_main.py`.
