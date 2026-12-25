@@ -12,7 +12,7 @@
 - **« Cotonou » retiré de tout le site** (« une production à l'international ») : titre « On tourne américain, **partout** »
   (EN « Shot like the States, anywhere »), surtitre « Maison de production créative », pied de page, gravure 3D, titres
   d'onglet, description Google, champ « Ville, pays », image de partage, affiche A4. Version `20261225a`.
-- ⏳ Publication à confirmer (voir le journal du 25/12) · ses liens Instagram, YouTube, LinkedIn, pour leurs logos sur les cartes.
+- ✅ EN LIGNE le 25/12 (`54fb7490`, contenu servi vérifié, 154 verts) · ⏳ ses liens Instagram, YouTube, LinkedIn, pour leurs logos sur les cartes.
 
 ### État du 02/12
 **EN LIGNE : https://danycode.pages.dev** (Cloudflare Pages `danycode`, déploiement `88b72551`, `noindex` tant que
