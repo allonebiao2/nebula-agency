@@ -132,6 +132,7 @@
   libre** seulement. À faire quand le PC est léger (Chrome fermé), un seul travail lourd à la fois.
 
 ## 2. Améliorations possibles
+- 🤖 **Un éclair noir d'une image sur cinq de nos sites 3D** (vu dans le code le 25/12, rien n'est modifié) : CarEasy, DANY CODE, MARYSE, Luxury Club 229 et le salon d'Hillary changent la taille de la toile juste APRÈS l'avoir dessinée, donc l'écran se vide une image à chaque réglage automatique de la netteté. Deux à trois lignes par site, puis le contrôle et la publication de chacun. PCS. n'est pas touché. À vérifier : le site NEBULA, We Are Everyone, Quesiah. Méthode : `_memoire/apprentissages/2026-12-25-une-page-3d-qui-ne-fige-jamais.md`.
 - 📵 **NEBULA Suivi · statut « pas sur WhatsApp »** (Mongazi, 2026-12-03, « plus tard, rappelle-moi ») : certains numéros de prospects n'ont pas WhatsApp, et aucune catégorie ne leur va, alors Mongazi les laisse où ils sont. Ajouter un statut (ou une option) « numéro pas sur WhatsApp » dans Suivi, avec l'appel ou le SMS comme suite possible, et le compter à part dans les statistiques du carnet. Renvoi : `suivi/`.
 - 📊 **Le carnet** : étiqueter chaque premier message par son accroche (pour comparer les accroches), et relancer `carnet.py publier` tout seul avant le bilan de 20 h (tâche planifiée). Renvoi : `suivi/carnet.py`.
 

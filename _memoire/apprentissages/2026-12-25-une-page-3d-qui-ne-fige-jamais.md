@@ -54,6 +54,14 @@ Treize pannes jouées à chaque publication : rien n'arrive, un fichier coincé,
 qui casse, un téléphone sans 3D, une page plus vieille que le site. Playwright intercepte les demandes, et un accélérateur de temps évite d'attendre vingt secondes.
 Et une fois à la fin : **vivre le voyage entier à 600 kbit/s, en vrai temps**. C'est là qu'on a vu le lion muet et la photo du mauvais but.
 
+## L'éclair noir quand la netteté se règle toute seule
+Changer la taille d'une toile WebGL (`setPixelRatio`, `setSize`) **l'efface**. Notre réglage automatique jugeait la fluidité juste APRÈS le dessin, puis changeait
+la taille : l'image partait à l'écran vide, donc noire, une fois à chaque cran (16 fois sur 16, mesuré). On ne le voit presque pas sur une capture, on le sent à l'usage.
+- **La règle : on note la taille voulue, on l'applique au DÉBUT de l'image suivante, puis on dessine.** Jamais `setPixelRatio` ou `setSize` après `render()`.
+- **Le contrôle** : pendant 90 images, changer la taille toutes les 12 et lire la toile à la fin de chaque image ; aucune ne doit être vide.
+- **Filmer les images vraiment présentées** (`Page.startScreencast`) trouve ces éclairs mieux que des photos. ⚠️ Trier les images par leur heure : Chrome en envoie
+  quelques-unes à l'envers, et on croit voir de faux éclairs.
+
 ## Petits pièges d'écran
 - Une couche fixe d'iPhone peut tracer **un fil noir d'un pixel** sur ce qui est derrière : `clip-path: inset(-9px -9px 1px)` sur la couche (et vérifier que
   l'anneau de sélection au clavier n'est pas coupé).
