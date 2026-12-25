@@ -210,3 +210,6 @@ clients/15-private-clothing-store/_teaser/*.mp4
 # PCS. : photos de modele prises a des boutiques en ligne (depot public), et le modele MediaPipe de la main
 clients/15-private-clothing-store/site/assets/images/photos/
 clients/15-private-clothing-store/_main/modeles/
+
+# La carte de visite PERSONNELLE de Dylan porte son numéro privé (dépôt public) : refaite par scripts/cartes_visite.py
+clients/13-dany-code/assets/docs/Carte_Visite_DANY_CODE_Dylan_NGOMBE*

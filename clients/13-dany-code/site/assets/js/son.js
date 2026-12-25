@@ -9,6 +9,8 @@
 // chaque fois, et on ne retire l'écoute qu'après une lecture réussie. Au téléphone, le premier glissé est pris à la main
 // pour devenir un tel geste (voir « LE PREMIER GLISSÉ »). Au PC, la molette ne débloque jamais : le premier clic ou la
 // première touche. La musique se télécharge après le premier écran (3G de Cotonou).
+// SANS MUSIQUE : `musique: null` quand le client la refuse (Quesiah, 03/12) ; les sons au toucher restent, le bouton
+// les coupe, il ne pulse plus et le premier glissé reste au navigateur.
 // Les sons au toucher et les bruitages sont SYNTHÉTISÉS (Web Audio) : aucun fichier, aucun poids.
 
 const SONS = {
@@ -73,7 +75,7 @@ export function ambiance({ musique, ton = "goutte", volume = 0.3, couleur = "#ff
   const bouton = document.createElement("button");
   bouton.type = "button"; bouton.className = "nb-son";
   const peindre = () => { bouton.innerHTML = voulu ? ICONE_ON : ICONE_OFF; bouton.setAttribute("aria-label", voulu ? "Couper le son" : "Mettre le son");
-    bouton.classList.toggle("invite", voulu && !joue); };
+    bouton.classList.toggle("invite", !!musique && voulu && !joue); };
   peindre(); document.body.appendChild(bouton);
 
   function contexte() {
@@ -126,7 +128,7 @@ export function ambiance({ musique, ton = "goutte", volume = 0.3, couleur = "#ff
     joue = true; fondu(volume); peindre();
   }
   function lancer() {
-    if (!voulu || joue) return; charger();
+    if (!musique || !voulu || joue) return; charger();
     audio.muted = false;
     const p = audio.play();
     if (p && p.then) p.then(reussi).catch(() => {});        // refusé : le fichier est là, le prochain contact partira
@@ -145,7 +147,7 @@ export function ambiance({ musique, ton = "goutte", volume = 0.3, couleur = "#ff
     }
     if (voulu && !joue) lancer();
     if (e.type !== "scroll" && (!c.ctx || c.ctx.state !== "running")) contexte();
-    if (joue && c.ctx && c.ctx.state === "running") GESTES.forEach((t) => removeEventListener(t, geste, true));
+    if ((joue || !musique) && c.ctx && c.ctx.state === "running") GESTES.forEach((t) => removeEventListener(t, geste, true));
   };
   GESTES.forEach((t) => addEventListener(t, geste, { capture: true, passive: true }));
 
@@ -155,7 +157,7 @@ export function ambiance({ musique, ton = "goutte", volume = 0.3, couleur = "#ff
   // un geste qui débloque le son (mesuré dans Chrome, vrai réglage d'autoplay), et c'est nous qui faisons défiler la
   // page sous le doigt, avec l'élan au lâcher. Dès la première lecture réussie, le défilement est rendu au navigateur.
   const iphone = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (premierGlisse && !iphone && matchMedia("(pointer:coarse)").matches && "ontouchstart" in window) {
+  if (musique && premierGlisse && !iphone && matchMedia("(pointer:coarse)").matches && "ontouchstart" in window) {
     const opts = { capture: true, passive: false };
     let y0 = 0, s0 = 0, yPrec = 0, tPrec = 0, v = 0, pris = false, elan = 0, gestes = 0;
     const rendre = () => { removeEventListener("touchstart", debut, opts); removeEventListener("touchmove", bouge, opts);

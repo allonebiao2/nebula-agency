@@ -1,9 +1,9 @@
 // DANY CODE STUDIO · ce qui sert à toutes les pages : les textes FR et EN, la langue, WhatsApp, le parcours choisi,
 // la barre du haut, le moniteur (coins de visée, REC, timecode) et le son.
-import { ambiance } from "./son.js?v=20261202b";
-import { bruitages } from "./bruitages.js?v=20261202b";
+import { ambiance } from "./son.js?v=20261225a";
+import { bruitages } from "./bruitages.js?v=20261225a";
 
-export const V = "20261202b";
+export const V = "20261225a";
 export const NUMERO = "2290196743461";             // +229 01 96 74 34 61 (fiche du 02/12) : on ne retire jamais le 01
 export const EMAIL = "danycode2000@gmail.com";
 export const TIKTOK = "https://www.tiktok.com/@danycode1";
@@ -36,7 +36,7 @@ export const TEXTES = {
   fr: {
     "nav.voyage": "Le voyage", "nav.realisations": "Réalisations", "nav.devis": "Devis", "langue": "EN", "langue.aria": "Switch to English",
     "mp.lecture": "Mise au point", "mp.rec": "REC", "mp.rec.aria": "Lancer l'enregistrement et entrer, avec le son", "mp.sanson": "Entrer sans le son",
-    "kicker": "DANY CODE STUDIO · Cotonou", "titre.1": "On tourne américain,", "titre.2": "à Cotonou.",
+    "kicker": "Maison de production créative", "titre.1": "On tourne américain,", "titre.2": "partout.",
     "chapo": "Cadrage, réalisation, montage, production. Clips, pubs, films d'entreprise, événements.",
     "porte.artistes": "Je suis artiste", "porte.marques": "Je représente une marque", "porte.particuliers": "C'est pour moi",
     "glisser": "Glissez : on entre dans l'objectif",
@@ -51,7 +51,7 @@ export const TEXTES = {
     "particuliers.t": "Particuliers", "particuliers.p": "Mariage, anniversaire, portrait, un souvenir filmé comme au cinéma.", "particuliers.b": "Filmer mon événement",
     "coupez.t": "Coupez !", "coupez.p": "Votre projet, on le tourne quand ? Dites-nous en deux lignes, on vous répond sur WhatsApp.",
     "ecrire": "Écrire à Dany Code", "composer": "Composer ma demande", "voir": "Voir les réalisations",
-    "pied.contact": "Contact", "pied.suivre": "Le suivre", "pied.studio": "Le studio", "pied.ville": "Cotonou, Bénin. Tournages au Bénin et ailleurs.",
+    "pied.contact": "Contact", "pied.suivre": "Le suivre", "pied.studio": "Le studio", "pied.ville": "Maison de production créative, à l'international.",
     "pied.credit": "Site réalisé par NEBULA Agency.",
     "wa.bonjour": "Bonjour Dany Code, je viens de votre site.",
     "real.titre": "Ce qu'on a tourné", "real.chapo": "Photos et vidéos de Dany Code : clips, portraits, coulisses, événements. Touchez une image pour la voir en grand.",
@@ -60,7 +60,7 @@ export const TEXTES = {
     "d.qui": "Vous êtes", "d.quoi": "Ce qu'il vous faut", "d.format": "Le format", "d.quand": "Quand et où", "d.vous": "Vous",
     "s.cadrage": "Cadrage (cadreur)", "s.realisation": "Réalisation", "s.montage": "Montage", "s.production": "Production complète", "s.photo": "Photos",
     "fmt.clip": "Clip musical", "fmt.pub": "Publicité", "fmt.entreprise": "Film d'entreprise", "fmt.evenement": "Événement", "fmt.reseaux": "Contenus réseaux sociaux", "fmt.portrait": "Portrait, shooting",
-    "c.date": "Date souhaitée", "c.lieu": "Lieu du tournage", "c.lieu.ph": "Cotonou", "c.prenom": "Votre prénom", "c.message": "Votre idée en quelques mots (facultatif)",
+    "c.date": "Date souhaitée", "c.lieu": "Lieu du tournage", "c.lieu.ph": "Ville, pays", "c.prenom": "Votre prénom", "c.message": "Votre idée en quelques mots (facultatif)",
     "apercu": "Le message qui part", "envoyer": "Envoyer sur WhatsApp", "manque": "Choisissez au moins une prestation et écrivez votre prénom.",
     "m.intro": "Bonjour Dany Code, je viens de votre site.", "m.qui": "Je suis", "m.besoin": "Ce qu'il me faut", "m.format": "Format", "m.date": "Date souhaitée",
     "m.lieu": "Lieu", "m.idee": "Mon idée", "m.prenom": "Prénom", "m.fin": "Pouvez-vous m'envoyer un devis ?",
@@ -68,7 +68,7 @@ export const TEXTES = {
   en: {
     "nav.voyage": "The journey", "nav.realisations": "Work", "nav.devis": "Quote", "langue": "FR", "langue.aria": "Passer en français",
     "mp.lecture": "Pulling focus", "mp.rec": "REC", "mp.rec.aria": "Start recording and enter, with sound", "mp.sanson": "Enter without sound",
-    "kicker": "DANY CODE STUDIO · Cotonou", "titre.1": "Shot like the States,", "titre.2": "made in Cotonou.",
+    "kicker": "Creative production house", "titre.1": "Shot like the States,", "titre.2": "anywhere.",
     "chapo": "Camera, directing, editing, production. Music videos, ads, corporate films, events.",
     "porte.artistes": "I'm an artist", "porte.marques": "I represent a brand", "porte.particuliers": "It's personal",
     "glisser": "Scroll: step into the lens",
@@ -83,7 +83,7 @@ export const TEXTES = {
     "particuliers.t": "Private clients", "particuliers.p": "Wedding, birthday, portrait, a memory filmed like a movie.", "particuliers.b": "Film my event",
     "coupez.t": "Cut!", "coupez.p": "When do we shoot your project? Tell us in two lines, we answer on WhatsApp.",
     "ecrire": "Message Dany Code", "composer": "Build my request", "voir": "See the work",
-    "pied.contact": "Contact", "pied.suivre": "Follow", "pied.studio": "The studio", "pied.ville": "Cotonou, Benin. Shooting in Benin and beyond.",
+    "pied.contact": "Contact", "pied.suivre": "Follow", "pied.studio": "The studio", "pied.ville": "Creative production house, working internationally.",
     "pied.credit": "Website by NEBULA Agency.",
     "wa.bonjour": "Hello Dany Code, I'm coming from your website.",
     "real.titre": "What we shot", "real.chapo": "Photos and videos by Dany Code: music videos, portraits, behind the scenes, events. Tap a picture to see it full size.",
@@ -92,7 +92,7 @@ export const TEXTES = {
     "d.qui": "You are", "d.quoi": "What you need", "d.format": "The format", "d.quand": "When and where", "d.vous": "You",
     "s.cadrage": "Camera operator", "s.realisation": "Directing", "s.montage": "Editing", "s.production": "Full production", "s.photo": "Photos",
     "fmt.clip": "Music video", "fmt.pub": "Advert", "fmt.entreprise": "Corporate film", "fmt.evenement": "Event", "fmt.reseaux": "Social media content", "fmt.portrait": "Portrait, photo shoot",
-    "c.date": "Preferred date", "c.lieu": "Shooting location", "c.lieu.ph": "Cotonou", "c.prenom": "Your first name", "c.message": "Your idea in a few words (optional)",
+    "c.date": "Preferred date", "c.lieu": "Shooting location", "c.lieu.ph": "City, country", "c.prenom": "Your first name", "c.message": "Your idea in a few words (optional)",
     "apercu": "The message you'll send", "envoyer": "Send on WhatsApp", "manque": "Pick at least one service and write your first name.",
     "m.intro": "Hello Dany Code, I'm coming from your website.", "m.qui": "I am", "m.besoin": "What I need", "m.format": "Format", "m.date": "Preferred date",
     "m.lieu": "Location", "m.idee": "My idea", "m.prenom": "First name", "m.fin": "Could you send me a quote?",
@@ -164,7 +164,7 @@ export function pied() {
 // le son : la musique du site (module du socle, à -12 LUFS) et les bruitages de plateau
 let sonActif = null;
 export function brancherSon() {
-  const son = ambiance({ musique: "assets/son/musique.mp3?v=20261202b", ton: "bois", volume: mobile ? 0.66 : 0.57, couleur: "#cdbdff",
+  const son = ambiance({ musique: "assets/son/musique.mp3?v=20261225a", ton: "bois", volume: mobile ? 0.66 : 0.57, couleur: "#cdbdff",
     fond: "rgba(12,7,24,.82)", sonsAuToucher: false, place: "left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))" });
   sonActif = son;
   return { son, plateau: bruitages(() => son.actif) };

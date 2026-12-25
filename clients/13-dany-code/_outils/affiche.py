@@ -32,8 +32,8 @@ h1{{position:absolute;left:13mm;top:62mm;margin:0;font:900 66pt/.82 'Big Shoulde
 .rec{{position:absolute;right:12mm;top:12mm;font:600 10pt 'JetBrains Mono';letter-spacing:.14em}} .rec i{{display:inline-block;width:3mm;height:3mm;border-radius:50%;background:#ff3b4e;margin-right:2mm}}
 .credit{{position:absolute;left:14mm;bottom:8mm;font-size:8pt;color:#5d5478}}</style></head><body>
 <img class="ph" src="file:///{S}/assets/images/photos/tournage-nuit-m.webp"><div class="voile"></div>
-<p class="rec"><i></i>REC</p><p class="k">DANY CODE STUDIO · COTONOU</p><img class="m" src="file:///{S}/assets/images/logo/monogramme.webp">
-<h1>On tourne<br>américain,<br><span>à Cotonou.</span></h1>
+<p class="rec"><i></i>REC</p><p class="k">MAISON DE PRODUCTION CRÉATIVE</p><img class="m" src="file:///{S}/assets/images/logo/monogramme.webp">
+<h1>On tourne<br>américain,<br><span>partout.</span></h1>
 <p class="metier">Cadrage · Réalisation · Montage · Production. Clips, publicités, films d'entreprise, événements.</p>
 <div class="bas"><h2>Entrez dans l'objectif</h2><p>Scannez : le studio vous fait visiter son travail, puis votre demande s'écrit toute seule sur WhatsApp.</p>
 <p><b>Artistes</b>, <b>marques et entreprises</b>, <b>particuliers</b> : chacun sa porte.</p>

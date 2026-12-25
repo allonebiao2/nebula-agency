@@ -1,6 +1,20 @@
 # 13 · DANY CODE STUDIO (Dylan NGOMBE)
 
-## 🔴 REPRENDRE ICI (état du 02/12)
+## 🔴 REPRENDRE ICI
+### 25/12 : les corrections de Dylan (son récapitulatif WhatsApp)
+- **DEUX cartes de visite** au lieu d'une (`python scripts/cartes_visite.py dany-code dany-code-dylan`, dans `assets/docs/`) :
+  la **maison** (`Carte_Visite_DANY_CODE*`, numéro professionnel 01 96 74 34 61, « Films · Clips · Branding / Contents
+  Production ») et la **sienne** (`Carte_Visite_DANY_CODE_Dylan_NGOMBE*`, « Filmmaker · PDG », son numéro personnel).
+  Même recto : monogramme, DANY CODE, « Maison de production créative ». Le grand objectif est retiré, les logos remplacent
+  les noms (WhatsApp, TikTok, e-mail, site), « Entrez dans l'objectif » devient « Scannez pour voir nos réalisations ».
+- ⚠️ **Son numéro personnel n'est PAS dans git** (dépôt public) : il vit dans `_sources/carte-dylan.json`, et sa carte
+  rendue est ignorée (`.gitignore` à la racine).
+- **« Cotonou » retiré de tout le site** (« une production à l'international ») : titre « On tourne américain, **partout** »
+  (EN « Shot like the States, anywhere »), surtitre « Maison de production créative », pied de page, gravure 3D, titres
+  d'onglet, description Google, champ « Ville, pays », image de partage, affiche A4. Version `20261225a`.
+- ⏳ Publication à confirmer (voir le journal du 25/12) · ses liens Instagram, YouTube, LinkedIn, pour leurs logos sur les cartes.
+
+### État du 02/12
 **EN LIGNE : https://danycode.pages.dev** (Cloudflare Pages `danycode`, déploiement `88b72551`, `noindex` tant que
 Dylan n'a pas validé), vérifié par le contenu servi. Version `20261202b` partout. QC **154 verts**.
 - **Publier** (depuis `clients/13-dany-code/`, en bash) :
@@ -90,7 +104,8 @@ Dylan n'a pas validé), vérifié par le contenu servi. Version `20261202b` part
 ## Les décisions de Mongazi (02/12, douze questions)
 1. **Le voyage : « Dans l'objectif »**. On entre dans l'objectif de sa caméra et l'on traverse les lamelles du
    diaphragme comme un tunnel ; chaque anneau ouvre une étape, avec ses vraies images dedans.
-2. **Le message** : « **On tourne américain, à Cotonou** » (repris de sa propre vidéo).
+2. **Le message** : « **On tourne américain, à Cotonou** » (repris de sa propre vidéo). ➡️ Devenu « On tourne américain,
+   partout » le 25/12 : Dylan ne veut plus de « Cotonou » (production à l'international).
 3. **Trois parcours séparés** : artistes et clips, marques et entreprises, particuliers ; chacun choisit sa porte.
 4. **Prix : sur devis**. Le visiteur compose sa demande (prestations, format, date, prénom) et le site rédige UN message
    WhatsApp. Aucun prix inventé.

@@ -6,7 +6,7 @@
 // Vrais sons pris sur Pixabay (_outils/sons_pixabay.py), décodés après le premier geste (rien ne pèse sur le premier
 // écran) ; tant qu'ils ne sont pas prêts, un équivalent synthétisé prend le relais. Ils ne jouent que si le son du site
 // est allumé (le bouton du module son.js du socle), dont la session audio iPhone « lecture » couvre aussi ce contexte.
-const V = "20261202b";
+const V = "20261225a";
 const LAISSER = "a,button,input,textarea,select,label,[role=button],.nb-son";
 
 export function bruitages(sonAllume) {

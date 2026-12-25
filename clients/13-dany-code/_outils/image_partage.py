@@ -15,7 +15,7 @@ html = f"""<!doctype html><html><head><meta charset="utf-8"><link rel="styleshee
 .m{{position:absolute;left:66px;bottom:118px;height:74px}} .rec{{position:absolute;right:28px;top:26px;font:600 18px 'JetBrains Mono';letter-spacing:.14em;color:#fff}}
 .rec i{{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff3b4e;margin-right:8px}}</style></head><body>
 <img class="ph" src="file:///{S}/assets/images/photos/tournage-ecran-m.webp"><div class="voile"></div>
-<p class="k">DANY CODE STUDIO · COTONOU</p><h1 class="t">On tourne<br>américain,<br><span>à Cotonou.</span></h1>
+<p class="k">MAISON DE PRODUCTION CRÉATIVE</p><h1 class="t">On tourne<br>américain,<br><span>partout.</span></h1>
 <img class="m" src="file:///{S}/assets/images/logo/monogramme.webp"><p class="b">Cadrage · Réalisation · Montage · Production</p>
 <p class="rec"><i></i>REC</p></body></html>"""
 f = os.path.join(ICI, "_sources", "_travail", "og.html"); open(f, "w", encoding="utf-8").write(html)

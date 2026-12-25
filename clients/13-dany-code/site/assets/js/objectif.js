@@ -138,7 +138,7 @@ export function creerObjectif(canvas, { medias, mobile, calme }) {
     const prof = 3.2;
     const geoFut = new THREE.CylinderGeometry(R * 1.04, R * 1.04, prof, 160, 1, true); geoFut.rotateX(Math.PI / 2);
     const fut = new THREE.Mesh(geoFut, matFut); fut.position.z = -prof / 2; g.add(fut);
-    const graveTexte = k === 0 ? "DANY CODE STUDIO · COTONOU · 35mm f/1.4" : `DANY CODE · 0${k} · ${GESTES[k].toUpperCase()} · f/1.4`;
+    const graveTexte = k === 0 ? "DANY CODE STUDIO · 35mm f/1.4" : `DANY CODE · 0${k} · ${GESTES[k].toUpperCase()} · f/1.4`;
     const face = new THREE.Mesh(new THREE.RingGeometry(R * 1.04, R * 1.42, 160), new THREE.MeshBasicMaterial({ map: texteRadial(graveTexte, R * 1.04, R * 1.42), transparent: true }));
     g.add(face);
     const iris = new THREE.Mesh(new THREE.CircleGeometry(R * 1.06, 120), matIris()); iris.position.z = -prof * .55; iris.renderOrder = 2; g.add(iris);
