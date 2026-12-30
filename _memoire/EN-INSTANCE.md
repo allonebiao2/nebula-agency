@@ -164,8 +164,8 @@ enregistreur d'écran ; celles marquées « ScreenRec » sont ce que ScreenRec f
 
 ## 3. Projets en instance
 
-- 🌊 **LE RIVAGE** (nom provisoire, 27/12) : produit interne en préparation. ⏳ Mongazi génère l’image maîtresse de la pièce et la
-  pose dans `_partage/rivage/`. Tout est dans le dépôt privé `nebula-apercus/rivage/CONCEPT.md` et `PROMPTS-PIECE.md`.
+- 🌊 **LE RIVAGE** (nom de dossier) : produit interne en construction depuis le 27/12. ⏳ Rien n’est en ligne, l’ouverture demande
+  l’accord de Mongazi. Tout est dans le dépôt privé `nebula-apercus/rivage/`, à commencer par `REPRENDRE-ICI.md`.
 
 D'après `CLAUDE.md` et la mémoire de Claude au 2026-11-11 : l'état exact est dans le renvoi.
 
